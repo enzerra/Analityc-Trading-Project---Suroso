@@ -1,0 +1,173 @@
+from datetime import date, timedelta
+
+import pytest
+from conftest import ohlc
+
+from app.market import parse
+
+START = date(2020, 7, 1)
+DAY = timedelta(days=1)
+
+
+def example(missing=None, extra=0):
+    return parse(
+        [
+            ohlc(START + i * DAY, 40 + i if i < 19 else 9999)
+            for i in range(19 + extra)
+            if i != missing
+        ],
+        START,
+        START + 60 * DAY,
+    )
+
+
+def test_t41_complete_windows_ignore_future_and_keep_flat_days():
+    from review.panel import windows
+
+    complete = windows(example())
+    assert len(complete) == 3
+    assert complete[START + 16 * DAY] == tuple(i / 16 for i in range(17))
+    assert not windows(example(missing=5))
+    assert windows(example(extra=1))[START + 18 * DAY] == complete[START + 18 * DAY]
+    flat = example()
+    for bar in flat:
+        bar.close = 20
+    assert set(windows(flat)[START + 16 * DAY]) == {0.5}
+
+
+def test_t41_reviewer_sees_opaque_codes_and_a_different_order():
+    from review.panel import blind
+
+    data = {START + i * DAY: (i,) for i in range(20)}
+    first = blind(data, "a" * 64, "A")
+    other = blind(data, "a" * 64, "B")
+    assert first == blind(data, "a" * 64, "A")
+    assert len(first) == len(data)
+    assert set(first.values()) == set(data)
+    assert set(first).isdisjoint(other)
+    assert list(first.values()) != list(other.values())
+    assert all(len(code) == 12 and "-" not in code for code in first)
+
+
+def test_t41_frozen_series_refuses_changed_price():
+    from review.panel import freeze, verify
+
+    series = freeze(example())
+    verify(series, series.dataset_hash)
+    series.bars[-1].close += 1
+    with pytest.raises(ValueError, match="hash"):
+        verify(series, series.dataset_hash)
+
+
+def test_t41_disagreement_and_uncertainty_are_not_negative():
+    from review.panel import consensus
+
+    left = {1: "DB", 2: "NONE", 3: "?", 4: "DT", 5: "DB+IH"}
+    right = {1: "DB", 2: "IH", 3: "?", 4: "?", 5: "DB+IH"}
+    assert consensus(left, right) == {1: "DB", 2: "?", 3: "?", 4: "?", 5: "DB+IH"}
+    with pytest.raises(ValueError):
+        consensus(left, {1: "DB"})
+
+
+def test_t41_score_excludes_warmup_uncertain_and_unlabelled_days():
+    from review.panel import evaluate
+
+    labels = {1: "DB", 2: "NONE", 3: "?", 4: "IH", 5: "DB+IH"}
+    # DB TP 1, FP 2, FN 5. IH TP 5, FN 4. Two omitted hits.
+    metrics = evaluate(labels, {"double_bottom": {0, 1, 2, 3}, "inverse_head_shoulders": {5}})
+    assert (metrics.tp, metrics.fp, metrics.fn, metrics.tn, metrics.excluded) == (2, 1, 2, 11, 2)
+    assert metrics.f1 == pytest.approx(4 / 7)
+    assert evaluate({1: "NONE"}, {}).f1 is None
+
+
+def test_t41_workbook_hides_dates_prices_predictions_and_detects_bad_votes(tmp_path):
+    import zipfile
+
+    from openpyxl import load_workbook
+
+    from review.panel import blind, windows
+    from review.workbook import export, read
+
+    data = windows(example())
+    key = blind(data, "f" * 64, "A")
+    path = tmp_path / "panel.xlsx"
+    export(path, data, key, "A")
+    with zipfile.ZipFile(path) as z:
+        xml = b"".join(z.read(n) for n in z.namelist() if n.endswith(".xml"))
+        assert b"2020-07-" not in xml and b"engine_version" not in xml
+        assert len([n for n in z.namelist() if n.startswith("xl/media/")]) == 3
+    with pytest.raises(ValueError, match="answer"):
+        read(path, key, "A")
+    with pytest.raises(ValueError, match="reviewer"):
+        read(path, key, "B")
+    wb = load_workbook(path)
+    sheet = wb["Penilaian"]
+    for i, choice in enumerate(("DB", "NONE", "?"), 5):
+        sheet[f"C{i}"] = choice
+    wb.save(path)
+    assert read(path, key, "A") == dict(zip(key.values(), ["DB", "NONE", "?"], strict=True))
+    wb = load_workbook(path)
+    sheet = wb["Penilaian"]
+    sheet["C5"] = "=1+1"
+    wb.save(path)
+    with pytest.raises(ValueError, match="answer"):
+        read(path, key, "A")
+    wb = load_workbook(path)
+    sheet = wb["Penilaian"]
+    sheet["C5"] = "DB"
+    sheet["A6"] = sheet["A5"].value
+    wb.save(path)
+    with pytest.raises(ValueError, match="case"):
+        read(path, key, "A")
+
+
+def test_t41_export_rejects_overwriting_existing_reviews(tmp_path):
+    from review.workbook import export
+
+    path = tmp_path / "existing.xlsx"
+    path.write_text("preserve")
+    with pytest.raises(FileExistsError):
+        export(path, {}, {}, "A")
+    assert path.read_text() == "preserve"
+
+
+def test_t41_pilot_panel_is_complete_frozen_and_precedes_t35_and_t40(tmp_path):
+    from collections import Counter
+
+    from review.study import PILOT, codes, pilot
+
+    labels = pilot()
+    assert len(labels) == 615
+    assert (min(labels), max(labels)) == (date(2020, 4, 26), date(2021, 12, 31))
+    assert Counter(labels.values()) == {"NONE": 547, "?": 40, "DB": 13, "DT": 12, "HS": 1, "IH": 2}
+    assert set(labels) == set(codes("A").values()) == set(codes("B").values())
+    corrupted = tmp_path / "changed.csv"
+    corrupted.write_text(PILOT.read_text().replace("NONE", "DB", 1))
+    with pytest.raises(ValueError, match="checksum"):
+        pilot(corrupted)
+
+
+def test_t41_different_reviewer_orders_merge_by_day(tmp_path):
+    from openpyxl import Workbook
+
+    from review.study import codes, merge
+
+    files = []
+    dates = sorted(codes("A").values())
+    for reviewer, first in [("A", ["DT", "DB", "IH", "?"]), ("B", ["DT", "DT", "?", "?"])]:
+        wb = Workbook()
+        sheet = wb.active
+        sheet.title = "Penilaian"
+        sheet["D1"] = reviewer
+        by_day = dict(zip(dates[:4], first, strict=True))
+        for row, (case, day) in enumerate(codes(reviewer).items(), 5):
+            sheet.cell(row, 1, case)
+            sheet.cell(row, 3, by_day.get(day, "NONE"))
+        path = tmp_path / f"{reviewer}.xlsx"
+        wb.save(path)
+        files.append(path)
+    left, right, agreed = merge(*files)
+    assert [agreed[d] for d in dates[:5]] == ["DT", "?", "?", "?", "NONE"]
+    assert left[dates[1]] == "DB" and right[dates[1]] == "DT"
+    with pytest.raises(ValueError, match="reviewer"):
+        merge(*reversed(files))

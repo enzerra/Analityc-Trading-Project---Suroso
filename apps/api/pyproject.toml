@@ -16,7 +16,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "defusedxml>=0.7.1,<1",
     "httpx2>=2,<3",
+    "openpyxl>=3.1.5,<4",
+    "pillow>=11.3,<14",
     "pytest>=8.4,<10",
     "ruff>=0.13,<1",
 ]

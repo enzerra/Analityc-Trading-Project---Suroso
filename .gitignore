@@ -7,3 +7,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .coverage
+
+
+# Private market data and reviewer packets
+ohlc_*.json
+BackSketch-Review-*.xlsx
+BackSketch-Consensus*.csv
