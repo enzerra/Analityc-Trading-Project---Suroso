@@ -13,3 +13,4 @@ __pycache__/
 ohlc_*.json
 BackSketch-Review-*.xlsx
 BackSketch-Consensus*.csv
+Batch_*_batch_results.csv

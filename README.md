@@ -4,6 +4,8 @@ Backend untuk menyimpan pola chart dan menguji prediksi bullish atau bearish pad
 
 [Evaluasi visual T41](docs/blind-review.md) · [Mesin v2 dan hasil perbandingan](docs/engine-v2.md) · [PRD](docs/PRD.md) · [API](docs/api.md) · [OpenAPI](docs/openapi.json) · [Contoh JSON sintetis](docs/examples.json) · [Hasil uji](docs/validation.md) · [Checklist](tasks/todo.md)
 
+[Riset sebelum V3 dan cara menjalankan 15 tes](research/pre-v3/README.md) · [Laporan PDF](research/pre-v3/BackSketch-Riset-Model.pdf)
+
 ## Jalankan lokal
 
 Gunakan Python 3.12, uv, Docker Compose dan PostgreSQL 17. Perintah berikut dimulai dari root repo. Untuk instalasi baru, buat `.env` dengan password unik. Perintah ini mempertahankan file yang sudah ada.
