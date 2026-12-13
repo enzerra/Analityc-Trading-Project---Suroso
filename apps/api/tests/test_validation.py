@@ -188,3 +188,72 @@ def test_t39_demo(history):
         wrong["return_pct"],
     )
     assert request_run(c, sid, start_date="2025-01-01")["id"] != combined["id"]
+
+
+HOLDOUT = json.loads(Path(__file__).with_name("labels_2026.json").read_text())
+
+
+def test_t40_labels_are_disjoint_and_outside_previous_periods():
+    for rule, labels in HOLDOUT.items():
+        if rule == "dataset_hash":
+            continue
+        assert rule in LABELS
+        dates = labels["positive"] + labels["negative"]
+        assert len(dates) == len(set(dates))
+        assert all(date(2026, 1, 1) <= date.fromisoformat(d) <= date(2026, 11, 30) for d in dates)
+
+
+@pytest.mark.live
+def test_t40_compare_engines_on_frozen_2026_labels(db):
+    """Use the same chart and catalogue for both engines. Never tune using this report."""
+    start, end = "2026-01-01", "2026-11-30"
+    app = create_app(db=db)
+    app.state.settings.algorithm = "dtw"
+    if folder := os.getenv("BACKSKETCH_HOLDOUT_DIR"):
+        rows = [
+            r for f in sorted(Path(folder).glob("ohlc_*.json")) for r in json.loads(f.read_text())
+        ]
+        app.state.fetch = lambda *args: rows
+    with TestClient(app, base_url="https://api.test") as c:
+        c.get("/api/v1/coins")
+        response = c.get("/api/v1/market/solana", params={"start": start, "end": end})
+        assert response.status_code == 200, response.text[:120]
+        assert response.json()["dataset_hash"] == HOLDOUT["dataset_hash"], (
+            "Recheck labels after data revision"
+        )
+        app.state.fetch = lambda *args: pytest.fail("unexpected external request")
+        catalog = c.get(ROOT).json()["items"]
+        for engine in ("1.0.0", "2.0.0"):
+            app.state.settings.matching_engine_version = engine
+            totals = [0, 0, 0, 0]
+            total_hits = 0
+            for strategy in catalog:
+                result = request_run(
+                    c,
+                    strategy["id"],
+                    start_date=start,
+                    end_date=end,
+                    expected_dataset_hash=HOLDOUT["dataset_hash"],
+                    similarity_threshold=85,
+                    horizon_days=14,
+                )
+                assert result["engine_version"] == engine
+                events = fetch_matches(c, result)
+                total_hits += len(events)
+                for direction in BOTH:
+                    rule = strategy["patterns"][direction]["rule_type"]
+                    hits = [r["confirmation_date"] for r in events if r["direction"] == direction]
+                    assert len(hits) == len(set(hits))
+                    metric = assess(HOLDOUT[rule], set(hits), start, end)
+                    totals = [a + b for a, b in zip(totals, metric, strict=True)]
+                    print(engine, rule, metric, "detections", len(hits))
+            tp, fp, fn, _tn = totals
+            print(
+                engine,
+                "TP FP FN TN",
+                totals,
+                "unlabelled",
+                total_hits - tp - fp,
+                "micro-F1",
+                2 * tp / (2 * tp + fp + fn),
+            )
