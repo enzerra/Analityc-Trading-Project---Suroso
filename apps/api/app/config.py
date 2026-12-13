@@ -1,0 +1,40 @@
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import URL
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore", env_ignore_empty=True)
+    database_url: SecretStr | None = None
+    postgres_password: SecretStr | None = None
+    coingecko_api_key: SecretStr | None = None
+    allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    max_history_days: int = Field(default=1461, ge=1, le=1461)
+    backtest_timeout_seconds: float = Field(default=30, gt=0, le=300)
+    max_concurrent_runs: int = Field(default=2, ge=1, le=16)
+    algorithm: Literal["mae", "dtw"] = "dtw"
+
+    @property
+    def origins(self):
+        return [x.strip().rstrip("/") for x in self.allowed_origins.split(",") if x.strip()]
+
+    @property
+    def db_url(self):
+        if self.database_url:
+            from sqlalchemy.engine import make_url
+
+            url = make_url(self.database_url.get_secret_value())
+            return url.set(drivername="postgresql+psycopg")
+        return URL.create(
+            "postgresql+psycopg",
+            username="backsketch",
+            password=self.postgres_password.get_secret_value() if self.postgres_password else None,
+            host="127.0.0.1",
+            port=55432,
+            database="backsketch",
+        )

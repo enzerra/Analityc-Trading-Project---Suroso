@@ -1,0 +1,512 @@
+{
+  "strategy": {
+    "name": "V",
+    "description": null,
+    "id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+    "type": "custom",
+    "read_only": false,
+    "patterns": {
+      "bullish": null,
+      "bearish": null
+    }
+  },
+  "pattern": {
+    "duration_days": 4,
+    "points": [
+      {
+        "t": 0,
+        "p": 100.0
+      },
+      {
+        "t": 2,
+        "p": 80.0
+      },
+      {
+        "t": 4,
+        "p": 100.0
+      }
+    ],
+    "prediction": {
+      "direction": "up"
+    },
+    "pattern_id": "231a9a54-5307-4ed1-ab8a-8ef92569e9de",
+    "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+    "name": "V",
+    "type": "custom",
+    "direction": "bullish",
+    "version": 1,
+    "rule_type": "custom",
+    "source_start": "2024-01-01",
+    "source_end": "2024-01-05"
+  },
+  "completed": {
+    "run": {
+      "id": "6ab5b5d8-0f44-4fad-bb76-a35101eca057",
+      "status": "completed",
+      "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+      "directions": [
+        "bullish"
+      ],
+      "config": {
+        "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+        "coin_id": "solana",
+        "timeframe": "1d",
+        "start_date": "2025-01-01",
+        "end_date": "2025-01-12",
+        "directions": [
+          "bullish"
+        ],
+        "horizon_days": 7,
+        "similarity_threshold": 100.0,
+        "min_move_pct": 0.0,
+        "expected_dataset_hash": null,
+        "algorithm": "dtw"
+      },
+      "pattern_versions": {
+        "bullish": 1
+      },
+      "engine_version": "1.0.0",
+      "dataset_hash": "5cb5428333e61ec963005d8546166953b3541c6bb9ac3a220001d94c05ed6d5c",
+      "price_kind": "ohlc_close",
+      "coverage": {
+        "requested_start": "2025-01-01",
+        "requested_end": "2025-01-12",
+        "actual_start": "2025-01-01",
+        "actual_end": "2025-01-12",
+        "expected_days": 12,
+        "available_days": 12,
+        "gaps": []
+      },
+      "summary": {
+        "bullish": {
+          "found": 1,
+          "evaluated": 1,
+          "correct": 1,
+          "incorrect": 0,
+          "unresolved": 0,
+          "accuracy_pct": 100.0,
+          "mean_return_pct": 10.0,
+          "median_return_pct": 10.0
+        },
+        "bearish": null,
+        "overall": null,
+        "overlap_pairs": 0,
+        "conflict_dates": 0,
+        "in_sample_count": 0
+      },
+      "counts": {
+        "bullish": {
+          "checked": 15,
+          "skipped_gap": 0,
+          "passed_score": 1,
+          "passed_rule": 1,
+          "accepted": 1
+        }
+      },
+      "warnings": [
+        "LOW_SAMPLE_SIZE"
+      ],
+      "created_at": "2026-12-13T15:45:24.495154Z",
+      "finished_at": "2026-12-13T15:45:24.534508Z",
+      "error": null
+    },
+    "matches": {
+      "items": [
+        {
+          "pattern_id": "231a9a54-5307-4ed1-ab8a-8ef92569e9de",
+          "direction": "bullish",
+          "start_date": "2025-01-01",
+          "confirmation_date": "2025-01-05",
+          "confirmation_price": 100.0,
+          "score": 100.0,
+          "evidence": {
+            "pivots": [],
+            "neckline": []
+          },
+          "id": "2d5ee9f0-6639-4b27-a48a-77cb9452e1a2",
+          "evaluation_date": "2025-01-12",
+          "evaluation_price": 110.0,
+          "return_pct": 10.0,
+          "outcome": "correct",
+          "reason": null,
+          "in_sample": false,
+          "conflict": false
+        }
+      ],
+      "total_items": 1,
+      "page": 1,
+      "page_size": 50
+    },
+    "detail": {
+      "pattern_id": "231a9a54-5307-4ed1-ab8a-8ef92569e9de",
+      "direction": "bullish",
+      "start_date": "2025-01-01",
+      "confirmation_date": "2025-01-05",
+      "confirmation_price": 100.0,
+      "score": 100.0,
+      "evidence": {
+        "pivots": [],
+        "neckline": []
+      },
+      "id": "2d5ee9f0-6639-4b27-a48a-77cb9452e1a2",
+      "evaluation_date": "2025-01-12",
+      "evaluation_price": 110.0,
+      "return_pct": 10.0,
+      "outcome": "correct",
+      "reason": null,
+      "in_sample": false,
+      "conflict": false,
+      "backtest_id": "6ab5b5d8-0f44-4fad-bb76-a35101eca057",
+      "dataset_hash": "5cb5428333e61ec963005d8546166953b3541c6bb9ac3a220001d94c05ed6d5c",
+      "bars": [
+        {
+          "date": "2025-01-01",
+          "close_at": "2025-01-02T00:00:00Z",
+          "open": 100.0,
+          "high": 101.0,
+          "low": 99.0,
+          "close": 100.0,
+          "price": 100.0
+        },
+        {
+          "date": "2025-01-02",
+          "close_at": "2025-01-03T00:00:00Z",
+          "open": 90.0,
+          "high": 91.0,
+          "low": 89.0,
+          "close": 90.0,
+          "price": 90.0
+        },
+        {
+          "date": "2025-01-03",
+          "close_at": "2025-01-04T00:00:00Z",
+          "open": 80.0,
+          "high": 81.0,
+          "low": 79.0,
+          "close": 80.0,
+          "price": 80.0
+        },
+        {
+          "date": "2025-01-04",
+          "close_at": "2025-01-05T00:00:00Z",
+          "open": 90.0,
+          "high": 91.0,
+          "low": 89.0,
+          "close": 90.0,
+          "price": 90.0
+        },
+        {
+          "date": "2025-01-05",
+          "close_at": "2025-01-06T00:00:00Z",
+          "open": 100.0,
+          "high": 101.0,
+          "low": 99.0,
+          "close": 100.0,
+          "price": 100.0
+        }
+      ],
+      "pattern_snapshot": {
+        "duration_days": 4,
+        "points": [
+          {
+            "t": 0,
+            "p": 100.0
+          },
+          {
+            "t": 2,
+            "p": 80.0
+          },
+          {
+            "t": 4,
+            "p": 100.0
+          }
+        ],
+        "prediction": {
+          "direction": "up"
+        },
+        "pattern_id": "231a9a54-5307-4ed1-ab8a-8ef92569e9de",
+        "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+        "name": "V",
+        "type": "custom",
+        "direction": "bullish",
+        "version": 1,
+        "rule_type": "custom",
+        "source_start": "2024-01-01",
+        "source_end": "2024-01-05"
+      }
+    }
+  },
+  "unresolved": {
+    "run": {
+      "id": "a405ff94-cfc3-47a4-a83c-946efeafb631",
+      "status": "completed",
+      "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+      "directions": [
+        "bullish"
+      ],
+      "config": {
+        "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+        "coin_id": "solana",
+        "timeframe": "1d",
+        "start_date": "2025-01-01",
+        "end_date": "2025-01-11",
+        "directions": [
+          "bullish"
+        ],
+        "horizon_days": 7,
+        "similarity_threshold": 100.0,
+        "min_move_pct": 0.0,
+        "expected_dataset_hash": null,
+        "algorithm": "dtw"
+      },
+      "pattern_versions": {
+        "bullish": 1
+      },
+      "engine_version": "1.0.0",
+      "dataset_hash": "3ee7481dd9285a5ae3edda561e8b0fb8339c54dbd2463e3c777e322423885a75",
+      "price_kind": "ohlc_close",
+      "coverage": {
+        "requested_start": "2025-01-01",
+        "requested_end": "2025-01-11",
+        "actual_start": "2025-01-01",
+        "actual_end": "2025-01-11",
+        "expected_days": 11,
+        "available_days": 11,
+        "gaps": []
+      },
+      "summary": {
+        "bullish": {
+          "found": 1,
+          "evaluated": 0,
+          "correct": 0,
+          "incorrect": 0,
+          "unresolved": 1,
+          "accuracy_pct": null,
+          "mean_return_pct": null,
+          "median_return_pct": null
+        },
+        "bearish": null,
+        "overall": null,
+        "overlap_pairs": 0,
+        "conflict_dates": 0,
+        "in_sample_count": 0
+      },
+      "counts": {
+        "bullish": {
+          "checked": 13,
+          "skipped_gap": 0,
+          "passed_score": 1,
+          "passed_rule": 1,
+          "accepted": 1
+        }
+      },
+      "warnings": [
+        "NO_EVALUABLE_MATCHES"
+      ],
+      "created_at": "2026-12-13T15:45:24.544085Z",
+      "finished_at": "2026-12-13T15:45:24.561462Z",
+      "error": null
+    },
+    "matches": {
+      "items": [
+        {
+          "pattern_id": "231a9a54-5307-4ed1-ab8a-8ef92569e9de",
+          "direction": "bullish",
+          "start_date": "2025-01-01",
+          "confirmation_date": "2025-01-05",
+          "confirmation_price": 100.0,
+          "score": 100.0,
+          "evidence": {
+            "pivots": [],
+            "neckline": []
+          },
+          "id": "6b0ccbc3-7c02-440d-ad6b-ab259423f81e",
+          "evaluation_date": "2025-01-12",
+          "evaluation_price": null,
+          "return_pct": null,
+          "outcome": "unresolved",
+          "reason": "OUTSIDE_PERIOD",
+          "in_sample": false,
+          "conflict": false
+        }
+      ],
+      "total_items": 1,
+      "page": 1,
+      "page_size": 50
+    },
+    "detail": {
+      "pattern_id": "231a9a54-5307-4ed1-ab8a-8ef92569e9de",
+      "direction": "bullish",
+      "start_date": "2025-01-01",
+      "confirmation_date": "2025-01-05",
+      "confirmation_price": 100.0,
+      "score": 100.0,
+      "evidence": {
+        "pivots": [],
+        "neckline": []
+      },
+      "id": "6b0ccbc3-7c02-440d-ad6b-ab259423f81e",
+      "evaluation_date": "2025-01-12",
+      "evaluation_price": null,
+      "return_pct": null,
+      "outcome": "unresolved",
+      "reason": "OUTSIDE_PERIOD",
+      "in_sample": false,
+      "conflict": false,
+      "backtest_id": "a405ff94-cfc3-47a4-a83c-946efeafb631",
+      "dataset_hash": "3ee7481dd9285a5ae3edda561e8b0fb8339c54dbd2463e3c777e322423885a75",
+      "bars": [
+        {
+          "date": "2025-01-01",
+          "close_at": "2025-01-02T00:00:00Z",
+          "open": 100.0,
+          "high": 101.0,
+          "low": 99.0,
+          "close": 100.0,
+          "price": 100.0
+        },
+        {
+          "date": "2025-01-02",
+          "close_at": "2025-01-03T00:00:00Z",
+          "open": 90.0,
+          "high": 91.0,
+          "low": 89.0,
+          "close": 90.0,
+          "price": 90.0
+        },
+        {
+          "date": "2025-01-03",
+          "close_at": "2025-01-04T00:00:00Z",
+          "open": 80.0,
+          "high": 81.0,
+          "low": 79.0,
+          "close": 80.0,
+          "price": 80.0
+        },
+        {
+          "date": "2025-01-04",
+          "close_at": "2025-01-05T00:00:00Z",
+          "open": 90.0,
+          "high": 91.0,
+          "low": 89.0,
+          "close": 90.0,
+          "price": 90.0
+        },
+        {
+          "date": "2025-01-05",
+          "close_at": "2025-01-06T00:00:00Z",
+          "open": 100.0,
+          "high": 101.0,
+          "low": 99.0,
+          "close": 100.0,
+          "price": 100.0
+        }
+      ],
+      "pattern_snapshot": {
+        "duration_days": 4,
+        "points": [
+          {
+            "t": 0,
+            "p": 100.0
+          },
+          {
+            "t": 2,
+            "p": 80.0
+          },
+          {
+            "t": 4,
+            "p": 100.0
+          }
+        ],
+        "prediction": {
+          "direction": "up"
+        },
+        "pattern_id": "231a9a54-5307-4ed1-ab8a-8ef92569e9de",
+        "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+        "name": "V",
+        "type": "custom",
+        "direction": "bullish",
+        "version": 1,
+        "rule_type": "custom",
+        "source_start": "2024-01-01",
+        "source_end": "2024-01-05"
+      }
+    }
+  },
+  "no_matches": {
+    "id": "5a7b54ed-8831-4bab-b879-7057f6bb8d3b",
+    "status": "completed",
+    "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+    "directions": [
+      "bullish"
+    ],
+    "config": {
+      "strategy_id": "8598dae7-e84c-409c-b7d0-f43906e95410",
+      "coin_id": "solana",
+      "timeframe": "1d",
+      "start_date": "2025-01-01",
+      "end_date": "2025-01-12",
+      "directions": [
+        "bullish"
+      ],
+      "horizon_days": 7,
+      "similarity_threshold": 100.0,
+      "min_move_pct": 0.0,
+      "expected_dataset_hash": null,
+      "algorithm": "dtw"
+    },
+    "pattern_versions": {
+      "bullish": 2
+    },
+    "engine_version": "1.0.0",
+    "dataset_hash": "5cb5428333e61ec963005d8546166953b3541c6bb9ac3a220001d94c05ed6d5c",
+    "price_kind": "ohlc_close",
+    "coverage": {
+      "requested_start": "2025-01-01",
+      "requested_end": "2025-01-12",
+      "actual_start": "2025-01-01",
+      "actual_end": "2025-01-12",
+      "expected_days": 12,
+      "available_days": 12,
+      "gaps": []
+    },
+    "summary": {
+      "bullish": {
+        "found": 0,
+        "evaluated": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "unresolved": 0,
+        "accuracy_pct": null,
+        "mean_return_pct": null,
+        "median_return_pct": null
+      },
+      "bearish": null,
+      "overall": null,
+      "overlap_pairs": 0,
+      "conflict_dates": 0,
+      "in_sample_count": 0
+    },
+    "counts": {
+      "bullish": {
+        "checked": 15,
+        "skipped_gap": 0,
+        "passed_score": 0,
+        "passed_rule": 0,
+        "accepted": 0
+      }
+    },
+    "warnings": [
+      "NO_MATCHES"
+    ],
+    "created_at": "2026-12-13T15:45:24.617532Z",
+    "finished_at": "2026-12-13T15:45:24.634723Z",
+    "error": null
+  },
+  "dataset_changed": {
+    "error": {
+      "code": "DATASET_CHANGED",
+      "message": "Harga telah berubah. Muat ulang chart."
+    }
+  }
+}

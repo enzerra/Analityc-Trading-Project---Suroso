@@ -1,0 +1,171 @@
+from datetime import date
+from itertools import groupby
+from math import floor, inf
+from time import monotonic
+from uuid import UUID
+
+import numpy as np
+from pydantic import BaseModel
+
+from app.engine.rules import Evidence, confirm
+from app.errors import ApiError
+from app.schemas import Direction
+
+
+class Signal(BaseModel):
+    pattern_id: UUID
+    direction: Direction
+    start_date: date
+    confirmation_date: date
+    confirmation_price: float
+    score: float
+    evidence: Evidence = Evidence()
+
+
+class Counts(BaseModel):
+    checked: int = 0
+    skipped_gap: int = 0
+    passed_score: int = 0
+    passed_rule: int = 0
+    accepted: int = 0
+
+
+def check_time(deadline):
+    if monotonic() >= deadline:
+        raise ApiError(503, "BACKTEST_TIMEOUT", "Batas waktu backtest terlampaui.")
+
+
+def lengths(duration):
+    return sorted({max(5, 1 + floor(duration * f + 0.5)) for f in (0.75, 0.875, 1, 1.125, 1.25)})
+
+
+def normalize(times, values):
+    raw = np.interp(np.linspace(0, times[-1], 32), times, values)
+    span = np.ptp(raw)
+    if span == 0:
+        raise ValueError("Flat template after resampling")
+    return (raw - raw.min()) / span
+
+
+def dtw(template, windows):
+    """Banded dynamic programming across a batch. Only two rows are live."""
+    count, n = windows.shape
+    prev = np.full((n + 1, count), np.inf)
+    steps = np.zeros_like(prev, dtype=int)
+    prev[0] = 0
+    for i, value in enumerate(template, 1):
+        current = np.full_like(prev, np.inf)
+        lengths = np.zeros_like(steps)
+        for j in range(max(1, i - 3), min(n, i + 3) + 1):
+            # Strict comparisons preserve diagonal, vertical, horizontal tie order.
+            vertical = prev[j] < prev[j - 1]
+            cost = np.where(vertical, prev[j], prev[j - 1])
+            length = np.where(vertical, steps[j], steps[j - 1])
+            horizontal = current[j - 1] < cost
+            current[j] = np.where(horizontal, current[j - 1], cost) + np.abs(
+                value - windows[:, j - 1]
+            )
+            lengths[j] = 1 + np.where(horizontal, lengths[j - 1], length)
+        prev, steps = current, lengths
+    return prev[n], steps[n]
+
+
+def dedupe(candidates):
+    def group(s):
+        return s.confirmation_date, s.direction
+
+    kept = []
+    ordered = sorted(candidates, key=lambda s: (group(s), -s.score, s.start_date, s.pattern_id))
+    for _, bucket in groupby(ordered, key=group):
+        winner = next(bucket)
+        duplicate = False
+        for prior in reversed(kept):
+            if (winner.confirmation_date - prior.confirmation_date).days > 3:
+                break
+            if winner.direction != prior.direction:
+                continue
+            intersection = (
+                prior.confirmation_date - max(winner.start_date, prior.start_date)
+            ).days + 1
+            union = (winner.confirmation_date - min(winner.start_date, prior.start_date)).days + 1
+            if 2 * intersection >= union:
+                duplicate = True
+                break
+        if not duplicate:
+            kept.append(winner)
+    return kept
+
+
+def score_batch(template, batch, method):
+    width = batch.shape[1]
+    x = np.linspace(0, width - 1, 32)
+    lo = x.astype(int)
+    hi = np.minimum(lo + 1, width - 1)
+    raw = batch[:, lo] + (batch[:, hi] - batch[:, lo]) * (x - lo)
+    spans = np.ptp(raw, axis=1)
+    valid = np.flatnonzero(spans > 0)
+    raw = raw[valid]
+    if not len(raw):
+        return valid, np.empty(0)
+    vectors = (raw - raw.min(axis=1, keepdims=True)) / spans[valid, None]
+    if method == "dtw":
+        cost, steps = dtw(template, vectors)
+        distance = cost / steps
+    else:
+        distance = np.mean(np.abs(vectors - template), axis=1)
+    return valid, np.clip(100 * (1 - distance), 0, 100)
+
+
+def scan(bars, pattern, threshold, method, deadline=inf):
+    try:
+        template = normalize([p.t for p in pattern.points], [p.p for p in pattern.points])
+    except ValueError:
+        raise ApiError(422, "VALIDATION_ERROR", "Template datar setelah interpolasi.") from None
+    dates = [b.date for b in bars]
+    values = np.array([b.price for b in bars], dtype=np.float64)
+    counts = Counts()
+    candidates = []
+    for size in lengths(pattern.duration_days):
+        check_time(deadline)
+        # A window of N sorted distinct bars is complete iff the endpoints span N-1 days.
+        positions = np.array(
+            [
+                i
+                for i in range(len(bars) - size + 1)
+                if (dates[i + size - 1] - dates[i]).days == size - 1
+            ],
+            dtype=int,
+        )
+        counts.skipped_gap += max(0, (dates[-1] - dates[0]).days + 2 - size) - len(positions)
+        counts.checked += len(positions)
+        if not len(positions):
+            continue
+        windows = np.lib.stride_tricks.sliding_window_view(values, size)
+        for offset in range(0, len(positions), 512):
+            check_time(deadline)
+            indices = positions[offset : offset + 512]
+            valid, scores = score_batch(template, windows[indices], method)
+            for j in np.flatnonzero(scores >= threshold):
+                counts.passed_score += 1
+                start = indices[valid[j]]
+                stop = start + size - 1
+                evidence = Evidence()
+                if pattern.rule_type != "custom":
+                    evidence = confirm(pattern.rule_type, windows[start].tolist(), dates[start])
+                    if evidence is None:
+                        continue
+                candidates.append(
+                    Signal(
+                        pattern_id=pattern.pattern_id,
+                        direction=pattern.direction,
+                        start_date=dates[start],
+                        confirmation_date=dates[stop],
+                        confirmation_price=values[stop],
+                        score=scores[j],
+                        evidence=evidence,
+                    )
+                )
+    counts.passed_rule = len(candidates)
+    output = dedupe(candidates)
+    counts.accepted = len(output)
+    return output, counts
