@@ -561,3 +561,9 @@ Jalankan skenario pada bagian pertama PRD menggunakan harga aktual. Tunjukkan du
 2. Syarat minimum adalah seluruh uji kausalitas dan kebenaran lulus, tanpa timeout selama pengukuran, serta p95 ≤ 10 detik. Gunakan persentil nearest rank, sehingga p95 adalah waktu ke-19 dari 20 waktu yang diurutkan. Laporkan jumlah pengujian yang benar-benar berhasil.
 3. Dari metode yang lulus, pilih F1 terbaik pada data kalibrasi yang dilabeli. Bila seri, gunakan metode lebih cepat. Bila data label belum cukup untuk membedakan, gunakan MAE yang lolos sebagai baseline dan nyatakan keterbatasan. Jika keduanya gagal syarat minimum, profilkan bagian lambat sebelum mempertimbangkan worker.
 4. Bekukan pilihan, jalankan sekali pada holdout dan laporkan hasil kedua algoritma terpisah dari alasan pemilihan. Jika diperlukan iterasi baru, naikkan versi dan sediakan holdout baru sebelum klaim validasi independen.
+
+## T40 · Perbandingan mesin v2
+
+- [x] **Uji versi 2.0.0 terhadap 1.0.0** · Durasi bawaan, simetri pivot, pengaruh penembusan pada skor dan kompatibilitas replay. Perbandingan khusus Januari–November 2026 dilakukan setelah aturan dan label ditetapkan.
+
+**Bukti** · 13 Des 2026 · `pytest -q -s -m live -k t40` · [laporan dan keterbatasan](../docs/engine-v2.md) · [CSV](../docs/engine-v2-results.csv). T37–T39 tetap terbuka untuk verifikasi visual dan deployment.

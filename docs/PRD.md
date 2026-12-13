@@ -1,7 +1,7 @@
 # BackSketch — PRD Solana v1.2
 
 **Draw. Backtest. Validate.** · MVP lomba · 13 Desember 2026  
-**Status** Backend v1.0.0 tersedia untuk integrasi lokal. [Bukti penerimaan](validation.md) · [Jalankan API](../README.md)
+**Status** API v1 dengan [mesin 2.0.0](engine-v2.md) tersedia untuk integrasi lokal. [Bukti penerimaan](validation.md) · [Jalankan API](../README.md)
 
 BackSketch memungkinkan trader menggambar pola harga pada chart, menentukan prediksi naik atau turun, dan mencari kemunculan pola serupa secara otomatis dalam data historis Solana (SOL/USD). Pengguna dapat memakai metode bawaan atau membuat metode sendiri tanpa coding. Sistem menampilkan lokasi kejadian, perubahan harga setelah sinyal, akurasi bullish, bearish, dan gabungan.
 

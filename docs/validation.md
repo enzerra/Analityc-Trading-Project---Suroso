@@ -1,5 +1,7 @@
 # Bukti pengujian BackSketch
 
+> [Hasil terbaru mesin 2.0.0](engine-v2.md) mencakup uji 2026, perbandingan kedua mesin dan panduan replay. Laporan di bawah tetap merekam baseline 1.0.0.
+
 **13 Desember 2026 UTC · API dan mesin 1.0.0 · skema 004**
 
 Backend siap untuk integrasi lokal. Sembilan operasi tersedia. Rilis publik masih menunggu uji visual, izin penggunaan data dan pengujian domain demo. [Panduan menjalankan dan mengulang tes](../README.md) · [Kontrak](api.md) · [Checklist](../tasks/todo.md)

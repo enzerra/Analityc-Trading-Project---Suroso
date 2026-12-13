@@ -2,7 +2,7 @@
 
 Backend untuk menyimpan pola chart dan menguji prediksi bullish atau bearish pada candle harian SOL/USD. FastAPI menjalankan enam modul dalam satu proses dengan PostgreSQL. Mesin menyediakan pola custom, Double Bottom / Top dan Head & Shoulders / Inverse.
 
-[PRD](docs/PRD.md) · [API](docs/api.md) · [OpenAPI](docs/openapi.json) · [Contoh JSON sintetis](docs/examples.json) · [Hasil uji](docs/validation.md) · [Checklist](tasks/todo.md)
+[Mesin v2 dan hasil perbandingan](docs/engine-v2.md) · [PRD](docs/PRD.md) · [API](docs/api.md) · [OpenAPI](docs/openapi.json) · [Contoh JSON sintetis](docs/examples.json) · [Hasil uji](docs/validation.md) · [Checklist](tasks/todo.md)
 
 ## Jalankan lokal
 
@@ -58,6 +58,7 @@ PY
 - Mulai dengan GET `/api/v1/coins`. Cookie HttpOnly berlaku 24 jam. Setelah sesi kedaluwarsa, sesi baru tidak mengambil alih data sesi lama. Gunakan host yang sama secara konsisten, misalnya `127.0.0.1` untuk frontend dan API, atau proxy satu situs.
 - Untuk browser lintas origin, tambahkan origin eksplisit ke `ALLOWED_ORIGINS` dan gunakan `credentials: "include"`. Cookie SameSite=Lax memerlukan situs yang sama. HTTPS harus diteruskan dengan benar oleh proxy tepercaya agar cookie Secure.
 - POST memerlukan UUID baru untuk tindakan baru. Bila koneksi terputus, ulangi body dan key yang sama. Setelah gagal pasti, pakai key baru. PUT memakai `expected_version`. Lihat [contoh custom](docs/api.md#strategi).
+- Mesin default `MATCHING_ENGINE_VERSION=2.0.0` memperluas durasi pola bawaan. Pilih `1.0.0` untuk mereproduksi mesin lama. Restart setelah perubahan. Setiap run merekam versi di `engine_version` dan tetap bisa diputar ulang.
 - Default sementara DTW, ambang 85, horizon 14 hari dan batas gerak 0%. `ALGORITHM=mae` mengaktifkan pembanding. Batas 2 run aktif per proses dan 30 detik per run dapat diubah. Gunakan satu worker saat menguji batas ini.
 
 ## Verifikasi
@@ -71,6 +72,8 @@ uv run --locked ruff format --check app tests alembic
 uv run --locked alembic check
 ```
 
+T40 memakai data terpisah Januari–November 2026. Gunakan `BACKSKETCH_HOLDOUT_DIR` untuk file privat 2026 dan lihat [protokol evaluasi](docs/engine-v2.md).
+
 Uji opt-in berikut dapat memakai kredit CoinGecko. T09 selalu membaca provider. Untuk T35, T36 dan T39, variabel opsional `BACKSKETCH_OHLC_DIR` dapat menunjuk ke folder privat dengan file `ohlc_*.json` berisi array OHLC respons asli 2022–2025. Tanpa folder, tiap tes mengambil data sekali sebelum memakai cache. T35 memeriksa hash sebelum memakai label lama. Menjalankan ulang T35 hanya mereproduksi laporan yang sudah pernah dilihat.
 
 ```bash
@@ -78,6 +81,7 @@ uv run --locked python -m pytest -q -s -m live -k t09
 uv run --locked python -m pytest -q -s -m live -k t35
 uv run --locked python -m pytest -q -s -m performance -k t36
 uv run --locked python -m pytest -q -s -m live -k t39
+uv run --locked python -m pytest -q -s -m live -k t40
 ```
 
 Untuk memperbarui kontrak dari aplikasi, jalankan `uv run --locked python -c 'from app.main import app; import json; print(json.dumps(app.openapi(), ensure_ascii=False, indent=2))' > ../../docs/openapi.json`. Contoh JSON berasal dari fixture 12 hari dan tidak memuat kredensial.

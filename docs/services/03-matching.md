@@ -4,6 +4,10 @@
 
 **Tujuan** — Untuk setiap hari D, hasil pencarian harus sudah bisa dihitung dengan seri yang berhenti di D. Menambahkan harga setelah D mempertahankan semua sinyal yang sudah terkonfirmasi hingga D.
 
+## Versi mesin
+
+[Mesin 2.0.0](../engine-v2.md) menjadi default untuk run baru. Untuk pola bawaan, versi ini mengubah pilihan durasi, toleransi dua ekstrem dan batas pengaruh harga terakhir saat skoring. Bagian A–C di bawah mendokumentasikan baseline 1.0.0. Prosedur custom, kalender, penembusan, deduplikasi dan aturan kausal tetap berlaku. Replay mengikuti versi saat run dibuat.
+
 ## Kontrak dan urutan
 
 `scan(series, pattern, match_config) → Signal[]` bekerja per arah. `match_config` berisi algoritma, ambang, aturan dan versi mesin. Hasil memuat `pattern_id, direction, start_date, confirmation_date, confirmation_price, score, rule_type, evidence`. `evidence` menyimpan tanggal pivot dan nilai neckline yang dipakai jika relevan. M3 tidak menerima horizon atau harga evaluasi sebagai dasar keputusan.

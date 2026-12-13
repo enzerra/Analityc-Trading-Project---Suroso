@@ -107,6 +107,7 @@ def test_v2_run_replay_uses_its_own_version_when_settings_change(client, db):
     prices = [105, 100, 90, 95, 100, 98, 91, 97, 102]
     client.app.state.fetch = lambda *args: [ohlc(START + i * DAY, p) for i, p in enumerate(prices)]
     args = {"end_date": "2025-01-09", "similarity_threshold": 85}
+    client.app.state.settings.matching_engine_version = "2.0.0"
     current = run(client, sid, **args).json()
     assert current["engine_version"] == "2.0.0"
     assert current["summary"]["bullish"]["found"] == 1

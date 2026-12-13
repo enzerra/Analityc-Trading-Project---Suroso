@@ -254,10 +254,10 @@ def test_t26_second_direction_fails(client, sid, monkeypatch, db):
     original = runs.scan
     put(client, sid, "bearish")
 
-    def fail(bars, template, *args):
+    def fail(bars, template, *args, **kwargs):
         if template.direction == "bullish":
             raise RuntimeError
-        return original(bars, template, *args)
+        return original(bars, template, *args, **kwargs)
 
     monkeypatch.setattr(runs, "scan", fail)
     assert run(client, sid, directions=["bullish", "bearish"]).status_code == 500
@@ -284,7 +284,7 @@ def test_t26_weighted_over_http(client, sid, monkeypatch):
     put(client, sid, "bearish")
 
     # Isolate API aggregation from candidate generation using known signal counts.
-    def fixture(bars, t, threshold, method, deadline):
+    def fixture(bars, t, threshold, method, deadline, *, legacy=False):
         up = t.direction == "bullish"
         correct, total = (280, 300) if up else (300, 400)
         signals = []

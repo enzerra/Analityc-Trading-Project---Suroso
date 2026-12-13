@@ -4,7 +4,7 @@
 
 **Implementasi 1.0.0** — [Unduh OpenAPI](openapi.json) dan [contoh JSON dari tes](examples.json) untuk integrasi. Mulai dengan GET `/api/v1/coins` dan pertahankan cookie. Kesembilan operasi telah diuji melalui HTTP. Data di contoh bersifat sintetis. [Bukti dan batas pengujian](validation.md).
 
-Server memakai DTW secara default untuk demo. Lihat `config.algorithm` dan `counts` per arah pada respons run. Setiap hitungan menunjukkan `checked`, `skipped_gap`, `passed_score`, `passed_rule` dan `accepted`. API mengembalikan 415 `JSON_REQUIRED` bila penulisan tidak memakai application/json. Batas body 64 KiB. Contoh dan skema ini untuk integrasi satu situs.
+Server memakai DTW dan [mesin 2.0.0](engine-v2.md) untuk run baru secara default. API tetap v1. Baca `engine_version` dari respons setiap run. File contoh lama memuat hasil mesin 1.0.0 yang tetap dapat dibuka. Versi dipilih oleh server. Gunakan key baru bila membandingkan dua versi. Lihat `config.algorithm` dan `counts` per arah pada respons run. Setiap hitungan menunjukkan `checked`, `skipped_gap`, `passed_score`, `passed_rule` dan `accepted`. API mengembalikan 415 `JSON_REQUIRED` bila penulisan tidak memakai application/json. Batas body 64 KiB. Contoh dan skema ini untuk integrasi satu situs.
 
 ## Aturan lintas endpoint
 
