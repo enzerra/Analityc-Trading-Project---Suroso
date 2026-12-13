@@ -2,7 +2,7 @@
 
 Backend untuk menyimpan pola chart dan menguji prediksi bullish atau bearish pada candle harian SOL/USD. FastAPI menjalankan enam modul dalam satu proses dengan PostgreSQL. Mesin menyediakan pola custom, Double Bottom / Top dan Head & Shoulders / Inverse.
 
-[Mesin v2 dan hasil perbandingan](docs/engine-v2.md) · [PRD](docs/PRD.md) · [API](docs/api.md) · [OpenAPI](docs/openapi.json) · [Contoh JSON sintetis](docs/examples.json) · [Hasil uji](docs/validation.md) · [Checklist](tasks/todo.md)
+[Evaluasi visual T41](docs/blind-review.md) · [Mesin v2 dan hasil perbandingan](docs/engine-v2.md) · [PRD](docs/PRD.md) · [API](docs/api.md) · [OpenAPI](docs/openapi.json) · [Contoh JSON sintetis](docs/examples.json) · [Hasil uji](docs/validation.md) · [Checklist](tasks/todo.md)
 
 ## Jalankan lokal
 
@@ -67,10 +67,12 @@ Semua perintah berikut dijalankan dari `apps/api`. Gunakan database pengembangan
 
 ```bash
 uv run --locked python -m pytest -q
-uv run --locked ruff check app tests alembic
-uv run --locked ruff format --check app tests alembic
+uv run --locked ruff check app tests alembic review
+uv run --locked ruff format --check app tests alembic review
 uv run --locked alembic check
 ```
+
+T41 membandingkan dua versi terhadap 615 grafik SOL/USD dari 2020–2021. Jalankan `uv run --locked python -m review pilot` untuk melihat hasil offline. Lihat [prosedur penilaian, ekspor dan impor Excel](docs/blind-review.md). Label awal dibuat satu asisten AI. Validasi oleh dua penilai manusia masih terbuka.
 
 T40 memakai data terpisah Januari–November 2026. Gunakan `BACKSKETCH_HOLDOUT_DIR` untuk file privat 2026 dan lihat [protokol evaluasi](docs/engine-v2.md).
 

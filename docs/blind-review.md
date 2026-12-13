@@ -26,3 +26,59 @@ Titik hijau paling kanan harus menjadi penutupan pertama yang melewati garis leh
 Setiap hari yang jelas memberi empat keputusan biner. Hitung TP, FP, FN dan TN per jenis pola dan tanggal konfirmasi yang sama persis. Keluarkan semua keputusan pada hari `?` dan hari pembentuk konteks. Catat deteksi di luar penilaian secara terpisah. F1 mikro = 2 × TP ÷ (2 × TP + FP + FN). Precision = TP ÷ (TP + FP). Recall = TP ÷ (TP + FN). Penyebut nol menghasilkan nilai tidak tersedia. Metrik ini menilai kecocokan bentuk. Ketepatan arah dan profitabilitas berada di luar cakupan pengukuran.
 
 Untuk dua penilai, cocokkan berdasarkan tanggal melalui pemetaan ID. Gunakan label hanya jika keduanya memilih kode identik yang pasti. Perbedaan jawaban atau setidaknya satu `?` menghasilkan `?` untuk seluruh hari tersebut. Simpan hasil konsensus terpisah dari pilot.
+
+
+## Hasil pilot AI
+
+[Perbandingan per tanggal](t41-results.csv) · [Tes replay](../apps/api/tests/test_review_live.py) · [Tes impor dan penilaian](../apps/api/tests/test_review.py)
+
+Label pilot dan metode dibekukan di commit `c553796`. Dari 615 grafik, 547 diberi `NONE`, 40 diberi `?` dan 28 memiliki satu pola. Jadi ada 575 tanggal yang dinilai atau 2.300 pasangan tanggal dan jenis pola. Masing-masing mesin memberikan dua sinyal DB pada hari ragu, 28 Juni dan 23 Agustus 2020. Keduanya dikeluarkan dari perhitungan, dan tidak ada deteksi selama 16 hari awal.
+
+| Mesin | TP | FP | FN | TN | Precision | Recall | F1 mikro |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1.0.0 | 2 | 1 | 26 | 2.271 | 66,67% | 7,14% | 12,90% |
+| 2.0.0 | 3 | 4 | 25 | 2.268 | 42,86% | 10,71% | 17,14% |
+
+| Pola | Positif | TP / FP / FN v1 | TP / FP / FN v2 | Precision v1 / v2 | Recall v1 / v2 |
+|---|---:|---:|---:|---:|---:|
+| DB | 13 | 1 / 0 / 12 | 1 / 0 / 12 | 100% / 100% | 7,69% / 7,69% |
+| DT | 12 | 1 / 0 / 11 | 1 / 0 / 11 | 100% / 100% | 8,33% / 8,33% |
+| HS | 1 | 0 / 1 / 1 | 1 / 2 / 0 | 0% / 33,33% | 0% / 100% |
+| IH | 2 | 0 / 0 / 2 | 0 / 2 / 2 | — / 0% | 0% / 0% |
+
+Kedua mesin cocok pada DB 22 Juli 2020 dan DT 11 Juni 2021. V2 juga cocok pada HS 26 November 2020. Precision turun dengan tiga kesalahan tambahan. Contoh yang perlu diperiksa setelah penilaian manusia selesai meliputi hal berikut.
+
+- Pada 16 April 2021 kedua versi mendeteksi HS. Pada 13 Mei 2021 hanya v2 mendeteksi HS. Pilot memilih DT pada kedua tanggal itu. Untuk setiap salah klasifikasi, mesin mendapat satu FP untuk HS dan satu FN untuk DT.
+- Pada 27 Mei 2020 dan 2 Juni 2021 v2 mendeteksi IH. Pilot memilih `NONE` pada keduanya.
+
+**Pemeriksaan setelah pengukuran.** Untuk 25 pola visual yang dilewatkan v2, jalankan fungsi `confirm` pada seluruh ukuran jendela yang didukung, terlepas dari skor DTW. Tidak ada yang memenuhi aturan struktur. Pada 24 kasus, selisih dua ekstrem atau bahu yang dipilih mesin melebihi 12,5% rentang pivot terakhir. Satu kasus gagal pada pemeriksaan struktur lainnya. Penurunan ambang skor saja tidak akan meloloskan 25 kasus ini. Pemeriksaan ini belum menentukan apakah sumber selisihnya pemilihan pivot, toleransi atau label visual.
+
+**Keputusan.** Pertahankan parameter dan versi aplikasi saat ini sampai ada penilaian manusia. V2 melewatkan sebagian besar pola yang ditandai pilot. Selisih satu deteksi benar pada 28 contoh positif belum cukup untuk menyimpulkan keunggulan yang konsisten. Analisis ini tidak mengukur hasil transaksi atau kemampuan meramal harga.
+
+## Reproduksi dan tinjauan manusia
+
+Mulai dari [instalasi lokal](../README.md) lalu jalankan dari `apps/api` dengan dependensi pengembangan. Untuk menampilkan hasil tersimpan dan menguji logika impor secara offline, jalankan perintah berikut.
+
+```bash
+uv run --locked python -m review pilot
+uv run --locked python -m pytest -q tests/test_review.py
+```
+
+Untuk menguji ulang API dan membuat workbook baru, isi `BACKSKETCH_REVIEW_DIR` dengan lokasi folder privat yang berisi respons mentah CoinGecko dalam file `ohlc_*.json`. Setiap file memuat array baris OHLC. Jika variabel itu tidak disetel, dua perintah berikut menggunakan `COINGECKO_API_KEY` pada server dan masing-masing dapat memakai empat panggilan API sebelum retry. Tes replay memerlukan PostgreSQL. Gunakan folder keluaran kosong di luar repo.
+
+```bash
+uv run --locked python -m pytest -q -s -m live -k t41
+uv run --locked python -m review export /tmp/t41
+```
+
+Berikan hanya `BackSketch-Review-A.xlsx` kepada penilai A dan hanya `BackSketch-Review-B.xlsx` kepada penilai B. Jangan sertakan repo atau laporan. Minta masing-masing membaca tab Panduan dan mengisi kolom C di tab Penilaian sampai 615 baris lengkap. Kolom D opsional. Biarkan kode, urutan, grafik dan format XLSX tetap utuh. Simpan file yang dikembalikan di folder privat.
+
+Setelah kedua jawaban terkumpul, gunakan perintah ini untuk menghitung konsensus dan metrik terhadap deteksi yang sudah dibekukan. Tidak ada panggilan API atau penggunaan database untuk langkah ini.
+
+```bash
+uv run --locked python -m review merge /tmp/t41/BackSketch-Review-A.xlsx /tmp/t41/BackSketch-Review-B.xlsx /tmp/t41/BackSketch-Consensus.csv
+```
+
+Impor memeriksa penanda A/B, urutan kode, kelengkapan dan nilai jawaban. Rumus di kolom C ditolak. Operator harus menjaga integritas file gambar dan independensi penilai. Skrip tidak memverifikasi identitas manusia yang mengisi lembar tersebut. CSV baru berisi tanggal, jawaban A, jawaban B dan konsensus. Program menampilkan jumlah kesepakatan pasti, perbedaan, kasus ragu dan skor per versi. File yang sudah ada tidak ditimpa. Simpan file dan catatan penilai secara privat.
+
+**Verifikasi 13 Desember 2026.** 106 tes standar lulus pada masing-masing versi. Satu uji replay terpisah memverifikasi semua deteksi per tanggal terhadap CSV pada cache CoinGecko. Kedua workbook dibuka kembali, dibandingkan dengan ekspor baru dan diuji dengan jawaban sintetis pada salinan privat. Hasil aktual dari penilai manusia belum tersedia.

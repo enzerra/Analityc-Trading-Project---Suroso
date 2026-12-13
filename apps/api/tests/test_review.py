@@ -148,8 +148,11 @@ def test_t41_pilot_panel_is_complete_frozen_and_precedes_t35_and_t40(tmp_path):
 
 
 def test_t41_different_reviewer_orders_merge_by_day(tmp_path):
-    from openpyxl import Workbook
+    import csv
 
+    from openpyxl import Workbook, load_workbook
+
+    from review.report import combine
     from review.study import codes, merge
 
     files = []
@@ -171,3 +174,45 @@ def test_t41_different_reviewer_orders_merge_by_day(tmp_path):
     assert left[dates[1]] == "DB" and right[dates[1]] == "DT"
     with pytest.raises(ValueError, match="reviewer"):
         merge(*reversed(files))
+    target = tmp_path / "BackSketch-Consensus.csv"
+    combine(*files, target)
+    data = list(csv.DictReader(target.read_text().splitlines()))
+    assert len(data) == 615
+    assert data[1] == {
+        "confirmation_date": dates[1].isoformat(),
+        "A": "DB",
+        "B": "DT",
+        "consensus": "?",
+    }
+    with pytest.raises(FileExistsError):
+        combine(*files, target)
+
+    wb = load_workbook(files[0])
+    sheet = wb["Penilaian"]
+    sheet["A5"], sheet["A6"] = sheet["A6"].value, sheet["A5"].value
+    wb.save(files[0])
+    with pytest.raises(ValueError, match="case"):
+        merge(*files)
+
+
+def test_t41_offline_result_matches_full_calendar_and_rejects_changes(tmp_path):
+    from review.panel import evaluate
+    from review.report import REPORT, predictions
+    from review.study import pilot
+
+    engines = predictions()
+    for version, counts in [("1.0.0", (2, 1, 26, 2271, 2)), ("2.0.0", (3, 4, 25, 2268, 2))]:
+        score = evaluate(pilot(), engines[version])
+        assert (score.tp, score.fp, score.fn, score.tn, score.excluded) == counts
+    corrupt = tmp_path / "bad.csv"
+    corrupt.write_text(REPORT.read_text().replace("2020-04-11", "2020-04-10"))
+    with pytest.raises(ValueError, match="checksum"):
+        predictions(corrupt)
+
+
+def test_t41_cache_does_not_fall_back_to_network(monkeypatch, tmp_path):
+    from review.study import cached_rows
+
+    monkeypatch.setenv("BACKSKETCH_REVIEW_DIR", str(tmp_path))
+    with pytest.raises(FileNotFoundError):
+        cached_rows()

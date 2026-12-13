@@ -567,3 +567,12 @@ Jalankan skenario pada bagian pertama PRD menggunakan harga aktual. Tunjukkan du
 - [x] **Uji versi 2.0.0 terhadap 1.0.0** · Durasi bawaan, simetri pivot, pengaruh penembusan pada skor dan kompatibilitas replay. Perbandingan khusus Januari–November 2026 dilakukan setelah aturan dan label ditetapkan.
 
 **Bukti** · 13 Des 2026 · `pytest -q -s -m live -k t40` · [laporan dan keterbatasan](../docs/engine-v2.md) · [CSV](../docs/engine-v2-results.csv). T37–T39 tetap terbuka untuk verifikasi visual dan deployment.
+
+
+## T41 · Penilaian visual 2020–2021
+
+- [x] Bekukan protokol dan label awal sebelum membandingkan mesin. Audit seluruh tanggal yang memiliki 17 penutupan berurutan, termasuk kasus negatif dan ragu.
+- [x] Uji dua paket anonim, impor jawaban, penanganan selisih dan pemutaran ulang pada harga yang sama. Jalankan `pytest -q -s -m live -k t41` dengan cache privat.
+- [ ] Kumpulkan dua penilaian manusia secara terpisah. Laporkan kesepakatan, kasus ragu, perbedaan dan metrik terhadap konsensus sebelum memutuskan perubahan aturan. Gunakan periode baru jika membuat versi berikutnya.
+
+**Bukti** · 13 Des 2026 · [Protokol dan hasil pilot](../docs/blind-review.md) · [CSV per tanggal](../docs/t41-results.csv) · [Tes replay](../apps/api/tests/test_review_live.py). Hasil pilot belum menutup T37–T39 atau G13.

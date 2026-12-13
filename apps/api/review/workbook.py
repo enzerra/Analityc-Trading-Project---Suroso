@@ -175,9 +175,10 @@ def read(path: Path, key: dict, reviewer: str):
         if sheet["D1"].value != reviewer:
             raise ValueError("Unexpected reviewer")
         answers = {}
+        expected = iter(key)
         for code, _, answer in sheet.iter_rows(min_row=5, max_col=3, values_only=True):
-            if code not in key or key[code] in answers:
-                raise ValueError("Unknown or duplicate case")
+            if code not in key or code != next(expected, None):
+                raise ValueError("Unknown, duplicate or reordered case")
             if answer not in CHOICES:
                 raise ValueError(f"Missing or invalid answer for {code}")
             answers[key[code]] = answer

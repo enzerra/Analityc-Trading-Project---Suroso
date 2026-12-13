@@ -4,6 +4,8 @@
 
 **Keputusan** — Pakai mesin 2.0.0 dengan DTW sebagai default untuk pencarian bentuk. Pada 42 contoh baru, v2 mengenali 7 dari 15 pola positif dan membuat satu deteksi keliru. V1 mengenali 5 dan membuat dua deteksi keliru. Delapan pola positif masih terlewat. Ketepatan prediksi arah harga belum menunjukkan peningkatan yang konsisten.
 
+**Pembaruan T41** — Pada [615 grafik periode 2020–2021](blind-review.md), v2 menemukan 3 dari 28 pola visual dan v1 menemukan 2. Precision v2 lebih rendah pada pilot ini. Pertahankan konfigurasi untuk reproduksi sambil menunggu penilai manusia. Protokol dan sampel T40 berbeda sehingga persentase antarpanel perlu dibaca terpisah.
+
 ## Perubahan yang memengaruhi sinyal
 
 | Bagian | Mesin 1.0.0 | Mesin 2.0.0 |
