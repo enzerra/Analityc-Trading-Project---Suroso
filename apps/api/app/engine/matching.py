@@ -116,7 +116,25 @@ def score_batch(template, batch, method):
     return valid, np.clip(100 * (1 - distance), 0, 100)
 
 
-def scan(bars, pattern, threshold, method, deadline=inf):
+def limit_breakout(batch):
+    """Bound only the final sample of the private scoring copy, never the source bars."""
+    prior = batch[:, :-1]
+    low = prior.min(axis=1)
+    high = prior.max(axis=1)
+    buffer = 0.2 * (high - low)
+    batch[:, -1] = np.clip(batch[:, -1], low - buffer, high + buffer)
+
+
+def scan(bars, pattern, threshold, method, deadline=inf, *, legacy=False):
+    adaptive = pattern.rule_type != "custom" and not legacy
+    if adaptive:
+        # Three (or five) internal pivots plus a bar at either end.
+        minimum = 5 if pattern.rule_type.startswith("double") else 7
+        sizes = range(minimum, 2 * pattern.duration_days + 2)
+    else:
+        sizes = lengths(pattern.duration_days)
+    if not bars:
+        return [], Counts()
     try:
         template = normalize([p.t for p in pattern.points], [p.p for p in pattern.points])
     except ValueError:
@@ -125,7 +143,10 @@ def scan(bars, pattern, threshold, method, deadline=inf):
     values = np.array([b.price for b in bars], dtype=np.float64)
     counts = Counts()
     candidates = []
-    for size in lengths(pattern.duration_days):
+    # Built-in windows are short. Batch a full four-year series of a given width
+    # without increasing peak memory on long user-drawn templates.
+    batch_size = 1461 if adaptive else 512
+    for size in sizes:
         check_time(deadline)
         # A window of N sorted distinct bars is complete iff the endpoints span N-1 days.
         positions = np.array(
@@ -141,17 +162,24 @@ def scan(bars, pattern, threshold, method, deadline=inf):
         if not len(positions):
             continue
         windows = np.lib.stride_tricks.sliding_window_view(values, size)
-        for offset in range(0, len(positions), 512):
+        for offset in range(0, len(positions), batch_size):
             check_time(deadline)
-            indices = positions[offset : offset + 512]
-            valid, scores = score_batch(template, windows[indices], method)
+            indices = positions[offset : offset + batch_size]
+            # Advanced indexing makes a copy. Confirmation still reads the original window.
+            batch = windows[indices]
+            if adaptive:
+                limit_breakout(batch)
+            valid, scores = score_batch(template, batch, method)
             for j in np.flatnonzero(scores >= threshold):
                 counts.passed_score += 1
                 start = indices[valid[j]]
                 stop = start + size - 1
-                evidence = Evidence()
-                if pattern.rule_type != "custom":
-                    evidence = confirm(pattern.rule_type, windows[start].tolist(), dates[start])
+                if pattern.rule_type == "custom":
+                    evidence = Evidence()
+                else:
+                    evidence = confirm(
+                        pattern.rule_type, windows[start].tolist(), dates[start], adaptive=adaptive
+                    )
                     if evidence is None:
                         continue
                 candidates.append(

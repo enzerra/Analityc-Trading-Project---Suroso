@@ -39,14 +39,22 @@ def pivots(values):
     return points
 
 
-def confirm(rule: str, values: list[float], start: date) -> Evidence | None:
+def confirm(
+    rule: str, values: list[float], start: date, *, adaptive: bool = False
+) -> Evidence | None:
     bullish = rule in ("double_bottom", "inverse_head_shoulders")
     size = 3 if rule.startswith("double") else 5
     recent = pivots(values)[-size:]
     if len(recent) < size or recent[0][1] != ("trough" if bullish else "peak"):
         return None
     first, last = recent[0][0], recent[-1][0]
-    if abs(values[first] - values[last]) > 0.05 * (max(values) - min(values)):
+    if adaptive:
+        # A breakout or pre-pattern spike must not inflate the tolerance.
+        levels = [values[i] for i, _ in recent]
+        tolerance = (max(levels) - min(levels)) / 8
+    else:
+        tolerance = 0.05 * (max(values) - min(values))
+    if abs(values[first] - values[last]) > tolerance:
         return None
     sign = 1 if bullish else -1
     base = recent[1][0]

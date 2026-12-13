@@ -1,7 +1,7 @@
 import logging
 from datetime import datetime, timedelta
 from time import monotonic
-from typing import Literal
+from typing import Literal, get_args
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Request
@@ -10,6 +10,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from app.common import digest
+from app.config import EngineVersion
 from app.engine.evaluate import Summary, aggregate, evaluate
 from app.engine.matching import Counts, check_time, scan
 from app.errors import ApiError, Problem, forbidden, missing
@@ -21,7 +22,6 @@ from app.tables import matches, run_patterns, runs
 
 router = APIRouter(prefix="/backtests")
 logger = logging.getLogger("uvicorn.error")
-ENGINE = "1.0.0"
 RUN_FIELDS = [c for c in runs.c if c.name != "dataset_snapshot"]
 
 
@@ -117,7 +117,7 @@ def claim(db, owner, key, body, settings, remaining):
                 attempt_id=uuid4(),
                 status="running",
                 deadline_at=func.clock_timestamp() + timedelta(seconds=remaining),
-                engine_version=ENGINE,
+                engine_version=settings.matching_engine_version,
                 config=config.model_dump(mode="json"),
             )
             .on_conflict_do_nothing(index_elements=["owner_id", "idempotency_key"])
@@ -143,13 +143,16 @@ def claim(db, owner, key, body, settings, remaining):
     return previous, None
 
 
-def compute(series, templates, config, deadline):
+def compute(series, templates, config, deadline, engine_version: EngineVersion):
+    if engine_version not in get_args(EngineVersion):
+        raise ValueError("Unsupported engine version")
+    options = {"legacy": True} if engine_version == "1.0.0" else {}
     rows = []
     counts = {}
     prices = {bar.date: bar.price for bar in series.bars}
     for pattern in templates:
         signals, counter = scan(
-            series.bars, pattern, config.similarity_threshold, config.algorithm, deadline
+            series.bars, pattern, config.similarity_threshold, config.algorithm, deadline, **options
         )
         if not counter.checked:
             raise ApiError(
@@ -224,15 +227,15 @@ def replay(db, rid):
     with db.connect() as conn:
         row = conn.execute(select(runs).filter_by(id=rid, status="completed")).one()
         series = MarketSeries.model_validate(row.dataset_snapshot)
-        if row.engine_version != ENGINE or series.checksum() != row.dataset_hash:
-            raise ValueError("Snapshot or engine mismatch")
+        if series.dataset_hash != row.dataset_hash or series.checksum() != row.dataset_hash:
+            raise ValueError("Snapshot mismatch")
         snapshots = conn.scalars(
             select(run_patterns.c.pattern_snapshot)
             .filter_by(backtest_id=rid)
             .order_by(run_patterns.c.direction)
         )
         templates = [PatternSnapshot.model_validate(s) for s in snapshots]
-    return compute(series, templates, RunConfig(**row.config), float("inf"))
+    return compute(series, templates, RunConfig(**row.config), float("inf"), row.engine_version)
 
 
 @router.post("")
@@ -252,7 +255,9 @@ def backtest(request: Request, owner: Owner, key: RequestKey, body: RunRequest) 
             if body.expected_dataset_hash and body.expected_dataset_hash != series.dataset_hash:
                 raise ApiError(409, "DATASET_CHANGED", "Harga telah berubah. Muat ulang chart.")
             loaded = monotonic()
-            output = compute(series, templates, RunConfig(**row.config), deadline)
+            output = compute(
+                series, templates, RunConfig(**row.config), deadline, row.engine_version
+            )
             computed = monotonic()
             response = persist(state.db, row, series, templates, output, deadline)
             logger.info(
