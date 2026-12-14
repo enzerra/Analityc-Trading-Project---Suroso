@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackSketch · Penilaian visual</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f7fa;color:#162e42;font:15px/1.5 system-ui,sans-serif}
+header{background:#122b40;color:#fff}
+nav,main{width:min(1220px,94%);margin:auto}
+nav,.row,.filters,.tools,.answer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:16px 0}
+nav strong{font-size:20px;letter-spacing:-.6px}
+nav strong:before{content:"";display:inline-block;vertical-align:-1px;margin-right:10px;width:26px;height:18px;background:#70e1bf;clip-path:polygon(0 65%,28% 19%,50% 47%,84% 0,100% 0,100% 22%,50% 86%,28% 57%,0 100%)}
+nav span{font-size:14px;color:#c2e7ec}
+h1{margin:24px 0 5px;font-size:clamp(24px,3vw,32px);letter-spacing:-1.1px}
+h2{font-size:19px;letter-spacing:-.45px;margin:0}
+p,.hint,footer{margin:0;color:#51697b}
+#intro{margin-bottom:18px}
+.tools,.filters{justify-content:flex-start}
+.filters{margin-bottom:18px;align-items:flex-end}
+label{display:grid;font-size:13px;gap:4px;color:#415b6d;font-weight:500}
+button,select,.import{border:1px solid #c9d6df;border-radius:8px;background:white;font:600 14px system-ui;cursor:pointer;color:#1c344a;min-height:40px;padding:8px 13px;max-width:100%}
+button:hover,.import:hover{border-color:#087564}
+button[aria-pressed=true],.primary{background:#086956;color:white;border-color:#086956}
+button:disabled{cursor:default;opacity:.47}
+:focus-visible{outline:3px solid #598def;outline-offset:1px}
+#layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(335px,1fr);gap:18px;align-items:start}
+.box{min-width:0;background:white;box-shadow:0 2px 6px #15344f08;border:1px solid #dae3eb;border-radius:14px;padding:20px}
+#chart{margin:18px 0 8px;position:relative;min-width:0}
+#chart svg{display:block;width:100%;touch-action:pan-y}
+#chart text{font-size:12px;fill:#506678}
+#quote{font-variant-numeric:tabular-nums;background:#eff5f8;padding:10px;border-radius:7px;font-size:13px;margin-bottom:14px}
+small,.hint,footer{font-size:13px}
+#count{font-weight:600;color:#2063ad}
+#amount{margin:0 0 0 auto;font-size:14px;color:#37706d;font-weight:650}
+#labels{margin:12px 0 10px;max-height:470px;overflow:auto}
+.answer{border-top:1px solid #e5ebf0;padding:10px 3px;font-size:14px;gap:5px}
+.answer b{font-weight:600}
+.answer .tools{gap:4px}
+.answer button{font-size:13px;padding:6px 10px;min-height:35px}
+.answer button[data-pick="0"][aria-pressed=true]{background:#344660;border-color:#344660}
+.answer button[data-pick="?"][aria-pressed=true]{background:#9b5300;border-color:#9b5300}
+mark{background:#e8eff7;color:#364f65;border-radius:7px;font-size:13px;padding:4px 9px;font-weight:600}
+mark.good{color:#056044;background:#def6e9}
+mark.warn{background:#fff2db;color:#914d00}
+.answer.focus{background:#eef6ff}
+#legend{padding-top:12px;font-size:14px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0}
+#progress{width:100%;accent-color:#078369}
+#notice{margin-top:12px;font-size:13px}
+footer{padding:20px 0 36px}
+@media(max-width:900px){#layout{grid-template-columns:1fr}#labels{max-height:none}.box{padding:15px}#amount{margin:0}}
+@media(max-width:500px){.filters{display:grid;grid-template-columns:1fr 1fr}.filters label{min-width:0}.filters label:first-child,#amount{grid-column:1/-1}select{width:100%;min-width:0}.box{padding:12px}#jump{width:auto}button,select{padding:8px}.answer b{font-size:13px}.answer{padding-block:12px}.answer .tools{width:100%}.answer button{flex:1;min-height:40px}nav{gap:4px}}
+</style>
+<header><nav><strong>BackSketch</strong><span id="mode"></span></nav></header>
+<main>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="filters" id="filters">
+<label>Pola<select id="rule"></select></label>
+<label>Penilaian<select id="choice"></select></label>
+<label>Sampel<select id="group"></select></label>
+<label>Periode<select id="split"></select></label>
+<label>Aset<select id="asset"></select></label>
+<span id="amount"></span>
+</div>
+<div id="empty" hidden class="box">Tidak ada grafik untuk kombinasi ini. Ubah salah satu filter.</div>
+<div id="layout">
+<section class="box">
+<div class="row"><h2 id="caption"></h2><span id="count"></span></div>
+<div id="chart"></div>
+<div id="quote" aria-live="polite"></div>
+<div class="row">
+<div class="tools"><button id="prev" aria-label="Sebelumnya">←</button><select id="jump" aria-label="Nomor grafik"></select><button id="next" aria-label="Berikutnya">→</button></div>
+<div class="tools"><button id="line">Garis penutupan</button><button id="zoom">Perbesar</button></div>
+</div>
+<details id="legend"><summary>Panduan membaca grafik</summary>
+<p>Bidang biru menunjukkan hari D. Setiap grafik berisi 38 hari tanpa celah. Nilai dinormalisasi ke rentang 0–1 per grafik. Sorot atau ketuk candle untuk melihat harga relatif. O, H, L dan C mewakili buka, tertinggi, terendah dan tutup.</p>
+<div id="guide"></div></details>
+</section>
+<section class="box">
+<div class="row"><h2 id="panel"></h2><span class="hint" id="part"></span></div>
+<div id="labels"></div>
+<p class="hint" id="help"></p>
+<div id="control">
+<progress id="progress"></progress>
+<div class="tools"><button id="todo">Belum diisi</button><button class="primary" id="save">Unduh JSON</button><label class="import" for="load">Impor JSON</label><input type="file" accept=".json" id="load" hidden></div>
+<p id="notice" role="status"></p>
+</div>
+</section>
+</div>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent),view=Boolean(data.mode),cases=data.cases,ids=Object.keys(cases);
+const patterns=["Double Bottom","Double Top","Inverse Head & Shoulders","Head & Shoulders","Support Bounce","Resistance Rejection","Resistance Breakout","Support Breakdown","Bullish Retest","Bearish Retest","Ascending Triangle","Descending Triangle","Triple Bottom","Triple Top","Bullish Engulfing","Bearish Engulfing","Bullish Pin Bar","Bearish Pin Bar"];
+const guides=[
+"Double · Cari W setelah penurunan atau M setelah kenaikan pada garis penutupan. Dua ekstrem harus sebanding. D pertama kali menembus level tengah.",
+"Head & Shoulders · Kepala menonjol di antara dua bahu sebanding setelah kenaikan, atau sebaliknya untuk inverse. D pertama kali menembus garis kedua titik pemisah.",
+"Pantulan · Harga kembali menyentuh zona ekstrem lokal yang bertahan lalu ditutup di sisi asal.",
+"Penembusan · D ditutup untuk pertama kalinya di luar batas dua puncak atau dua dasar terpisah.",
+"Retest · Sesudah penembusan dalam seminggu terakhir, sentuhan pertama pada D ditutup di sisi tembus.",
+"Segitiga · Dua ekstrem membentuk batas mendatar. Batas lain mendekat dan tetap utuh. D menembus sisi datar sebelum garis bertemu.",
+"Triple · Tiga ekstrem sebanding. Setelah ekstrem ketiga, D pertama kali ditutup melampaui kedua ayunan pemisah.",
+"Engulfing · Setelah gerak berlawanan, badan D menutup seluruh badan candle sebelumnya yang berbeda warna. Keduanya harus terlihat.",
+"Pin Bar · Badan pendek yang terlihat, satu sumbu sekitar dua pertiga rentang atau lebih, sumbu lain pendek. Sumbu bawah panjang untuk bullish, atas untuk bearish."
+];
+const opts=(el,rows)=>el.replaceChildren(...rows.map(([v,t])=>new Option(t,v)));
+const str=v=>v===1?"Ya":v===0?"Tidak":"Ragu";
+const key="p18-"+data.batch;
+const total=ids.reduce((a,id)=>a+cases[id].ask.length,0);
+let answers={},subset=ids,index=0,lines=false,zoom=0;
+function loadDraft(obj){
+ if(!obj||obj.batch!==data.batch||obj.role!==data.role||!obj.answers||Array.isArray(obj.answers)||typeof obj.answers!=="object")throw Error();
+ for(const [id,v] of Object.entries(obj.answers)){
+  if(!Object.hasOwn(cases,id)||typeof v!=="string"||v.length!==cases[id].ask.length||/[^01?_]/.test(v))throw Error();
+ }
+ answers=obj.answers;
+}
+function serialize(){return JSON.stringify({batch:data.batch,role:data.role,answers});}
+function persist(){
+ try{localStorage.setItem(key,serialize());$("notice").textContent="Draf disimpan di peramban ini. Unduh JSON untuk menyimpan salinan."}
+ catch{$("notice").textContent="Penyimpanan lokal tidak tersedia. Unduh draf sebelum menutup halaman."}
+}
+function draw(){
+ const id=subset[index];
+ if(!id)return;
+ const rows=cases[id].x.slice(-[38,20,8][zoom]),n=rows.length,w=$("chart").clientWidth,h=w<520?265:335;
+ const values=rows.flatMap(b=>lines?[b[3]]:[b[1],b[2]]),low=Math.min(...values),high=Math.max(...values);
+ const dx=(w-50)/n,x=j=>(j+.5)*dx,y=v=>18+(h-52)*(high-v)/(high-low||1);
+ let svg='<svg height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Harga relatif sampai hari D"><rect x="'+((n-1)*dx)+'" width="'+dx+'" height="'+(h-24)+'" fill="#dcecff"/>';
+ for(let j=0;j<=4;j++){
+  const v=low+(high-low)*j/4;
+  svg+='<path d="M0 '+y(v)+'H'+(w-48)+'" stroke="#dfe8ec"/><text x="'+(w-44)+'" y="'+(4+y(v))+'">'+v.toFixed(3)+'</text>';
+ }
+ rows.forEach(([o,a,b,c],j)=>{
+  const col=c>=o?"#04806c":"#c64056",bw=Math.min(dx*.65,24);
+  if(lines){
+   if(j)svg+='<path d="M'+x(j-1)+' '+y(rows[j-1][3])+'L'+x(j)+' '+y(c)+'" stroke="#225f94" stroke-width="2"/>';
+   svg+='<circle fill="#225f94" cx="'+x(j)+'" cy="'+y(c)+'" r="2.4"/>';
+  }else{
+   svg+='<path d="M'+x(j)+' '+y(a)+'V'+y(b)+'" stroke="'+col+'" stroke-width="1.4"/><rect x="'+(x(j)-bw/2)+'" y="'+y(Math.max(o,c))+'" width="'+bw+'" height="'+Math.max(1,Math.abs(y(c)-y(o)))+'" fill="'+col+'"/>';
+  }
+ });
+ $("chart").innerHTML=svg+'<text x="0" y="'+(h-4)+'">D−'+(n-1)+'</text><text x="'+(w-59)+'" y="'+(h-4)+'">D</text></svg>';
+ function quote(j){$("quote").textContent=(j===n-1?"D":"D−"+(n-j-1))+"   ·   "+rows[j].map((v,k)=>"OHLC"[k]+" "+v.toFixed(4)).join("   ");}
+ $("chart").onpointermove=$("chart").onclick=e=>quote(Math.min(n-1,Math.max(0,Math.floor((e.clientX-$("chart").getBoundingClientRect().left)/dx))));
+ $("chart").onpointerleave=()=>quote(n-1);
+ quote(n-1);
+ $("line").textContent=lines?"Candlestick":"Garis penutupan";
+ $("zoom").textContent=["Lihat 20 hari","Lihat 8 hari","Semua 38 hari"][zoom];
+}
+function controls(){
+ const id=subset[index],s=cases[id];
+ $("labels").replaceChildren();
+ $("guide").replaceChildren(...[...new Set(s.ask.map(k=>guides[Math.floor(k/2)]))].map(t=>{const e=document.createElement("p");e.textContent=t;return e}));
+ s.ask.forEach((k,j)=>{
+  const r=document.createElement("div"),name=document.createElement("b");
+  r.className="answer"+(view&&String(k)===$("rule").value?" focus":"");
+  name.textContent=patterns[k];r.append(name);
+  if(view){
+   const m=document.createElement("mark"),v=s.verdict[j];
+   m.className=v===1?"good":v===0?"":"warn";m.textContent=s.state[j]==="conflict"?"Berbeda":str(v);r.append(m);
+  }else{
+   const tools=document.createElement("div");tools.className="tools";
+   for(const pick of ["1","0","?"]){
+    const b=document.createElement("button");b.dataset.pick=pick;
+    b.textContent=str(Number(pick));b.setAttribute("aria-label",patterns[k]+" · "+b.textContent);
+    b.setAttribute("aria-pressed",String(answers[id]?.[j]===pick));
+    b.onclick=()=>{
+     const a=[...(answers[id]||"_".repeat(s.ask.length))];
+     a[j]=a[j]===pick?"_":pick;answers[id]=a.join("");
+     persist();controls();
+    };
+    tools.append(b);
+   }
+   r.append(tools);
+  }
+  $("labels").append(r);
+ });
+ if(view){
+  $("part").textContent=(s.group==="random"?"Acak":"Pilihan")+" · "+(s.split==="dev"?"Pengembangan":"Uji");
+  $("help").textContent=s.ask.length===2?"Hanya dua pola ini yang dinilai pada grafik pilihan.":"Semua 18 pola dinilai pada grafik acak.";
+ }else{
+  const count=Object.values(answers).join("").replace(/_/g,"").length;
+  $("part").textContent=count+" / "+total+" terisi";
+  $("progress").max=total;$("progress").value=count;
+  $("save").textContent=count===total?"Unduh jawaban":"Unduh draf";
+ }
+}
+function show(){
+ $("layout").hidden=!subset.length;
+ $("empty").hidden=Boolean(subset.length);
+ if(!subset.length)return;
+ const s=cases[subset[index]];
+ $("jump").selectedIndex=index;
+ $("prev").disabled=index===0;$("next").disabled=index===subset.length-1;
+ $("caption").textContent=view?s.asset+" / USD · "+s.day:"Grafik "+(index+1);
+ $("count").textContent=(index+1)+" dari "+subset.length;
+ $("labels").scrollTop=0;
+ controls();draw();
+ const focus=$("labels").querySelector(".focus");if(focus&&$("labels").scrollHeight>$("labels").clientHeight)$("labels").scrollTop=focus.offsetTop-$("labels").firstChild.offsetTop;
+}
+function filter(){
+ const q=$("rule").value,v=$("choice").value;
+ const counts=[0,0,0];
+ subset=ids.filter(id=>{
+  const s=cases[id];if(!view)return true;
+  if(["group","split","asset"].some(f=>$(f).value&&$(f).value!==s[f]))return false;
+  const matching=s.verdict.filter((_,j)=>q===""||q===String(s.ask[j]));
+  matching.forEach(t=>counts[t+1]++);
+  return matching.some(t=>v===""||v===String(t));
+ });
+ $("amount").textContent=counts[2]+" ya  ·  "+counts[1]+" tidak  ·  "+counts[0]+" ragu / berbeda";
+ opts($("jump"),subset.map((id,i)=>[id,"Grafik "+(i+1)]));
+ index=0;show();
+}
+$("filters").hidden=!view;
+$("control").hidden=view;
+$("prev").onclick=()=>{if(index>0){index--;show()}};
+$("next").onclick=()=>{if(index+1<subset.length){index++;show()}};
+$("jump").onchange=()=>{index=$("jump").selectedIndex;show()};
+$("line").onclick=()=>{lines=!lines;draw()};
+$("zoom").onclick=()=>{zoom=(zoom+1)%3;draw()};
+window.onresize=draw;
+if(view){
+ $("title").textContent="Jelajahi label pola";
+ $("mode").textContent=data.mode==="pilot"?"Pilot visual AI":"Penilaian A dan B";
+ $("panel").textContent="Label grafik";
+ $("intro").textContent=ids.length+" grafik harian · "+total+" penilaian. Jumlah di bawah merangkum semua jawaban untuk pola, sampel, periode, dan aset yang dipilih.";
+ $("foot").textContent="Grafik pilihan memperbanyak contoh bentuk tertentu. Gunakan sampel acak untuk meninjau frekuensi alami. Label menunjukkan bentuk hingga D.";
+ opts($("rule"),[["","Semua pola"],...patterns.map((s,i)=>[i,s])]);
+ opts($("choice"),[["","Semua"],[1,"Ya"],[0,"Tidak"],[-1,"Ragu / berbeda"]]);
+ opts($("group"),[["","Semua"],["random","Acak"],["challenge","Pilihan"]]);
+ opts($("split"),[["","Semua"],["dev","Pengembangan"],["test","Uji"]]);
+ opts($("asset"),[["","Semua"],...[...new Set(ids.map(id=>cases[id].asset))].sort().map(a=>[a,a])]);
+ $("filters").onchange=filter;
+}else{
+ $("title").textContent="Pola apa yang terkonfirmasi pada D?";
+ $("mode").textContent="Penilai "+data.role;
+ $("intro").textContent="Nilai setiap baris secara terpisah. Beberapa pola dapat muncul bersamaan. Pilih Ragu jika bentuk atau waktu konfirmasinya kurang jelas.";
+ $("panel").textContent="Penilaian";
+ $("help").textContent="Klik kembali jawaban untuk mengosongkannya. Buka panduan di bawah grafik untuk melihat kriteria.";
+ $("foot").textContent="Paket "+data.batch.slice(0,12)+" · Kerjakan sendiri. Unduh jawaban lengkap sebelum menutup halaman.";
+ $("save").onclick=()=>{
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([serialize()],{type:"application/json"}));
+  a.download="BackSketch-18-"+data.role+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ $("todo").onclick=()=>{
+  const i=ids.findIndex(id=>!answers[id]||answers[id].includes("_"));
+  if(i<0){$("notice").textContent="Semua jawaban terisi. Unduh JSON untuk menyimpannya.";return}
+  index=i;show();
+ };
+ $("load").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   const obj=JSON.parse(await file.text());
+   if(!Object.keys(answers).length||confirm("Ganti draf di peramban ini dengan jawaban dari file?")){
+    loadDraft(obj);persist();show();$("todo").click();
+   }
+  }catch{$("notice").textContent="Impor gagal. Periksa penilai, paket, dan isi file."}
+  e.target.value="";
+ };
+ try{const cached=localStorage.getItem(key);if(cached)loadDraft(JSON.parse(cached))}catch{$("notice").textContent="Draf tidak dapat dibuka. Gunakan impor JSON."}
+}
+filter();
+</script>
+</html>

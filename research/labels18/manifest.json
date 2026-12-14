@@ -1,0 +1,35 @@
+{
+  "version": "labels18-01",
+  "source": "pilot",
+  "charts": 336,
+  "asked": 1440,
+  "positive": 133,
+  "negative": 1232,
+  "unresolved": 75,
+  "batch": "a21b5f9cd72412257a0eb8912640e27a170ff4ce07b43d08711eae879c00ed52",
+  "rules": [
+    "double_bottom",
+    "double_top",
+    "inverse_head_shoulders",
+    "head_shoulders",
+    "support_bounce",
+    "resistance_rejection",
+    "resistance_breakout",
+    "support_breakdown",
+    "bullish_retest",
+    "bearish_retest",
+    "ascending_triangle",
+    "descending_triangle",
+    "triple_bottom",
+    "triple_top",
+    "bullish_engulfing",
+    "bearish_engulfing",
+    "bullish_pin_bar",
+    "bearish_pin_bar"
+  ],
+  "sha256": {
+    "counts.csv": "f8d8dbf6c37f1b8639c6802245a1cd7713aceefe18a374ff68dca415346a7160",
+    "labels.csv": "c5c7d8d27421e11d7cfcc65b853b71f41c58d918968b3072e8e8ef55b55c1a47",
+    "labels.npz": "929189f12b525468b571a26288204b0cedb6290f952fd686d47c85726fc938c6"
+  }
+}

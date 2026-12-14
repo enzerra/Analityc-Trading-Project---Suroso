@@ -1,0 +1,35 @@
+{
+  "version": "holdout-314",
+  "source": "pilot",
+  "charts": 336,
+  "asked": 1440,
+  "positive": 180,
+  "negative": 1183,
+  "unresolved": 77,
+  "batch": "670eb07c96ce4a2fb5fb0b02467130c1136e749dbeadb4f8c1209a4c06beb1f6",
+  "rules": [
+    "double_bottom",
+    "double_top",
+    "inverse_head_shoulders",
+    "head_shoulders",
+    "support_bounce",
+    "resistance_rejection",
+    "resistance_breakout",
+    "support_breakdown",
+    "bullish_retest",
+    "bearish_retest",
+    "ascending_triangle",
+    "descending_triangle",
+    "triple_bottom",
+    "triple_top",
+    "bullish_engulfing",
+    "bearish_engulfing",
+    "bullish_pin_bar",
+    "bearish_pin_bar"
+  ],
+  "sha256": {
+    "counts.csv": "255ccc29f22d78e3d395a334fe498b5c19f988cc34e7e28bfd6874b5c42c19b7",
+    "labels.csv": "6350f90448ef9f591f82b5da1038d85494ea80d30b1abf3ccc50a9ae4a3e5757",
+    "labels.npz": "67054f399eb5fc121fedd535d35d521aecb39fbe8837c1aa581062f4b873ac7c"
+  }
+}
