@@ -1,0 +1,31 @@
+nomor,aturan,tanggal,hasil,catatan
+1,double_bottom,2022-01-12,Lolos,"Setelah penurunan tajam, terbentuk dua lembah yang hampir sejajar. Penutupan D melampaui puncak di tengah W."
+2,double_bottom,2025-12-03,Lolos,Penurunan menuju dasar pertama tampak jelas. Dasar kedua sedikit lebih rendah dan harga akhirnya melewati garis leher.
+3,double_top,2022-09-06,Tersaring,Ada M kecil setelah harga jatuh. Lima penutupan sebelum puncak pertama masih menurun sehingga tidak ada tren naik yang cukup jelas.
+4,double_top,2025-12-01,Tersaring,Dua puncak mengapit satu lembah dalam penurunan yang lebih luas. Lonjakan satu hari ke puncak pertama tidak cukup untuk menunjukkan tren naik.
+5,inverse_head_shoulders,2023-12-20,Tersaring,Kepala lebih rendah dan kedua bahu sejajar. Harga sudah bergerak naik sebelum bahu kiri sehingga konteks pembalikan naik lemah.
+6,head_shoulders,2022-12-09,Tersaring,Tiga puncak terlihat jika diperbesar. Tren sebelum bahu kiri nyaris datar dan sedikit turun. Penutupan hanya tipis di bawah garis leher.
+7,head_shoulders,2025-03-07,Tersaring,Puncak tengah sangat menonjol tetapi fluktuasi terjadi sesudah penurunan. Kenaikan singkat menjelang bahu kiri belum membentuk tren naik yang disyaratkan.
+8,support_bounce,2022-02-14,Lolos,Harga terendah masuk zona support dari akhir Januari. Penutupan sebelumnya dan D sama-sama di atas zona.
+9,support_bounce,2025-12-16,Lolos,Harga terendah hanya masuk sedikit dari sisi atas support. Sentuhan tipis ini tetap sah karena harga kembali ditutup di atas batas atas.
+10,resistance_rejection,2022-02-25,Lolos,Candle hijau sempat menyentuh resistance lalu ditutup di bawah zona. Aturan ini mengukur penolakan level tanpa mensyaratkan candle merah.
+11,resistance_rejection,2025-12-29,Lolos,Sumbu atas masuk hingga dekat ujung resistance. Penutupan kembali di bawah batas bawah zona.
+12,resistance_breakout,2022-02-28,Lolos,Dua puncak membentuk resistance. Candle naik panjang mencatat penutupan pertama yang melampaui batas atas.
+13,resistance_breakout,2025-07-10,Lolos,Harga sebelumnya ditutup di dalam zona. D menjadi penutupan pertama di atas kedua puncak dan batas atas zona.
+14,support_breakdown,2022-02-18,Lolos,Dua lembah terpaut cukup jauh tetapi masih dalam toleransi. Penutupan D di bawah keduanya sekaligus melewati batas bawah.
+15,support_breakdown,2025-12-18,Lolos,Harga meninggalkan kisaran dua lembah November dan Desember lewat penutupan di bawah support. Level ini berbeda dengan sampel 19.
+16,bullish_retest,2022-03-01,Lolos,Satu hari setelah penembusan pada sampel 12 harga masuk lagi ke zona dan bertahan di atasnya saat tutup.
+17,bullish_retest,2025-07-12,Lolos,Hari pertama sesudah penembusan belum menyentuh zona. Hari kedua mencatat kontak pertama dan ditutup di atasnya.
+18,bearish_retest,2022-05-05,Lolos,Empat hari pertama tetap di bawah zona. Pada hari kelima harga tertinggi menguji bekas support dan penutupan kembali di bawahnya.
+19,bearish_retest,2025-12-18,Lolos,Satu hari setelah support ditembus harga menguji sisi bawah zona lama. Penutupan tetap di bawah. Tanggalnya sama dengan sampel 15.
+20,ascending_triangle,2023-06-04,Lolos,Dua puncak berdekatan secara harga dan lembah kedua lebih tinggi. D menembus sisi atas zona. Dasar pertama cukup dalam sehingga bentuknya kurang simetris.
+21,descending_triangle,2022-02-18,Lolos,Selisih dua lembah hampir mencapai toleransi zona. Puncak kedua lebih rendah dan D menembus sisi bawah. Levelnya sama dengan sampel 14.
+22,descending_triangle,2025-06-20,Lolos,Dua lembah hampir sejajar dan puncak kedua lebih rendah. Penutupan D hanya sedikit melewati batas bawah zona.
+23,bullish_engulfing,2022-02-14,Lolos,Setelah penurunan badan hijau menutup seluruh badan merah sebelumnya. Tanggal ini juga memenuhi pantulan support pada sampel 8.
+24,bullish_engulfing,2025-12-02,Lolos,Badan hijau besar mencakup badan merah sehari sebelumnya setelah tren turun. Kedua ujung badan terlampaui.
+25,bearish_engulfing,2022-01-19,Tersaring,Badan merah mencakup badan hijau tetapi muncul dalam rangkaian yang sudah menurun. Konteks pembalikan turun tidak cukup jelas.
+26,bearish_engulfing,2025-12-22,Tersaring,Kedua badan sangat kecil. Pembukaan D sama dengan penutupan sebelumnya dan badan kedua hanya sedikit lebih panjang. Tren sebelumnya juga tidak menguat.
+27,bullish_pin_bar,2022-01-18,Lolos,Sumbu bawah panjang dan badan berada dekat ujung atas. Harga sempat turun jauh lalu pulih sebelum tutup.
+28,bullish_pin_bar,2025-12-28,Lolos,Badan kecil menempel di ujung atas tanpa sumbu atas. Ini pola satu candle yang muncul setelah kenaikan singkat.
+29,bearish_pin_bar,2022-02-23,Lolos,Sumbu atas mendominasi rentang dan sumbu bawah sangat pendek. Label mengacu pada bentuk candle meski tren besarnya menurun.
+30,bearish_pin_bar,2025-12-10,Lolos,Sumbu atas hanya sedikit melampaui batas dua pertiga rentang. Badan tetap kecil di dekat bagian bawah.

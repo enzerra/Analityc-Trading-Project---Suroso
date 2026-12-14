@@ -1,0 +1,40 @@
+dataset,rule,date,stage,note
+T40,double_bottom,2026-01-11,trend,T40 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T40,double_top,2026-03-26,trend,T40 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T40,double_top,2026-07-24,trend,T40 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T40,double_top,2026-09-15,trend,T40 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T40,double_top,2026-11-05,trend,T40 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T40,inverse_head_shoulders,2026-06-29,symmetry,T40 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T40,inverse_head_shoulders,2026-09-06,trend,T40 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T40,head_shoulders,2026-03-01,trend,T40 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T40,head_shoulders,2026-03-21,turns,T40 · Pemeriksaan pembanding hingga D. Tidak ada rangkaian pivot berselang-seling yang sesuai dalam jendela dengan riwayat cukup.
+T40,head_shoulders,2026-05-26,trend,T40 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T41,double_bottom,2020-06-18,trend,T41 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T41,double_bottom,2020-07-10,trend,T41 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T41,double_bottom,2020-07-12,neckline,T41 · Pemeriksaan pembanding hingga D. Tidak ada penembusan pertama garis leher pada D dengan pivot terakhir yang masih utuh.
+T41,double_bottom,2020-07-22,trend,T41 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T41,double_bottom,2020-11-07,neckline,T41 · Pemeriksaan pembanding hingga D. Tidak ada penembusan pertama garis leher pada D dengan pivot terakhir yang masih utuh.
+T41,double_bottom,2021-01-17,symmetry,T41 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T41,double_bottom,2021-05-08,trend,T41 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T41,double_bottom,2021-06-03,extreme,T41 · Pemeriksaan pembanding hingga D. Titik pertama Double belum mencapai ekstrem lima penutupan sebelumnya.
+T41,double_bottom,2021-07-07,symmetry,T41 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T41,double_top,2020-07-16,symmetry,T41 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T41,double_top,2020-08-19,trend,T41 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T41,double_top,2020-09-28,symmetry,T41 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T41,double_top,2020-10-02,trend,T41 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T41,double_top,2020-11-12,neckline,T41 · Pemeriksaan pembanding hingga D. Tidak ada penembusan pertama garis leher pada D dengan pivot terakhir yang masih utuh.
+T41,double_top,2021-04-16,legs,T41 · Pemeriksaan pembanding hingga D. Ada ayunan yang melewati ujung segmen atau koreksi lebih dari separuh rentangnya.
+T41,double_top,2021-05-13,extreme,T41 · Pemeriksaan pembanding hingga D. Titik pertama Double belum mencapai ekstrem lima penutupan sebelumnya.
+T41,double_top,2021-11-10,symmetry,T41 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T41,inverse_head_shoulders,2021-01-30,neckline,T41 · Pemeriksaan pembanding hingga D. Tidak ada penembusan pertama garis leher pada D dengan pivot terakhir yang masih utuh.
+T41,inverse_head_shoulders,2021-10-20,head,T41 · Pemeriksaan pembanding hingga D. Tidak ada kepala yang melampaui kedua bahu.
+T35,double_bottom,2022-02-28,extreme,T35 · Pemeriksaan pembanding hingga D. Titik pertama Double belum mencapai ekstrem lima penutupan sebelumnya.
+T35,double_bottom,2023-06-02,trend,T35 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T35,double_bottom,2025-01-15,symmetry,T35 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T35,double_top,2022-10-19,trend,T35 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T35,double_top,2023-05-18,trend,T35 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
+T35,double_top,2025-12-22,symmetry,T35 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T35,inverse_head_shoulders,2023-08-29,symmetry,T35 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T35,inverse_head_shoulders,2025-03-02,symmetry,T35 · Pemeriksaan pembanding hingga D. Selisih dua ekstrem atau bahu melampaui toleransi simetri.
+T35,head_shoulders,2023-04-19,neckline,T35 · Pemeriksaan pembanding hingga D. Tidak ada penembusan pertama garis leher pada D dengan pivot terakhir yang masih utuh.
+T35,head_shoulders,2025-03-07,trend,T35 · Pemeriksaan pembanding hingga D. Tren lima penutupan sebelum pola tidak memenuhi arah pembalikan.
