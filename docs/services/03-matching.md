@@ -6,6 +6,8 @@
 
 ## Versi mesin
 
+[Mesin 3.0.0](../engine-v3.md) memakai Directional Change khusus Double, beserta waktu konfirmasi masing-masing pivot. Aturan untuk kedua pola bahu dan pola custom mengikuti 2.0.0.
+
 [Mesin 2.0.0](../engine-v2.md) menjadi default untuk run baru. Untuk pola bawaan, versi ini mengubah pilihan durasi, toleransi dua ekstrem dan batas pengaruh harga terakhir saat skoring. Bagian A–C di bawah mendokumentasikan baseline 1.0.0. Prosedur custom, kalender, penembusan, deduplikasi dan aturan kausal tetap berlaku. Replay mengikuti versi saat run dibuat.
 
 ## Kontrak dan urutan

@@ -155,6 +155,151 @@
         }
       }
     },
+    "/api/v1/comparisons": {
+      "get": {
+        "summary": "Compare",
+        "operationId": "compare_api_v1_comparisons_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 2,
+              "maxItems": 9,
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comparison"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/backtests/{id}": {
       "get": {
         "summary": "Get Run",
@@ -352,6 +497,20 @@
                 }
               ],
               "title": "Direction"
+            }
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "chronological",
+                "top5"
+              ],
+              "type": "string",
+              "default": "chronological",
+              "title": "View"
             }
           }
         ],
@@ -1444,6 +1603,40 @@
         ],
         "title": "Bar"
       },
+      "CandleSize": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "body": {
+            "type": "number",
+            "title": "Body"
+          },
+          "upper_wick": {
+            "type": "number",
+            "title": "Upper Wick"
+          },
+          "lower_wick": {
+            "type": "number",
+            "title": "Lower Wick"
+          },
+          "span": {
+            "type": "number",
+            "title": "Span"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "body",
+          "upper_wick",
+          "lower_wick",
+          "span"
+        ],
+        "title": "CandleSize"
+      },
       "Coin": {
         "properties": {
           "coin_id": {
@@ -1507,6 +1700,95 @@
         ],
         "title": "CoinList"
       },
+      "Comparison": {
+        "properties": {
+          "dataset_hash": {
+            "type": "string",
+            "title": "Dataset Hash"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "common_dates": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "title": "Common Dates"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ComparisonItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset_hash",
+          "engine_version",
+          "common_dates",
+          "items"
+        ],
+        "title": "Comparison"
+      },
+      "ComparisonItem": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "strategy_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Strategy Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "eligible_days": {
+            "type": "integer",
+            "title": "Eligible Days"
+          },
+          "full": {
+            "$ref": "#/components/schemas/Summary"
+          },
+          "full_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Full Warnings"
+          },
+          "common": {
+            "$ref": "#/components/schemas/Summary"
+          },
+          "common_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Common Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "strategy_id",
+          "name",
+          "eligible_days",
+          "full",
+          "full_warnings",
+          "common",
+          "common_warnings"
+        ],
+        "title": "ComparisonItem"
+      },
       "Counts": {
         "properties": {
           "checked": {
@@ -1520,9 +1802,27 @@
             "default": 0
           },
           "passed_score": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Passed Score",
             "default": 0
+          },
+          "eligible_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligible Days"
           },
           "passed_rule": {
             "type": "integer",
@@ -1632,6 +1932,36 @@
         ],
         "title": "CreateStrategy"
       },
+      "DoubleRules": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "const": "directional_change",
+            "title": "Method"
+          },
+          "reversal_fraction": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Reversal Fraction"
+          },
+          "symmetry_fraction": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "Symmetry Fraction"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method",
+          "reversal_fraction",
+          "symmetry_fraction"
+        ],
+        "title": "DoubleRules",
+        "description": "Frozen in the run snapshot, independent of later server settings."
+      },
       "Evidence": {
         "properties": {
           "pivots": {
@@ -1649,6 +1979,75 @@
             "type": "array",
             "title": "Neckline",
             "default": []
+          },
+          "dc_step": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc Step"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "zone": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Zone"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "breakout_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breakout Date"
+          },
+          "candles": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CandleSize"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candles"
           }
         },
         "type": "object",
@@ -1784,7 +2183,14 @@
             "title": "Confirmation Price"
           },
           "score": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Score"
           },
           "evidence": {
@@ -1904,7 +2310,14 @@
             "title": "Confirmation Price"
           },
           "score": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Score"
           },
           "evidence": {
@@ -2083,7 +2496,7 @@
         "properties": {
           "duration_days": {
             "type": "integer",
-            "minimum": 2.0,
+            "minimum": 0.0,
             "title": "Duration Days"
           },
           "points": {
@@ -2091,12 +2504,19 @@
               "$ref": "#/components/schemas/Point"
             },
             "type": "array",
-            "maxItems": 128,
-            "minItems": 3,
             "title": "Points"
           },
           "prediction": {
             "$ref": "#/components/schemas/Prediction"
+          },
+          "match_mode": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "rule"
+            ],
+            "title": "Match Mode",
+            "default": "similarity"
           },
           "pattern_id": {
             "type": "string",
@@ -2133,13 +2553,36 @@
             "title": "Version"
           },
           "rule_type": {
-            "type": "string",
-            "enum": [
-              "custom",
-              "double_bottom",
-              "double_top",
-              "head_shoulders",
-              "inverse_head_shoulders"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "custom",
+                  "double_bottom",
+                  "double_top",
+                  "head_shoulders",
+                  "inverse_head_shoulders"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "support_bounce",
+                  "resistance_rejection",
+                  "resistance_breakout",
+                  "support_breakdown",
+                  "bullish_retest",
+                  "bearish_retest",
+                  "ascending_triangle",
+                  "descending_triangle",
+                  "triple_bottom",
+                  "triple_top",
+                  "bullish_engulfing",
+                  "bearish_engulfing",
+                  "bullish_pin_bar",
+                  "bearish_pin_bar"
+                ]
+              }
             ],
             "title": "Rule Type"
           },
@@ -2204,6 +2647,18 @@
               "trough"
             ],
             "title": "Kind"
+          },
+          "confirmed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed On"
           }
         },
         "type": "object",
@@ -2330,6 +2785,83 @@
         ],
         "title": "PutPattern"
       },
+      "RuleProfile": {
+        "properties": {
+          "revision": {
+            "type": "string",
+            "enum": [
+              "ohlc-1",
+              "ohlc-2",
+              "ohlc-3",
+              "ohlc-4",
+              "ohlc-5",
+              "ohlc-6"
+            ],
+            "title": "Revision",
+            "default": "ohlc-1"
+          },
+          "window": {
+            "type": "integer",
+            "const": 30,
+            "title": "Window",
+            "default": 30
+          },
+          "radius": {
+            "type": "integer",
+            "const": 2,
+            "title": "Radius",
+            "default": 2
+          },
+          "spread_window": {
+            "type": "integer",
+            "const": 14,
+            "title": "Spread Window",
+            "default": 14
+          },
+          "width_fraction": {
+            "type": "string",
+            "const": "1/4",
+            "title": "Width Fraction",
+            "default": "1/4"
+          },
+          "min_separation": {
+            "type": "integer",
+            "const": 3,
+            "title": "Min Separation",
+            "default": 3
+          },
+          "retest_days": {
+            "type": "integer",
+            "const": 7,
+            "title": "Retest Days",
+            "default": 7
+          },
+          "pin_body_max": {
+            "type": "string",
+            "const": "1/3",
+            "title": "Pin Body Max",
+            "default": "1/3"
+          },
+          "pin_wick_min": {
+            "type": "string",
+            "enum": [
+              "2/3",
+              "13/20"
+            ],
+            "title": "Pin Wick Min",
+            "default": "2/3"
+          },
+          "pin_other_max": {
+            "type": "string",
+            "const": "1/6",
+            "title": "Pin Other Max",
+            "default": "1/6"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RuleProfile"
+      },
       "RunConfig": {
         "properties": {
           "strategy_id": {
@@ -2413,6 +2945,35 @@
               "dtw"
             ],
             "title": "Algorithm"
+          },
+          "match_mode": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "rule"
+            ],
+            "title": "Match Mode",
+            "default": "similarity"
+          },
+          "rule_profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RuleProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "double_rules": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DoubleRules"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -2917,6 +3478,34 @@
           "accuracy_pct"
         ],
         "title": "Totals"
+      },
+      "Zone": {
+        "properties": {
+          "center": {
+            "type": "number",
+            "title": "Center"
+          },
+          "half_width": {
+            "type": "number",
+            "title": "Half Width"
+          },
+          "lower": {
+            "type": "number",
+            "title": "Lower"
+          },
+          "upper": {
+            "type": "number",
+            "title": "Upper"
+          }
+        },
+        "type": "object",
+        "required": [
+          "center",
+          "half_width",
+          "lower",
+          "upper"
+        ],
+        "title": "Zone"
       }
     }
   }

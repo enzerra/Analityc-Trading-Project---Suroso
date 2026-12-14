@@ -99,8 +99,8 @@ def test_t30_t38_migration_roundtrip(db):
         command.downgrade(cfg, "base")
         command.upgrade(cfg, "head")
         command.upgrade(cfg, "head")
-        assert conn.scalar(select(func.count()).select_from(strategies)) == 2
-        assert conn.scalar(select(func.count()).select_from(patterns)) == 4
+        assert conn.scalar(select(func.count()).select_from(strategies)) == 9
+        assert conn.scalar(select(func.count()).select_from(patterns)) == 18
 
 
 def test_t31_allowed_origin_and_logs(client, caplog):

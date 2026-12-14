@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.schemas import DAY
 
@@ -13,11 +13,100 @@ class Level(BaseModel):
 
 class Pivot(Level):
     kind: Literal["peak", "trough"]
+    confirmed_on: date | None = Field(default=None, exclude_if=lambda v: v is None)
+
+
+class Zone(BaseModel):
+    center: float
+    half_width: float
+    lower: float
+    upper: float
+
+
+class CandleSize(BaseModel):
+    date: date
+    body: float
+    upper_wick: float
+    lower_wick: float
+    span: float
+
+
+def absent(value):
+    return value is None
 
 
 class Evidence(BaseModel):
     pivots: list[Pivot] = []
     neckline: list[Level] = []
+    dc_step: float | None = Field(default=None, exclude_if=lambda v: v is None)
+    rule: str | None = Field(None, exclude_if=absent)
+    reason: str | None = Field(None, exclude_if=absent)
+    zone: Zone | None = Field(None, exclude_if=absent)
+    breakout_date: date | None = Field(None, exclude_if=absent)
+    candles: list[CandleSize] | None = Field(None, exclude_if=absent)
+
+
+class DoubleRules(BaseModel, frozen=True, extra="forbid"):
+    """Frozen in the run snapshot, independent of later server settings."""
+
+    method: Literal["directional_change"]
+    reversal_fraction: float = Field(gt=0, le=1)
+    symmetry_fraction: float = Field(ge=0, lt=1)
+
+
+V3_DOUBLE = DoubleRules(
+    method="directional_change", reversal_fraction=1 / 8, symmetry_fraction=1 / 4
+)
+
+
+def directional_changes(values, step):
+    """Yield (extreme, kind, confirmation) for this window's fixed reversal size."""
+    high = low = trend = 0
+    for i, price in enumerate(values[1:], 1):
+        if trend >= 0 and price > values[high]:
+            high = i
+        if trend <= 0 and price < values[low]:
+            low = i
+        if trend >= 0 and values[high] - price >= step:
+            if high:
+                yield high, "peak", i
+            trend, low = -1, i
+        elif trend <= 0 and price - values[low] >= step:
+            if low:
+                yield low, "trough", i
+            trend, high = 1, i
+
+
+def confirm_double(
+    rule: str, values: list[float], start: date, rules: DoubleRules
+) -> Evidence | None:
+    """Use the original closes. D can confirm a pivot but cannot change the step."""
+    prior = values[:-1]
+    step = (max(prior) - min(prior)) * rules.reversal_fraction
+    if not step:
+        return None
+    turns = list(directional_changes(values, step))[-3:]
+    bullish = rule == "double_bottom"
+    if len(turns) != 3 or turns[0][1] != ("trough" if bullish else "peak"):
+        return None
+    first, neck, last = [values[i] for i, _, _ in turns]
+    span = max(first, neck, last) - min(first, neck, last)
+    if abs(first - last) > rules.symmetry_fraction * span:
+        return None
+    sign = 1 if bullish else -1
+    if sign * (values[-1] - neck) <= 0:
+        return None
+    if any(sign * (p - neck) > 0 for p in values[turns[-1][0] : -1]):
+        return None
+    end = start + (len(values) - 1) * DAY
+    return Evidence(
+        dc_step=step,
+        pivots=[
+            Pivot(date=start + i * DAY, kind=k, price=values[i], confirmed_on=start + j * DAY)
+            for i, k, j in turns
+        ],
+        neckline=[Level(date=d, price=neck) for d in (end - DAY, end)],
+    )
 
 
 def pivots(values):

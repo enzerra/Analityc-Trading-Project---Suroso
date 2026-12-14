@@ -37,7 +37,16 @@ def history(db):
         print("dataset", data["dataset_hash"])
         app.state.fetch = lambda *args: pytest.fail("unexpected cold cache")
         assert c.get(url).json() == data
-        yield c, data, c.get(ROOT).json()["items"]
+        # The historical annotations cover only the two original families.
+        yield (
+            c,
+            data,
+            [
+                s
+                for s in c.get(ROOT).json()["items"]
+                if s["patterns"]["bullish"]["match_mode"] == "similarity"
+            ],
+        )
 
 
 def request_run(c, sid, **extra):
@@ -222,7 +231,11 @@ def test_t40_compare_engines_on_frozen_2026_labels(db):
             "Recheck labels after data revision"
         )
         app.state.fetch = lambda *args: pytest.fail("unexpected external request")
-        catalog = c.get(ROOT).json()["items"]
+        catalog = [
+            s
+            for s in c.get(ROOT).json()["items"]
+            if s["patterns"]["bullish"]["match_mode"] == "similarity"
+        ]
         for engine in ("1.0.0", "2.0.0"):
             app.state.settings.matching_engine_version = engine
             totals = [0, 0, 0, 0]

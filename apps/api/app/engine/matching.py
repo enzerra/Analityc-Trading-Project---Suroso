@@ -1,13 +1,16 @@
 from datetime import date
 from itertools import groupby
 from math import floor, inf
+from statistics import median
 from time import monotonic
 from uuid import UUID
 
 import numpy as np
 from pydantic import BaseModel
 
-from app.engine.rules import Evidence, confirm
+from app.engine.presets import distinct_turns, eligible, find_rules, is_rule, lookback, prior_trend
+from app.engine.rules import DoubleRules, Evidence, confirm, confirm_double
+from app.engine.swings import aligned_swings
 from app.errors import ApiError
 from app.schemas import Direction
 
@@ -18,14 +21,15 @@ class Signal(BaseModel):
     start_date: date
     confirmation_date: date
     confirmation_price: float
-    score: float
+    score: float | None
     evidence: Evidence = Evidence()
 
 
 class Counts(BaseModel):
     checked: int = 0
     skipped_gap: int = 0
-    passed_score: int = 0
+    passed_score: int | None = 0
+    eligible_days: int | None = None
     passed_rule: int = 0
     accepted: int = 0
 
@@ -70,6 +74,29 @@ def dtw(template, windows):
     return prev[n], steps[n]
 
 
+def overlap_at_least_half(a, b):
+    """IoU >= 0.5 on inclusive calendar intervals, including nested windows."""
+    shared = (
+        min(a.confirmation_date, b.confirmation_date) - max(a.start_date, b.start_date)
+    ).days + 1
+    span = (
+        max(a.confirmation_date, b.confirmation_date) - min(a.start_date, b.start_date)
+    ).days + 1
+    return 2 * shared >= span
+
+
+def top_five(matches):
+    """Retrospective ranking of one direction's saved matches. Never drives a signal."""
+    ranked = sorted(matches, key=lambda s: (-s.score, s.start_date, s.confirmation_date))
+    kept = []
+    for candidate in ranked:
+        if not any(overlap_at_least_half(candidate, prior) for prior in kept):
+            kept.append(candidate)
+            if len(kept) == 5:
+                break
+    return kept
+
+
 def dedupe(candidates):
     def group(s):
         return s.confirmation_date, s.direction
@@ -84,11 +111,7 @@ def dedupe(candidates):
                 break
             if winner.direction != prior.direction:
                 continue
-            intersection = (
-                prior.confirmation_date - max(winner.start_date, prior.start_date)
-            ).days + 1
-            union = (winner.confirmation_date - min(winner.start_date, prior.start_date)).days + 1
-            if 2 * intersection >= union:
+            if overlap_at_least_half(prior, winner):
                 duplicate = True
                 break
         if not duplicate:
@@ -125,8 +148,73 @@ def limit_breakout(batch):
     batch[:, -1] = np.clip(batch[:, -1], low - buffer, high + buffer)
 
 
-def scan(bars, pattern, threshold, method, deadline=inf, *, legacy=False):
+def clear_reversal(signal, history, profile):
+    """Filter marginal breaks relative to the actual formation, regardless of score path."""
+    points = signal.evidence.pivots
+    sign = 1 if signal.direction == "bullish" else -1
+    levels = [p.price * sign for p in points]
+    height = max(levels) - min(levels)
+    margin = sign * (signal.confirmation_price - signal.evidence.neckline[-1].price)
+    if len(points) == 5:
+        if profile.revision == "ohlc-6":
+            left = (points[2].date - points[0].date).days
+            right = (points[4].date - points[2].date).days
+            if 3 * min(left, right) < max(left, right) or 5 * abs(levels[0] - levels[4]) > height:
+                return False
+            if 3 * min(levels[0] - levels[2], levels[4] - levels[2]) < height:
+                return False
+        prominence = 4 if profile.revision == "ohlc-6" else 6
+        if prominence * min(levels[1] - levels[0], levels[3] - levels[4]) < height:
+            return False
+    elif 5 * height < 2 * median(b.high - b.low for b in history):
+        return False
+    return 20 * margin >= height
+
+
+def scan(
+    bars,
+    pattern,
+    threshold,
+    method,
+    deadline=inf,
+    *,
+    legacy=False,
+    double_rules: DoubleRules | None = None,
+    preset=None,
+):
+    if is_rule(pattern.rule_type):
+        if preset is None:
+            raise ValueError("Missing rule profile")
+        history = lookback(pattern.rule_type, preset)
+        days = eligible(bars, history)
+        count = len(days)
+        counts = Counts(
+            checked=count,
+            eligible_days=count,
+            passed_score=None,
+            skipped_gap=max(0, (bars[-1].date - bars[0].date).days + 1 - history - count)
+            if bars
+            else 0,
+        )
+        signals = []
+        for first, last, evidence in find_rules(
+            bars, pattern.rule_type, preset, days, lambda: check_time(deadline)
+        ):
+            signals.append(
+                Signal(
+                    pattern_id=pattern.pattern_id,
+                    direction=pattern.direction,
+                    start_date=first,
+                    confirmation_date=last.date,
+                    confirmation_price=last.close,
+                    score=None,
+                    evidence=evidence,
+                )
+            )
+        counts.accepted = counts.passed_rule = len(signals)
+        return signals, counts
     adaptive = pattern.rule_type != "custom" and not legacy
+    use_dc = adaptive and double_rules is not None and pattern.rule_type.startswith("double")
     if adaptive:
         # Three (or five) internal pivots plus a bar at either end.
         minimum = 5 if pattern.rule_type.startswith("double") else 7
@@ -141,8 +229,28 @@ def scan(bars, pattern, threshold, method, deadline=inf, *, legacy=False):
         raise ApiError(422, "VALIDATION_ERROR", "Template datar setelah interpolasi.") from None
     dates = [b.date for b in bars]
     values = np.array([b.price for b in bars], dtype=np.float64)
-    counts = Counts()
+    strict = adaptive and preset is not None and preset.revision != "ohlc-1"
+    refined = strict and preset.refined
+    history = lookback(pattern.rule_type, preset) if strict else min(sizes) - 1
+    counts = Counts(eligible_days=len(eligible(bars, history)))
     candidates = []
+
+    def record(start, stop, score, evidence):
+        signal = Signal(
+            pattern_id=pattern.pattern_id,
+            direction=pattern.direction,
+            start_date=dates[start],
+            confirmation_date=dates[stop],
+            confirmation_price=values[stop],
+            score=score,
+            evidence=evidence,
+        )
+        if refined:
+            anchor = stop - (dates[stop] - evidence.pivots[0].date).days
+            if not clear_reversal(signal, bars[anchor:stop], preset):
+                return
+        candidates.append(signal)
+
     # Built-in windows are short. Batch a full four-year series of a given width
     # without increasing peak memory on long user-drawn templates.
     batch_size = 1461 if adaptive else 512
@@ -176,23 +284,52 @@ def scan(bars, pattern, threshold, method, deadline=inf, *, legacy=False):
                 stop = start + size - 1
                 if pattern.rule_type == "custom":
                     evidence = Evidence()
+                elif use_dc:
+                    evidence = confirm_double(
+                        pattern.rule_type, windows[start].tolist(), dates[start], double_rules
+                    )
                 else:
                     evidence = confirm(
                         pattern.rule_type, windows[start].tolist(), dates[start], adaptive=adaptive
                     )
-                    if evidence is None:
+                if evidence is None:
+                    continue
+                if strict:
+                    anchor = start + (evidence.pivots[0].date - dates[start]).days
+                    up = pattern.direction == "bullish"
+                    if not prior_trend(bars, anchor, up, local=refined):
                         continue
-                candidates.append(
-                    Signal(
-                        pattern_id=pattern.pattern_id,
-                        direction=pattern.direction,
-                        start_date=dates[start],
-                        confirmation_date=dates[stop],
-                        confirmation_price=values[stop],
-                        score=scores[j],
-                        evidence=evidence,
-                    )
-                )
+                    if preset.revision in (
+                        "ohlc-3",
+                        "ohlc-4",
+                        "ohlc-5",
+                        "ohlc-6",
+                    ) and not distinct_turns(
+                        bars,
+                        anchor,
+                        evidence.pivots,
+                        up,
+                        require_prominence=preset.revision in ("ohlc-4", "ohlc-5", "ohlc-6"),
+                    ):
+                        continue
+                record(start, stop, scores[j], evidence)
+
+    if strict and preset.revision in ("ohlc-4", "ohlc-5", "ohlc-6"):
+        # A successful full-window match takes precedence on its own day.
+        matched = {s.confirmation_date for s in candidates}
+        extra = list(
+            aligned_swings(bars, pattern, matched, lambda: check_time(deadline), refined=refined)
+        )
+        if extra:
+            trim = 2 if use_dc else 1
+            core = pattern.points[trim:-trim]
+            reference = normalize([p.t - core[0].t for p in core], [p.p for p in core])
+            valid, scores = score_batch(reference, np.array([row[3] for row in extra]), method)
+            counts.checked += len(extra)
+            for j in np.flatnonzero(scores >= threshold):
+                start, stop, evidence, _ = extra[valid[j]]
+                counts.passed_score += 1
+                record(start, stop, scores[j], evidence)
     counts.passed_rule = len(candidates)
     output = dedupe(candidates)
     counts.accepted = len(output)

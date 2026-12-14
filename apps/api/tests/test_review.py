@@ -197,17 +197,36 @@ def test_t41_different_reviewer_orders_merge_by_day(tmp_path):
 
 def test_t41_offline_result_matches_full_calendar_and_rejects_changes(tmp_path):
     from review.panel import evaluate
-    from review.report import REPORT, predictions
+    from review.report import REPORT, predictions, v3_reference
     from review.study import pilot
 
     engines = predictions()
-    for version, counts in [("1.0.0", (2, 1, 26, 2271, 2)), ("2.0.0", (3, 4, 25, 2268, 2))]:
+    assert set(engines) == {"1.0.0", "2.0.0", "3.0.0"}
+    for version, counts in [
+        ("1.0.0", (2, 1, 26, 2271, 2)),
+        ("2.0.0", (3, 4, 25, 2268, 2)),
+        ("3.0.0", (12, 7, 16, 2265, 3)),
+    ]:
         score = evaluate(pilot(), engines[version])
         assert (score.tp, score.fp, score.fn, score.tn, score.excluded) == counts
     corrupt = tmp_path / "bad.csv"
     corrupt.write_text(REPORT.read_text().replace("2020-04-11", "2020-04-10"))
     with pytest.raises(ValueError, match="checksum"):
         predictions(corrupt)
+    with pytest.raises(ValueError, match="checksum"):
+        v3_reference(corrupt)
+
+
+def test_t41_reports_uncertainty_and_coverage_for_scored_days(capsys):
+    from review.report import summarize
+
+    labels = {START: "DB", START + DAY: "NONE", START + 2 * DAY: "?"}
+    summarize(labels, {"3.0.0": {"double_bottom": set(labels)}})
+    out = capsys.readouterr().out
+    assert "precision 50.00%" in out and "recall 100.00%" in out
+    assert "coverage 66.67%" in out and "FP/100d 50.00" in out
+    summarize({START: "?"}, {"3.0.0": {}})
+    assert "FP/100d n/a" in capsys.readouterr().out
 
 
 def test_t41_cache_does_not_fall_back_to_network(monkeypatch, tmp_path):

@@ -1,4 +1,4 @@
-"""Use only the published T41 replay when scoring returned workbooks offline."""
+"""Use frozen events when scoring returned workbooks offline, never current settings."""
 
 import csv
 from datetime import date
@@ -11,6 +11,25 @@ from review.study import END, PANEL, START, merge, pilot
 
 REPORT = Path(__file__).resolve().parents[3] / "docs" / "t41-results.csv"
 REPORT_SHA = "73203d5e194a9e88597473941bdc184415fa02fa7a7a9fbc9b56098967fa1ffc"
+EVENTS = REPORT.parents[1] / "research" / "pre-v3" / "events.csv"
+EVENTS_SHA = "0ddc6dca9492a710ab1e2d0bf63567593c5778968de1e413a83f153772a09d8c"
+
+
+def v3_reference(path=EVENTS):
+    """Select only the locked hybrid's hits. Do not use its exploratory labels."""
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != EVENTS_SHA:
+        raise ValueError("V3 event checksum mismatch")
+    panels = {}
+    for row in csv.DictReader(data.decode().splitlines()):
+        if row["hit"] != "1":
+            continue
+        code = row["code"]
+        selector = ("DC", "0.25") if code in ("DB", "DT") else ("LOCAL", "0.125")
+        if (row["selector"], row["tolerance"]) == selector:
+            key = (RULES[code], date.fromisoformat(row["date"]))
+            panels.setdefault(row["panel"], {})[key] = row["move14"]
+    return panels
 
 
 def predictions(path=REPORT):
@@ -28,15 +47,36 @@ def predictions(path=REPORT):
             if row[version] != "NONE":
                 for code in row[version].split("+"):
                     events[RULES[code]].add(day)
+    engines["3.0.0"] = {rule: set() for rule in RULES.values()}
+    for rule, day in v3_reference()["T41"]:
+        engines["3.0.0"][rule].add(day)
     return engines
 
 
 def summarize(labels, engines):
-    print("dates", len(labels), "excluded dates", sum(c == "?" for c in labels.values()))
+    def pct(n, d):
+        return f"{n / d:.2%}" if d else "n/a"
+
+    scored = sum(c != "?" for c in labels.values())
+    print("dates", len(labels), "excluded dates", len(labels) - scored)
     for version, hits in engines.items():
         for code in (*RULES, None):
             s = evaluate(labels, hits, only=code)
-            print(version, code or "all", s, "F1", f"{s.f1:.2%}" if s.f1 is not None else "n/a")
+            print(
+                version,
+                code or "all",
+                s,
+                "F1",
+                f"{s.f1:.2%}" if s.f1 is not None else "n/a",
+                "precision",
+                pct(s.tp, s.tp + s.fp),
+                "recall",
+                pct(s.tp, s.tp + s.fn),
+                "coverage",
+                pct(s.tp + s.fp, s.tp + s.fp + s.excluded),
+                "FP/100d",
+                f"{100 * s.fp / scored:.2f}" if scored else "n/a",
+            )
 
 
 def combine(a, b, output):

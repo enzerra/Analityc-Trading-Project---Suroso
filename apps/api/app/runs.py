@@ -1,11 +1,11 @@
 import logging
-from datetime import datetime, timedelta
+from datetime import timedelta
 from time import monotonic
 from typing import Literal, get_args
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 
@@ -13,9 +13,11 @@ from app.common import digest
 from app.config import EngineVersion
 from app.engine.evaluate import Summary, aggregate, evaluate
 from app.engine.matching import Counts, check_time, scan
+from app.engine.presets import METHOD_PROFILES, RULES, RuleProfile
+from app.engine.rules import V3_DOUBLE, DoubleRules
 from app.errors import ApiError, Problem, forbidden, missing
 from app.market import Coverage, MarketSeries, load_series
-from app.schemas import Direction, RequestKey, RunRequest
+from app.schemas import Direction, RequestKey, RunRequest, UtcTimestamp
 from app.session import Owner
 from app.strategy import PatternSnapshot, get_strategy, key_conflict, resolve
 from app.tables import matches, run_patterns, runs
@@ -27,6 +29,9 @@ RUN_FIELDS = [c for c in runs.c if c.name != "dataset_snapshot"]
 
 class RunConfig(RunRequest):
     algorithm: Literal["mae", "dtw"]
+    match_mode: Literal["similarity", "rule"] = "similarity"
+    rule_profile: RuleProfile | None = Field(default=None, exclude_if=lambda v: v is None)
+    double_rules: DoubleRules | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class RunResult(BaseModel):
@@ -43,8 +48,8 @@ class RunResult(BaseModel):
     summary: Summary | None
     counts: dict[Direction, Counts]
     warnings: list[str]
-    created_at: datetime
-    finished_at: datetime | None
+    created_at: UtcTimestamp
+    finished_at: UtcTimestamp | None
     error: Problem | None
 
 
@@ -103,7 +108,13 @@ def read_run(conn, owner, rid):
 
 
 def claim(db, owner, key, body, settings, remaining):
-    config = RunConfig(**body.model_dump(), algorithm=settings.algorithm)
+    config = RunConfig(
+        **body.model_dump(),
+        algorithm=settings.algorithm,
+        double_rules=V3_DOUBLE
+        if settings.matching_engine_version in ("3.0.0", *METHOD_PROFILES)
+        else None,
+    )
     checksum = digest(body.model_dump(mode="json"))
     with db.begin() as conn:
         stmt = (
@@ -128,6 +139,16 @@ def claim(db, owner, key, body, settings, remaining):
         row = conn.execute(stmt).first()
         if row:
             templates = resolve(conn, owner, body.strategy_id, body.directions)
+            if templates[0].rule_type in RULES:
+                if row.engine_version not in METHOD_PROFILES:
+                    raise ApiError(422, "UNSUPPORTED_METHOD", "Metode ini memerlukan mesin 3.1.x.")
+                config.match_mode = "rule"
+                config.rule_profile = METHOD_PROFILES[row.engine_version]
+                row = conn.execute(
+                    pending(row)
+                    .values(config=config.model_dump(mode="json"))
+                    .returning(*RUN_FIELDS)
+                ).one()
             return row, templates
         rid = conn.scalar(select(runs.c.id).filter_by(owner_id=owner, idempotency_key=key))
         previous = read_run(conn, owner, rid)
@@ -146,15 +167,33 @@ def claim(db, owner, key, body, settings, remaining):
 def compute(series, templates, config, deadline, engine_version: EngineVersion):
     if engine_version not in get_args(EngineVersion):
         raise ValueError("Unsupported engine version")
-    options = {"legacy": True} if engine_version == "1.0.0" else {}
+    profile = METHOD_PROFILES.get(engine_version)
+    if (engine_version == "3.0.0" or profile is not None) != (config.double_rules is not None):
+        raise ValueError("Inconsistent engine and double rules")
+    rule_mode = config.match_mode == "rule"
+    if (
+        rule_mode != (config.rule_profile is not None)
+        or rule_mode
+        and config.rule_profile != profile
+        or any(
+            (p.rule_type in RULES) != rule_mode or p.match_mode != config.match_mode
+            for p in templates
+        )
+    ):
+        raise ValueError("Inconsistent engine and rule profile")
     rows = []
     counts = {}
     prices = {bar.date: bar.price for bar in series.bars}
     for pattern in templates:
+        options = {"legacy": True} if engine_version == "1.0.0" else {}
+        if profile is not None and pattern.rule_type != "custom":
+            options["preset"] = profile
+        if config.double_rules and pattern.rule_type.startswith("double"):
+            options["double_rules"] = config.double_rules
         signals, counter = scan(
             series.bars, pattern, config.similarity_threshold, config.algorithm, deadline, **options
         )
-        if not counter.checked:
+        if not counter.checked or counter.eligible_days == 0:
             raise ApiError(
                 422,
                 "INSUFFICIENT_DATA",
@@ -168,6 +207,8 @@ def compute(series, templates, config, deadline, engine_version: EngineVersion):
             for s in signals
         )
     summary, warnings = aggregate(rows, config.directions)
+    if config.double_rules and any(p.rule_type.startswith("double") for p in templates):
+        warnings.append("EXPERIMENTAL_ENGINE")
     return rows, summary, series.warnings + warnings, counts
 
 
@@ -227,7 +268,12 @@ def replay(db, rid):
     with db.connect() as conn:
         row = conn.execute(select(runs).filter_by(id=rid, status="completed")).one()
         series = MarketSeries.model_validate(row.dataset_snapshot)
-        if series.dataset_hash != row.dataset_hash or series.checksum() != row.dataset_hash:
+        legacy = row.engine_version in ("1.0.0", "2.0.0")
+        original = row.dataset_snapshot["bars"] if legacy else None
+        if (
+            series.dataset_hash != row.dataset_hash
+            or series.checksum(stored_bars=original) != row.dataset_hash
+        ):
             raise ValueError("Snapshot mismatch")
         snapshots = conn.scalars(
             select(run_patterns.c.pattern_snapshot)

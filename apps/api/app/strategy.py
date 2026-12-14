@@ -8,6 +8,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.common import digest
+from app.engine.presets import METHOD_PROFILES, RULES, RuleName, is_rule
 from app.errors import ApiError, forbidden, invalid, missing
 from app.schemas import Day, Direction, Input, Page, Pagination, RequestKey, today
 from app.session import Owner
@@ -61,16 +62,21 @@ class PutPattern(Shape):
         return self
 
 
-class PatternSnapshot(Shape):
+class PatternSnapshot(Input):
+    duration_days: int = Field(ge=0)
+    points: list[Point]
+    prediction: Prediction
+    match_mode: Literal["similarity", "rule"] = "similarity"
     pattern_id: UUID
     strategy_id: UUID
     name: str
     type: Literal["custom", "builtin"]
     direction: Direction
     version: int
-    rule_type: Literal[
-        "custom", "double_bottom", "double_top", "head_shoulders", "inverse_head_shoulders"
-    ]
+    rule_type: (
+        Literal["custom", "double_bottom", "double_top", "head_shoulders", "inverse_head_shoulders"]
+        | RuleName
+    )
     source_start: date | None
     source_end: date | None
 
@@ -149,6 +155,7 @@ def snapshot(strategy, row):
         source_start=row.source_start,
         source_end=row.source_end,
         rule_type=row.rule_type,
+        match_mode="rule" if is_rule(row.rule_type) else "similarity",
         points=row.points,
         prediction=row.prediction,
         duration_days=row.duration_days,
@@ -175,6 +182,10 @@ def list_strategies(
     request: Request, owner: Owner, params: Annotated[Pagination, Query()]
 ) -> Page[Strategy]:
     visible = or_(strategies.c.owner_id == owner, strategies.c.type == "builtin")
+    if request.app.state.settings.matching_engine_version not in METHOD_PROFILES:
+        visible = visible & ~strategies.c.id.in_(
+            select(patterns.c.strategy_id).where(patterns.c.rule_type.in_(RULES))
+        )
     with request.app.state.db.connect() as conn:
         total = conn.scalar(select(func.count()).select_from(strategies).where(visible))
         rows = conn.execute(
@@ -185,9 +196,14 @@ def list_strategies(
             .limit(params.page_size)
         ).all()
         slots = active(conn, rows)
-    return Page(
-        items=[as_strategy(r, slots[r.id]) for r in rows], total_items=total, **params.model_dump()
-    )
+    items = [as_strategy(r, slots[r.id]) for r in rows]
+    if request.app.state.settings.matching_engine_version in ("3.1.4", "3.1.5"):
+        for item in items:
+            if item.patterns.bullish and item.patterns.bullish.rule_type == "bullish_pin_bar":
+                item.description = (
+                    "Sumbu dominan minimal 65% dan badan terlihat minimal 4% rentang candle."
+                )
+    return Page(items=items, total_items=total, **params.model_dump())
 
 
 @router.put("/{id}/patterns/{direction}")

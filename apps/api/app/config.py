@@ -8,7 +8,9 @@ from sqlalchemy import URL
 ROOT = Path(__file__).resolve().parents[3]
 
 
-EngineVersion = Literal["1.0.0", "2.0.0"]
+EngineVersion = Literal[
+    "1.0.0", "2.0.0", "3.0.0", "3.1.0", "3.1.1", "3.1.2", "3.1.3", "3.1.4", "3.1.5"
+]
 
 
 class Settings(BaseSettings):

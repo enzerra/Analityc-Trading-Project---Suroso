@@ -142,7 +142,7 @@ matches = Table(
     Column("start_date", Date, nullable=False),
     Column("confirmation_date", Date, nullable=False),
     Column("evaluation_date", Date, nullable=False),
-    Column("score", Float, nullable=False),
+    Column("score", Float),
     Column("confirmation_price", Float, nullable=False),
     Column("evaluation_price", Float),
     Column("return_pct", Float),

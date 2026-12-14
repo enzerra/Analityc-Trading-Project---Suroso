@@ -9,14 +9,15 @@
 | Panggilan | Respons | Kasus batas |
 |---|---|---|
 | `get_run(session, id)` | Ringkasan, versi, konfigurasi, cakupan dan peringatan | Arah yang belum diuji tampil `null` |
-| `list_matches(session, id, direction?, page, page_size)` | Baris kejadian dan metadata halaman setelah filter | Halaman melewati hasil memberi daftar kosong dan total sebenarnya |
+| `list_matches(session, id, direction?, page, page_size, view)` | Baris kejadian dan metadata halaman setelah filter | Halaman melewati hasil memberi daftar kosong dan total sebenarnya |
 | `get_match(session, id, match_id)` | Baris lengkap, segmen historis beku, pivot, neckline, pola dan target | Harga evaluasi unresolved tetap `null`, alasan wajib ada |
 
 **Urutan pemeriksaan** — Validasi sesi, temukan run dan periksa pemilik, lalu cari match dengan pasangan `backtest_id` dan `match_id`. Sesi hilang 401, pemilik lain 403, ID atau pasangan salah 404. Endpoint match memerlukan run selesai. Jika belum selesai kembalikan 409 `RUN_NOT_COMPLETE`. Status gagal tidak menampilkan match parsial.
 
 ### Daftar dan detail
 
-- Urutkan menurut `confirmation_date` naik, `direction` secara alfabetis, `start_date` dan `id`. Gunakan urutan yang sama di setiap halaman. Filter arah memengaruhi daftar dan `total_items` saja. Ringkasan tetap mewakili seluruh run.
+- Untuk `view=chronological` (default), urutkan menurut `confirmation_date` naik, `direction` secara alfabetis, `start_date` dan `id`. Gunakan urutan yang sama di setiap halaman. Filter arah memengaruhi daftar dan `total_items` saja. Ringkasan tetap mewakili seluruh run.
+- Untuk [`view=top5`](../engine-v3.md), pilih satu arah dan saring kejadian di luar sampel. Urutkan menurut skor dan singkirkan interval yang terlalu tumpang tindih sebelum pagination.
 - Selalu kembalikan `start_date`, `confirmation_date` dan `evaluation_date`. Dua tanggal pertama membatasi bentuk yang ditemukan. Tanggal ketiga menandai target. Untuk `OUTSIDE_PERIOD`, target tetap tertera tanpa menambah data setelah akhir run.
 - Detail menyertakan harga riil pada window dari snapshot, koordinat template asli yang relatif, bukti pivot bila ada, serta harga aktual untuk konfirmasi dan evaluasi. Semua tanggal berupa ISO UTC. Klien memetakan tanggal dan harga ke chart.
 - Bila hash data chart saat ini berbeda dari hash hasil historis untuk periode yang sama, gunakan segmen beku dari detail. Bedakan indikator `in_sample`, `conflict` dan `unresolved`.

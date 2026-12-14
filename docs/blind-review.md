@@ -1,5 +1,7 @@
 # T41 · Penilaian visual SOL/USD
 
+**Pembaruan 14 Desember 2026** — Perintah `review pilot` dan `review merge` kini menyertakan [V3](engine-v3.md). Prediksi V3 berasal dari arsip kejadian yang diverifikasi terhadap implementasi HTTP. Pilot sudah pernah dipakai untuk memilih kandidat ini. Protokol dan tabel historis V1–V2 di bawah tetap seperti saat pengukuran awal.
+
 13 Desember 2026 · [T40](engine-v2.md) · [Label awal](../apps/api/review/pilot.csv) · [Protokol](../apps/api/review/study.py)
 
 ## Protokol sebelum pengukuran

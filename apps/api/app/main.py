@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine
 from starlette.exceptions import HTTPException
 
-from app import market, results, runs, strategy
+from app import comparisons, market, results, runs, strategy
 from app.config import Settings
 from app.errors import ApiError, Failure, forbidden, invalid, missing
 
@@ -33,13 +33,16 @@ class InputGuard:
             if "coin_id" in request.query_params:
                 return await invalid("coin_id").response()(scope, receive, send)
             path = request.url.path.rstrip("/")
+            comparing = path == "/api/v1/comparisons" and set(request.query_params) == {"run_id"}
             accepts_params = request.method == "GET" and (
                 path == "/api/v1/strategies"
+                or comparing
                 or path.startswith("/api/v1/market/")
                 or path.endswith("/matches")
             )
-            if not accepts_params or len(request.query_params.multi_items()) != len(
-                request.query_params
+            if not accepts_params or (
+                not comparing
+                and len(request.query_params.multi_items()) != len(request.query_params)
             ):
                 return await invalid("query").response()(scope, receive, send)
         if request.method not in ("POST", "PUT", "PATCH", "DELETE"):
@@ -94,9 +97,11 @@ def create_app(settings=None, db=None):
         },
     )
     api.state.db = engine
+    api.state.session_cookie = "bs_session"
     api.state.settings = settings
     api.state.slots = BoundedSemaphore(settings.max_concurrent_runs)
     api.include_router(runs.router, prefix="/api/v1")
+    api.include_router(comparisons.router, prefix="/api/v1")
     api.include_router(results.router, prefix="/api/v1")
     key = settings.coingecko_api_key
     api.state.fetch = market.CoinGecko(key.get_secret_value() if key else None)

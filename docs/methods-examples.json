@@ -1,0 +1,373 @@
+{
+  "note": "Data sintetis. Ganti run_id dengan ID dari sesi sendiri dan gunakan Idempotency-Key unik per POST.",
+  "post_backtests": [
+    {
+      "strategy_id": "00000000-0000-0000-0000-000000000005",
+      "coin_id": "solana",
+      "timeframe": "1d",
+      "start_date": "2025-01-01",
+      "end_date": "2025-02-19",
+      "directions": [
+        "bearish",
+        "bullish"
+      ],
+      "horizon_days": 7,
+      "similarity_threshold": 100.0,
+      "min_move_pct": 0.0,
+      "expected_dataset_hash": null
+    },
+    {
+      "strategy_id": "00000000-0000-0000-0000-000000000009",
+      "coin_id": "solana",
+      "timeframe": "1d",
+      "start_date": "2025-01-01",
+      "end_date": "2025-02-19",
+      "directions": [
+        "bearish",
+        "bullish"
+      ],
+      "horizon_days": 7,
+      "similarity_threshold": 100.0,
+      "min_move_pct": 0.0,
+      "expected_dataset_hash": null
+    }
+  ],
+  "run": {
+    "id": "94d2ad72-3fe2-4cde-9ee8-d5f5bbf2ae65",
+    "status": "completed",
+    "strategy_id": "00000000-0000-0000-0000-000000000005",
+    "directions": [
+      "bearish",
+      "bullish"
+    ],
+    "config": {
+      "strategy_id": "00000000-0000-0000-0000-000000000005",
+      "coin_id": "solana",
+      "timeframe": "1d",
+      "start_date": "2025-01-01",
+      "end_date": "2025-02-19",
+      "directions": [
+        "bearish",
+        "bullish"
+      ],
+      "horizon_days": 7,
+      "similarity_threshold": 100.0,
+      "min_move_pct": 0.0,
+      "expected_dataset_hash": null,
+      "algorithm": "dtw",
+      "match_mode": "rule",
+      "rule_profile": {
+        "revision": "ohlc-1",
+        "window": 30,
+        "radius": 2,
+        "spread_window": 14,
+        "width_fraction": "1/4",
+        "min_separation": 3,
+        "retest_days": 7,
+        "pin_body_max": "1/3",
+        "pin_wick_min": "2/3",
+        "pin_other_max": "1/6"
+      },
+      "double_rules": {
+        "method": "directional_change",
+        "reversal_fraction": 0.125,
+        "symmetry_fraction": 0.25
+      }
+    },
+    "pattern_versions": {
+      "bearish": 1,
+      "bullish": 1
+    },
+    "engine_version": "3.1.0",
+    "dataset_hash": "1cbbc6ab8d7716d1ac7ac72311d42f7bcf368b7c8930f24b10cbf90a4759fe7d",
+    "price_kind": "ohlc_close",
+    "coverage": {
+      "requested_start": "2025-01-01",
+      "requested_end": "2025-02-19",
+      "actual_start": "2025-01-01",
+      "actual_end": "2025-02-19",
+      "expected_days": 50,
+      "available_days": 50,
+      "gaps": []
+    },
+    "summary": {
+      "bullish": {
+        "found": 1,
+        "evaluated": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "unresolved": 0,
+        "accuracy_pct": 100.0,
+        "mean_return_pct": 0.8620689655172413,
+        "median_return_pct": 0.8620689655172413
+      },
+      "bearish": {
+        "found": 0,
+        "evaluated": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "unresolved": 0,
+        "accuracy_pct": null,
+        "mean_return_pct": null,
+        "median_return_pct": null
+      },
+      "overall": {
+        "found": 1,
+        "evaluated": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "unresolved": 0,
+        "accuracy_pct": 100.0
+      },
+      "overlap_pairs": 0,
+      "conflict_dates": 0,
+      "in_sample_count": 0
+    },
+    "counts": {
+      "bearish": {
+        "checked": 13,
+        "skipped_gap": 0,
+        "passed_score": null,
+        "eligible_days": 13,
+        "passed_rule": 0,
+        "accepted": 0
+      },
+      "bullish": {
+        "checked": 13,
+        "skipped_gap": 0,
+        "passed_score": null,
+        "eligible_days": 13,
+        "passed_rule": 1,
+        "accepted": 1
+      }
+    },
+    "warnings": [
+      "LOW_SAMPLE_SIZE"
+    ],
+    "created_at": "2026-12-14T04:15:02.207610Z",
+    "finished_at": "2026-12-14T04:15:02.250662Z",
+    "error": null
+  },
+  "match": {
+    "pattern_id": "00000000-0000-0000-0000-000000000032",
+    "direction": "bullish",
+    "start_date": "2025-01-11",
+    "confirmation_date": "2025-02-07",
+    "confirmation_price": 116.0,
+    "score": null,
+    "evidence": {
+      "pivots": [
+        {
+          "date": "2025-01-11",
+          "price": 110.0,
+          "kind": "peak",
+          "confirmed_on": "2025-01-13"
+        },
+        {
+          "date": "2025-01-21",
+          "price": 112.0,
+          "kind": "peak",
+          "confirmed_on": "2025-01-23"
+        }
+      ],
+      "neckline": [],
+      "rule": "bullish_retest",
+      "reason": "Resistance yang ditembus bertahan sebagai support pada uji pertama.",
+      "zone": {
+        "center": 111.0,
+        "half_width": 1.0,
+        "lower": 110.0,
+        "upper": 112.0
+      },
+      "breakout_date": "2025-01-31",
+      "candles": [
+        {
+          "date": "2025-02-07",
+          "body": 2.0,
+          "upper_wick": 1.0,
+          "lower_wick": 3.0,
+          "span": 6.0
+        }
+      ]
+    },
+    "id": "993ec481-26a1-43d1-89b9-16680b2cf547",
+    "evaluation_date": "2025-02-14",
+    "evaluation_price": 117.0,
+    "return_pct": 0.8620689655172413,
+    "outcome": "correct",
+    "reason": null,
+    "in_sample": false,
+    "conflict": false
+  },
+  "get_comparisons": "/api/v1/comparisons?run_id=94d2ad72-3fe2-4cde-9ee8-d5f5bbf2ae65&run_id=b910d35f-89b7-4018-a7b6-2c100f568607",
+  "comparison": {
+    "dataset_hash": "1cbbc6ab8d7716d1ac7ac72311d42f7bcf368b7c8930f24b10cbf90a4759fe7d",
+    "engine_version": "3.1.0",
+    "common_dates": [
+      "2025-02-07",
+      "2025-02-08",
+      "2025-02-09",
+      "2025-02-10",
+      "2025-02-11",
+      "2025-02-12"
+    ],
+    "items": [
+      {
+        "run_id": "94d2ad72-3fe2-4cde-9ee8-d5f5bbf2ae65",
+        "strategy_id": "00000000-0000-0000-0000-000000000005",
+        "name": "Breakout Retest",
+        "eligible_days": 13,
+        "full": {
+          "bullish": {
+            "found": 1,
+            "evaluated": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": 100.0,
+            "mean_return_pct": 0.8620689655172413,
+            "median_return_pct": 0.8620689655172413
+          },
+          "bearish": {
+            "found": 0,
+            "evaluated": 0,
+            "correct": 0,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": null,
+            "mean_return_pct": null,
+            "median_return_pct": null
+          },
+          "overall": {
+            "found": 1,
+            "evaluated": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": 100.0
+          },
+          "overlap_pairs": 0,
+          "conflict_dates": 0,
+          "in_sample_count": 0
+        },
+        "full_warnings": [
+          "LOW_SAMPLE_SIZE"
+        ],
+        "common": {
+          "bullish": {
+            "found": 1,
+            "evaluated": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": 100.0,
+            "mean_return_pct": 0.8620689655172413,
+            "median_return_pct": 0.8620689655172413
+          },
+          "bearish": {
+            "found": 0,
+            "evaluated": 0,
+            "correct": 0,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": null,
+            "mean_return_pct": null,
+            "median_return_pct": null
+          },
+          "overall": {
+            "found": 1,
+            "evaluated": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": 100.0
+          },
+          "overlap_pairs": 0,
+          "conflict_dates": 0,
+          "in_sample_count": 0
+        },
+        "common_warnings": [
+          "LOW_SAMPLE_SIZE"
+        ]
+      },
+      {
+        "run_id": "b910d35f-89b7-4018-a7b6-2c100f568607",
+        "strategy_id": "00000000-0000-0000-0000-000000000009",
+        "name": "Pin Bar",
+        "eligible_days": 50,
+        "full": {
+          "bullish": {
+            "found": 3,
+            "evaluated": 2,
+            "correct": 1,
+            "incorrect": 1,
+            "unresolved": 1,
+            "accuracy_pct": 50.0,
+            "mean_return_pct": 4.693629740332524,
+            "median_return_pct": 4.693629740332524
+          },
+          "bearish": {
+            "found": 0,
+            "evaluated": 0,
+            "correct": 0,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": null,
+            "mean_return_pct": null,
+            "median_return_pct": null
+          },
+          "overall": {
+            "found": 3,
+            "evaluated": 2,
+            "correct": 1,
+            "incorrect": 1,
+            "unresolved": 1,
+            "accuracy_pct": 50.0
+          },
+          "overlap_pairs": 0,
+          "conflict_dates": 0,
+          "in_sample_count": 0
+        },
+        "full_warnings": [
+          "LOW_SAMPLE_SIZE"
+        ],
+        "common": {
+          "bullish": {
+            "found": 1,
+            "evaluated": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": 100.0,
+            "mean_return_pct": 10.377358490566039,
+            "median_return_pct": 10.377358490566039
+          },
+          "bearish": {
+            "found": 0,
+            "evaluated": 0,
+            "correct": 0,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": null,
+            "mean_return_pct": null,
+            "median_return_pct": null
+          },
+          "overall": {
+            "found": 1,
+            "evaluated": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "unresolved": 0,
+            "accuracy_pct": 100.0
+          },
+          "overlap_pairs": 0,
+          "conflict_dates": 0,
+          "in_sample_count": 0
+        },
+        "common_warnings": [
+          "LOW_SAMPLE_SIZE"
+        ]
+      }
+    ]
+  }
+}

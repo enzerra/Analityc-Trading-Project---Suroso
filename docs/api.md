@@ -2,11 +2,15 @@
 
 [PRD](PRD.md) · [Rencana](../tasks/plan.md) · [Checklist](../tasks/todo.md)
 
-**Implementasi 1.0.0** — [Unduh OpenAPI](openapi.json) dan [contoh JSON dari tes](examples.json) untuk integrasi. Mulai dengan GET `/api/v1/coins` dan pertahankan cookie. Kesembilan operasi telah diuji melalui HTTP. Data di contoh bersifat sintetis. [Bukti dan batas pengujian](validation.md).
+**Implementasi 1.0.0** — [Unduh OpenAPI](openapi.json), [contoh JSON dari tes](examples.json) dan [contoh metode V3.1](methods-examples.json) untuk integrasi. Mulai dengan GET `/api/v1/coins` dan pertahankan cookie. Data di contoh bersifat sintetis. [Bukti dan batas pengujian](validation.md).
+
+[Mesin 3.1](engine-v3.1.md) menambahkan tujuh keluarga dan perbandingan. Demo di port 8101 menggunakan [mesin 3.1.5](../research/labels18/holdout315/README.md) dengan profil `ohlc-6` dan cookie `bs_methods_session` tersendiri. Gunakan URL dasar yang sama untuk semua panggilan dalam satu sesi. Versi 3.1.0 sampai 3.1.4 tetap tersedia untuk memutar ulang hasil sebelumnya.
 
 Server memakai DTW dan [mesin 2.0.0](engine-v2.md) untuk run baru secara default. API tetap v1. Baca `engine_version` dari respons setiap run. File contoh lama memuat hasil mesin 1.0.0 yang tetap dapat dibuka. Versi dipilih oleh server. Gunakan key baru bila membandingkan dua versi. Lihat `config.algorithm` dan `counts` per arah pada respons run. Setiap hitungan menunjukkan `checked`, `skipped_gap`, `passed_score`, `passed_rule` dan `accepted`. API mengembalikan 415 `JSON_REQUIRED` bila penulisan tidak memakai application/json. Batas body 64 KiB. Contoh dan skema ini untuk integrasi satu situs.
 
 ## Aturan lintas endpoint
+
+[Mesin 3.0.0](engine-v3.md) tersedia untuk uji lokal. Server menyimpan profil `config.double_rules` pada run V3. Profil berlaku khusus untuk Double Top dan Double Bottom. Run yang menggunakan aturan ini menampilkan peringatan `EXPERIMENTAL_ENGINE`. Pengaturan versi dan parameter pivot hanya berasal dari server.
 
 - Base `/api/v1`, JSON, nama field `snake_case`. ID entitas UUID. Tanggal `YYYY-MM-DD` inklusif dan timestamp ISO 8601 UTC berakhiran Z. `coin_id="solana"`, `currency="usd"`, `timeframe="1d"`. Tolak field tambahan pada input dan arah duplikat.
 - Usulan sesi demo dimulai lewat GET `/coins`. Jika belum ada sesi valid, server membuat ID acak minimal 128 bit, menyimpan hash dan menetapkan cookie `bs_session` dengan `HttpOnly`, `Secure` di HTTPS dan masa berlaku 24 jam. Permintaan berikutnya membawa cookie. Sesi aktif tetap sama saat GET diulang.
@@ -14,7 +18,7 @@ Server memakai DTW dan [mesin 2.0.0](engine-v2.md) untuk run baru secara default
 - `GET /coins` dan `GET /market/{coin_id}` bersifat publik. Sesi diperlukan untuk strategi dan hasil. Server menentukan pemilik. POST strategi dan backtest membawa header `Idempotency-Key` UUID. Pertahankan key bila mengulang permintaan yang responsnya hilang. Perubahan isi membutuhkan key baru.
 - Daftar strategi dan match memakai `page` mulai 1, `page_size` default 50, rentang 1–100. Respons `{items, page, page_size, total_items}`. Untuk seri pasar, satu respons berisi seluruh hari dalam rentang sah.
 
-## Sembilan operasi
+## Sepuluh operasi
 
 | Metode dan jalur relatif | Input | Sukses |
 |---|---|---|
@@ -25,8 +29,19 @@ Server memakai DTW dan [mesin 2.0.0](engine-v2.md) untuk run baru secara default
 | PUT `/strategies/{id}/patterns/{direction}` | `bullish` atau `bearish` dan `PutPattern` | 200 `PatternSnapshot` |
 | POST `/backtests` | `RunRequest` | 200 `RunResult` untuk run sinkron selesai |
 | GET `/backtests/{id}` | ID run | 200 `RunResult` |
-| GET `/backtests/{id}/matches` | Pagination dan `direction` opsional | 200 `Page<Match>` |
+| GET `/backtests/{id}/matches` | Pagination, `direction` dan `view` | 200 `Page<Match>` |
 | GET `/backtests/{id}/matches/{match_id}` | ID run dan match | 200 `MatchDetail` |
+| GET `/comparisons` | Param `run_id` diulang 2–9 kali | 200 `Comparison` |
+
+### Metode dan perbandingan V3.1
+
+Gunakan `patterns.bullish.match_mode` atau slot bearish untuk membedakan `similarity` dari `rule`. Metode berbasis aturan menyimpan `points=[]`. Nilai `duration_days` menunjukkan kebutuhan riwayat sebelum tanggal sinyal. Untuk pin bar nilainya nol. Sketsa custom tetap memerlukan minimal tiga titik dan durasi dua hari.
+
+`config.rule_profile` menyimpan versi aturan OHLC. Hanya mode `similarity` memakai `config.algorithm` dan `similarity_threshold`. Pada mode `rule`, `score` dan `counts.passed_score` bernilai null, dan permintaan `view=top5` menghasilkan 422. `counts.eligible_days` menghitung hari dengan riwayat lengkap. Untuk hasil lama kolom ini bisa kosong. Lihat `evidence.rule`, `reason`, `zone`, `pivots`, `neckline`, `breakout_date` dan `candles` bila tersedia.
+
+Jalankan POST terpisah untuk setiap metode dengan `expected_dataset_hash` sama dan `Idempotency-Key` unik. Kirim ID hasil, bukan ID strategi, misalnya `GET /api/v1/comparisons?run_id=<uuid1>&run_id=<uuid2>`. Hanya metode bawaan berbeda dari sesi yang sama dengan status selesai. Server memeriksa hash, versi mesin, aset, interval, tanggal, arah, horizon, algoritma, ambang kemiripan dan batas gerak. GET membaca snapshot tersimpan.
+
+`items` mengikuti urutan permintaan. `full` berisi ringkasan asli dan `common` membatasi sinyal ke `common_dates` dengan riwayat cukup untuk seluruh metode dan target tersedia. Gunakan `full_warnings` dan `common_warnings` untuk peringatan. Hitung jumlah sampel tiap arah dari `evaluated`. Jika tidak ada sampel, tampilkan tanda kosong. Untuk satu arah gunakan kolom arah tersebut karena `overall` kosong. Status 409 berlaku untuk run yang belum selesai atau tidak sebanding, 422 untuk duplikasi, custom atau jumlah ID keliru, 403 untuk pemilik lain.
 
 ## Data pasar
 
@@ -114,6 +129,8 @@ Contoh `PutPattern` untuk jalur bullish. `expected_version=0` membuat slot perta
 
 ## Kejadian
 
+GET `/backtests/{id}/matches` memakai `view=chronological` secara default. Gunakan `view=top5&direction=bullish` atau `view=top5&direction=bearish` untuk melihat hingga lima hasil tersimpan dengan skor tertinggi di luar sampel. Untuk run dua arah, `view=top5` memerlukan `direction` atau server mengembalikan 422. Seleksi dilakukan sebelum pagination. Penjelasan filter dan batas interpretasi tersedia di [panduan V3](engine-v3.md).
+
 `Match` memuat data berikut. `reason` menjelaskan status unresolved. Saat target hilang, tanggal target terisi dan dua nilai keuangan terkait bernilai `null`. Contoh ini berasal dari [fixture satu arah](services/04-evaluation.md#fixture-lintas-modul), terpisah dari run dua arah di atas.
 
 ```json
@@ -128,7 +145,7 @@ Contoh `PutPattern` untuk jalur bullish. `expected_version=0` membuat slot perta
 }
 ```
 
-`MatchDetail` menambahkan `backtest_id`, `dataset_hash`, `bars` dari awal sampai konfirmasi, `pattern_snapshot` dan `evidence`. Untuk bawaan, `evidence.pivots` berisi daftar objek `{date,price,kind}` dan `evidence.neckline` berisi dua titik `{date,price}` pada D−1 dan D. Custom mengembalikan daftar kosong untuk keduanya.
+`MatchDetail` menambahkan `backtest_id`, `dataset_hash`, `bars` dari awal sampai konfirmasi dan `pattern_snapshot`. Daftar dan detail menyertakan `evidence`. Untuk bawaan, `evidence.pivots` berisi daftar objek `{date,price,kind}` dan `evidence.neckline` berisi dua titik `{date,price}` pada D−1 dan D. Untuk Double V3, setiap pivot juga memuat `confirmed_on`, dan `evidence.dc_step` berisi besar pembalikan dalam USD. Custom mengembalikan daftar kosong untuk pivot dan neckline.
 
 ## Kesalahan
 

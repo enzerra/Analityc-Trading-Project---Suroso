@@ -12,7 +12,7 @@ from app.tables import sessions
 
 
 def lookup(request):
-    token = request.cookies.get("bs_session", "")
+    token = request.cookies.get(request.app.state.session_cookie, "")
     if len(token) != 43:
         return None
     digest = sha256(token.encode()).hexdigest()
@@ -35,7 +35,7 @@ def begin_session(request: Request, response: Response):
             )
         )
     response.set_cookie(
-        "bs_session",
+        request.app.state.session_cookie,
         token,
         httponly=True,
         secure=request.url.scheme == "https",

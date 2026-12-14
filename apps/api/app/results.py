@@ -1,11 +1,12 @@
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Query, Request
 from sqlalchemy import func, select
 
 from app.engine.evaluate import Match
-from app.errors import ApiError, missing
+from app.engine.matching import top_five
+from app.errors import ApiError, invalid, missing
 from app.market import Bar
 from app.runs import RunResult, read_run, result
 from app.schemas import Direction, Page, Pagination
@@ -18,6 +19,7 @@ router = APIRouter(prefix="/backtests")
 
 class MatchFilter(Pagination):
     direction: Direction | None = None
+    view: Literal["chronological", "top5"] = "chronological"
 
 
 class MatchDetail(Match):
@@ -44,11 +46,26 @@ def get_run(request: Request, owner: Owner, id: UUID) -> RunResult:
 def list_matches(
     request: Request, owner: Owner, id: UUID, params: Annotated[MatchFilter, Query()]
 ) -> Page[Match]:
-    lookup(request, owner, id, complete=True)
+    run = lookup(request, owner, id, complete=True)
     cond = matches.c.backtest_id == id
     if params.direction:
         cond = cond & (matches.c.direction == params.direction)
     with request.app.state.db.connect() as conn:
+        if params.view == "top5":
+            if run.config.get("match_mode") == "rule":
+                raise invalid("view")
+            if not params.direction and len(run.config["directions"]) > 1:
+                raise invalid("direction")
+            # At most one accepted match per direction per day, up to 1,461 days.
+            candidates = conn.execute(select(matches).where(cond, matches.c.in_sample.is_(False)))
+            best = top_five(candidates)
+            page = best[params.offset : params.offset + params.page_size]
+            return Page[Match](
+                items=[r._mapping for r in page],
+                total_items=len(best),
+                page=params.page,
+                page_size=params.page_size,
+            )
         total = conn.scalar(select(func.count()).select_from(matches).where(cond))
         rows = (
             conn.execute(

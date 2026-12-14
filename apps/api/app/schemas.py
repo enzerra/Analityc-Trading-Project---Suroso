@@ -3,10 +3,20 @@ from typing import Annotated, Literal, Self
 from uuid import UUID
 
 from fastapi import Header
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    AwareDatetime,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    model_validator,
+)
 
 DAY = timedelta(days=1)
 Direction = Literal["bullish", "bearish"]
+# PostgreSQL returns timestamptz in the session zone. Keep JSON and hashes stable.
+UtcTimestamp = Annotated[AwareDatetime, AfterValidator(lambda value: value.astimezone(UTC))]
 
 
 def today():

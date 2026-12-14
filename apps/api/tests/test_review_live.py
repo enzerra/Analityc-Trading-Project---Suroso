@@ -29,9 +29,13 @@ def replay(db):
         assert response.status_code == 200, response.text[:120]
         assert response.json()["dataset_hash"] == CHECKSUM, "Review changed data before scoring"
         app.state.fetch = lambda *args: pytest.fail("unexpected cold cache")
-        catalog = c.get(ROOT).json()["items"]
+        catalog = [
+            s
+            for s in c.get(ROOT).json()["items"]
+            if s["patterns"]["bullish"]["match_mode"] == "similarity"
+        ]
         engines = {}
-        for version in ("1.0.0", "2.0.0"):
+        for version in ("1.0.0", "2.0.0", "3.0.0"):
             app.state.settings.matching_engine_version = version
             hits = {}
             for strategy in catalog:

@@ -31,6 +31,54 @@ def sid(client):
     return sid
 
 
+def test_t08_t21_same_snapshot_across_database_timezones(client, sid, db):
+    url = "/api/v1/market/solana?start=2025-01-01&end=2025-01-12"
+    with db.begin() as conn:
+        conn.exec_driver_sql("SET TIME ZONE 'UTC'")
+    original = client.get(url).raise_for_status().json()
+    with db.begin() as conn:
+        conn.exec_driver_sql("SET TIME ZONE 'Asia/Jakarta'")
+    cached = client.get(url).raise_for_status().json()
+    assert cached == original
+    assert cached["bars"][0]["close_at"] == "2025-01-02T00:00:00Z"
+    assert cached["fetched_at"].endswith("Z")
+    result = run(client, sid, expected_dataset_hash=original["dataset_hash"])
+    assert result.status_code == 200
+    assert result.json()["created_at"].endswith("Z")
+    assert result.json()["finished_at"].endswith("Z")
+
+
+def test_replay_recovers_legacy_offset_hash_and_still_rejects_changed_bars(client, sid, db):
+    from uuid import UUID
+
+    from app.common import digest
+    from app.runs import replay
+    from app.tables import runs
+
+    client.app.state.settings.matching_engine_version = "2.0.0"
+    saved = run(client, sid).raise_for_status().json()
+    rid = UUID(saved["id"])
+    with db.begin() as conn:
+        old = conn.scalar(select(runs.c.dataset_snapshot).filter_by(id=rid))
+        for bar in old["bars"]:
+            bar["close_at"] = bar["close_at"].replace("T00:00:00Z", "T07:00:00+07:00")
+        old["dataset_hash"] = digest(
+            {k: v for k, v in old.items() if k not in {"dataset_hash", "fetched_at", "warnings"}}
+        )
+        assert old["dataset_hash"] != saved["dataset_hash"]
+        conn.execute(
+            update(runs)
+            .filter_by(id=rid)
+            .values(dataset_snapshot=old, dataset_hash=old["dataset_hash"])
+        )
+    assert replay(db, rid)[1].model_dump(mode="json") == saved["summary"]
+    with db.begin() as conn:
+        old["bars"][0]["price"] += 1
+        conn.execute(update(runs).filter_by(id=rid).values(dataset_snapshot=old))
+    with pytest.raises(ValueError, match="Snapshot mismatch"):
+        replay(db, rid)
+
+
 def test_t19_t33_claim(client, sid):
     headers = key()
     started, stop = Event(), Event()
@@ -146,12 +194,29 @@ def test_t26_dual(client, sid):
     assert client.get(RUN + "/" + single["id"]).json() == single
 
 
+def with_prior_trend(client, template, prices):
+    if client.app.state.settings.matching_engine_version not in (
+        "3.1.1",
+        "3.1.2",
+        "3.1.3",
+        "3.1.4",
+        "3.1.5",
+    ):
+        return prices
+    falling = template["direction"] == "bullish"
+    return ([125, 120, 115, 110] if falling else [75, 80, 85, 90]) + prices
+
+
 @pytest.mark.parametrize("rule,values", BUILTINS.items())
 def test_t30_catalog(client, rule, values):
     client.get("/api/v1/coins")
     catalog = client.get(ROOT).json()["items"]
-    assert len(catalog) == 2
+    version = client.app.state.settings.matching_engine_version
+    assert len(catalog) == (
+        9 if version in ("3.1.0", "3.1.1", "3.1.2", "3.1.3", "3.1.4", "3.1.5") else 2
+    )
     template = next(t for s in catalog for t in s["patterns"].values() if t["rule_type"] == rule)
+    values = with_prior_trend(client, template, values)
     sid = template["strategy_id"]
     assert put(client, sid).json()["error"]["code"] == "READ_ONLY"
     client.app.state.fetch = lambda *args: [
@@ -323,10 +388,11 @@ def test_t31_no_unknown_query(client, sid):
     assert put(client, sid, coin_id="btc").status_code == 422
 
 
-def test_t37_nine_operations(client):
+def test_t37_ten_operations(client):
     paths = client.get("/openapi.json").json()["paths"]
     expected = {
         ("get", "/coins"),
+        ("get", "/comparisons"),
         ("get", "/market/{coin_id}"),
         ("get", "/strategies"),
         ("post", "/strategies"),
@@ -373,7 +439,7 @@ def test_t30_no_breakout(client, rule, values):
     client.get("/api/v1/coins")
     catalog = client.get(ROOT).json()["items"]
     t = next(t for s in catalog for t in s["patterns"].values() if t["rule_type"] == rule)
-    series = values[:-1] + [100]
+    series = with_prior_trend(client, t, values[:-1] + [100])
     client.app.state.fetch = lambda *args: [
         ohlc(START + timedelta(days=i), p) for i, p in enumerate(series)
     ]

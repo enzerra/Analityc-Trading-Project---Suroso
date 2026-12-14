@@ -12,7 +12,7 @@ from sqlalchemy.dialects.postgresql import insert
 
 from app.common import digest
 from app.errors import ApiError, invalid
-from app.schemas import DAY, Day, Input, today, valid_range
+from app.schemas import DAY, Day, Input, UtcTimestamp, today, valid_range
 from app.session import begin_session
 from app.tables import coins, prices, ranges
 
@@ -22,7 +22,7 @@ SERIES = {"coin_id": "solana", "currency": "usd", "source": "coingecko", "price_
 
 class Bar(BaseModel):
     date: Day
-    close_at: datetime
+    close_at: UtcTimestamp
     open: float
     high: float
     low: float
@@ -61,14 +61,17 @@ class MarketSeries(BaseModel):
     price_kind: Literal["ohlc_close"] = "ohlc_close"
     coverage: Coverage
     bars: list[Bar]
-    fetched_at: datetime
+    fetched_at: UtcTimestamp
     dataset_hash: str
     warnings: list[str]
 
-    def checksum(self):
-        return digest(
-            self.model_dump(mode="json", exclude={"dataset_hash", "fetched_at", "warnings"})
-        )
+    def checksum(self, *, stored_bars=None):
+        payload = self.model_dump(mode="json", exclude={"dataset_hash", "fetched_at", "warnings"})
+        if stored_bars is not None:
+            # Early snapshots hashed the PostgreSQL offset spelling before UTC normalization.
+            for bar, stored in zip(payload["bars"], stored_bars, strict=True):
+                bar["close_at"] = stored["close_at"]
+        return digest(payload)
 
 
 def upstream():

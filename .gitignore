@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 .venv/
+/.local/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -14,3 +15,8 @@ ohlc_*.json
 BackSketch-Review-*.xlsx
 BackSketch-Consensus*.csv
 Batch_*_batch_results.csv
+BackSketch-V4-*.json
+Penilai-[AB].html
+BackSketch-Consensus*.npz
+BackSketch-18-*.json
+Penilai-pilot.html
