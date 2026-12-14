@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>BackSketch · SOL/USD</title>
+<style>
+:root{font:15px/1.5 'Segoe UI',system-ui,sans-serif;color:#182637;background:#f2f5f7;--line:#dce4eb;--dim:#556679;--ink:#12273c;--blue:#3154c5;--up:#007965;--down:#b73d49}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white}
+.wrap{width:min(1420px,94%);margin:auto}
+nav,.row,.tools,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{height:64px}
+nav strong{font-size:20px;letter-spacing:-.6px}
+nav span{font-size:13px;color:#b9cfdf}
+nav span:last-child{margin-left:auto}
+h1{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.9px;line-height:1.2;margin-bottom:7px}
+h2{font-size:19px;letter-spacing:-.4px}
+.sub,.legend,.muted,small,footer{font-size:13px;color:var(--dim)}
+footer{padding:18px 0 30px;overflow-wrap:anywhere}
+.hero{padding:28px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.box{border-radius:14px;background:white;border:1px solid var(--line);overflow:hidden;min-width:0;box-shadow:0 2px 4px #142d4310}
+.pad{padding:20px}
+.tools label,.control{display:grid;color:var(--dim);font-size:13px;gap:4px;min-width:0}
+select,button{max-width:100%;font:inherit;font-size:14px;background:#fff;border:1px solid #cbd6e1;border-radius:8px;padding:9px 12px;color:var(--ink);cursor:pointer;min-height:40px}
+select{padding-right:8px}
+button:hover,select:hover{background:#f0f5ff}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #607fee;outline-offset:-2px}
+main{display:grid;grid-template-columns:minmax(400px,.95fr) minmax(0,1.55fr);gap:18px;align-items:start}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}
+th,td{padding:12px 10px;border-bottom:1px solid #e7ecf1}
+th{font-size:12px;color:var(--dim);font-weight:600;background:#f7f9fb}
+td:first-child,th:first-child{text-align:left;padding-left:19px}
+td:last-child,th:last-child{padding-right:19px}
+td button{border:0;background:transparent;padding:0;min-height:26px;text-align:left;color:inherit;font-weight:600}
+tr[data-i]{cursor:pointer}
+tr[data-i]:hover{background:#f7f9fc}
+tr.active{background:#edf2ff;color:#2447a7;box-shadow:inset 4px 0 var(--blue)}
+tr.active td:first-child button{color:inherit}
+.meter{height:4px;background:#dfe6ef;border-radius:4px;min-width:56px;overflow:hidden;margin-top:4px}
+.meter i{height:100%;display:block;background:var(--blue)}
+.note{font-size:13px;color:var(--dim);padding:14px 19px}
+.row{justify-content:space-between}
+.subtitle{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.035em;margin-bottom:4px}
+.legend{gap:14px;padding:6px 0}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--color);margin-right:5px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 12px}
+.metrics strong{display:block;font-size:clamp(17px,1.55vw,24px);letter-spacing:-.6px}
+#history{margin:0 0 16px}
+.history-row{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.history-row div:last-child{text-align:right}
+.history-row small{display:block;margin-top:2px}
+.history-row button{min-height:28px;padding:0;border:0;background:transparent;color:var(--blue);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.history-row button:hover{color:var(--ink)}
+#history .sub{border-top:1px solid var(--line);padding-top:8px}
+.event-result{float:right;margin-top:6px}
+#history ~ #total{padding-top:4px;min-height:26px}
+@media(max-width:650px){
+  .history-row{grid-template-columns:1fr;gap:4px}
+  .history-row div:last-child{text-align:left}
+  .history-row button{min-height:36px}
+  #history ~ #total{padding-right:96px}
+}
+.badge{background:#edf2f5;color:#445463;border-radius:5px;font-size:13px;font-weight:600;padding:5px 9px}
+.correct,.bullish{color:var(--up)}
+.incorrect,.bearish{color:var(--down)}
+.badge.correct{background:#def6ec}
+.badge.incorrect{background:#ffe9ea}
+#graph{position:relative;min-height:268px}
+#graph svg{width:100%;display:block;touch-action:pan-y}
+#readout{font-size:12px;color:var(--dim);min-height:22px;margin-bottom:8px}
+#evidence{font-size:14px;padding:12px 14px;background:#f4f7fa;border-radius:9px;margin:14px 0;overflow-wrap:anywhere}
+#evidence p+p{margin-top:4px}
+#picker{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:end}
+#total{margin-top:9px}
+#inspector{min-width:0}
+#empty{text-align:center;padding:60px 15px;color:var(--dim)}
+#empty[hidden],[hidden]{display:none!important}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer;font-weight:600}
+.review{max-width:900px;margin:auto}
+.validation #list{max-height:755px;overflow:auto;position:relative}
+.validation #stats{margin:12px 0 16px}
+.validation #cases td{padding-block:8px}
+.validation #cases button{min-height:22px}
+.validation #extra details{overflow-x:auto}
+.validation #counts td:first-child{text-align:left}
+@media(max-width:1050px){.validation #inspector{order:-1}.validation #list{max-height:440px}}
+@media(max-width:600px){.validation #picker label{grid-row:1}.validation #zoom{grid-column:1/-1;font-size:14px}}
+.action,.chosen{background:var(--blue);color:white;border-color:transparent}
+.action:hover,.chosen:hover{background:#213f99}
+@media(max-width:1050px){main{grid-template-columns:1fr}.hero{padding:18px 0}.pad{padding:16px}td,th{padding:8px 12px}td button{min-height:30px}}
+@media(max-width:600px){.wrap{width:95%}nav{gap:7px;height:54px}nav strong{font-size:17px}nav span{font-size:12px}.tools{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tools label:last-child{grid-column:1/-1}.tools select{width:100%}th,td{padding:9px 5px;font-size:12px}td:first-child,th:first-child{padding-left:10px}td:last-child,th:last-child{padding-right:10px}td button{font-size:12px;min-height:32px}.metrics{grid-template-columns:1fr 1fr}.pad{padding:13px}#picker{grid-template-columns:1fr 1fr}#picker label{grid-column:1/-1}#picker button{font-size:19px}.legend{gap:8px}#readout{min-height:36px}#graph{min-height:240px}}
+</style>
+<header><nav class="wrap"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#72e1bf"/><path d="M6 21L12 13L17 18L26 8M6 25H26" stroke="#12273c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>BackSketch</strong><span> / SOL · USD</span><span>1D &nbsp; · &nbsp; v3.1</span></nav></header>
+<div class="wrap">
+<div class="hero"><div><h1 id="title">Uji pola harga</h1><p class="sub" id="period"></p></div><div id="tools" class="tools"></div></div>
+<main id="layout">
+<section class="box" id="overview"></section>
+<section class="box pad" id="inspector">
+<div class="row"><div><div class="subtitle" id="family"></div><h2 id="heading"></h2></div><span class="badge" id="badge"></span></div>
+<div id="stats"></div>
+<div id="picker"></div>
+<p id="total" class="sub" aria-live="polite"></p>
+<div id="visual">
+<div class="legend" id="legend"></div>
+<div id="graph"></div>
+<div id="readout" aria-live="off"></div>
+<div id="evidence"></div>
+</div>
+<p hidden id="empty" role="status"></p>
+<div id="extra"></div>
+</section>
+</main>
+<footer id="foot"></footer>
+</div>
+<script id="raw" type="application/json"><!--PAYLOAD--></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("raw").textContent);
+const day=s=>Date.parse(s+"T00:00:00Z")/86400000;
+const fmt=(x,digits=2)=>x==null?"—":x.toLocaleString("id-ID",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const usd=x=>x==null?"—":"$"+fmt(x);
+const pct=x=>x==null?"—":fmt(x)+"%";
+const date=(s,year=true)=>new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",year:year?"numeric":undefined,timeZone:"UTC"}).format(new Date(s));
+function options(id,values){
+  $(id).replaceChildren(...values.map(([value,label])=>new Option(label,value)));
+}
+function field(id,label){
+  return '<label class="control">'+label+'<select id="'+id+'"></select></label>';
+}
+let currentChart;
+function draw(bars,signal,ev={},target=null){
+  currentChart=[bars,signal,ev,target];
+  const graph=$("graph"), w=graph.clientWidth, h=w<460?250:302;
+  if(w<100)return;
+  const top=32,bottom=h-27,right=w-58,first=day(bars[0].date);
+  const dx=(right-8)/(day(bars.at(-1).date)-first+1);
+  const x=t=>8+dx*(day(t)-first+.5);
+  const values=bars.flatMap(b=>[b.low,b.high]).concat((ev.neckline||[]).map(p=>p.price));
+  if(ev.zone)values.push(ev.zone.upper,ev.zone.lower);
+  const lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
+  const y=p=>bottom-(p-lo)/span*(bottom-top);
+  const text=(a,b,s,anchor="start",color="#536679")=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="11.5" fill="'+color+'">'+s+'</text>';
+  const line=(a,b,c,d,color,dash="")=>'<line x1="'+a+'" x2="'+c+'" y1="'+b+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+  let html="";
+  for(let i=0;i<5;i++){
+    const p=lo+span*i/4;
+    html+=line(5,y(p),right,y(p),"#e0e7ed")+text(right+4,y(p)+4,fmt(p));
+  }
+  if(ev.zone){
+    html+='<rect x="5" width="'+(right-5)+'" y="'+y(ev.zone.upper)+'" height="'+Math.max(1,y(ev.zone.lower)-y(ev.zone.upper))+'" fill="#ffcf69" opacity=".32"/>';
+    html+=line(5,y(ev.zone.center),right,y(ev.zone.center),"#b2780e","5 3");
+  }
+  const neck=ev.neckline||[];
+  if(neck.length>=2){
+    const a=ev.rule?neck[0]:(ev.pivots?.[1]||neck[0]),b=neck.at(-1);
+    html+=line(x(a.date),y(a.price),x(b.date),y(b.price),"#8b4cc7","3 2");
+  }
+  let previous=null;
+  for(const b of bars){
+    if(previous && day(b.date)-day(previous.date)>1){
+      html+='<rect fill="#ecedef" x="'+(x(previous.date)+dx/2)+'" y="'+top+'" width="'+(x(b.date)-x(previous.date)-dx)+'" height="'+(bottom-top)+'"/>';
+    }
+    const color=b.close>=b.open?"#088475":"#ce505b",wide=Math.max(1,Math.min(16,dx*.67));
+    html+=line(x(b.date),y(b.low),x(b.date),y(b.high),color);
+    html+='<rect x="'+(x(b.date)-wide/2)+'" width="'+wide+'" y="'+y(Math.max(b.open,b.close))+'" height="'+Math.max(1,Math.abs(y(b.open)-y(b.close)))+'" fill="'+color+'"/>';
+    if(previous && !ev.rule && (neck.length || ev.showClose) && day(b.date)<=day(signal) && day(b.date)-day(previous.date)===1){
+      html+=line(x(previous.date),y(previous.close),x(b.date),y(b.close),"#23416b");
+    }
+    previous=b;
+  }
+  if(ev.rule?.endsWith("_triangle") && ev.pivots?.length===4){
+    const [a,b]=ev.pivots.filter(p=>p.kind===(ev.rule==="ascending_triangle"?"trough":"peak"));
+    html+=line(x(a.date),y(a.price),x(b.date),y(b.price),"#7652bd","4 2");
+  }
+  for(const p of ev.pivots||[]){
+    html+='<circle cx="'+x(p.date)+'" cy="'+y(p.price)+'" r="3.5" stroke="#fff" stroke-width="1.5" fill="#7652bd"/>';
+  }
+  for(const [t,label,color] of [[signal,"D","#3252be"],[target,"H","#142a3c"],[ev.breakout_date,"B","#976510"]]){
+    if(!t || !bars.some(b=>b.date===t))continue;
+    html+=line(x(t),top-4,x(t),bottom,color,"3 2")+text(x(t),label==="B"?12:24,label,"middle",color);
+  }
+  html+=text(6,h-6,date(bars[0].date)) + text(right,h-6,date(bars.at(-1).date),"end");
+  html+='<line id="guide" y1="'+top+'" y2="'+bottom+'" stroke="#526479" opacity="0"/>';
+  graph.innerHTML='<svg height="'+h+'" role="img" aria-label="Candlestick harian SOL dalam USD, '+date(signal)+'">'+html+'</svg>';
+  const show=b=>{$("readout").textContent=date(b.date)+"   ·   O "+usd(b.open)+"   H "+usd(b.high)+"   L "+usd(b.low)+"   C "+usd(b.close);};
+  graph.onpointermove=e=>{
+    const left=e.clientX-graph.getBoundingClientRect().left;
+    const b=bars.reduce((a,b)=>Math.abs(x(a.date)-left)<Math.abs(x(b.date)-left)?a:b);
+    $("guide").setAttribute("x1",x(b.date));$("guide").setAttribute("x2",x(b.date));
+    $("guide").setAttribute("opacity",.7);show(b);
+  };
+  graph.onpointerleave=()=>{$("guide").setAttribute("opacity",0);show(bars.find(b=>b.date===signal));};
+  graph.onpointerleave();
+}
+new ResizeObserver(()=>{if(currentChart&&!$("visual").hidden)draw(...currentChart);}).observe($("graph"));
+// PAGE_LOGIC
+</script>
+</html>
