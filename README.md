@@ -1,12 +1,63 @@
 # BackSketch · API Solana
 
-Backend untuk menyimpan pola chart dan menguji prediksi bullish atau bearish pada candle harian SOL/USD. FastAPI menjalankan enam modul dalam satu proses dengan PostgreSQL. Mesin menyediakan pola custom, Double Bottom / Top dan Head & Shoulders / Inverse.
+**Baru melanjutkan proyek ini? Mulai dari [panduan serah terima tim](docs/HANDOFF.md).** Panduan mencakup alur produk, langkah dari clone baru, peta kode, hasil uji, keterbatasan data, dan pekerjaan berikutnya. Untuk sembilan metode gunakan demo port **8101**.
+
+**[Hasil historis SOL/USD per pola](docs/hasil-historis.md)** · [CSV untuk 18 pola](docs/historis-3.1.5.csv). Pilih metode, arah dan horizon 7, 14 atau 30 hari. Klik nama pola untuk memeriksa kejadian yang sesuai, berlawanan atau belum bisa dinilai.
+
+**[Demo 3.1.5 dan uji deteksi 18 pola](research/labels18/holdout315/README.md)** · 560 grafik tambahan dari 96 aset, termasuk 224 grafik untuk konfirmasi akhir. [Perbandingan tiga versi](research/labels18/holdout315/comparison.csv). Skor ini mengukur kecocokan bentuk dengan label visual AI.
+
+**[Dataset visual 18 pola v2](research/labels18/v2/README.md)** · 912 grafik, 78 aset, 2.848 penilaian AI, 493 contoh positif. [Pertumbuhan per pola](research/labels18/v2/growth.csv) · [Hasil deteksi 3.1.3](research/labels18/v2/benchmark.csv) · [Versi awal](research/labels18/README.md). Fitur backtest pengguna tetap memakai SOL/USD.
+
+**[Arsip 3.1.3 · 9 metode dan 18 pola](docs/engine-v3.1.md)** — Uji support, resistance, breakout, retest, segitiga, triple, engulfing, pin bar dan dua keluarga lama pada SOL/USD. [Audit pola terlewat](docs/hasil-fn.csv) · [Validasi 494 grafik](docs/validasi-494.csv) · [Skor lengkap 27 backtest](docs/methods-results-3.1.3.csv) · [Contoh JSON](docs/methods-examples.json).
+
+Di Windows yang sudah menjalankan setup, gunakan perintah berikut dari root.
+
+```powershell
+.\backsketch.ps1 demo-methods -Horizons 14,7,30
+Invoke-Item -LiteralPath .\.local\methods-315\BackSketch.html
+```
+
+API demo terpisah di [127.0.0.1:8101/docs](http://127.0.0.1:8101/docs) dengan skema PostgreSQL `backsketch_methods`. API biasa tetap memakai konfigurasi sendiri di 8100. Gunakan `stop-methods` untuk menghentikan demo saja. Laporan HTML memuat data harga lokal dan dapat dibuka tanpa internet.
+
+Backend untuk menyimpan pola grafik dan menghitung seberapa sering harga bergerak sesuai arah yang diuji pada candle harian SOL/USD. FastAPI menjalankan enam modul dalam satu proses dengan PostgreSQL. Mesin menyediakan pola custom, Double Bottom / Top dan Head & Shoulders / Inverse.
 
 [Evaluasi visual T41](docs/blind-review.md) · [Mesin v2 dan hasil perbandingan](docs/engine-v2.md) · [PRD](docs/PRD.md) · [API](docs/api.md) · [OpenAPI](docs/openapi.json) · [Contoh JSON sintetis](docs/examples.json) · [Hasil uji](docs/validation.md) · [Checklist](tasks/todo.md)
 
-[Riset sebelum V3 dan cara menjalankan 15 tes](research/pre-v3/README.md) · [Laporan PDF](research/pre-v3/BackSketch-Riset-Model.pdf)
+[Uji lokal V3 dan Top 5](docs/engine-v3.md) · [Riset V3](research/v3-evidence/README.md) · [Laporan V3](research/v3-evidence/BackSketch-Riset-V3.pdf) · [Riset pra-V3](research/pre-v3/README.md)
 
-## Jalankan lokal
+[Dataset pengembangan V4](research/v4/README.md) mencakup data pasar, sketsa, pola sintetis, validasi per tahun dan dua paket penilaian offline. Proses ini berjalan terpisah dari API.
+
+[Hasil eksperimen arah V4](research/v4/results/README.md) membandingkan Random Forest, XGBoost, LightGBM dan MultiROCKET-Hydra ringkas pada 14 seri. [Panduan eksperimen](research/v4/README.md#eksperimen-model-arah) menjelaskan cara melatih dan memeriksa kembali prediksinya. Eksperimen ini terpisah dari demo 3.1.5.
+
+## Windows dengan PowerShell
+
+[Laporan pengujian Windows dan cara mengulangnya](docs/windows-validation.md)
+
+Jalankan dari root repositori dengan Git, uv, curl dan tar di PATH. Mode ini menggunakan PostgreSQL 17 portabel di folder proyek. Gunakan satu cara menjalankan database pada port 55432.
+
+```powershell
+.\backsketch.ps1 setup
+.\backsketch.ps1 status
+```
+
+Perintah `setup` memasang Python 3.12 dan paket sesuai lockfile, memeriksa SHA-256 [arsip PostgreSQL dari EDB](https://www.enterprisedb.com/download-postgresql-binaries), membuat database lokal, menjalankan migrasi, lalu membuka layanan pada [127.0.0.1:8100/docs](http://127.0.0.1:8100/docs). Untuk instalasi baru, skrip membuat `.env` berisi password acak. Jika file sudah ada, pertahankan `POSTGRES_PASSWORD`, kosongkan `DATABASE_URL` dan masukkan key CoinGecko Pro ke `COINGECKO_API_KEY` untuk data pasar. Setelah mengubah konfigurasi, jalankan `stop` lalu `start`.
+
+| Perintah dari root | Kegunaan |
+|---|---|
+| `.\backsketch.ps1 start` | Menyalakan kembali database dan API setelah restart Windows |
+| `.\backsketch.ps1 status` | Memeriksa proses lokal dan katalog SOL |
+| `.\backsketch.ps1 check` | Memeriksa migrasi, tes backend offline, checksum dan kedua rangkaian tes riset |
+| `.\backsketch.ps1 demo` | Memulai layanan bila perlu dan menjalankan dua strategi bawaan serta satu pola custom pada SOL/USD 2022–2025. Menampilkan Top 5 per arah dan bukti pivot DC bila tersedia |
+| `.\backsketch.ps1 start-methods` | Menyalakan API demo V3.1 tanpa membuat backtest |
+| `.\backsketch.ps1 demo-methods` | Menjalankan sembilan metode pada 2022–2025 untuk 14 hari dan menulis laporan ke `.local/methods-315` |
+| `.\backsketch.ps1 stop-methods` | Menghentikan API demo V3.1 saja |
+| `.\backsketch.ps1 stop` | Menghentikan API utama, API demo bila berjalan dan PostgreSQL lokal tanpa menghapus data |
+
+Demo membuat sesi dan hasil baru di database. Jika cache kosong, pengambilan harga memakai sembilan permintaan CoinGecko sebelum retry. Setiap sesi terpisah dari browser. Untuk mencoba lewat Swagger, panggil **GET /api/v1/coins** terlebih dahulu, lalu **GET /api/v1/strategies** dari host yang sama. Nomor versi di Swagger adalah versi API. Cek `engine_version` pada hasil backtest untuk versi mesin.
+
+Simpan `.env` dan `.local` secara privat. Folder `.local` berisi database, password admin, binari, serta log `postgres.log` dan `api.log`. Hindari membagikan atau menghapusnya. Hentikan proses setelah backtest aktif selesai. Untuk database eksternal atau Docker gunakan langkah manual berikut.
+
+## Jalankan lokal dengan Docker Compose
 
 Gunakan Python 3.12, uv, Docker Compose dan PostgreSQL 17. Perintah berikut dimulai dari root repo. Untuk instalasi baru, buat `.env` dengan password unik. Perintah ini mempertahankan file yang sudah ada.
 
@@ -60,7 +111,8 @@ PY
 - Mulai dengan GET `/api/v1/coins`. Cookie HttpOnly berlaku 24 jam. Setelah sesi kedaluwarsa, sesi baru tidak mengambil alih data sesi lama. Gunakan host yang sama secara konsisten, misalnya `127.0.0.1` untuk frontend dan API, atau proxy satu situs.
 - Untuk browser lintas origin, tambahkan origin eksplisit ke `ALLOWED_ORIGINS` dan gunakan `credentials: "include"`. Cookie SameSite=Lax memerlukan situs yang sama. HTTPS harus diteruskan dengan benar oleh proxy tepercaya agar cookie Secure.
 - POST memerlukan UUID baru untuk tindakan baru. Bila koneksi terputus, ulangi body dan key yang sama. Setelah gagal pasti, pakai key baru. PUT memakai `expected_version`. Lihat [contoh custom](docs/api.md#strategi).
-- Mesin default `MATCHING_ENGINE_VERSION=2.0.0` memperluas durasi pola bawaan. Pilih `1.0.0` untuk mereproduksi mesin lama. Restart setelah perubahan. Setiap run merekam versi di `engine_version` dan tetap bisa diputar ulang.
+- Untuk [uji V3](docs/engine-v3.md), isi `MATCHING_ENGINE_VERSION=3.0.0` di `.env`. Versi bawaan repo tetap `2.0.0`. Pilih `1.0.0` untuk mereproduksi mesin awal. Restart setelah perubahan. Setiap run merekam `engine_version` untuk replay.
+- Untuk melihat lima kecocokan teratas di luar sampel, panggil GET `/api/v1/backtests/{id}/matches?direction=bullish&view=top5`. Urutan default tetap kronologis.
 - Default sementara DTW, ambang 85, horizon 14 hari dan batas gerak 0%. `ALGORITHM=mae` mengaktifkan pembanding. Batas 2 run aktif per proses dan 30 detik per run dapat diubah. Gunakan satu worker saat menguji batas ini.
 
 ## Verifikasi
@@ -74,7 +126,7 @@ uv run --locked ruff format --check app tests alembic review
 uv run --locked alembic check
 ```
 
-T41 membandingkan dua versi terhadap 615 grafik SOL/USD dari 2020–2021. Jalankan `uv run --locked python -m review pilot` untuk melihat hasil offline. Lihat [prosedur penilaian, ekspor dan impor Excel](docs/blind-review.md). Label awal dibuat satu asisten AI. Validasi oleh dua penilai manusia masih terbuka.
+T41 membandingkan tiga versi terhadap 615 grafik SOL/USD dari 2020–2021. Jalankan `uv run --locked python -m review pilot` untuk melihat hasil offline. Lihat [prosedur penilaian, ekspor dan impor Excel](docs/blind-review.md). Label awal dibuat satu asisten AI. Validasi oleh dua penilai manusia masih terbuka.
 
 T40 memakai data terpisah Januari–November 2026. Gunakan `BACKSKETCH_HOLDOUT_DIR` untuk file privat 2026 dan lihat [protokol evaluasi](docs/engine-v2.md).
 
