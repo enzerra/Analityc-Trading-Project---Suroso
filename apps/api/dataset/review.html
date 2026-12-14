@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>BackSketch · Penilaian pola</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f5f7f6;color:#122f3a;font:16px/1.45 system-ui,sans-serif}
+main{max-width:970px;padding:24px;margin:auto} header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #cad8d8;padding-bottom:17px} strong{font-size:21px;letter-spacing:-.8px}
+header strong:before{content:"";display:inline-block;width:26px;height:19px;vertical-align:-2px;margin-right:9px;background:#008573;clip-path:polygon(0 64%,27% 25%,53% 57%,100% 0,100% 31%,54% 91%,28% 58%,0 96%)}
+h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.8px;line-height:1.2;margin:23px 0 8px}
+p{margin:0 0 15px;color:#45616c}button,.import{cursor:pointer;color:inherit;border:1px solid #bbcfcf;border-radius:9px;background:white;padding:10px 14px;font:600 14px system-ui}
+button:hover,.import:hover{border-color:#007267;background:#e9faf6}button:disabled{opacity:.45;cursor:default}
+#save,button[aria-pressed=true]{background:#006d62;color:white;border-color:#006d62}
+.chart{border-radius:14px;border:1px solid #d3dfdd;padding:12px 20px;background:white}
+.chart .row,footer,small,details{font-size:14px;color:#48616c} #position{font-weight:700;color:#143a49}
+svg{display:block;width:100%;height:auto;aspect-ratio:16/5;margin:6px auto}
+progress{height:7px;width:100%;accent-color:#007868}#options{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:17px 0}
+#options button{text-align:left;display:flex;flex-direction:column;gap:5px}
+#options b{font-size:13px;letter-spacing:.5px;color:#007266}
+#options [aria-pressed=true] b{color:#c2f7dd}#options span{font-weight:500}
+details{margin-top:18px}summary{font-weight:600;cursor:pointer}summary+p{margin-top:8px}
+.foot{margin-top:18px;font-size:13px}input{max-width:100%}
+@media(max-width:690px){main{padding:14px}#options{grid-template-columns:repeat(2,1fr);gap:6px}button,.import{padding:8px;font-size:13px}.chart{padding:10px}header{gap:8px}}
+</style>
+<main>
+  <header>
+    <strong>BackSketch</strong>
+    <div class="row"><span id="reviewer"></span>
+      <button id="load">Muat jawaban</button><input id="file" type="file" accept=".json" hidden>
+      <button id="save">Unduh jawaban</button>
+    </div>
+  </header>
+  <h1>Pola apa yang terkonfirmasi di titik terakhir?</h1>
+  <p>Baca 17 penutupan harian dari kiri ke kanan. Titik hijau harus menjadi penembusan pertama garis leher setelah titik balik terakhir. Sentuhan saja belum cukup.</p>
+  <section class="chart">
+    <div class="row"><span id="position"></span><span id="count"></span></div>
+    <svg viewBox="0 0 800 250" role="img" aria-label="Grafik garis 17 harga penutupan relatif">
+      <path d="M20 20H780 M20 72.5H780 M20 125H780 M20 177.5H780 M20 230H780" stroke="#e3eaea"/>
+      <polyline id="line" fill="none" stroke="#15435b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+      <g id="points"></g>
+    </svg>
+    <progress id="meter" value="0"></progress>
+  </section>
+  <div id="options"></div>
+  <footer>
+    <div class="row"><button id="prev">← Sebelumnya</button><button id="next">Berikutnya →</button></div>
+    <span role="status" id="status"></span><button id="skip">Cari yang kosong</button>
+  </footer>
+  <details><summary>Panduan penilaian dan tombol pintas</summary>
+    <p>Double Bottom membentuk dua lembah sebanding lalu menembus puncak tengah. Double Top membentuk dua puncak sebanding lalu menembus lembah tengah. Pada Head &amp; Shoulders, puncak tengah paling tinggi dan harga turun melewati garis dua lembah. Inverse membalik arah pola tersebut.</p>
+    <p>Pilih dua kode bila dua bentuk searah sama-sama terkonfirmasi. Pilih NONE jika tidak ada pola yang baru terkonfirmasi dan ? jika ragu. Nilai sendiri tanpa membuka jawaban penilai lain. Gunakan angka 1–8 untuk memilih dan panah kiri atau kanan untuk berpindah.</p>
+    <p>Pilihan langsung berpindah ke grafik berikutnya. Untuk mengoreksi, kembali ke grafik sebelumnya. Unduh jawaban secara berkala. Muat kembali berkas JSON pada paket penilai yang sama untuk melanjutkan di perangkat lain.</p>
+  </details>
+  <p class="foot">SOL/USD · CoinGecko · Skala relatif per grafik · Khusus penilaian internal. Jawaban disimpan di perangkat ini.</p>
+</main>
+<script>
+const {reviewer,batch,cases}=__CASES__;
+const ids=Object.keys(cases), el=id=>document.getElementById(id), key="backsketch-"+batch;
+const labels={DB:"Double Bottom",DT:"Double Top",HS:"Head & Shoulders",IH:"Inverse H&S",
+              "DB+IH":"Kedua pola naik","DT+HS":"Kedua pola turun",NONE:"Tidak ada pola","?":"Ragu"};
+const choices=Object.keys(labels);
+let answers={}, index=0, persisted=true;
+function restore(doc){
+  if(doc.batch!==batch || doc.reviewer!==reviewer || !doc.answers || Array.isArray(doc.answers)
+     || typeof doc.answers!=="object" || !Object.entries(doc.answers).every(([id,c])=>Object.hasOwn(cases,id)&&choices.includes(c))){
+    throw Error("Berkas tidak sesuai dengan paket ini.");
+  }
+  answers=doc.answers;
+  const first=ids.findIndex(id=>!answers[id]);
+  index=first<0?ids.length-1:first;
+}
+function payload(){return JSON.stringify({reviewer,batch,answers})}
+function persist(){try{localStorage.setItem(key,payload());persisted=true}catch{persisted=false}}
+function show(){
+  const id=ids[index], n=Object.keys(answers).length;
+  el("position").textContent="Grafik "+(index+1)+" / "+ids.length;
+  el("count").textContent=n+" dinilai · "+(ids.length-n)+" tersisa";
+  el("meter").value=n;
+  const points=cases[id].map((v,i)=>[20+i*47.5,230-v*210]);
+  el("line").setAttribute("points",points.map(pair=>pair.join(",")).join(" "));
+  el("points").replaceChildren(...points.map(([x,y],i)=>{
+    const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",i===16?7:4);
+    c.setAttribute("fill",i===16?"#00936b":"#15435b");return c;
+  }));
+  for(const btn of el("options").children) btn.setAttribute("aria-pressed",answers[id]===btn.value);
+  el("prev").disabled=index===0; el("next").disabled=index===ids.length-1;
+  el("skip").disabled=n===ids.length;
+  el("status").textContent=!persisted?"Unduh untuk menyimpan":n===ids.length?"Selesai · Unduh jawaban":n?"Tersimpan di browser":"Pilih satu jawaban";
+}
+function choose(code){
+  answers[ids[index]]=code; persist();
+  if(index<ids.length-1) index++;
+  show();
+}
+el("reviewer").textContent="Penilai "+reviewer;
+el("meter").max=ids.length;
+choices.forEach((code,i)=>{
+  const b=document.createElement("button"),k=document.createElement("b"),v=document.createElement("span");
+  k.textContent=(i+1)+" · "+code; v.textContent=labels[code];b.value=code;b.append(k,v);
+  b.onclick=()=>choose(code);el("options").append(b);
+});
+el("next").onclick=()=>{if(index<ids.length-1)index++;show()};
+el("prev").onclick=()=>{if(index)index--;show()};
+el("skip").onclick=()=>{const i=ids.findIndex(id=>!answers[id]);if(i>=0)index=i;show()};
+document.addEventListener("keydown",e=>{
+  if(e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+  if(/^[1-8]$/.test(e.key)) choose(choices[Number(e.key)-1]);
+  if(e.key==="ArrowLeft") el("prev").click();
+  if(e.key==="ArrowRight") el("next").click();
+});
+el("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([payload()],{type:"application/json"}));
+  a.download="BackSketch-V4-"+reviewer+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+el("load").onclick=()=>el("file").click();
+el("file").onchange=async e=>{
+  try{
+    if(!e.target.files.length)return;
+    const data=JSON.parse(await e.target.files[0].text());
+    if(Object.keys(answers).length && !confirm("Ganti jawaban lokal dengan berkas ini?"))return;
+    restore(data);persist();show();
+  }catch{el("status").textContent="Berkas tidak sesuai dengan paket ini."}
+  finally{e.target.value=""}
+};
+try{const saved=localStorage.getItem(key);if(saved)restore(JSON.parse(saved))}catch{persisted=false}
+show();
+</script>
+</html>

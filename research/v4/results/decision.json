@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "balanced_above_half_each_year": false,
+    "beats_both_2026": true,
+    "not_worse_on_v3_dates": true,
+    "positive_lower_bound": false
+  },
+  "delta_accuracy_vs_majority_2026": 0.01869158878504673,
+  "development_balanced": {
+    "LightGBM": 0.4458045365940103,
+    "MultiRocketHydra": 0.5148828324524919,
+    "RandomForest": 0.4419801732495231,
+    "XGBoost": 0.4517052186814829
+  },
+  "eligible_for_future_shadow_trial": false,
+  "horizon_days": 14,
+  "matched_v3_events": 42,
+  "paired_bootstrap_95": [
+    -0.14953271028037382,
+    0.205607476635514
+  ],
+  "primary": "coingecko_SOL_USD_1d",
+  "production": false,
+  "recipe": "60277d14464a0d32e0750e2e2c26dfeb00c42364f81da57578d7202bcdcea0c7",
+  "selected_2024_2025": "MultiRocketHydra",
+  "v3_events_in_period": 43
+}

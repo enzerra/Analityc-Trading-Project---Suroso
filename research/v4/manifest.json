@@ -1,0 +1,550 @@
+{
+  "inputs": {
+    "ADA": "a8ec7bfa61ab7fa7a003b838e96752e523cfa5d2bf22d44f63bfba3fa0944983",
+    "AVAX": "d94f0a9840dac38c8d317dbbfb695d51e7bf5246b81f9597dd48962ff106cdbd",
+    "BCH": "fc213dabc5af3d87d8992cd9949c285463fc521d4025fa23cd923840f8be0812",
+    "BTC": "66c1350e547262122738553170e484d3ea5c252d561699ff8ec40557c5d83b7c",
+    "DOGE": "0aacf489dbf3dfa1877b5949b55654c1c90b28fb29927d5db54d2897dd47e41d",
+    "DOT": "02f2043f52d99cdc5caa18ac30f1b4e9db62235e6bf61f77e659e9b18112fb30",
+    "ETH": "633111a668a82764f8f7b665d57e5bf71c1c0fcb6c5ab99e22736c1cc36c00ca",
+    "LINK": "3e23d817bd6269d70f8eeca1edc42fc580371a0a16018928755ba300b1f3c4a6",
+    "LTC": "1cd6aa2b823dc433318fb95825da0b50f1645ecc73b93ea517ca8a04af214174",
+    "SOL": "6f13d3c1d098746205a86500bd61e65949e14b5ec8d70c79d96ebc0b4f6094a6",
+    "XLM": "cc1bb66ede2c0900d2e972ddc0a8bef817a1fa4b4109436af4fdda77602553fc",
+    "labels.json": "d6a7f93859122c4f83c9a508ad885f228035a0d7b1988b386737174e0db9ae49",
+    "labels_2026.json": "7c4a401686c7037f663eca07a396c2951f8248ede12269f1d1be9e315f5549c2",
+    "qetch": "a0bb41e03dadfafbda9a2d95074750ac3b91c7dd5d94a0b624333f0239634c30",
+    "total_volumes": "d6f331bdb15becfe1079596d6089ce6225124a24a2d057312f9a717b547c1e61"
+  },
+  "ohlc_hash": "d5769441c9d29d0a118114a50083b882f4e3f627fd8a5068c42da723aa4700f0",
+  "patterns": {
+    "human_sol_consensus": 0,
+    "participants": 150,
+    "pilot_negative_events": 2327,
+    "pilot_positive_events": 55,
+    "sketches": {
+      "test": 184,
+      "train": 840,
+      "validation": 176
+    },
+    "synthetic_train": {
+      "DB": 10000,
+      "DT": 10000,
+      "HS": 10000,
+      "IH": 10000,
+      "no_break": 10000
+    },
+    "unavailable_reference_events": 0,
+    "windows": 2393,
+    "with_any_pilot_label": 654
+  },
+  "seed": 141,
+  "series": {
+    "coinbase_ADA_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 985
+      },
+      "candles": 2084,
+      "examples": 2051,
+      "excluded_zero_volume": 0,
+      "first_close": "2021-03-19T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 1995,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 1931,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 2023,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_AVAX_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 789
+      },
+      "candles": 1888,
+      "examples": 1855,
+      "excluded_zero_volume": 0,
+      "first_close": "2021-10-01T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 1799,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 1735,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 1827,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_BCH_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 1327
+      },
+      "candles": 2426,
+      "examples": 2393,
+      "excluded_zero_volume": 0,
+      "first_close": "2020-04-11T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 2337,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 2273,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 2365,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_BTC_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 1327
+      },
+      "candles": 2426,
+      "examples": 2393,
+      "excluded_zero_volume": 0,
+      "first_close": "2020-04-11T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 2337,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 2273,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 2365,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_DOGE_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 908
+      },
+      "candles": 2007,
+      "examples": 1974,
+      "excluded_zero_volume": 0,
+      "first_close": "2021-06-04T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 1918,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 1854,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 1946,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_DOT_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 895
+      },
+      "candles": 1994,
+      "examples": 1961,
+      "excluded_zero_volume": 0,
+      "first_close": "2021-06-17T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 1905,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 1841,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 1933,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_ETH_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 1327
+      },
+      "candles": 2426,
+      "examples": 2393,
+      "excluded_zero_volume": 0,
+      "first_close": "2020-04-11T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 2337,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 2273,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 2365,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_LINK_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 1327
+      },
+      "candles": 2426,
+      "examples": 2393,
+      "excluded_zero_volume": 0,
+      "first_close": "2020-04-11T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 2337,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 2273,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 2365,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_LTC_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 1327
+      },
+      "candles": 2426,
+      "examples": 2393,
+      "excluded_zero_volume": 0,
+      "first_close": "2020-04-11T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 2337,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 2273,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 2365,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coinbase_SOL_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 331,
+        "2026": 301,
+        "train": 859
+      },
+      "candles": 1989,
+      "examples": 1857,
+      "first_close": "2021-06-19T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "gap": 42,
+          "ok": 1759,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "gap": 90,
+          "ok": 1647,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "gap": 21,
+          "ok": 1808,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 3,
+      "missing_volume_feature": 0
+    },
+    "coinbase_SOL_USD_1h": {
+      "blocks": {
+        "2024": 8784,
+        "2025": 8722,
+        "2026": 7979,
+        "train": 22184
+      },
+      "candles": 47803,
+      "examples": 47669,
+      "excluded_zero_volume": 413,
+      "first_close": "2021-06-01T01:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 1008,
+          "gap": 1008,
+          "ok": 45317,
+          "pending": 336
+        },
+        "30d": {
+          "boundary": 2160,
+          "gap": 2160,
+          "ok": 42629,
+          "pending": 720
+        },
+        "7d": {
+          "boundary": 504,
+          "gap": 504,
+          "ok": 46493,
+          "pending": 168
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 413,
+      "missing_volume_feature": 0
+    },
+    "coinbase_SOL_USD_4h": {
+      "blocks": {
+        "2024": 2196,
+        "2025": 2155,
+        "2026": 1970,
+        "train": 5495
+      },
+      "candles": 11948,
+      "examples": 11816,
+      "first_close": "2021-06-17T20:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 252,
+          "gap": 252,
+          "ok": 11228,
+          "pending": 84
+        },
+        "30d": {
+          "boundary": 540,
+          "gap": 540,
+          "ok": 10556,
+          "pending": 180
+        },
+        "7d": {
+          "boundary": 126,
+          "gap": 126,
+          "ok": 11522,
+          "pending": 42
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 6,
+      "missing_volume_feature": 0
+    },
+    "coinbase_XLM_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 1327
+      },
+      "candles": 2426,
+      "examples": 2393,
+      "excluded_zero_volume": 0,
+      "first_close": "2020-04-11T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "ok": 2337,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "ok": 2273,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "ok": 2365,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 0,
+      "missing_volume_feature": 0
+    },
+    "coingecko_SOL_USD_1d": {
+      "blocks": {
+        "2024": 366,
+        "2025": 365,
+        "2026": 335,
+        "train": 1293
+      },
+      "candles": 2425,
+      "examples": 2359,
+      "first_close": "2020-04-11T00:00:00Z",
+      "labels": {
+        "14d": {
+          "boundary": 42,
+          "gap": 14,
+          "ok": 2289,
+          "pending": 14
+        },
+        "30d": {
+          "boundary": 90,
+          "gap": 30,
+          "ok": 2209,
+          "pending": 30
+        },
+        "7d": {
+          "boundary": 21,
+          "gap": 7,
+          "ok": 2324,
+          "pending": 7
+        }
+      },
+      "last_close": "2026-12-01T00:00:00Z",
+      "missing_intervals": 1,
+      "missing_volume_feature": 0
+    }
+  },
+  "sha256": {
+    "coinbase_ADA_USD_1d/X.npz": "7e948ad835c8b66f2f65696feeda8db490b4b3346feec11838f1475f96f236d0",
+    "coinbase_ADA_USD_1d/candles.npz": "89332656f8cacb1ecc8ad8cec0649b9c8a6d355361530e6c4186a060af21b4eb",
+    "coinbase_ADA_USD_1d/y.npz": "ad74c55915d6634f395a2ef381a1add91e9726271ad73385c56c0031c7b6c326",
+    "coinbase_AVAX_USD_1d/X.npz": "5602e211c3f49399f1d435a3d6d9e9fb35b8352d7fe792f1a6e0090c23a72d23",
+    "coinbase_AVAX_USD_1d/candles.npz": "695968aa5ad1e6b0e14db487f71152b913259c5e5bbbc8536089ba26a0fd2af5",
+    "coinbase_AVAX_USD_1d/y.npz": "eb4687a1724905e66853ff685ea4995402e615f4fc204cf431fc33bd46745f7a",
+    "coinbase_BCH_USD_1d/X.npz": "689abe90a1bef8d06c8478d1744fa867cdcf7db1da89931c2d23f33a6609aa37",
+    "coinbase_BCH_USD_1d/candles.npz": "649efb4eedbbbab57c3cd5da5221012ece221e04787499b01ee0b1b3460bc53a",
+    "coinbase_BCH_USD_1d/y.npz": "e35936f78ca8102f0ff8d029bcdb9c435d1c9b0e945e88c4a0d0f6fe6d7f55a5",
+    "coinbase_BTC_USD_1d/X.npz": "691e0628f190098743ec1e0b0435c94ee24b4a89753d05f62b29b76a95f4238c",
+    "coinbase_BTC_USD_1d/candles.npz": "c1d56d8f212d2c8abfc8e5442bc6cbf1998a53e0688c2adeba98a2290346a17e",
+    "coinbase_BTC_USD_1d/y.npz": "7a06eb84d9682c374d01a494eb351945409b86307011178bfd27ca266ae1c35e",
+    "coinbase_DOGE_USD_1d/X.npz": "4729ea28a62e6526d2eee64d1b8f9dd38857eeadd86f9c23b2b44610d9230cf3",
+    "coinbase_DOGE_USD_1d/candles.npz": "31b50c51aef0d73470259cf8a447f91fe404474d9a548bac442f6d48eb015aa1",
+    "coinbase_DOGE_USD_1d/y.npz": "846ab1c677c63de51c06d10c68ec2ee5638cc375b2ca7a0b583da920c82dd96a",
+    "coinbase_DOT_USD_1d/X.npz": "b753341f5db0875e7d4e83edf2e1ae6effae9fce5585db8cf22bd02d87426312",
+    "coinbase_DOT_USD_1d/candles.npz": "b1ffa6f8c239611e2d99e5f9425a1ada64ac3d579ad029772b2b6c2030cef6d2",
+    "coinbase_DOT_USD_1d/y.npz": "979e748c8e99a4031269cf7e2a4f8675a633c002d27a2efb443c2bdd22c9a348",
+    "coinbase_ETH_USD_1d/X.npz": "fb6d292391bf74a26021fe186dfbb3a61b4d6b84bce119c4d9233cfe1e7d4ad5",
+    "coinbase_ETH_USD_1d/candles.npz": "e27d5feec93fbe24488d2df1cb535f56ecb528dd8ed1f4ab08833b6de0146319",
+    "coinbase_ETH_USD_1d/y.npz": "a162b8287de44eb917daadf13ed3f9d67fc6715da595424c30c5c28a15884f6d",
+    "coinbase_LINK_USD_1d/X.npz": "f94a341b98f6292815d2faf43569a5d7a3c5b48da15efe8778ff10f821b47aec",
+    "coinbase_LINK_USD_1d/candles.npz": "7ff93b6d29364f605cf7ec8052dd49f3c6352d079cf1b64372183bfaa3e921c8",
+    "coinbase_LINK_USD_1d/y.npz": "aa819d94ab098bf23940425c5632004fe60230df029eae3e3483a173491690a6",
+    "coinbase_LTC_USD_1d/X.npz": "0df367678e19ec354c64ea8e6f30468bed54976ed1c820987cd33460aace08dc",
+    "coinbase_LTC_USD_1d/candles.npz": "cfdd8fa314038cd5ff9367e1cd24d7cb144933bba22c7dac6ebfbaefdf1ec82e",
+    "coinbase_LTC_USD_1d/y.npz": "04ea346c4d0dd686f97f98617b61e0394bdfe1aec5398498eab88dcb492bff96",
+    "coinbase_SOL_USD_1d/X.npz": "73527a9943b71d9f3bf1d742cd17406c466e22a394b924a6cb9a707c2713f912",
+    "coinbase_SOL_USD_1d/candles.npz": "a44c9cef34816cfa6e9717b43b3d3652fc2108a098f6466ac5d12de1220128c5",
+    "coinbase_SOL_USD_1d/y.npz": "eb54315fea38e545cc5a00cfc64ceeea635216ebe03a370c0fb724493ff37974",
+    "coinbase_SOL_USD_1h/X.npz": "748a32c88053f1743b537c202ccdd3ed29cc65a1b827bbdac3b33a48162b9512",
+    "coinbase_SOL_USD_1h/candles.npz": "55ca0012f147864dc3a4b20ea8e2ae16b15601c350f1d17d46f9e0f5d27f3b3b",
+    "coinbase_SOL_USD_1h/y.npz": "6490283abaa2aa036deaa1e3b04554f1a8716d4b001b692d7118a0859b578235",
+    "coinbase_SOL_USD_4h/X.npz": "53aecc1da02edeadc630137be2a56f71182ca45b509650d98e9270aa47c758a9",
+    "coinbase_SOL_USD_4h/candles.npz": "58012d5a3c679042859935ed56a1e6b397b5aaa4af1cd51cdbc12a04968235d5",
+    "coinbase_SOL_USD_4h/y.npz": "4675c15decf02b36f36e4d3cea6890f8f1badc0ae4e97fc2b73bab3f3ad3cc71",
+    "coinbase_XLM_USD_1d/X.npz": "905a683da095283988f4de7bcf69125e25c9fdf15431bb7e863614854fc07014",
+    "coinbase_XLM_USD_1d/candles.npz": "f4e001b168ebda42437b191e0d1c2b42ead88e6dd18050428d3dd13ad0aacdbd",
+    "coinbase_XLM_USD_1d/y.npz": "9d6ddc08f37440a2b948b94291ad2020a3fed7cc1b2c1682fa5e61140494f087",
+    "coingecko_SOL_USD_1d/X.npz": "bc9c764a4a283e86d5faa89588ba760102be73d36bc3ad9e54824f540ba2d321",
+    "coingecko_SOL_USD_1d/candles.npz": "0c9240e898900585a0cc92afcf1a884d7c96775e8f0817de4f1df3b184c5e594",
+    "coingecko_SOL_USD_1d/y.npz": "6c45638760bd7c6531c648d573d05ca3d5e0c74eaf07f046547e0f81062b513d",
+    "pilot_labels.npz": "de883b167b7cee65bec214087b28f25005c1b41aa9bf49dc03befac623b41d59",
+    "qetch.npz": "bd36547bc1c517bc31924a667dd547852889f284f8ee0fc1ec65a2ba44ce6ee4",
+    "sol_patterns.npz": "7a0f5b560bba485633cc0b8091352bc18e084512fc603d529b36fac0b7307aa8",
+    "synthetic_train.npz": "325acb2b1f21a513406f1d97325956077928840c070c3c14f9bdf818ed13a3c9"
+  },
+  "version": "v4-dev-01"
+}

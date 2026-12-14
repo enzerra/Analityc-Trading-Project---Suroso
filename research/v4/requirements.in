@@ -1,0 +1,10 @@
+# Standalone Windows CPU experiment, not an API dependency.
+aeon==1.7.0
+torch>=2.8,<2.11
+numpy==2.5.5
+scikit-learn>=1.7,<1.10
+xgboost>=3.0,<4
+lightgbm>=4.6,<5
+cloudpickle>=3.1,<4
+pytest>=8.4,<10
+ruff>=0.13
