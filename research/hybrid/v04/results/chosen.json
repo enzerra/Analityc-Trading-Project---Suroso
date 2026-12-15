@@ -1,0 +1,24 @@
+{
+  "config": {
+    "shortfall": 1.5,
+    "terminal": true,
+    "timing": 0.08,
+    "tolerance": 0.08
+  },
+  "development": "800589e1c6c77dd689c3ce37c949e6e61931cfa8746540b7dec1777d4ead059b",
+  "profile": "0.4",
+  "sources": {
+    "core.py": "fc3c16869c854922d0fab7673a170ae4b95e295fe6ebc4b26e69585f72e4ac57",
+    "dev.py": "d6feee525d497c8858415fb1c5ce9564828f6add03bb74cf621d649bb1656065",
+    "fast.py": "bd6a8b940248833ce84753120827361268e192a71c876d1c2ced5e36a9168510"
+  },
+  "table": "931bb75dd07240de8845c7e03ea472cb60260ff5415b67a5ec4f53a255fd41d0",
+  "targets": {
+    "f1": 0.82,
+    "local_recall": 0.8,
+    "precision": 0.85,
+    "recall": 0.8
+  },
+  "trial": 38,
+  "v03": "13d48c2691096be7ecd376392685b95de0f3c6b8e883e92731635e85e1ade5cd"
+}

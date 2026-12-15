@@ -1,5 +1,7 @@
 # BackSketch · API Solana
 
+**[Gambar pola sendiri dan bandingkan dengan metode bawaan](docs/draw-pattern.md)** · Demo lokal SOL/USD 1D. Setelah membuat laporan `demo-methods`, jalankan `.\backsketch.ps1 demo-draw` dan buka [127.0.0.1:8102](http://127.0.0.1:8102). Pilih arah, gambar pola lalu klik **Cari pola**. Demo membaca snapshot laporan yang sama dan tidak menyimpan sketsa.
+
 **Baru melanjutkan proyek ini? Mulai dari [panduan serah terima tim](docs/HANDOFF.md).** Panduan mencakup alur produk, langkah dari clone baru, peta kode, hasil uji, keterbatasan data, dan pekerjaan berikutnya. Untuk sembilan metode gunakan demo port **8101**.
 
 **[Hasil historis SOL/USD per pola](docs/hasil-historis.md)** · [CSV untuk 18 pola](docs/historis-3.1.5.csv). Pilih metode, arah dan horizon 7, 14 atau 30 hari. Klik nama pola untuk memeriksa kejadian yang sesuai, berlawanan atau belum bisa dinilai.

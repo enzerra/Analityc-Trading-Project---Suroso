@@ -1,0 +1,17 @@
+{
+  "base": "7365b045d4cb8ef71e1f25e3c3cd950a56429139dda5ea3e787fb1e7389f0e9c",
+  "development": "687f38286bc4f6970bcab0e70c61c979993341afe7b36d6c2ed36708bb217298",
+  "options": {
+    "metric": "ED",
+    "prominence": 0.075,
+    "timing": 0.25,
+    "trim": true
+  },
+  "profile": "0.4b",
+  "source": {
+    "complex.py": "526bd5b1deda9eee7373f172a610edf8277eaa33a81c37622952283fca7f0f4c",
+    "dev_complex.py": "8a17f196d3a169f1d63be8ab31b52301be8621663a1b98958b0efcb33dfeae0a"
+  },
+  "table": "d5ee3167e6a300fc674e1de206a023c31a21a3070172f833c335911ffa4c5a29",
+  "trial": 20
+}

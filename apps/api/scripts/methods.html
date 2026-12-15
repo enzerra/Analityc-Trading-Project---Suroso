@@ -174,6 +174,13 @@ function draw(bars,signal,ev={},target=null){
     }
     previous=b;
   }
+  if(ev.sketch){
+    const section=bars.filter(b=>b.date>=ev.sketch.start && b.date<=signal).map(b=>b.close);
+    const low=Math.min(...section),height=Math.max(...section)-low;
+    const from=x(ev.sketch.start),width=x(signal)-from;
+    const points=ev.sketch.points.map(([u,z])=>(from+u*width)+","+y(low+z*height)).join(" ");
+    html+='<polyline points="'+points+'" stroke="#bc560d" stroke-width="2.5" stroke-linejoin="round" fill="none"/>';
+  }
   if(ev.rule?.endsWith("_triangle") && ev.pivots?.length===4){
     const [a,b]=ev.pivots.filter(p=>p.kind===(ev.rule==="ascending_triangle"?"trough":"peak"));
     html+=line(x(a.date),y(a.price),x(b.date),y(b.price),"#7652bd","4 2");

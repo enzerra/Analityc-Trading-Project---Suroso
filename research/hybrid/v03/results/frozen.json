@@ -1,0 +1,53 @@
+{
+  "commit": "5182ed2b05717b5bc38ed655c4a4a49ff1e79866",
+  "count": 116,
+  "dirty": true,
+  "numpy": "2.5.5",
+  "parameters": {
+    "duplicate": 0.4,
+    "duration": 21,
+    "g_min": 0.85,
+    "h_min": 0.85,
+    "metric": "ED",
+    "penalty": 0.25,
+    "pivots": 5,
+    "q_min": 0.0,
+    "remove": "",
+    "repeat": true,
+    "s_min": 0.0,
+    "weights": [
+      0.5,
+      0.3,
+      0.2
+    ]
+  },
+  "pre_test": true,
+  "profile": "Pilot 0.3",
+  "python": "3.12.10",
+  "seeds": {
+    "test": 303907,
+    "validation": 303101
+  },
+  "selection": "validation only",
+  "sketches": {
+    "M": "294263940208a94c367f1a9393d56444a94986b2b509ed1808a34e1bf9d12978",
+    "W": "6628b7fc4a62c940996adfa39e33e77f062e0f6171f042b65cba2be9685f350a"
+  },
+  "sources": {
+    "PILOT_03_RESEARCH_PLAN.md": "fd1a98aff730f46a08d4e41dfbc24e8aa9a1f489b871ae292858059bef468aa2",
+    "baseline_sha256.json": "16820c4bfe2dae0fb3ec06d6965c353a0410495732caa1c28b21224a1e98c2fa",
+    "benchmark.py": "504381d6ac8df82127614f4c1f8f355f76d3209809800e27de3c72e76cfda3b2",
+    "calibrate.py": "17ee7bc547828cc3265d6a5f26e52bfb8aa5de9984ac06f7fd4a439a84311684",
+    "core.py": "9805f344939faecbf5be363bd1e3dd3fc7b774f3ce5891981ab467536aad36eb",
+    "files.py": "bf49ded9a01e370bf79ed0d2ce83b7e20e9636043aad08700a3c9b2a32bcd80d",
+    "panel.py": "f537babea95295c9622d30f87277ead22a7f1267852bf613a0e5adc3cc41c136"
+  },
+  "stage1": 15,
+  "threads": 1,
+  "trial": 47,
+  "trials": "ce0ecf5ad3e84c4861240ee979807dd5fa13a059be15a8bfbf47ac3aebcb92ed",
+  "uv_lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+  "validation_control": "ebd76e5bd98dd1b2fa1f2db3e0969205e5dbf5d55c75a05f62777350fa8d5346",
+  "validation_data_labels": "800589e1c6c77dd689c3ce37c949e6e61931cfa8746540b7dec1777d4ead059b",
+  "validation_series": "226f16cb20bcbfa5e3646f78b7df1c6cb3b95772629e16cdd63f92656ad2c133"
+}

@@ -6,6 +6,7 @@ const initial=data.reports.find(r=>r.horizon===14)||data.reports[0];
 document.querySelector("nav span:last-child").textContent="1D   ·   v"+initial.engine_version;
 let index=Math.max(0,initial.items.findIndex(i=>i.slug==="support"));
 let matches=[],record,report,calendar;
+let sketchRun=null;
 $("period").textContent=date(data.start)+" – "+date(data.end)+"   ·   "+fmt(data.bars.length,0)+" candle   ·   "+data.coverage.gaps.length+" hari kosong";
 $("title").textContent="Hasil historis pola";
 $("tools").innerHTML=field("horizon","Evaluasi")+field("direction","Arah yang diuji")+field("scope","Cakupan");
@@ -24,23 +25,25 @@ function patternName(rule){
   return rule.split("_").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ").replace("Head Shoulders","Head & Shoulders");
 }
 function renderHistory(direction,scope){
-  const rows=data.history.filter(r=>r.horizon_days===report.horizon && r.scope===scope &&
+  const source=record.slug==="draw"?sketchRun.history:data.history;
+  const rows=source.filter(r=>r.horizon_days===report.horizon && r.scope===scope &&
     record.rules[r.direction]===r.pattern && (direction==="overall"||direction===r.direction));
   const history=$("history");
   history.replaceChildren();
   for(const r of rows){
     const row=document.createElement("div");
     row.className="history-row";
-    const name=document.createElement(combined?"button":"strong");
+    const switchable=combined&&record.slug!=="draw";
+    const name=document.createElement(switchable?"button":"strong");
     name.textContent=patternName(r.pattern);
-    if(combined){
+    if(switchable){
       const selected=direction===r.direction;
       name.setAttribute("aria-pressed",String(selected));
       name.title=selected?"Kembali ke kedua arah":"Lihat kejadian untuk pola ini";
       name.onclick=()=>{
         $("direction").value=selected?"overall":r.direction;
         $("outcome").value="all";
-        summary();
+        $("direction").dispatchEvent(new Event("change"));
         history.querySelector('[data-direction="'+r.direction+'"]').focus({preventScroll:true});
       };
       name.dataset.direction=r.direction;
@@ -73,6 +76,9 @@ function summary(){
   report=data.reports.find(r=>r.horizon===Number($("horizon").value));
   const common=$("scope").value==="common";
   const direction=$("direction").value;
+  const sketch=sketchRun?.reports[report.horizon][direction];
+  if(sketch && (!common||sketch.common))report={...report,items:[...report.items,sketch]};
+  if(index>=report.items.length)index=0;
   $("category").textContent=direction==="overall"?"Metode":"Pola";
   calendar=common?new Set(report.common_dates):null;
   $("coverage").textContent=common?fmt(calendar.size,0)+" tanggal layak uji untuk semua metode":"Setiap metode memakai riwayat yang tersedia.";
@@ -89,6 +95,8 @@ function summary(){
     $("body").appendChild(row);
   });
   $("tip").textContent="Persentase = kejadian sesuai arah dibagi kejadian yang bisa diuji. * Sampel kecil, kurang dari 30 evaluasi. Tanda — berarti belum ada evaluasi.";
+  if(sketchRun && direction==="overall")$("tip").textContent="Pilih Naik atau Turun untuk menampilkan sketsa. Setiap pola dihitung sekali per hipotesis.";
+  else if(sketch && common && !sketch.common)$("tip").textContent="Pilih Semua temuan untuk melihat sketsa. Sebagian hari bersama tidak memiliki cukup riwayat untuk bentuk ini.";
   record=report.items[index];
   $("family").textContent="SOL/USD    /    "+report.horizon+" HARI";
   $("heading").textContent=record.name;
@@ -124,6 +132,10 @@ function show(){
   $("badge").className="badge event-result "+m.outcome;
   $("badge").textContent=labels[m.outcome];
   const ev=m.evidence;
+  if(m.components){
+    ev.showClose=true;
+    ev.sketch={start:m.start_date,points:sketchRun.points};
+  }
   const start=Math.max(0, Math.min(prices.get(m.start_date)-3,prices.get(m.confirmation_date)-22));
   const stop=Math.min(data.bars.length,(prices.get(m.evaluation_date)??(prices.get(m.confirmation_date)+report.horizon))+4);
   const title=patternName(record.rules[m.direction]);
@@ -131,6 +143,7 @@ function show(){
     (ev.zone?'<span style="--color:#eaba50">Zona</span>':"")+(ev.breakout_date?'<span style="--color:#976510">B · Penembusan</span>':"")+
     (ev.neckline.length?'<span style="--color:#8b4cc7">Neckline</span>':"");
   draw(data.bars.slice(start,stop),m.confirmation_date,ev,m.evaluation_price!=null?m.evaluation_date:null);
+  if(m.components)$("legend").insertAdjacentHTML("beforeend",'<span style="--color:#bc560d">Sketsa</span><span style="--color:#23416b">Close</span>');
   const notes=[title+" · Arah yang diuji "+labels[m.direction].toLowerCase()];
   if(m.return_pct!=null){
     const movement=m.return_pct===0?"tetap":(m.return_pct>0?"naik ":"turun ")+pct(Math.abs(m.return_pct));
@@ -161,6 +174,11 @@ function show(){
   if(ev.breakout_date)notes.push("Penembusan "+date(ev.breakout_date));
   if(ev.neckline.length)notes.push("Neckline akhir "+usd(ev.neckline.at(-1).price));
   if(m.score!=null)notes.push("Kemiripan "+record.config.algorithm.toUpperCase()+"   "+fmt(m.score)+"/100");
+  if(m.components){
+    const c=m.components;
+    notes.push("Pola "+date(m.start_date)+" – "+date(m.confirmation_date)+" · Tersedia "+date((day(m.confirmation_date)+1)*86400000)+" 00.00 UTC");
+    notes.push("Qetch-inspired "+pct(100*c.q)+" · PIP "+pct(100*c.pip)+" · Struktur "+pct(100*c.structure)+" · Support "+pct(100*c.support));
+  }
   if(ev.candles)for(const c of ev.candles)notes.push(date(c.date,false)+" · Badan "+usd(c.body)+" · sumbu atas "+usd(c.upper_wick)+" · bawah "+usd(c.lower_wick));
   $("evidence").replaceChildren(...notes.map((s,i)=>{const el=document.createElement("p");el.textContent=s;if(!i)el.style.fontWeight="600";return el;}));
 }

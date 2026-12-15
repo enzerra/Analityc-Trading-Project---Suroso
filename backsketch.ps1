@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("setup", "start", "stop", "check", "status", "demo", "demo-methods", "start-methods", "stop-methods")]
+    [ValidateSet("setup", "start", "stop", "check", "status", "demo", "demo-methods", "start-methods", "stop-methods", "demo-draw")]
     [string]$Action = "start",
     [string]$StartDate = "2022-01-01",
     [string]$EndDate = "2025-12-31",
@@ -94,6 +94,15 @@ $oldUtf8 = $env:PYTHONUTF8
 $oldPath = $env:PYTHONPATH
 try {
     $env:PYTHONUTF8 = "1"
+    if ($Action -eq "demo-draw") {
+        $params = @("-m", "scripts.draw_demo")
+        if ($OutputFolder) {
+            if (![IO.Path]::IsPathRooted($OutputFolder)) { $OutputFolder = Join-Path $PSScriptRoot $OutputFolder }
+            $params += @("--audit", (Join-Path $OutputFolder "audit.json"))
+        }
+        Invoke-Checked $python $params
+        return
+    }
     if ($Action -eq "status") {
         "PostgreSQL aktif = $(Test-BackSketchDatabase)"
         "API aktif = $([bool](Get-BackSketchServer))"
