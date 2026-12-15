@@ -151,16 +151,32 @@
 #depthTimeline table{width:auto;border-spacing:3px;border-collapse:separate}
 #depthTimeline :is(th,td){border:0;border-radius:4px;padding:9px 12px;white-space:nowrap;font-size:var(--small)}
 #depthTimeline th:first-child{position:sticky;left:0;background:white;max-width:150px;overflow:hidden;text-overflow:ellipsis}
-@media(min-height:760px) and (min-width:1101px){
- .workGrid .setup{position:sticky;top:0;align-self:start}
- .workGrid{background:linear-gradient(to right,transparent calc(clamp(248px,19vw,294px) - 1px),var(--line) 0,var(--line) clamp(248px,19vw,294px),transparent 0)}
-}
-
 @container insights (min-width:340px) and (max-width:560px){
  .methodCards:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .methodCards:has(>button:nth-child(3):last-child) .methodTitle{font-size:12px;align-items:start;min-height:34px;gap:5px;line-height:1.25}
  .methodCards:has(>button:nth-child(3):last-child) span{font-size:11px}
 }
+/* The setup column spans the chart and results only on wide screens. */
+.setupFields{display:contents}
+@media(max-width:700px){
+ .setupFields> :where(:not(.units,.shortcuts)){grid-column:1/-1}
+}
 @media(min-width:1101px){
- .workGrid .setup{max-height:100vh;overflow-y:auto;scrollbar-width:thin}
+ .workGrid::before{content:"";grid-area:setup;border-right:1px solid var(--line);pointer-events:none}
+ .workGrid .setup{
+  position:sticky;top:0;align-self:start;display:flex;flex-direction:column;
+  max-height:100vh;max-height:100dvh;overflow-y:auto
+ }
+ .setup>:not(.setupFields){flex:none}
+ .setupFields{
+  display:block;overflow-y:auto;scroll-padding-block:8px;
+  margin-inline:-10px;padding-inline:10px;margin-bottom:8px;
+  scrollbar-width:thin;scrollbar-color:#c6cfdf transparent
+ }
+ .setup #advanced{margin-bottom:4px}
+ .setup .warn:empty{display:none}
+}
+@media(min-width:1101px) and (max-height:640px){
+ .setup label,.setup .periodLabel{margin-block:8px 5px}
+ .setup #advanced summary{padding-block:9px}
 }

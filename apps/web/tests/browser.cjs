@@ -343,9 +343,28 @@ async function charts(browser){
  assert.ok(await p.isHidden('#levelTip'));
  await p.click('#heatReset');
  assert.equal(await p.inputValue('#intensity'),'0');
+ // Scrolling past the heatmap must keep setup usable on short laptop screens.
+ for(const height of [460,620,768]){
+  await p.setViewportSize({width:1366,height});
+  await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  const panel=await p.locator('.setup').evaluate(el=>{
+   const rect=el.getBoundingClientRect(),run=el.querySelector('#run').getBoundingClientRect();
+   return {top:rect.top,bottom:rect.bottom,runTop:run.top,runBottom:run.bottom,scrollY};
+  });
+  assert.ok(panel.scrollY>100 && Math.abs(panel.top)<1 && panel.bottom<=height+1,'setup at '+height);
+  assert.ok(panel.runTop>0 && panel.runBottom<=height,'run button at '+height);
+ }
+ await p.setViewportSize({width:1366,height:460});
+ await p.click('#advanced summary');
+ await p.locator('#move').scrollIntoViewIfNeeded();
+ const move=await p.locator('#move').boundingBox(),run=await p.locator('#run').boundingBox();
+ assert.ok(move.y>=0 && move.y+move.height<=run.y && run.y+run.height<=460,'advanced input above Run');
+ await p.click('#advanced summary');
+ await p.evaluate(()=>window.scrollTo(0,0));
  for(const width of [320,390,768,1024,1366]){
   await p.setViewportSize({width,height:800});
-  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'heatmap overflow at '+width)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'heatmap overflow at '+width);
+  if(width<=1100)assert.notEqual(await p.locator('.setup').evaluate(el=>getComputedStyle(el).position),'sticky')
  }
  await p.click('nav [href="#workspace"]');
  assert.match(await p.innerText('#inspector'),/Bearish/);

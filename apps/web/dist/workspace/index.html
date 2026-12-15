@@ -85,31 +85,33 @@
  <div class="workGrid">
   <aside class="setup">
    <div class="between"><h2 data-i="sliders">Backtest setup</h2><button class="icon" id="reset" title="Reset to defaults" aria-label="Reset to defaults" data-i="reset"></button></div>
-   <label for="pattern">Strategy</label>
-   <select id="pattern"><option value="double">Double bottom / top</option><option value="head">Head &amp; shoulders</option><option value="wave">Elliott Wave · visual</option><option value="custom">Draw my own</option></select>
-   <div id="preset">
-    <div id="example"></div>
-    <label>Direction</label>
-    <div role="group" aria-label="Direction" id="direction" class="seg"><button data-val="both">Both</button><button data-val="up">Bullish</button><button data-val="down">Bearish</button></div>
+   <div class="setupFields">
+    <label for="pattern">Strategy</label>
+    <select id="pattern"><option value="double">Double bottom / top</option><option value="head">Head &amp; shoulders</option><option value="wave">Elliott Wave · visual</option><option value="custom">Draw my own</option></select>
+    <div id="preset">
+     <div id="example"></div>
+     <label>Direction</label>
+     <div role="group" aria-label="Direction" id="direction" class="seg"><button data-val="both">Both</button><button data-val="up">Bullish</button><button data-val="down">Bearish</button></div>
+    </div>
+    <div id="editor" hidden>
+     <label for="strategyName">Strategy name</label><input id="strategyName" placeholder="My pattern" maxlength="44" autocomplete="off">
+     <label>Draw each direction</label>
+     <div class="seg" id="draftSide" role="group" aria-label="Sketch direction"><button data-val="up">Bullish</button><button data-val="down">Bearish</button></div>
+     <div class="row between saveRow"><button class="blue" id="editPoints" aria-label="Edit points by date and price"><span id="pivotCount"></span> · Edit</button><button id="save" class="blue" data-i="save">Save</button></div>
+    </div>
+    <div id="draftStatus" class="sub" hidden></div><div class="between periodLabel">Test period<button class="textLink" id="customDates" data-i="calendar">Dates</button></div>
+    <div role="group" aria-label="Test period" id="period" class="seg"><button data-val="1">1Y</button><button data-val="2">2Y</button><button data-val="3">3Y</button><button data-val="4">4Y</button><button data-val="all">All</button></div>
+    <div id="dateInputs" hidden><label for="from">Start date</label><input type="date" id="from"><label for="to">End date</label><input type="date" id="to"></div>
+    <div id="rangeLabel" class="sub" role="status"></div>
+    <label for="threshold">Minimum similarity <output id="pct"></output></label>
+    <input type="range" id="threshold" min="60" max="100" step="1" value="85">
+    <label for="horizon">Evaluation horizon</label>
+    <div class="units"><input type="number" id="horizon" min="1" max="365" value="14" required><span>days</span></div>
+    <div class="row shortcuts"><button data-days="7">7 days</button><button data-days="14">14 days</button><button data-days="30">30 days</button></div>
+    <details id="advanced"><summary>Advanced settings</summary>
+     <label for="move">Minimum move</label><div class="units"><input id="move" type="number" min="0" max="999" step="0.1" value="0" required><span>%</span></div>
+    </details>
    </div>
-   <div id="editor" hidden>
-    <label for="strategyName">Strategy name</label><input id="strategyName" placeholder="My pattern" maxlength="44" autocomplete="off">
-    <label>Draw each direction</label>
-    <div class="seg" id="draftSide" role="group" aria-label="Sketch direction"><button data-val="up">Bullish</button><button data-val="down">Bearish</button></div>
-    <div class="row between saveRow"><button class="blue" id="editPoints" aria-label="Edit points by date and price"><span id="pivotCount"></span> · Edit</button><button id="save" class="blue" data-i="save">Save</button></div>
-   </div>
-   <div id="draftStatus" class="sub" hidden></div><div class="between periodLabel">Test period<button class="textLink" id="customDates" data-i="calendar">Dates</button></div>
-   <div role="group" aria-label="Test period" id="period" class="seg"><button data-val="1">1Y</button><button data-val="2">2Y</button><button data-val="3">3Y</button><button data-val="4">4Y</button><button data-val="all">All</button></div>
-   <div id="dateInputs" hidden><label for="from">Start date</label><input type="date" id="from"><label for="to">End date</label><input type="date" id="to"></div>
-   <div id="rangeLabel" class="sub" role="status"></div>
-   <label for="threshold">Minimum similarity <output id="pct"></output></label>
-   <input type="range" id="threshold" min="60" max="100" step="1" value="85">
-   <label for="horizon">Evaluation horizon</label>
-   <div class="units"><input type="number" id="horizon" min="1" max="365" value="14" required><span>days</span></div>
-   <div class="row shortcuts"><button data-days="7">7 days</button><button data-days="14">14 days</button><button data-days="30">30 days</button></div>
-   <details id="advanced"><summary>Advanced settings</summary>
-    <label for="move">Minimum move</label><div class="units"><input id="move" type="number" min="0" max="999" step="0.1" value="0" required><span>%</span></div>
-   </details>
    <button id="run" class="btn primary" data-i="play">Run backtest</button>
    <p class="warn" id="error" role="alert"></p>
    <button id="retry" class="blue" hidden>Retry backtest</button>
