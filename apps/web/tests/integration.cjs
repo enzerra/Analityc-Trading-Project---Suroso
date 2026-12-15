@@ -7,6 +7,7 @@ async function test(){
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  const errors=[],requests=[];
  page.setDefaultTimeout(40000);
+ await page.routeWebSocket('wss://ws-feed.exchange.coinbase.com/',()=>{});
  // Keep the isolated PostgreSQL test independent of the public Coinbase feed.
  await page.route('**/api/v1/aggregator/chart',route=>{
   const now=new Date(),today=now.toISOString().slice(0,10);

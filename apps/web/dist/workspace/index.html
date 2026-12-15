@@ -28,6 +28,7 @@
 <script defer src="live.js"></script>
 <script defer src="liquidations.js"></script>
 <script defer src="lab.js"></script>
+<script defer src="ticker.js"></script>
 </head>
 <body>
 <header class="workspaceHeader"><div class="headbar">
@@ -55,7 +56,11 @@
  <div class="workGrid">
    <div class="row symbol"><i class="sol"></i><b>SOL/USD</b><span>1D</span>
     <div id="historicalQuote" class="workspaceQuote"><strong id="lastPrice">—</strong><b id="delta"></b><small id="stamp"></small><button id="localSource" data-do="import" class="dataLink"></button></div>
-    <div id="liveQuote" class="workspaceQuote" hidden><strong id="livePrice">—</strong><b id="liveChange"></b><span class="sourceChip">Coinbase</span><small id="liveTime"></small></div>
+    <div id="liveQuote" class="workspaceQuote" hidden><strong id="livePrice">—</strong><b id="liveChange"></b></div>
+    <section id="marketTicker" aria-label="Crypto prices in USD and 24-hour changes" hidden>
+     <div class="tickerWindow" tabindex="0" aria-label="USD prices and 24-hour changes" role="group"></div>
+     <button id="pauseTicker" type="button" aria-label="Pause scrolling" title="Pause scrolling" aria-controls="marketTicker"></button>
+    </section>
    </div>
   <section id="compareOutput" aria-label="Method comparison chart" hidden></section>
   <div class="station" id="backtestChart" hidden>

@@ -17,6 +17,13 @@ async function setup(browser,remote=false,hasTouch=false,source=metadata.source)
  page.setDefaultTimeout(40000);
  page.on('pageerror',e=>errors.push(e.message));
  const calls=[];
+ const feeds=[];
+ let connected;
+ const subscribed=new Promise(resolve=>{connected=resolve});
+ await page.routeWebSocket('wss://ws-feed.exchange.coinbase.com/',ws=>ws.onMessage(raw=>{
+  feeds.push({ws,subscription:JSON.parse(raw)});
+  connected();
+ }));
  let failMarket=remote,failScan=true;
  const matches=['bullish','bearish'].map((direction,i)=>({
   id:'m'+i,direction,start_date:fixture[5].date,confirmation_date:fixture[30].date,
@@ -71,7 +78,7 @@ async function setup(browser,remote=false,hasTouch=false,source=metadata.source)
    body:fs.readFileSync(file,'utf8').replace('name="xemem-api" content="/api/v1"','name="xemem-api" content=""')});
   return route.fulfill({path:file})
  });
- return {page,calls};
+ return {page,calls,feeds,subscribed};
 }
 async function enterPoints(p,side='up'){
  await p.click('#editPoints');
@@ -642,6 +649,59 @@ async function backtestLive(browser){
  await p.close();
  console.log('OK · Coinbase preview, live prices, zoom, delayed feed, UTC rollover and closed test data');
 }
+async function marketTicker(browser){
+ const {page:p,feeds,subscribed}=await setup(browser);
+ await p.emulateMedia({reducedMotion:'no-preference'});
+ await p.goto(work);
+ await p.waitForSelector('#backtestChart:visible');
+ await Promise.race([subscribed,p.waitForTimeout(2000)]);
+ assert.equal(feeds.length,1);
+ const {ws,subscription}=feeds[0];
+ assert.deepEqual(subscription.channels,['ticker_batch']);
+ assert.ok(!subscription.product_ids.includes('SOL-USD'));
+ const send=(product_id,price,open_24h,age=0)=>ws.send(JSON.stringify({
+  type:'ticker',product_id,price,open_24h,time:new Date(Date.now()-age).toISOString()
+ }));
+ for(const id of subscription.product_ids)send(id,'10','8');
+ const ticker=p.locator('#marketTicker'),row=ticker.locator('.tickerGroup').first();
+ const btc=row.locator('[data-symbol=BTC]');
+ await ticker.waitFor({timeout:3000});
+ assert.match(await btc.innerText(),/\+25\.00%/);
+ assert.equal(await row.locator('[data-symbol]:visible').count(),subscription.product_ids.length);
+ const position=()=>row.evaluate(el=>el.getBoundingClientRect().x);
+ const seam=await ticker.locator('.tickerGroup').evaluateAll(([a,b])=>
+  b.getBoundingClientRect().left-a.getBoundingClientRect().right);
+ assert.ok(Math.abs(seam)<1);
+ const x=await position();
+ await p.waitForFunction(x=>document.querySelector('.tickerGroup').getBoundingClientRect().x<x-3,x);
+ await p.click('#pauseTicker');
+ const stopped=await position();
+ send('BTC-USD','9','10');
+ await btc.locator('.down').waitFor();
+ assert.match(await btc.innerText(),/9\.00.*-10\.00%/s);
+ assert.ok(Math.abs(await position()-stopped)<1);
+ send('BTC-USD','25','0');
+ send('BTC-USD','80','10',350000);
+ send('OTHER-USD','77','80');
+ await p.click('#modeLive');
+ assert.equal(feeds.length,1);
+ assert.doesNotMatch(await p.innerText('#liveQuote'),/Coinbase|UTC/);
+ assert.match(await btc.innerText(),/-10\.00%/);
+ assert.equal(await row.locator('[data-symbol=OTHER]').count(),0);
+ await p.click('#pauseTicker');
+ await p.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await row.evaluate(el=>getComputedStyle(el).animationName),'none');
+ assert.ok(await p.isHidden('#pauseTicker'));
+ for(const width of [320,390,768,1024,1440]){
+  await p.setViewportSize({width,height:880});
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+  assert.ok(await ticker.isVisible());
+ }
+ await ws.close();
+ await ticker.waitFor({state:'hidden',timeout:2000});
+ await p.close();
+ console.log('OK · rolling USD prices, 24h change, pause, reduced motion, switching modes and disconnect');
+}
 async function liveWorkspace(browser){
  const {page:p}=await setup(browser);
  const candles=fixture.slice(-38).map(row=>({date:row.date,open:row.price-1,high:row.price+2,low:row.price-2,close:row.price}));
@@ -693,7 +753,7 @@ async function liveWorkspace(browser){
  assert.match(await p.innerText('#historicalQuote'),/Simulated/);
  await p.click('#modeLive');
  await p.waitForSelector('.liveCard:visible');
- assert.match(await p.innerText('#liveQuote'),/Coinbase/);
+ assert.doesNotMatch(await p.innerText('#liveQuote'),/Coinbase|UTC/);
  assert.equal(await p.locator('#liveQuote a[href*="coingecko"]').count(),0);
  assert.ok(await p.isHidden('#historicalQuote'));
  assert.ok(await p.isVisible('#liveSide a[href="https://www.geckoterminal.com/"]'));
@@ -784,7 +844,7 @@ async function liveWorkspace(browser){
  const browser=await chromium.launch(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{});
  try{
   if(!process.argv.includes('--drawings-only')){
-   await backtestLive(browser);await strategyLabels(browser);await chartHeatmap(browser);await periodChart(browser);await local(browser);await demo(browser);await charts(browser);await mock(browser);await liveWorkspace(browser);
+   await marketTicker(browser);await backtestLive(browser);await strategyLabels(browser);await chartHeatmap(browser);await periodChart(browser);await local(browser);await demo(browser);await charts(browser);await mock(browser);await liveWorkspace(browser);
   }
   await require('./drawings.cjs')(browser,setup,work);assert.deepEqual(errors,[]);
  }finally{await browser.close()}

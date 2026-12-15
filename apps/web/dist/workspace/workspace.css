@@ -120,7 +120,7 @@ input, select, .outline { border-color: var(--control); }
 .workspaceQuote { display: flex; align-items: baseline; flex: 1; gap: 10px; }
 .workspaceQuote strong { font-size: 1.15rem; font-weight: 550; letter-spacing: -.04em; }
 .workspaceQuote b { font-size: var(--small); font-weight: 530; }
-.workspaceQuote :is(.dataLink,.sourceChip,small,#stamp) {
+.workspaceQuote :is(.dataLink,#stamp) {
   color: var(--sub);
   font-size: var(--caption);
   font-weight: 450;
@@ -129,7 +129,7 @@ input, select, .outline { border-color: var(--control); }
   background: transparent;
   margin: 0;
 }
-.workspaceQuote :is(#stamp,.sourceChip) { margin-left: auto; }
+.workspaceQuote #stamp { margin-left: auto; }
 .workspaceQuote .dataLink { padding-left: 10px; border-left: 1px solid var(--line); border-radius: 0; }
 .workspaceQuote .dataLink:hover { text-decoration: underline; }
 .workGrid .station, .workspaceSide, #workspaceDock { background: white; min-width: 0; }
@@ -660,7 +660,6 @@ input, select, .outline { border-color: var(--control); }
   .workspaceQuote :is(#stamp,.dataLink) { font-size: .6875rem; }
   .workspaceQuote strong { font-size: 1rem; }
   .workspaceQuote b { font-size: var(--caption); }
-  .workspaceQuote .sourceChip { margin: 0; }
   #historicalQuote .dataLink { justify-self: end; }
   .workGrid .rail { padding-inline: 6px; }
   .workspaceSide .setup :is(label,.periodLabel) { margin-top: 16px; }
@@ -692,7 +691,7 @@ input, select, .outline { border-color: var(--control); }
   .workGrid .symbol > b { font-size: var(--body); }
   .workGrid .symbol > .sol { width: 20px; height: 20px; }
   #historicalQuote, #liveQuote { gap: 3px 6px; }
-  .workGrid .workspaceQuote :is(#stamp,.dataLink,.sourceChip,small) { font-size: 11px; letter-spacing: -.02em; }
+  .workGrid .workspaceQuote :is(#stamp,.dataLink) { font-size: 11px; letter-spacing: -.02em; }
   .workGrid .workspaceQuote b { font-size: 11px; }
   .workGrid .symbol > span { padding: 0; font-size: var(--caption); }
   .workspaceModes { gap: 12px; }
@@ -918,3 +917,82 @@ a.credit:hover, .poolStrip a.credit:hover {
   text-decoration-color: currentColor;
 }
 #depthCredit { font-size: var(--caption); }
+
+/* The market strip occupies the free space after the stationary SOL quote. */
+.symbol:has(#marketTicker:not([hidden])) .workspaceQuote { flex: none; }
+#marketTicker {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  margin-left: 4px;
+  padding-left: 4px;
+  border-left: 1px solid var(--line);
+}
+.tickerWindow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+}
+.tickerGroup {
+  flex: none;
+  display: flex;
+  justify-content: space-around;
+  min-width: 100%;
+  animation: marketScroll 76s linear infinite;
+}
+@keyframes marketScroll { to { transform: translateX(-100%); } }
+.tickerGroup > div {
+  display: grid;
+  grid-template-columns: 22px auto 4.6rem;
+  gap: 1px 7px;
+  align-items: center;
+  padding-inline: 15px;
+  font-size: var(--small);
+  line-height: 1.18;
+  white-space: nowrap;
+}
+.tickerGroup :is(img,strong) { grid-row: 1 / 3; }
+.tickerGroup strong { font-weight: 600; }
+.tickerGroup :is(span,small) { grid-column: 3; text-align: right; font-weight: 540; }
+.tickerGroup small { font-size: var(--caption); }
+#pauseTicker { width: 24px; height: 32px; flex: none; color: var(--sub); }
+#pauseTicker:hover { color: var(--ink); }
+#pauseTicker::before { content: ''; width: 4px; height: 10px; border-inline: 2px solid; }
+#marketTicker.paused .tickerGroup { animation-play-state: paused; }
+.paused #pauseTicker::before {
+  width: 0; height: 0;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid;
+}
+@media (min-width: 601px) and (max-width: 1150px) {
+  .symbol:has(#marketTicker:not([hidden])) #historicalQuote {
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto auto;
+    gap: 2px 8px;
+  }
+  #historicalQuote #stamp { margin: 0; }
+  #historicalQuote:has(#localSource[hidden]) #stamp { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .workGrid .symbol { flex-wrap: wrap; }
+  #historicalQuote, #liveQuote { margin-left: auto; }
+  #marketTicker {
+    flex-basis: 100%;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tickerGroup > div { padding-inline: 10px; font-size: var(--caption); }
+  .symbol:has(#marketTicker:not([hidden])) #historicalQuote { display: grid; grid-template-columns: auto auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tickerWindow { overflow-x: auto; scrollbar-width: none; }
+  .tickerGroup { animation: none; }
+  .tickerGroup[aria-hidden], #pauseTicker { display: none; }
+}

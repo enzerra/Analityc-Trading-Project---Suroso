@@ -203,7 +203,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
    $('liveChange').textContent = signedPoints(change) + '%';
    $('liveChange').className = change >= 0 ? 'up' : 'down';
   } else $('liveChange').textContent = '';
-  $('liveTime').textContent = utc(next.updated_at);
+  $('livePrice').title = next.updated_at ? 'Coinbase · ' + utc(next.updated_at) : '';
   $('liveStatus').dataset.state = next.status;
   $('liveStatus').textContent = {
    live:'Live · provisional candle', confirmed:'Closed candle',
