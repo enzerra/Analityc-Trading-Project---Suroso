@@ -137,10 +137,8 @@ function syncSpot(){
 }
 function refreshQuote(){
  const last=spot?.bars?.at(-1)||rows.at(-1),prev=last.previousClose??rows.at(-2).price,change=last.price-prev;
- const official=meta?.source==='coingecko';
- $('priceCredit').hidden=!official;
  const other=$('localSource');
- other.hidden=official;
+ other.hidden=meta?.source==='coingecko';
  other.textContent=source;
  other.title='Manage daily prices';
  other.classList.toggle('csv',!!meta);
@@ -148,11 +146,12 @@ function refreshQuote(){
  $('delta').textContent=(change>0?'+':'')+num(change)+' ('+signed(change/prev*100)+')';
  $('delta').className=cls(change);
  const stamp=$('stamp');
- stamp.dataset.state=spot?.delayed?'delayed':spot?'live':'closed';
- stamp.textContent=spot?.bars?(spot.delayed?'Delayed':'Live')+' · Coinbase · '+spot.time:
-  (spot?'Live unavailable · ':'')+fmt(last.date)+' · UTC';
- stamp.title=spot?.bars?'Provisional Coinbase price. Change since the previous Coinbase close.':'';
- $('priceCredit').textContent=spot?.bars?'Historical prices by CoinGecko':'Price data by CoinGecko';
+ stamp.hidden=!!spot?.bars&&!spot.delayed;
+ stamp.dataset.state=spot?.delayed?'delayed':'closed';
+ if(!stamp.hidden){
+  stamp.textContent=spot?.bars?'Delayed · '+spot.time:(spot?'Live unavailable · ':'')+fmt(last.date)+' · UTC';
+ }
+ $('lastPrice').title=spot?.bars?'Coinbase · '+spot.time+' · Change since previous close':'';
 }
 function setBounds(){
  for(const id of ['from','to']){

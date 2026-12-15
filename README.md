@@ -48,7 +48,7 @@ FastAPI requests data from `https://pro-api.coingecko.com/api/v3` using a server
 | `GET /onchain/networks/solana/pools/{pool}` | Orca pool liquidity, 24-hour volume and one-hour buy and sell counts in On-chain and AI Live. | [Pool snapshot](apps/api/app/onchain.py) |
 | `GET /onchain/networks/solana/pools/{pool}/ohlcv/day` | Completed daily USD volume for grouping historical signals by prior activity. | [Historical volume](apps/api/app/onchain.py) |
 
-**Reading the right edge of the chart.** On preset ranges (1Y through 4Y and All), Backtest and AI Live share the Coinbase SOL/USD feed. The active tab checks roughly every five seconds for changes to the current daily candle. The quote shows the last trade time in UTC and the change from the previous Coinbase close. If updates stop, **Delayed** marks the last available quote. Choose **Dates** to inspect closed history alone.
+**Reading the right edge of the chart.** On preset ranges (1Y through 4Y and All), Backtest and AI Live share the Coinbase SOL/USD feed. The active tab checks roughly every five seconds for changes to the current daily candle. Hover over the Backtest price to see the last trade time in UTC. The change is measured from the previous Coinbase close. If updates stop, **Delayed** marks the last available quote. Choose **Dates** to inspect closed history alone.
 
 The **Closed only** date range shows which CoinGecko candles the engine can use. Live prices never change a completed test, its sample size or its results.
 

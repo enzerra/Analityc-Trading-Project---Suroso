@@ -26,12 +26,9 @@ async function test(){
   await page.locator('a.primary[href="workspace/index.html"]').first().click();
   await page.waitForSelector('#backtestChart:visible');
   assert.ok(await page.isHidden('#dockBody'));
-  const prices=page.locator('#historicalQuote a:visible');
-  await page.waitForSelector('#stamp[data-state="live"]');
-  assert.equal(await prices.innerText(),'Historical prices by CoinGecko');
+  await page.waitForSelector('#workPlot .spotMarker');
+  assert.doesNotMatch(await page.innerText('#historicalQuote'),/Live|Coinbase|UTC|CoinGecko/);
   assert.equal(await page.innerText('#lastPrice'),'$103.00');
-  assert.ok(await page.isVisible('#workPlot .spotMarker'));
-  assert.equal(await prices.getAttribute('href'),'https://www.coingecko.com/');
   await page.click('#manageData');
   await page.waitForSelector('#modal a[href="https://www.coingecko.com/"]');
   await page.click('#close');

@@ -439,7 +439,7 @@ input, select, .outline { border-color: var(--control); }
   flex-wrap: wrap;
 }
 #liveStatus { color: var(--sub); font-size: var(--small); }
-#liveStatus::before, #stamp:is([data-state=live],[data-state=delayed])::before {
+#liveStatus::before, #stamp[data-state=delayed]::before {
   content: '';
   display: inline-block;
   width: 6px;
@@ -449,7 +449,7 @@ input, select, .outline { border-color: var(--control); }
   border-radius: 50%;
   vertical-align: 2px;
 }
-#liveStatus[data-state=live]::before, #stamp[data-state=live]::before { background: var(--green); }
+#liveStatus[data-state=live]::before { background: var(--green); }
 #stamp[data-state=delayed]::before { background: #ac6610; }
 #liveRange { display: flex; margin-left: auto; gap: 2px; }
 #liveRange button { padding-inline: 9px; height: 30px; font-size: var(--caption); color: var(--sub); border-radius: 6px; }
@@ -600,6 +600,7 @@ input, select, .outline { border-color: var(--control); }
   .workspaceQuote { flex-wrap: wrap; gap: 4px 6px; }
   .workspaceQuote #stamp { margin-left: 0; }
   #historicalQuote { display: grid; grid-template-columns: max-content 1fr; align-items: center; }
+  #historicalQuote:has(#localSource[hidden]) #stamp { grid-column: 1 / -1; }
   #historicalQuote .dataLink { justify-self: start; padding: 0; border: 0; }
 }
 @media (max-width: 850px) {
@@ -907,42 +908,13 @@ input, select, .outline { border-color: var(--control); }
 }
 
 /* Keep source links readable alongside the data, including narrow charts. */
-a.credit, .poolStrip a.credit, .workspaceQuote a.credit {
+a.credit, .poolStrip a.credit {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-color: var(--line);
 }
-a.credit:hover, .poolStrip a.credit:hover, .workspaceQuote a.credit:hover {
+a.credit:hover, .poolStrip a.credit:hover {
   text-decoration-color: currentColor;
 }
-#priceCredit { max-width: none; color: var(--sub); }
 #depthCredit { font-size: var(--caption); }
-@media(max-width:1150px) {
-  #historicalQuote:has(#stamp:not([data-state=closed])) {
-    display:grid;
-    grid-template-columns:auto auto;
-    align-items:center;
-    justify-content:end;
-    justify-items:end;
-    gap:2px 10px;
-  }
-  #historicalQuote #stamp:not([data-state=closed]) { margin:0; }
-  #historicalQuote #stamp:not([data-state=closed]) ~ #priceCredit { padding:0; border:0; }
-}
-@media(max-width:620px) {
-  .workGrid .symbol:has(#historicalQuote:not([hidden]) #stamp:not([data-state=closed])) {
-    display:flex;
-    flex-wrap:wrap;
-  }
-  #historicalQuote:has(#stamp:not([data-state=closed])) {
-    display:flex;
-    flex-wrap:wrap;
-    flex:1 1 145px;
-    justify-content:flex-end;
-  }
-  #historicalQuote #stamp:not([data-state=closed]), #historicalQuote #stamp:not([data-state=closed]) ~ #priceCredit {
-    flex:1 0 100%;
-    text-align:right;
-  }
-}

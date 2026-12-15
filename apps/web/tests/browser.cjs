@@ -582,7 +582,9 @@ async function backtestLive(browser){
  const tick=async()=>{await p.clock.fastForward(5000)};
  const quote=text=>p.waitForSelector('#lastPrice:text-is("'+text+'")',{timeout:2500});
  await quote('$205.00');
- assert.match(await p.innerText('#stamp'),/Live.*Coinbase/);
+ assert.ok(await p.isHidden('#stamp'));
+ assert.doesNotMatch(await p.innerText('#historicalQuote'),/Live|Coinbase|UTC|CoinGecko/);
+ assert.match(await p.getAttribute('#lastPrice','title'),/Coinbase.*UTC/);
  assert.match(await p.innerText('#delta'),/2\.50%/);
  assert.match(await p.innerText('#plotName'),/Apr 10, 2024.*205\.00/s);
  assert.equal(await p.locator('#workPlot .candle').count(),101);
@@ -595,6 +597,7 @@ async function backtestLive(browser){
  assert.match(range,/Apr 10, 2024/);
  price=202;
  await tick();await quote('$202.00');
+ assert.ok(await p.isHidden('#stamp'));
  assert.equal(await title(),range);
  assert.match(await p.innerText('#plotName'),/202\.00/);
  assert.equal(await p.innerText('#summary'),summary);
@@ -606,6 +609,7 @@ async function backtestLive(browser){
  assert.match(await p.innerText('#legend'),/delayed/);
  assert.equal(await p.innerText('#lastPrice'),'$202.00');
  lag=0;await tick();await quote('$203.00');
+ assert.ok(await p.isHidden('#stamp'));
  assert.match(await p.innerText('#plotName'),/203\.00/);
  await p.selectOption('#type','candles');
  offline=true;
@@ -630,6 +634,8 @@ async function backtestLive(browser){
  assert.ok(await p.isVisible('#workPlot .spotMarker'));
  await p.click('#customDates');
  await quote('$199.00');
+ assert.ok(await p.isVisible('#stamp'));
+ assert.doesNotMatch(await p.getAttribute('#lastPrice','title'),/Coinbase/);
  assert.doesNotMatch(await title(),/Apr 11, 2024/);
  const stopped=requests;await tick();
  assert.equal(requests,stopped);
@@ -684,13 +690,12 @@ async function liveWorkspace(browser){
  await p.click('#sketch');
  await enterPoints(p);
  await p.fill('#strategyName','Keep this live switch draft');
- assert.ok(await p.isHidden('#historicalQuote a'));
  assert.match(await p.innerText('#historicalQuote'),/Simulated/);
  await p.click('#modeLive');
  await p.waitForSelector('.liveCard:visible');
  assert.match(await p.innerText('#liveQuote'),/Coinbase/);
  assert.equal(await p.locator('#liveQuote a[href*="coingecko"]').count(),0);
- assert.ok(await p.isHidden('#historicalQuote a'));
+ assert.ok(await p.isHidden('#historicalQuote'));
  assert.ok(await p.isVisible('#liveSide a[href="https://www.geckoterminal.com/"]'));
  assert.match(await p.innerText('#liveChain'),/unavailable/);
  assert.match(await p.innerText('.chainSignal'),/1\.40/);
