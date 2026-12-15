@@ -1,0 +1,54 @@
+{
+  "assets": 50,
+  "baseline_verified": 294,
+  "batch_median_p95_ms": {
+    "HS-06": [
+      117.3692000011215,
+      123.3927749999566
+    ],
+    "HS-07": [
+      119.9536000021908,
+      122.84176500070316
+    ]
+  },
+  "cutoff": "2026-09-03T00:00:00+00:00",
+  "datasets": "ba6559fffa46ed3fb52b90b9a891ebec24a56939930e4beba6b8b087e3dbe717",
+  "dirty": true,
+  "first_D": "2024-08-02",
+  "git_head": "d28642e9d52a44452541b74b427946b3e9e2af27",
+  "independent": false,
+  "numpy": "2.5.5",
+  "outputs": {
+    "research/shoulders/hs07/decisions.csv": "6df0412fbc0d22e91aa28200dfc7762eb1a1f11bd3122c279f3bf6b8fa538fae",
+    "research/shoulders/hs07/events.csv": "b274d9a6e566363e528b618806a433f7c21c5ef6816cf220639c2b718e7a0b8d",
+    "research/shoulders/hs07/metrics.csv": "18dc563526b1887828bb76144b3ef789216101c7c1385235dc90d00ae0f34db8",
+    "research/shoulders/hs07/proposals.csv": "f4a4a7fea0c499f782f3c44123bff57115330218b48be8ffad1c0d9f4519306b",
+    "research/shoulders/hs07/timing.csv": "a414d30da5d1f1d4aefff995999ff926a314ad33867999c4b823083c1b18a866"
+  },
+  "prefix_and_suffix": {
+    "HS-06": 36,
+    "HS-07": 35
+  },
+  "profile": "e2bb5f056af1af564ab57a83af227370afe654825f86b6160601d78f8644c56e",
+  "python": "3.12.10",
+  "sample_n": 59,
+  "seeds": [
+    180314,
+    180315,
+    314018,
+    151209,
+    707
+  ],
+  "sources": {
+    "apps/api/shoulders/hs07/benchmark.py": "e76fd28cfc3335387151f952439ecc12fe819b18465f3448874c965582fedae9",
+    "apps/api/shoulders/hs07/compare.py": "336c338004d6007871a98d02ef8395001551fa307d3d1475806d0082c2201738",
+    "apps/api/shoulders/synthetic.py": "2157550ff3795d234f9d9138f02624c70251d6f3430fc1686136e69ae672c27a",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/labels18/holdout314/inputs.json": "0b12872e3c80a2b18157e673f923ed1c1f87dd81ce6445126cf728c77c18fd55",
+    "research/labels18/holdout314/pilot.json": "ff3e258944aca4125a31ed5d69f237bbfa13eca8795ce889f46508b133081239",
+    "research/labels18/pilot.json": "fbc461743e626090401bc918c69c6e7eb51ab8d03b7121c94da90f5b73fc4444",
+    "research/labels18/v2/inputs.json": "cab2a6c8ddc6d7516314b74111e5b6b1edfe2c874df88ce4c63adce36fade404",
+    "research/labels18/v2/pilot.json": "e003c3475d9e6e862a4c88a10efeb16f87575d36c01a2b5e5fc60d5971b0095c",
+    "research/v4/manifest.json": "5d7f5adad8b49d5e5de4b312dab5ecc010205ffcdea8519488623c7df8d10974"
+  }
+}

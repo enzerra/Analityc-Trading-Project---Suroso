@@ -4,7 +4,7 @@ from threading import BoundedSemaphore
 from time import perf_counter
 from uuid import uuid4
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine
@@ -106,7 +106,21 @@ def create_app(settings=None, db=None):
     key = settings.coingecko_api_key
     api.state.fetch = market.CoinGecko(key.get_secret_value() if key else None)
     api.include_router(strategy.router, prefix="/api/v1")
-    api.include_router(market.router, prefix="/api/v1")
+
+    # Keep the study's sealed market module intact while exposing the demo hint.
+    @api.get("/api/v1/coins")
+    def list_coins(request: Request, response: Response) -> market.CoinList:
+        catalog = market.list_coins(request, response)
+        provider = request.app.state.fetch
+        if (
+            catalog.items[0].coverage is None
+            and isinstance(provider, market.CoinGecko)
+            and not provider.key
+        ):
+            response.headers["X-BackSketch-Market"] = "unconfigured"
+        return catalog
+
+    api.get("/api/v1/market/{coin_id}")(market.market)
 
     @api.exception_handler(ApiError)
     async def api_error(request, exc):

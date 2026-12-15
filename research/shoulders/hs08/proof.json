@@ -1,0 +1,53 @@
+{
+  "baseline_verified": 354,
+  "batch_median_p95_ms": {
+    "HS-07": [
+      341.78609999798937,
+      377.60187500207394
+    ],
+    "HS-08": [
+      360.34665000261157,
+      373.6009850010305
+    ]
+  },
+  "dev_and_full": "0f933e6ce1707de1804ec9b6798be2cd5bd631af1d5fe862f661e272c4681d44",
+  "dev_and_small": "ba6559fffa46ed3fb52b90b9a891ebec24a56939930e4beba6b8b087e3dbe717",
+  "dirty": true,
+  "full_last_D": "2026-11-19",
+  "git_head": "d28642e9d52a44452541b74b427946b3e9e2af27",
+  "independent": false,
+  "numpy": "2.5.5",
+  "outputs": {
+    "research/shoulders/hs08/coverage.csv": "bf13650fcc4c650160648ce12d5bbc63082c67c53a8764c97de8c47804b897c2",
+    "research/shoulders/hs08/decisions.csv": "9a9dc45070a71e174e8b4af55353bab95526b841aa61071831ca052b13a35c65",
+    "research/shoulders/hs08/events.csv": "e0e0f950fe305e84a0007ffaa580de7fbe9a4535a62ffa44f07252fadbdce5fa",
+    "research/shoulders/hs08/metrics.csv": "1f2e2daff5379b875490ad596f9d8b666e0d1877093842b1b4c7eb742d325d69",
+    "research/shoulders/hs08/proposals.csv": "4d8e81db3bb8baaac32502c70bbcd2a3b5d438c056498e75fb433acaa9ed8d94",
+    "research/shoulders/hs08/quality.csv": "012d45afd9b4d9416fd238a0b8ca4e252a287905307a34eee2bc1bc3086247d7",
+    "research/shoulders/hs08/timing.csv": "74cca4b1a10d6c9c61f6c0c951061c0922b9b7d5df001b9bd9716f7c188d6f9c"
+  },
+  "prefix_and_suffix": {
+    "HS-07": 35,
+    "HS-08": 33
+  },
+  "profile": "550a2cbab9e50f15ad6bb8a9ae4d90391a11b775154ef96ffbabc3d31eceed8d",
+  "python": "3.12.10",
+  "sample_cutoff": "2026-09-03T00:00:00+00:00",
+  "sample_n": 59,
+  "seeds": [
+    180314,
+    180315,
+    314018,
+    151209,
+    707
+  ],
+  "sources": {
+    "apps/api/shoulders/hs07/benchmark.py": "e76fd28cfc3335387151f952439ecc12fe819b18465f3448874c965582fedae9",
+    "apps/api/shoulders/hs07/compare.py": "336c338004d6007871a98d02ef8395001551fa307d3d1475806d0082c2201738",
+    "apps/api/shoulders/hs07/panel.py": "55f66a055f092af2bbf5396d70851210ee10559353bb8af8f48004059588a82f",
+    "apps/api/shoulders/hs08/benchmark.py": "c5aa985a7c758034b755a261c7f4b723b4f629bda70a9ff75f6f8e27da3cf373",
+    "apps/api/shoulders/hs08/compare.py": "bac624aa123e31ee89379da3ff3dcc6785a22e6aa5aa8d2b40bbd7a415ac5b83",
+    "apps/api/shoulders/synthetic.py": "2157550ff3795d234f9d9138f02624c70251d6f3430fc1686136e69ae672c27a",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8"
+  }
+}

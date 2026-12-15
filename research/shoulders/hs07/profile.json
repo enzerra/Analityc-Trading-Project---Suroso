@@ -1,0 +1,33 @@
+{
+  "configuration": {
+    "band": 0.5,
+    "compensate": true,
+    "wait": 1
+  },
+  "development": "30b8fba13b4d5cca83e7453959c4a8e3c5c138eb5db2c3c359e5861d0240baee",
+  "id": "HS-07",
+  "independent": false,
+  "index": 0,
+  "n_dev": 88,
+  "seed": 707,
+  "sources": {
+    "apps/api/shoulders/hs03/calibrate.py": "01f99d0b3ffc4608749432181718717f12f775475af98400f3aa81c444809f2a",
+    "apps/api/shoulders/hs03/panels.py": "eeeaefe143ba9b64f9d560608eb2914c5b72f287bce304793d302e305382ada4",
+    "apps/api/shoulders/hs05/detector.py": "86759bb4bf45e74c899cd352917159c1a0ef022425be4b8eddcb6a01a628ba28",
+    "apps/api/shoulders/hs06/detector.py": "bfcc6fa6948f64cc0f1832b5dc35e6f53344bdb24d6f4fd6c98149942e9c7aec",
+    "apps/api/shoulders/hs07/calibrate.py": "71346d162557007b7a037a99ae52b59e96dd6f190262cb8c9a2fad3c12fc2adb",
+    "apps/api/shoulders/hs07/detector.py": "16d53e9abc798db31811fc6d2714a3f8fae7944a98c3eb462f4101d8478d6a00",
+    "apps/api/shoulders/hs07/panel.py": "55f66a055f092af2bbf5396d70851210ee10559353bb8af8f48004059588a82f",
+    "apps/api/shoulders/study.py": "a79fc80bca25731c84c9600379176cdac0109d1f655d915b39fa315e9cf4f424",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/shoulders/hs06/decisions.csv": "06ea0cefa7f0a95cf93f18c130a3e4010d1b06e77add99dbfd63e8c800cf34be",
+    "research/shoulders/hs06/profile.json": "ed86db8a5ec6d0eab21e8c59f29a8e02c9088211f16d67e23543b683a3c7083e",
+    "research/shoulders/hs06/proof.json": "c71d5ea141af83597fe70444ac6089145fef041d327c5577453839dae6b82854",
+    "research/shoulders/hs07/PROTOCOL.md": "d0bb9f44dc9959e139833ce590cf73306bcff5689d758c0ca7b0e3d61adf33fd",
+    "research/shoulders/hs07/folds.csv": "19bf001f79dd3cab9cb2f699f016dd959a4b647a4ebfb64d460aeef00ae1d248",
+    "research/shoulders/hs07/grid.csv": "28b028ee6506e7e7f365b66a2ca37dfce1113c8a85ef2f31487c438c2bb47208",
+    "research/shoulders/hs07/oof.csv": "1ecf73bf15a11bd5dbc3e4042e4fcb19afa8d4968d728b0012df7f02e09b708e",
+    "research/shoulders/hs07/panel.csv": "c445ffab9b35bcdf9d6556e92cef37f2959c17564d1a41fc1805b3ab27e6d494"
+  },
+  "split_before": "2024-06-01"
+}

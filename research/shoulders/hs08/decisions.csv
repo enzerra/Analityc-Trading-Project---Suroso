@@ -1,0 +1,605 @@
+panel,case,asset,group,rule,D,label,HS-07,HS-07_pivots,HS-07_lag,Mix,Mix_pivots,Mix_lag,Rank,Rank_pivots,Rank_lag,HS-08,HS-08_pivots,HS-08_lag,Wide,Wide_pivots,Wide_lag,main_stage,main_peak,main_score,main_proposals,main_passed,main_qualified,main_available,wide_stage,wide_peak,wide_score,wide_proposals,wide_passed,wide_qualified,wide_available
+stress,head_shoulders-balanced-0,,balanced,head_shoulders,2001-01-22,1,1,2001-01-07 2001-01-10 2001-01-13 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-10 2001-01-13 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-10 2001-01-13 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-10 2001-01-13 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-10 2001-01-13 2001-01-17 2001-01-19,0,detected,96.60702195193767,96.60702195193767,1,1,1,1,detected,96.60702195193767,96.60702195193767,1,1,1,1
+stress,head_shoulders-balanced-1,,balanced,head_shoulders,2001-01-26,1,1,2001-01-07 2001-01-11 2001-01-15 2001-01-19 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-15 2001-01-19 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-15 2001-01-19 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-15 2001-01-19 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-15 2001-01-19 2001-01-21,0,detected,81.77418224773075,81.77418224773075,1,1,1,1,detected,81.77418224773075,81.77418224773075,1,1,1,1
+stress,head_shoulders-balanced-2,,balanced,head_shoulders,2001-01-21,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-tilt-0,,tilt,head_shoulders,2001-01-24,1,1,2001-01-07 2001-01-10 2001-01-14 2001-01-17 2001-01-20,0,1,2001-01-07 2001-01-10 2001-01-14 2001-01-17 2001-01-20,0,1,2001-01-07 2001-01-10 2001-01-14 2001-01-17 2001-01-20,0,1,2001-01-07 2001-01-10 2001-01-14 2001-01-17 2001-01-20,0,1,2001-01-07 2001-01-10 2001-01-14 2001-01-17 2001-01-20,0,detected,84.83084543862687,84.83084543862687,1,1,1,1,detected,84.83084543862687,84.83084543862687,1,1,1,1
+stress,head_shoulders-tilt-1,,tilt,head_shoulders,2001-01-24,1,1,2001-01-07 2001-01-12 2001-01-15 2001-01-19 2001-01-22,0,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+stress,head_shoulders-tilt-2,,tilt,head_shoulders,2001-01-27,1,1,2001-01-07 2001-01-11 2001-01-15 2001-01-19 2001-01-24,0,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+stress,head_shoulders-uneven-0,,uneven,head_shoulders,2001-01-22,1,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,detected,70.49669469946589,70.49669469946589,1,1,1,1,detected,70.49669469946589,70.49669469946589,1,1,1,1
+stress,head_shoulders-uneven-1,,uneven,head_shoulders,2001-01-20,1,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,detected,67.84994612252629,67.84994612252629,1,1,1,1,detected,67.84994612252629,67.84994612252629,1,1,1,1
+stress,head_shoulders-uneven-2,,uneven,head_shoulders,2001-01-22,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-noise-0,,noise,head_shoulders,2001-01-25,1,1,2001-01-07 2001-01-11 2001-01-16 2001-01-18 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-16 2001-01-18 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-16 2001-01-18 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-16 2001-01-18 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-16 2001-01-18 2001-01-21,0,detected,83.14302658031004,83.14302658031004,1,1,1,1,detected,83.14302658031004,83.14302658031004,1,1,1,1
+stress,head_shoulders-noise-1,,noise,head_shoulders,2001-01-24,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-noise-2,,noise,head_shoulders,2001-01-27,1,1,2001-01-06 2001-01-12 2001-01-17 2001-01-19 2001-01-23,0,1,2001-01-06 2001-01-12 2001-01-17 2001-01-19 2001-01-23,0,1,2001-01-06 2001-01-12 2001-01-17 2001-01-19 2001-01-23,0,1,2001-01-06 2001-01-12 2001-01-17 2001-01-19 2001-01-23,0,1,2001-01-06 2001-01-12 2001-01-17 2001-01-19 2001-01-23,0,detected,81.95176180424131,81.95176180424131,2,2,2,2,detected,81.95176180424131,81.95176180424131,2,2,2,2
+stress,head_shoulders-shallow-0,,shallow,head_shoulders,2001-01-29,1,1,2001-01-07 2001-01-11 2001-01-16 2001-01-21 2001-01-24,0,1,2001-01-07 2001-01-11 2001-01-16 2001-01-21 2001-01-24,0,1,2001-01-07 2001-01-11 2001-01-16 2001-01-21 2001-01-24,0,1,2001-01-07 2001-01-11 2001-01-16 2001-01-21 2001-01-24,0,1,2001-01-07 2001-01-11 2001-01-16 2001-01-21 2001-01-24,0,detected,83.07219380910351,83.07219380910351,1,1,1,1,detected,83.07219380910351,83.07219380910351,1,1,1,1
+stress,head_shoulders-shallow-1,,shallow,head_shoulders,2001-01-22,1,1,2001-01-07 2001-01-10 2001-01-14 2001-01-16 2001-01-20,0,1,2001-01-07 2001-01-10 2001-01-14 2001-01-16 2001-01-20,0,1,2001-01-07 2001-01-10 2001-01-14 2001-01-16 2001-01-20,0,1,2001-01-07 2001-01-10 2001-01-14 2001-01-16 2001-01-20,0,1,2001-01-07 2001-01-10 2001-01-14 2001-01-16 2001-01-20,0,detected,73.0683766973813,73.0683766973813,1,1,1,1,detected,73.0683766973813,73.0683766973813,1,1,1,1
+stress,head_shoulders-shallow-2,,shallow,head_shoulders,2001-01-24,1,1,2001-01-07 2001-01-09 2001-01-13 2001-01-16 2001-01-20,0,1,2001-01-07 2001-01-09 2001-01-13 2001-01-16 2001-01-20,0,1,2001-01-07 2001-01-09 2001-01-13 2001-01-16 2001-01-20,0,1,2001-01-07 2001-01-09 2001-01-13 2001-01-16 2001-01-20,0,1,2001-01-07 2001-01-09 2001-01-13 2001-01-16 2001-01-20,0,detected,73.89839846676763,73.89839846676763,1,1,1,1,detected,73.89839846676763,73.89839846676763,1,1,1,1
+stress,head_shoulders-flat-0,,flat,head_shoulders,2001-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-flat-1,,flat,head_shoulders,2001-01-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-flat-2,,flat,head_shoulders,2001-01-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-unequal-0,,unequal,head_shoulders,2001-01-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-unequal-1,,unequal,head_shoulders,2001-01-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-unequal-2,,unequal,head_shoulders,2001-01-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-early-0,,early,head_shoulders,2001-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-early-1,,early,head_shoulders,2001-01-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-early-2,,early,head_shoulders,2001-01-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-unbroken-0,,unbroken,head_shoulders,2001-01-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-unbroken-1,,unbroken,head_shoulders,2001-01-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-unbroken-2,,unbroken,head_shoulders,2001-01-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-wrong_trend-0,,wrong_trend,head_shoulders,2001-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-wrong_trend-1,,wrong_trend,head_shoulders,2001-01-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,head_shoulders-wrong_trend-2,,wrong_trend,head_shoulders,2001-01-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-balanced-0,,balanced,inverse_head_shoulders,2001-01-24,1,1,2001-01-07 2001-01-10 2001-01-12 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-10 2001-01-12 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-10 2001-01-12 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-10 2001-01-12 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-10 2001-01-12 2001-01-16 2001-01-21,0,detected,78.35491083411591,78.35491083411591,1,1,1,1,detected,78.35491083411591,78.35491083411591,1,1,1,1
+stress,inverse_head_shoulders-balanced-1,,balanced,inverse_head_shoulders,2001-01-24,1,1,2001-01-07 2001-01-09 2001-01-14 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-09 2001-01-14 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-09 2001-01-14 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-09 2001-01-14 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-09 2001-01-14 2001-01-17 2001-01-19,0,detected,81.18738702768019,81.18738702768019,1,1,1,1,detected,81.18738702768019,81.18738702768019,1,1,1,1
+stress,inverse_head_shoulders-balanced-2,,balanced,inverse_head_shoulders,2001-01-25,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-tilt-0,,tilt,inverse_head_shoulders,2001-01-23,1,1,2001-01-07 2001-01-12 2001-01-15 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-15 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-15 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-15 2001-01-17 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-15 2001-01-17 2001-01-19,0,detected,76.62318358054118,76.62318358054118,1,1,1,1,detected,76.62318358054118,76.62318358054118,1,1,1,1
+stress,inverse_head_shoulders-tilt-1,,tilt,inverse_head_shoulders,2001-01-23,1,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+stress,inverse_head_shoulders-tilt-2,,tilt,inverse_head_shoulders,2001-01-26,1,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+stress,inverse_head_shoulders-uneven-0,,uneven,inverse_head_shoulders,2001-01-22,1,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-18 2001-01-19,0,detected,75.01850899093353,75.01850899093353,1,1,1,1,detected,75.01850899093353,75.01850899093353,1,1,1,1
+stress,inverse_head_shoulders-uneven-1,,uneven,inverse_head_shoulders,2001-01-20,1,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,1,2001-01-07 2001-01-08 2001-01-10 2001-01-14 2001-01-18,0,detected,76.29728425295392,76.29728425295392,1,1,1,1,detected,76.29728425295392,76.29728425295392,1,1,1,1
+stress,inverse_head_shoulders-uneven-2,,uneven,inverse_head_shoulders,2001-01-22,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-noise-0,,noise,inverse_head_shoulders,2001-01-28,1,1,2001-01-07 2001-01-12 2001-01-16 2001-01-20 2001-01-23,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-20 2001-01-23,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-20 2001-01-23,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-20 2001-01-23,0,1,2001-01-07 2001-01-12 2001-01-16 2001-01-20 2001-01-23,0,detected,86.72286705600105,86.72286705600105,1,1,1,1,detected,86.72286705600105,86.72286705600105,1,1,1,1
+stress,inverse_head_shoulders-noise-1,,noise,inverse_head_shoulders,2001-01-20,1,1,2001-01-06 2001-01-10 2001-01-12 2001-01-15 2001-01-18,0,1,2001-01-06 2001-01-10 2001-01-12 2001-01-15 2001-01-18,0,1,2001-01-06 2001-01-10 2001-01-12 2001-01-15 2001-01-18,0,1,2001-01-06 2001-01-10 2001-01-12 2001-01-15 2001-01-18,0,1,2001-01-06 2001-01-10 2001-01-12 2001-01-15 2001-01-18,0,detected,99.74980091298671,99.74980091298671,1,1,1,1,detected,99.74980091298671,99.74980091298671,1,1,1,1
+stress,inverse_head_shoulders-noise-2,,noise,inverse_head_shoulders,2001-01-26,1,1,2001-01-07 2001-01-11 2001-01-13 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-13 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-13 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-13 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-13 2001-01-16 2001-01-21,0,detected,84.24814113279342,84.24814113279342,1,1,1,1,detected,84.24814113279342,84.24814113279342,1,1,1,1
+stress,inverse_head_shoulders-shallow-0,,shallow,inverse_head_shoulders,2001-01-27,1,1,2001-01-07 2001-01-12 2001-01-15 2001-01-20 2001-01-23,0,1,2001-01-07 2001-01-12 2001-01-15 2001-01-20 2001-01-23,0,1,2001-01-07 2001-01-12 2001-01-15 2001-01-20 2001-01-23,0,1,2001-01-07 2001-01-12 2001-01-15 2001-01-20 2001-01-23,0,1,2001-01-07 2001-01-12 2001-01-15 2001-01-20 2001-01-23,0,detected,86.42376182818955,86.42376182818955,1,1,1,1,detected,86.42376182818955,86.42376182818955,1,1,1,1
+stress,inverse_head_shoulders-shallow-1,,shallow,inverse_head_shoulders,2001-01-24,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-shallow-2,,shallow,inverse_head_shoulders,2001-01-25,1,1,2001-01-07 2001-01-11 2001-01-14 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-14 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-14 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-14 2001-01-16 2001-01-21,0,1,2001-01-07 2001-01-11 2001-01-14 2001-01-16 2001-01-21,0,detected,88.24937564504907,88.24937564504907,1,1,1,1,detected,88.24937564504907,88.24937564504907,1,1,1,1
+stress,inverse_head_shoulders-flat-0,,flat,inverse_head_shoulders,2001-01-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-flat-1,,flat,inverse_head_shoulders,2001-01-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-flat-2,,flat,inverse_head_shoulders,2001-01-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-unequal-0,,unequal,inverse_head_shoulders,2001-01-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-unequal-1,,unequal,inverse_head_shoulders,2001-01-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-unequal-2,,unequal,inverse_head_shoulders,2001-01-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-early-0,,early,inverse_head_shoulders,2001-01-23,0,0,,,0,,,0,,,0,,,0,,,head_lock,68.4886120654968,,1,1,1,0,head_lock,68.4886120654968,,1,1,1,0
+stress,inverse_head_shoulders-early-1,,early,inverse_head_shoulders,2001-01-26,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+stress,inverse_head_shoulders-early-2,,early,inverse_head_shoulders,2001-01-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-unbroken-0,,unbroken,inverse_head_shoulders,2001-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-unbroken-1,,unbroken,inverse_head_shoulders,2001-01-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-unbroken-2,,unbroken,inverse_head_shoulders,2001-01-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-wrong_trend-0,,wrong_trend,inverse_head_shoulders,2001-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-wrong_trend-1,,wrong_trend,inverse_head_shoulders,2001-01-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+stress,inverse_head_shoulders-wrong_trend-2,,wrong_trend,inverse_head_shoulders,2001-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,6c65ef400bf418ee93,ADA,random,head_shoulders,2021-05-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,6c65ef400bf418ee93,ADA,random,inverse_head_shoulders,2021-05-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,937bed5794ccf94731,ADA,random,head_shoulders,2022-04-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,937bed5794ccf94731,ADA,random,inverse_head_shoulders,2022-04-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,5aa7953ca3557dfe6f,ADA,challenge,head_shoulders,2023-05-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,5aa7953ca3557dfe6f,ADA,challenge,inverse_head_shoulders,2023-05-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,facd3ed4d507a97f9e,AVAX,random,head_shoulders,2021-11-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,facd3ed4d507a97f9e,AVAX,random,inverse_head_shoulders,2021-11-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,ab559b1f339615ca1f,AVAX,random,head_shoulders,2023-02-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,ab559b1f339615ca1f,AVAX,random,inverse_head_shoulders,2023-02-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4c5f4e235d4cd24115,BCH,challenge,head_shoulders,2020-05-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4c5f4e235d4cd24115,BCH,challenge,inverse_head_shoulders,2020-05-28,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,9542c12589102e498a,BCH,random,head_shoulders,2020-07-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,9542c12589102e498a,BCH,random,inverse_head_shoulders,2020-07-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,79b5bac5c04a317a6d,BCH,random,head_shoulders,2023-03-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,79b5bac5c04a317a6d,BCH,random,inverse_head_shoulders,2023-03-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,561abf95defa1b467d,BTC,challenge,head_shoulders,2020-08-21,-1,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,3,0,0,0
+dev,561abf95defa1b467d,BTC,challenge,inverse_head_shoulders,2020-08-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,d02c36fba45e99d76f,BTC,challenge,head_shoulders,2021-05-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,d02c36fba45e99d76f,BTC,challenge,inverse_head_shoulders,2021-05-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,012c786435bc8dbab5,BTC,challenge,head_shoulders,2022-12-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,012c786435bc8dbab5,BTC,challenge,inverse_head_shoulders,2022-12-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,422cec06a59faf1f5d,BTC,random,head_shoulders,2023-01-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,422cec06a59faf1f5d,BTC,random,inverse_head_shoulders,2023-01-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,6acde6aa8e12f7bef1,BTC,random,head_shoulders,2023-06-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,6acde6aa8e12f7bef1,BTC,random,inverse_head_shoulders,2023-06-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,d366f8cad4cf34b4f1,DOGE,challenge,head_shoulders,2022-05-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,d366f8cad4cf34b4f1,DOGE,challenge,inverse_head_shoulders,2022-05-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,b8a57663052ad24afe,DOGE,random,head_shoulders,2023-02-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,b8a57663052ad24afe,DOGE,random,inverse_head_shoulders,2023-02-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,ac01d573205d4616e3,DOGE,random,head_shoulders,2023-10-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,ac01d573205d4616e3,DOGE,random,inverse_head_shoulders,2023-10-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,91be18a10a56eb88c1,DOGE,challenge,head_shoulders,2024-03-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,91be18a10a56eb88c1,DOGE,challenge,inverse_head_shoulders,2024-03-23,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4bc1a07585d3f2aa63,DOT,challenge,head_shoulders,2023-06-28,1,1,2023-06-23 2023-06-24 2023-06-25 2023-06-26 2023-06-27,0,1,2023-06-23 2023-06-24 2023-06-25 2023-06-26 2023-06-27,0,1,2023-06-23 2023-06-24 2023-06-25 2023-06-26 2023-06-27,0,1,2023-06-23 2023-06-24 2023-06-25 2023-06-26 2023-06-27,0,1,2023-06-23 2023-06-24 2023-06-25 2023-06-26 2023-06-27,0,detected,80.9250474383303,80.9250474383303,1,1,1,1,detected,80.9250474383303,80.9250474383303,1,1,1,1
+dev,4bc1a07585d3f2aa63,DOT,challenge,inverse_head_shoulders,2023-06-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,152b43665d067ca6bb,DOT,challenge,head_shoulders,2023-10-05,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,152b43665d067ca6bb,DOT,challenge,inverse_head_shoulders,2023-10-05,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,47916c8b9cba00302f,DOT,random,head_shoulders,2024-02-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,47916c8b9cba00302f,DOT,random,inverse_head_shoulders,2024-02-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,9818ccf0f345bae7b5,DOT,random,head_shoulders,2024-05-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,9818ccf0f345bae7b5,DOT,random,inverse_head_shoulders,2024-05-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,374e37c594b6fd238b,ETH,random,head_shoulders,2020-06-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,374e37c594b6fd238b,ETH,random,inverse_head_shoulders,2020-06-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,f95d6b96a373d52bd0,ETH,random,head_shoulders,2023-01-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,f95d6b96a373d52bd0,ETH,random,inverse_head_shoulders,2023-01-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,a76ae68d2c7ecef5ec,ETH,challenge,head_shoulders,2023-05-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,a76ae68d2c7ecef5ec,ETH,challenge,inverse_head_shoulders,2023-05-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,af15d5eedee5a6cbc1,ETH,challenge,head_shoulders,2023-10-05,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,af15d5eedee5a6cbc1,ETH,challenge,inverse_head_shoulders,2023-10-05,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,3d9783fa91d19fdea5,LINK,random,head_shoulders,2021-10-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,3d9783fa91d19fdea5,LINK,random,inverse_head_shoulders,2021-10-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,6c843da1b7666a40de,LINK,random,head_shoulders,2023-08-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,6c843da1b7666a40de,LINK,random,inverse_head_shoulders,2023-08-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,86f99768f9803f325e,LTC,challenge,head_shoulders,2021-03-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,86f99768f9803f325e,LTC,challenge,inverse_head_shoulders,2021-03-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,fc740700d0e4d958b3,LTC,random,head_shoulders,2021-07-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,fc740700d0e4d958b3,LTC,random,inverse_head_shoulders,2021-07-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e0e92094360b80c435,LTC,challenge,head_shoulders,2021-09-19,0,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,5,0,0,0
+dev,e0e92094360b80c435,LTC,challenge,inverse_head_shoulders,2021-09-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,8ff959948291d1bcbf,LTC,challenge,head_shoulders,2023-03-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,8ff959948291d1bcbf,LTC,challenge,inverse_head_shoulders,2023-03-01,1,1,2023-02-21 2023-02-22 2023-02-24 2023-02-26 2023-02-28,0,1,2023-02-21 2023-02-22 2023-02-24 2023-02-26 2023-02-28,0,1,2023-02-21 2023-02-22 2023-02-24 2023-02-26 2023-02-28,0,1,2023-02-21 2023-02-22 2023-02-24 2023-02-26 2023-02-28,0,1,2023-02-21 2023-02-22 2023-02-24 2023-02-26 2023-02-28,0,detected,78.1019630364415,78.1019630364415,1,1,1,1,detected,78.1019630364415,78.1019630364415,1,1,1,1
+dev,83d59815a4c0c23721,LTC,random,head_shoulders,2024-04-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,83d59815a4c0c23721,LTC,random,inverse_head_shoulders,2024-04-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,9704b1ccf5b43b23e9,SOL,random,head_shoulders,2021-08-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,9704b1ccf5b43b23e9,SOL,random,inverse_head_shoulders,2021-08-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,46addac143e80d7636,SOL,random,head_shoulders,2022-10-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,46addac143e80d7636,SOL,random,inverse_head_shoulders,2022-10-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4103ac8a7c798bd143,SOL,random,head_shoulders,2023-09-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4103ac8a7c798bd143,SOL,random,inverse_head_shoulders,2023-09-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,ebb4c5cc62fe19f90e,SOL,random,head_shoulders,2024-05-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,ebb4c5cc62fe19f90e,SOL,random,inverse_head_shoulders,2024-05-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,f2e04d1389d5d190bf,XLM,challenge,head_shoulders,2022-05-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,f2e04d1389d5d190bf,XLM,challenge,inverse_head_shoulders,2022-05-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,cf44b4529a59ce0966,XLM,random,head_shoulders,2023-07-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,cf44b4529a59ce0966,XLM,random,inverse_head_shoulders,2023-07-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,29b44872707d3bfc72,XLM,challenge,head_shoulders,2024-01-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,29b44872707d3bfc72,XLM,challenge,inverse_head_shoulders,2024-01-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,9c0c76c7e201c11dc1,XLM,random,head_shoulders,2024-02-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,9c0c76c7e201c11dc1,XLM,random,inverse_head_shoulders,2024-02-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,65d0218a531925b961,1INCH,challenge,head_shoulders,2022-07-25,1,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,detected,68.9839826839827,68.9839826839827,1,1,1,1,detected,68.9839826839827,68.9839826839827,1,1,1,1
+dev,65d0218a531925b961,1INCH,challenge,inverse_head_shoulders,2022-07-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,74cd8dec34ffccd027,AAVE,challenge,head_shoulders,2023-02-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,74cd8dec34ffccd027,AAVE,challenge,inverse_head_shoulders,2023-02-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e7cd3fb2756f5a5062,AAVE,challenge,head_shoulders,2023-12-11,1,1,2023-11-25 2023-11-27 2023-12-02 2023-12-06 2023-12-08,0,1,2023-11-25 2023-11-27 2023-12-02 2023-12-06 2023-12-08,0,1,2023-11-25 2023-11-27 2023-12-02 2023-12-06 2023-12-08,0,1,2023-11-25 2023-11-27 2023-12-02 2023-12-06 2023-12-08,0,1,2023-11-25 2023-11-27 2023-12-02 2023-12-06 2023-12-08,0,detected,86.3372675607219,86.3372675607219,1,1,1,1,detected,86.3372675607219,86.3372675607219,2,1,1,1
+dev,e7cd3fb2756f5a5062,AAVE,challenge,inverse_head_shoulders,2023-12-11,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e7fb304752aefb3beb,ALGO,challenge,head_shoulders,2023-12-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e7fb304752aefb3beb,ALGO,challenge,inverse_head_shoulders,2023-12-02,0,0,,,0,,,0,,,0,,,0,,,filter,,,3,0,0,0,filter,,,6,0,0,0
+dev,278febfb2b65fba545,ANKR,random,head_shoulders,2024-05-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,278febfb2b65fba545,ANKR,random,inverse_head_shoulders,2024-05-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4068dde18694eb94d9,APE,challenge,head_shoulders,2023-02-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4068dde18694eb94d9,APE,challenge,inverse_head_shoulders,2023-02-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4b7191d20d361f1dc5,ATOM,challenge,head_shoulders,2020-07-27,-1,1,2020-07-12 2020-07-13 2020-07-18 2020-07-24 2020-07-25,1,1,2020-07-12 2020-07-13 2020-07-18 2020-07-24 2020-07-25,1,1,2020-07-12 2020-07-13 2020-07-18 2020-07-24 2020-07-25,1,1,2020-07-12 2020-07-13 2020-07-18 2020-07-24 2020-07-25,1,1,2020-07-12 2020-07-13 2020-07-18 2020-07-24 2020-07-25,1,detected,67.77280749044007,67.77280749044007,2,1,1,1,detected,67.77280749044007,67.77280749044007,2,1,1,1
+dev,4b7191d20d361f1dc5,ATOM,challenge,inverse_head_shoulders,2020-07-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,5901709db52fc17718,ATOM,challenge,head_shoulders,2022-03-13,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,5901709db52fc17718,ATOM,challenge,inverse_head_shoulders,2022-03-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,c9a4aadbc45bfeba94,ATOM,challenge,head_shoulders,2023-07-24,-1,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,8,0,0,0
+dev,c9a4aadbc45bfeba94,ATOM,challenge,inverse_head_shoulders,2023-07-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,a00b5c2c930b7a9e1b,AXS,challenge,head_shoulders,2021-09-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,a00b5c2c930b7a9e1b,AXS,challenge,inverse_head_shoulders,2021-09-28,-1,1,2021-09-10 2021-09-12 2021-09-21 2021-09-24 2021-09-26,0,1,2021-09-10 2021-09-12 2021-09-21 2021-09-24 2021-09-26,0,1,2021-09-10 2021-09-12 2021-09-21 2021-09-24 2021-09-26,0,1,2021-09-10 2021-09-12 2021-09-21 2021-09-24 2021-09-26,0,1,2021-09-10 2021-09-12 2021-09-21 2021-09-24 2021-09-26,0,detected,59.145158053274926,59.145158053274926,5,1,1,1,detected,59.145158053274926,59.145158053274926,6,1,1,1
+dev,8961b183651ca6f0d0,AXS,challenge,head_shoulders,2021-11-16,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,8961b183651ca6f0d0,AXS,challenge,inverse_head_shoulders,2021-11-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,7eee6246cfc61b7dc2,BAND,random,head_shoulders,2021-09-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,7eee6246cfc61b7dc2,BAND,random,inverse_head_shoulders,2021-09-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,d2fb48c956adc6496f,BAT,challenge,head_shoulders,2023-10-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,d2fb48c956adc6496f,BAT,challenge,inverse_head_shoulders,2023-10-21,1,1,2023-10-05 2023-10-08 2023-10-11 2023-10-16 2023-10-18,0,1,2023-10-05 2023-10-08 2023-10-11 2023-10-16 2023-10-18,0,1,2023-10-05 2023-10-08 2023-10-11 2023-10-16 2023-10-18,0,1,2023-10-05 2023-10-08 2023-10-11 2023-10-16 2023-10-18,0,1,2023-10-05 2023-10-08 2023-10-11 2023-10-16 2023-10-18,0,detected,80.60704377849207,80.60704377849207,1,1,1,1,detected,80.60704377849207,80.60704377849207,3,1,1,1
+dev,a8f45c56ab0fd8f309,CHZ,challenge,head_shoulders,2022-07-25,1,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,1,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,0,detected,71.10823727227708,71.10823727227708,2,1,1,1,detected,71.10823727227708,71.10823727227708,3,1,1,1
+dev,a8f45c56ab0fd8f309,CHZ,challenge,inverse_head_shoulders,2022-07-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,8e968b0486a6b7fd7c,CHZ,challenge,head_shoulders,2024-03-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,8e968b0486a6b7fd7c,CHZ,challenge,inverse_head_shoulders,2024-03-25,1,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,1,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,1,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,1,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,1,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,1,detected,73.08253119429588,73.08253119429588,1,1,1,1,detected,73.08253119429588,73.08253119429588,1,1,1,1
+dev,6a8de1cd1cdca196da,COMP,random,head_shoulders,2021-05-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,6a8de1cd1cdca196da,COMP,random,inverse_head_shoulders,2021-05-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,c49e76fb61f6107422,CRV,challenge,head_shoulders,2023-03-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,c49e76fb61f6107422,CRV,challenge,inverse_head_shoulders,2023-03-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,41e5342271afc63204,DASH,challenge,head_shoulders,2022-10-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,41e5342271afc63204,DASH,challenge,inverse_head_shoulders,2022-10-28,0,0,,,0,,,0,,,0,,,0,,,filter,,,4,0,0,0,filter,,,6,0,0,0
+dev,f5c9ebba30b6b131fe,FLOW,challenge,head_shoulders,2023-12-15,1,1,2023-12-05 2023-12-06 2023-12-09 2023-12-11 2023-12-14,0,1,2023-12-05 2023-12-06 2023-12-09 2023-12-11 2023-12-14,0,1,2023-12-05 2023-12-06 2023-12-09 2023-12-11 2023-12-14,0,1,2023-12-05 2023-12-06 2023-12-09 2023-12-11 2023-12-14,0,1,2023-12-05 2023-12-06 2023-12-09 2023-12-11 2023-12-14,0,detected,85.89003436426117,85.89003436426117,1,1,1,1,detected,85.89003436426117,85.89003436426117,1,1,1,1
+dev,f5c9ebba30b6b131fe,FLOW,challenge,inverse_head_shoulders,2023-12-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,79baf505efb5a9e52a,GMT,challenge,head_shoulders,2023-10-09,-1,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,5,0,0,0
+dev,79baf505efb5a9e52a,GMT,challenge,inverse_head_shoulders,2023-10-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,57ed1789a2de2f24eb,INJ,challenge,head_shoulders,2023-03-25,1,1,2023-03-14 2023-03-16 2023-03-17 2023-03-20 2023-03-23,0,1,2023-03-14 2023-03-16 2023-03-17 2023-03-20 2023-03-23,0,1,2023-03-14 2023-03-16 2023-03-17 2023-03-20 2023-03-23,0,1,2023-03-14 2023-03-16 2023-03-17 2023-03-20 2023-03-23,0,1,2023-03-14 2023-03-16 2023-03-17 2023-03-20 2023-03-23,0,detected,59.87315024684908,59.87315024684908,1,1,1,1,detected,59.87315024684908,59.87315024684908,1,1,1,1
+dev,57ed1789a2de2f24eb,INJ,challenge,inverse_head_shoulders,2023-03-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,0a5cef6f68c98ef562,KSM,challenge,head_shoulders,2022-09-04,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,0a5cef6f68c98ef562,KSM,challenge,inverse_head_shoulders,2022-09-04,1,1,2022-08-20 2022-08-22 2022-08-26 2022-08-29 2022-08-30,0,1,2022-08-20 2022-08-22 2022-08-26 2022-08-29 2022-08-30,0,1,2022-08-20 2022-08-22 2022-08-26 2022-08-29 2022-08-30,0,1,2022-08-20 2022-08-22 2022-08-26 2022-08-29 2022-08-30,0,1,2022-08-20 2022-08-22 2022-08-26 2022-08-29 2022-08-30,0,detected,74.39800345717833,74.39800345717833,1,1,1,1,detected,74.39800345717833,74.39800345717833,2,1,1,1
+dev,07df88bbc4c3942b28,KSM,challenge,head_shoulders,2023-11-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,07df88bbc4c3942b28,KSM,challenge,inverse_head_shoulders,2023-11-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,1,0,0,0
+dev,a0148f02760fcecc2d,MANA,challenge,head_shoulders,2021-07-16,1,1,2021-07-07 2021-07-08 2021-07-10 2021-07-13 2021-07-14,0,1,2021-07-07 2021-07-08 2021-07-10 2021-07-13 2021-07-14,0,1,2021-07-07 2021-07-08 2021-07-10 2021-07-13 2021-07-14,0,1,2021-07-07 2021-07-08 2021-07-10 2021-07-13 2021-07-14,0,1,2021-07-07 2021-07-08 2021-07-10 2021-07-13 2021-07-14,0,detected,77.65902140672783,77.65902140672783,1,1,1,1,detected,77.65902140672783,77.65902140672783,1,1,1,1
+dev,a0148f02760fcecc2d,MANA,challenge,inverse_head_shoulders,2021-07-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,cf9f844e21d1d10335,MANA,challenge,head_shoulders,2023-03-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,cf9f844e21d1d10335,MANA,challenge,inverse_head_shoulders,2023-03-17,1,1,2023-03-05 2023-03-06 2023-03-09 2023-03-14 2023-03-15,0,1,2023-03-05 2023-03-06 2023-03-09 2023-03-14 2023-03-15,0,1,2023-03-05 2023-03-06 2023-03-09 2023-03-14 2023-03-15,0,1,2023-03-05 2023-03-06 2023-03-09 2023-03-14 2023-03-15,0,1,2023-03-05 2023-03-06 2023-03-09 2023-03-14 2023-03-15,0,detected,83.75884047998629,83.75884047998629,1,1,1,1,detected,83.75884047998629,83.75884047998629,1,1,1,1
+dev,eb5fbc46c28b684482,MANA,challenge,head_shoulders,2023-10-09,0,0,,,1,2023-09-16 2023-09-17 2023-10-01 2023-10-05 2023-10-06,0,1,2023-09-16 2023-09-17 2023-10-01 2023-10-05 2023-10-06,0,0,,,1,2023-09-16 2023-09-17 2023-10-01 2023-10-05 2023-10-06,0,threshold,52.442474390162246,,2,1,0,0,detected,59.10914105682891,59.10914105682891,3,1,1,1
+dev,eb5fbc46c28b684482,MANA,challenge,inverse_head_shoulders,2023-10-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4153df695826b9a4da,MASK,random,head_shoulders,2021-09-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4153df695826b9a4da,MASK,random,inverse_head_shoulders,2021-09-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e52522d182bd089580,MASK,challenge,head_shoulders,2023-01-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e52522d182bd089580,MASK,challenge,inverse_head_shoulders,2023-01-08,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+dev,d48f590c27ca6fe283,MASK,challenge,head_shoulders,2023-07-30,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,2,0,0,0
+dev,d48f590c27ca6fe283,MASK,challenge,inverse_head_shoulders,2023-07-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,f08becf58d0a740310,NEAR,challenge,head_shoulders,2023-03-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,f08becf58d0a740310,NEAR,challenge,inverse_head_shoulders,2023-03-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,035e4bc23f5bfd8956,NEAR,challenge,head_shoulders,2024-04-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,035e4bc23f5bfd8956,NEAR,challenge,inverse_head_shoulders,2024-04-08,1,1,2024-03-30 2024-03-31 2024-04-02 2024-04-05 2024-04-07,0,1,2024-03-30 2024-03-31 2024-04-02 2024-04-05 2024-04-07,0,1,2024-03-30 2024-03-31 2024-04-02 2024-04-05 2024-04-07,0,1,2024-03-30 2024-03-31 2024-04-02 2024-04-05 2024-04-07,0,1,2024-03-30 2024-03-31 2024-04-02 2024-04-05 2024-04-07,0,detected,73.8207804588023,73.8207804588023,1,1,1,1,detected,73.8207804588023,73.8207804588023,1,1,1,1
+dev,e8acb675ad6395c60b,OGN,challenge,head_shoulders,2023-03-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e8acb675ad6395c60b,OGN,challenge,inverse_head_shoulders,2023-03-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,1ec247248e7e8e98cf,OXT,challenge,head_shoulders,2024-03-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,1ec247248e7e8e98cf,OXT,challenge,inverse_head_shoulders,2024-03-25,1,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,0,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,0,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,0,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,0,1,2024-03-16 2024-03-17 2024-03-19 2024-03-21 2024-03-23,0,detected,80.13016490642951,80.13016490642951,1,1,1,1,detected,80.13016490642951,80.13016490642951,1,1,1,1
+dev,de195bd6ba3909d296,QNT,challenge,head_shoulders,2023-02-05,1,1,2023-01-20 2023-01-21 2023-01-25 2023-01-30 2023-02-01,0,1,2023-01-20 2023-01-21 2023-01-25 2023-01-30 2023-02-01,0,1,2023-01-20 2023-01-21 2023-01-25 2023-01-30 2023-02-01,0,1,2023-01-20 2023-01-21 2023-01-25 2023-01-30 2023-02-01,0,1,2023-01-20 2023-01-21 2023-01-25 2023-01-30 2023-02-01,0,detected,72.38083970890771,72.38083970890771,1,1,1,1,detected,72.38083970890771,72.38083970890771,2,1,1,1
+dev,de195bd6ba3909d296,QNT,challenge,inverse_head_shoulders,2023-02-05,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,ec7db817b185ff961d,SNX,challenge,head_shoulders,2021-11-10,-1,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,2,0,0,0
+dev,ec7db817b185ff961d,SNX,challenge,inverse_head_shoulders,2021-11-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,7dd511d74bb1b418f6,SNX,random,head_shoulders,2022-01-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,7dd511d74bb1b418f6,SNX,random,inverse_head_shoulders,2022-01-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,5a159c685058ce3202,STX,challenge,head_shoulders,2022-08-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,5a159c685058ce3202,STX,challenge,inverse_head_shoulders,2022-08-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4f8687ceef1cf05169,STX,challenge,head_shoulders,2023-09-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,4f8687ceef1cf05169,STX,challenge,inverse_head_shoulders,2023-09-18,1,1,2023-09-04 2023-09-05 2023-09-11 2023-09-16 2023-09-17,0,1,2023-09-04 2023-09-05 2023-09-11 2023-09-16 2023-09-17,0,1,2023-09-04 2023-09-05 2023-09-11 2023-09-16 2023-09-17,0,1,2023-09-04 2023-09-05 2023-09-11 2023-09-16 2023-09-17,0,1,2023-09-04 2023-09-05 2023-09-11 2023-09-16 2023-09-17,0,detected,77.50050875050873,77.50050875050873,2,1,1,1,detected,84.1671754171754,84.1671754171754,3,1,1,1
+dev,351759507a258b522a,SUI,random,head_shoulders,2024-03-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,351759507a258b522a,SUI,random,inverse_head_shoulders,2024-03-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,269ee1281dc98301a8,SUSHI,challenge,head_shoulders,2023-11-21,1,1,2023-11-12 2023-11-14 2023-11-16 2023-11-18 2023-11-19,0,1,2023-11-12 2023-11-14 2023-11-16 2023-11-18 2023-11-19,0,1,2023-11-12 2023-11-14 2023-11-16 2023-11-18 2023-11-19,0,1,2023-11-12 2023-11-14 2023-11-16 2023-11-18 2023-11-19,0,1,2023-11-12 2023-11-14 2023-11-16 2023-11-18 2023-11-19,0,detected,79.31993681993681,79.31993681993681,3,1,1,1,detected,79.31993681993681,79.31993681993681,5,1,1,1
+dev,269ee1281dc98301a8,SUSHI,challenge,inverse_head_shoulders,2023-11-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,de989a7855360c6848,UMA,challenge,head_shoulders,2021-07-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,de989a7855360c6848,UMA,challenge,inverse_head_shoulders,2021-07-29,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e7ff5e280b08f12c33,UNI,challenge,head_shoulders,2023-03-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,e7ff5e280b08f12c33,UNI,challenge,inverse_head_shoulders,2023-03-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,a904a769098f5a3069,XTZ,challenge,head_shoulders,2020-11-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,a904a769098f5a3069,XTZ,challenge,inverse_head_shoulders,2020-11-21,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,3,0,0,0
+dev,c09c76033b5806dc33,XTZ,random,head_shoulders,2022-03-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,c09c76033b5806dc33,XTZ,random,inverse_head_shoulders,2022-03-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,b4bafefa0687aeca1c,YFI,challenge,head_shoulders,2021-05-03,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,b4bafefa0687aeca1c,YFI,challenge,inverse_head_shoulders,2021-05-03,1,1,2021-04-19 2021-04-20 2021-04-24 2021-05-01 2021-05-02,0,1,2021-04-19 2021-04-20 2021-04-24 2021-05-01 2021-05-02,0,1,2021-04-19 2021-04-20 2021-04-24 2021-05-01 2021-05-02,0,1,2021-04-19 2021-04-20 2021-04-24 2021-05-01 2021-05-02,0,1,2021-04-19 2021-04-20 2021-04-24 2021-05-01 2021-05-02,0,detected,57.618265587635136,57.618265587635136,1,1,1,1,detected,57.618265587635136,57.618265587635136,1,1,1,1
+dev,d5c770378878ed1fe8,ZEC,challenge,head_shoulders,2021-08-30,1,1,2021-08-15 2021-08-18 2021-08-23 2021-08-26 2021-08-27,0,1,2021-08-15 2021-08-18 2021-08-23 2021-08-26 2021-08-27,0,1,2021-08-15 2021-08-18 2021-08-23 2021-08-26 2021-08-27,0,1,2021-08-15 2021-08-18 2021-08-23 2021-08-26 2021-08-27,0,1,2021-08-15 2021-08-18 2021-08-23 2021-08-26 2021-08-27,0,detected,69.37598659548674,69.37598659548674,1,1,1,1,detected,69.37598659548674,69.37598659548674,1,1,1,1
+dev,d5c770378878ed1fe8,ZEC,challenge,inverse_head_shoulders,2021-08-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,73881aae99bfa0e981,ZEC,random,head_shoulders,2023-02-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,73881aae99bfa0e981,ZEC,random,inverse_head_shoulders,2023-02-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+dev,69fa5c282dab44bb9d,ZEN,challenge,head_shoulders,2021-12-02,1,1,2021-11-21 2021-11-22 2021-11-25 2021-11-26 2021-11-29,0,1,2021-11-21 2021-11-22 2021-11-25 2021-11-26 2021-11-29,0,1,2021-11-21 2021-11-22 2021-11-25 2021-11-26 2021-11-29,0,1,2021-11-21 2021-11-22 2021-11-25 2021-11-26 2021-11-29,0,1,2021-11-21 2021-11-22 2021-11-25 2021-11-26 2021-11-29,0,detected,89.45561697049979,89.45561697049979,1,1,1,1,detected,89.45561697049979,89.45561697049979,1,1,1,1
+dev,69fa5c282dab44bb9d,ZEN,challenge,inverse_head_shoulders,2021-12-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,564ab988cb18fa872d,ADA,random,head_shoulders,2024-08-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,564ab988cb18fa872d,ADA,random,inverse_head_shoulders,2024-08-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,25f69213f8fd29831e,ADA,random,head_shoulders,2026-05-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,25f69213f8fd29831e,ADA,random,inverse_head_shoulders,2026-05-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,99be653035ebd487dd,AVAX,challenge,head_shoulders,2024-12-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,99be653035ebd487dd,AVAX,challenge,inverse_head_shoulders,2024-12-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,2b965d14a8af8e5fea,AVAX,random,head_shoulders,2025-01-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,2b965d14a8af8e5fea,AVAX,random,inverse_head_shoulders,2025-01-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,eaa55892b051c1fe63,AVAX,challenge,head_shoulders,2025-12-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,eaa55892b051c1fe63,AVAX,challenge,inverse_head_shoulders,2025-12-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,c3c9dc4f94cb300ac4,AVAX,random,head_shoulders,2026-08-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,1,0,0,0
+extra,c3c9dc4f94cb300ac4,AVAX,random,inverse_head_shoulders,2026-08-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d73562fbec46117962,AVAX,challenge,head_shoulders,2026-10-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d73562fbec46117962,AVAX,challenge,inverse_head_shoulders,2026-10-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8b677954428cd3c235,BCH,random,head_shoulders,2024-10-04,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8b677954428cd3c235,BCH,random,inverse_head_shoulders,2024-10-04,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,915c5cee21b4c832b5,BCH,random,head_shoulders,2025-01-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,915c5cee21b4c832b5,BCH,random,inverse_head_shoulders,2025-01-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,130f99cd7491023cac,BCH,challenge,head_shoulders,2025-09-08,1,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+small,130f99cd7491023cac,BCH,challenge,inverse_head_shoulders,2025-09-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e1b0aaed12cf94bdca,BCH,challenge,head_shoulders,2025-11-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e1b0aaed12cf94bdca,BCH,challenge,inverse_head_shoulders,2025-11-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,5f45c82326ccef2fd0,BTC,challenge,head_shoulders,2025-04-11,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,5f45c82326ccef2fd0,BTC,challenge,inverse_head_shoulders,2025-04-11,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,6aea677236502bae6c,BTC,challenge,head_shoulders,2025-08-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,6aea677236502bae6c,BTC,challenge,inverse_head_shoulders,2025-08-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,47d9c1532ee849d520,BTC,random,head_shoulders,2026-01-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,47d9c1532ee849d520,BTC,random,inverse_head_shoulders,2026-01-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b66f2e1adcdc361a1e,BTC,random,head_shoulders,2026-03-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b66f2e1adcdc361a1e,BTC,random,inverse_head_shoulders,2026-03-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,1d8025259b134eb47e,DOGE,challenge,head_shoulders,2025-10-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,1d8025259b134eb47e,DOGE,challenge,inverse_head_shoulders,2025-10-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,46ae1d541e904c9634,DOGE,random,head_shoulders,2026-01-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,46ae1d541e904c9634,DOGE,random,inverse_head_shoulders,2026-01-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,385e4d5d5fea12b65b,DOGE,challenge,head_shoulders,2026-03-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,385e4d5d5fea12b65b,DOGE,challenge,inverse_head_shoulders,2026-03-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,7dde252260ff39c8a0,DOGE,random,head_shoulders,2026-11-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,7dde252260ff39c8a0,DOGE,random,inverse_head_shoulders,2026-11-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b36b23f4fcc4d3bcad,DOT,random,head_shoulders,2025-09-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b36b23f4fcc4d3bcad,DOT,random,inverse_head_shoulders,2025-09-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,3bb80c88428ad6f67e,DOT,random,head_shoulders,2025-12-03,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,3bb80c88428ad6f67e,DOT,random,inverse_head_shoulders,2025-12-03,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,11d936921d0858e425,ETH,random,head_shoulders,2024-08-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,11d936921d0858e425,ETH,random,inverse_head_shoulders,2024-08-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b13ee5fb981298efa2,ETH,random,head_shoulders,2025-01-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b13ee5fb981298efa2,ETH,random,inverse_head_shoulders,2025-01-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1c63115a57b9a846fe,ETH,challenge,head_shoulders,2026-11-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1c63115a57b9a846fe,ETH,challenge,inverse_head_shoulders,2026-11-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,7ec98d282dc11525e8,LINK,challenge,head_shoulders,2024-09-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,7ec98d282dc11525e8,LINK,challenge,inverse_head_shoulders,2024-09-13,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,021d6acc9ae1916195,LINK,challenge,head_shoulders,2025-06-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,021d6acc9ae1916195,LINK,challenge,inverse_head_shoulders,2025-06-09,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+small,dc361d00b397899e3c,LINK,challenge,head_shoulders,2025-08-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,dc361d00b397899e3c,LINK,challenge,inverse_head_shoulders,2025-08-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,a9e2c27be6aa3fb6e2,LINK,random,head_shoulders,2026-01-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,a9e2c27be6aa3fb6e2,LINK,random,inverse_head_shoulders,2026-01-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,f94da4e43f6d88138e,LINK,random,head_shoulders,2026-10-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,f94da4e43f6d88138e,LINK,random,inverse_head_shoulders,2026-10-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,c741c48b595b2e76c9,LTC,challenge,head_shoulders,2024-07-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,c741c48b595b2e76c9,LTC,challenge,inverse_head_shoulders,2024-07-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,79f13cf24d9b878539,LTC,random,head_shoulders,2025-05-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,79f13cf24d9b878539,LTC,random,inverse_head_shoulders,2025-05-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,3e6de41e2ac18b3c92,LTC,random,head_shoulders,2026-05-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,3e6de41e2ac18b3c92,LTC,random,inverse_head_shoulders,2026-05-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,9b34c1c113365c5528,LTC,challenge,head_shoulders,2026-08-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,9b34c1c113365c5528,LTC,challenge,inverse_head_shoulders,2026-08-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b5eefed619bf8ae0a4,SOL,random,head_shoulders,2024-09-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b5eefed619bf8ae0a4,SOL,random,inverse_head_shoulders,2024-09-24,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,15391054098d364549,SOL,random,head_shoulders,2025-12-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,15391054098d364549,SOL,random,inverse_head_shoulders,2025-12-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,b0695f691050a2720f,SOL,random,head_shoulders,2026-04-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,b0695f691050a2720f,SOL,random,inverse_head_shoulders,2026-04-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,3,0,0,0
+extra,e33f3c73fa7552550a,SOL,random,head_shoulders,2026-08-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e33f3c73fa7552550a,SOL,random,inverse_head_shoulders,2026-08-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,771099805e96d534d4,XLM,random,head_shoulders,2024-07-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,771099805e96d534d4,XLM,random,inverse_head_shoulders,2024-07-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,df01515a0d00043b0f,XLM,challenge,head_shoulders,2025-08-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,df01515a0d00043b0f,XLM,challenge,inverse_head_shoulders,2025-08-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,697008b90b56564049,XLM,random,head_shoulders,2026-07-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,697008b90b56564049,XLM,random,inverse_head_shoulders,2026-07-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,a66e036c80665d68e7,AAVE,random,head_shoulders,2024-07-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,a66e036c80665d68e7,AAVE,random,inverse_head_shoulders,2024-07-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,52a55af498d83e94da,AAVE,challenge,head_shoulders,2025-11-03,1,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,2,0,0,0
+small,52a55af498d83e94da,AAVE,challenge,inverse_head_shoulders,2025-11-03,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,e2adc80507cdc41749,ANKR,challenge,head_shoulders,2025-04-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,e2adc80507cdc41749,ANKR,challenge,inverse_head_shoulders,2025-04-18,1,1,2025-04-02 2025-04-04 2025-04-08 2025-04-12 2025-04-14,0,1,2025-04-02 2025-04-03 2025-04-08 2025-04-12 2025-04-14,0,1,2025-04-02 2025-04-04 2025-04-08 2025-04-12 2025-04-14,0,1,2025-04-02 2025-04-04 2025-04-08 2025-04-12 2025-04-14,0,1,2025-04-02 2025-04-04 2025-04-08 2025-04-12 2025-04-14,0,detected,74.80787759903772,74.80787759903772,2,2,2,2,detected,74.80787759903772,74.80787759903772,2,2,2,2
+extra,6afa104e485f97a3b5,APE,challenge,head_shoulders,2026-09-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,6afa104e485f97a3b5,APE,challenge,inverse_head_shoulders,2026-09-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,1,0,0,0
+extra,8b5d729c36b522f167,ATOM,challenge,head_shoulders,2024-10-31,-1,1,2024-10-14 2024-10-17 2024-10-21 2024-10-26 2024-10-29,0,1,2024-10-14 2024-10-17 2024-10-21 2024-10-26 2024-10-29,0,1,2024-10-14 2024-10-17 2024-10-21 2024-10-26 2024-10-29,0,1,2024-10-14 2024-10-17 2024-10-21 2024-10-26 2024-10-29,0,1,2024-10-14 2024-10-17 2024-10-21 2024-10-26 2024-10-29,0,detected,78.63102986818524,78.63102986818524,2,1,1,1,detected,78.63102986818524,78.63102986818524,2,1,1,1
+extra,8b5d729c36b522f167,ATOM,challenge,inverse_head_shoulders,2024-10-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,b0dc8c6a664f57878c,ATOM,challenge,head_shoulders,2025-11-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,b0dc8c6a664f57878c,ATOM,challenge,inverse_head_shoulders,2025-11-10,1,1,2025-10-30 2025-11-02 2025-11-04 2025-11-07 2025-11-08,0,1,2025-10-30 2025-11-02 2025-11-04 2025-11-07 2025-11-08,0,1,2025-10-30 2025-11-02 2025-11-04 2025-11-07 2025-11-08,0,1,2025-10-30 2025-11-02 2025-11-04 2025-11-07 2025-11-08,0,1,2025-10-30 2025-11-02 2025-11-04 2025-11-07 2025-11-08,0,detected,70.05804399078201,70.05804399078201,1,1,1,1,detected,70.05804399078201,70.05804399078201,5,1,1,1
+extra,1191b890a85586449d,ATOM,challenge,head_shoulders,2026-02-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1191b890a85586449d,ATOM,challenge,inverse_head_shoulders,2026-02-13,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,07f4a287c9ceed1842,BAND,challenge,head_shoulders,2025-08-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,07f4a287c9ceed1842,BAND,challenge,inverse_head_shoulders,2025-08-20,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,3,0,0,0
+extra,dae1b2df473d127909,BAND,challenge,head_shoulders,2026-02-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,dae1b2df473d127909,BAND,challenge,inverse_head_shoulders,2026-02-14,-1,0,,,0,,,0,,,0,,,0,,,head_lock,84.13490675990676,,1,1,1,0,head_lock,84.13490675990676,,1,1,1,0
+extra,e061004c4a3ab1dd62,BAT,challenge,head_shoulders,2024-08-01,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,4,0,0,0
+extra,e061004c4a3ab1dd62,BAT,challenge,inverse_head_shoulders,2024-08-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,68960fce2926b47e45,BAT,random,head_shoulders,2025-01-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,68960fce2926b47e45,BAT,random,inverse_head_shoulders,2025-01-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,c0040cc367d946c751,BAT,challenge,head_shoulders,2025-08-25,-1,0,,,0,,,0,,,0,,,0,,,filter,,,6,0,0,0,filter,,,10,0,0,0
+extra,c0040cc367d946c751,BAT,challenge,inverse_head_shoulders,2025-08-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,c0210501a4bdd97594,BNT,challenge,head_shoulders,2025-08-19,1,1,2025-08-09 2025-08-11 2025-08-13 2025-08-16 2025-08-17,0,1,2025-08-09 2025-08-11 2025-08-13 2025-08-16 2025-08-17,0,1,2025-08-09 2025-08-11 2025-08-13 2025-08-16 2025-08-17,0,1,2025-08-09 2025-08-11 2025-08-13 2025-08-16 2025-08-17,0,1,2025-08-09 2025-08-11 2025-08-13 2025-08-16 2025-08-17,0,detected,96.42321428571434,96.42321428571434,1,1,1,1,detected,96.42321428571434,96.42321428571434,1,1,1,1
+small,c0210501a4bdd97594,BNT,challenge,inverse_head_shoulders,2025-08-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,528eab9b865ce5742c,BONK,random,head_shoulders,2024-07-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,528eab9b865ce5742c,BONK,random,inverse_head_shoulders,2024-07-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,5a2300f283311ce3ef,BONK,challenge,head_shoulders,2025-07-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,5a2300f283311ce3ef,BONK,challenge,inverse_head_shoulders,2025-07-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,fbf222324fd7bdc1a6,BONK,challenge,head_shoulders,2025-10-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,fbf222324fd7bdc1a6,BONK,challenge,inverse_head_shoulders,2025-10-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e37c81fa469a5e5776,DASH,challenge,head_shoulders,2025-10-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e37c81fa469a5e5776,DASH,challenge,inverse_head_shoulders,2025-10-31,-1,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,2,0,0,0
+small,48b1d0fffbcdba0134,ENS,challenge,head_shoulders,2026-09-02,0,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,2,0,0,0
+small,48b1d0fffbcdba0134,ENS,challenge,inverse_head_shoulders,2026-09-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,a40f3180d7c37de51d,FET,challenge,head_shoulders,2025-06-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,a40f3180d7c37de51d,FET,challenge,inverse_head_shoulders,2025-06-29,1,1,2025-06-14 2025-06-15 2025-06-22 2025-06-23 2025-06-25,1,1,2025-06-14 2025-06-15 2025-06-22 2025-06-23 2025-06-25,1,1,2025-06-14 2025-06-15 2025-06-22 2025-06-23 2025-06-25,1,1,2025-06-14 2025-06-15 2025-06-22 2025-06-23 2025-06-25,1,1,2025-06-14 2025-06-15 2025-06-22 2025-06-23 2025-06-25,1,detected,60.6451884733181,60.6451884733181,1,1,1,1,detected,60.6451884733181,60.6451884733181,1,1,1,1
+extra,70ebe1a796a9e143c9,FET,random,head_shoulders,2026-11-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,70ebe1a796a9e143c9,FET,random,inverse_head_shoulders,2026-11-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,b4e4ba22974d606c7a,GRT,challenge,head_shoulders,2026-06-01,1,1,2026-05-23 2026-05-24 2026-05-26 2026-05-29 2026-05-30,1,1,2026-05-23 2026-05-24 2026-05-26 2026-05-29 2026-05-30,1,1,2026-05-23 2026-05-24 2026-05-26 2026-05-29 2026-05-30,1,1,2026-05-23 2026-05-24 2026-05-26 2026-05-29 2026-05-30,1,1,2026-05-23 2026-05-24 2026-05-26 2026-05-29 2026-05-30,1,detected,74.38311688311686,74.38311688311686,1,1,1,1,detected,74.38311688311686,74.38311688311686,1,1,1,1
+small,b4e4ba22974d606c7a,GRT,challenge,inverse_head_shoulders,2026-06-01,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b4b7cf09f4e9fd130f,HBAR,challenge,head_shoulders,2024-09-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b4b7cf09f4e9fd130f,HBAR,challenge,inverse_head_shoulders,2024-09-13,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,cb47142d6565a1e35a,HBAR,challenge,head_shoulders,2024-12-16,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,cb47142d6565a1e35a,HBAR,challenge,inverse_head_shoulders,2024-12-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,9657366a7b7b26ee97,INJ,challenge,head_shoulders,2025-11-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,9657366a7b7b26ee97,INJ,challenge,inverse_head_shoulders,2025-11-10,1,1,2025-10-31 2025-11-01 2025-11-06 2025-11-07 2025-11-08,1,1,2025-10-31 2025-11-01 2025-11-06 2025-11-07 2025-11-08,1,1,2025-10-31 2025-11-01 2025-11-06 2025-11-07 2025-11-08,1,1,2025-10-31 2025-11-01 2025-11-06 2025-11-07 2025-11-08,1,1,2025-10-31 2025-11-01 2025-11-06 2025-11-07 2025-11-08,1,detected,55.5674278228249,55.5674278228249,1,1,1,1,detected,55.5674278228249,55.5674278228249,1,1,1,1
+small,62a194f49c700ca975,KSM,challenge,head_shoulders,2025-08-18,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,2,0,0,0
+small,62a194f49c700ca975,KSM,challenge,inverse_head_shoulders,2025-08-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,7c909ac27170707172,LPT,challenge,head_shoulders,2024-11-20,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,7c909ac27170707172,LPT,challenge,inverse_head_shoulders,2024-11-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,1eaf607688e574dddf,MANA,challenge,head_shoulders,2026-04-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,1eaf607688e574dddf,MANA,challenge,inverse_head_shoulders,2026-04-07,1,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,2,0,0,0
+extra,68b20eab670b78fcc3,NEAR,challenge,head_shoulders,2026-10-17,0,1,2026-10-07 2026-10-08 2026-10-11 2026-10-14 2026-10-15,0,1,2026-10-07 2026-10-08 2026-10-11 2026-10-14 2026-10-15,0,1,2026-10-07 2026-10-08 2026-10-11 2026-10-14 2026-10-15,0,1,2026-10-07 2026-10-08 2026-10-11 2026-10-14 2026-10-15,0,1,2026-10-07 2026-10-08 2026-10-11 2026-10-14 2026-10-15,0,detected,79.72990952124914,79.72990952124914,2,1,1,1,detected,79.72990952124914,79.72990952124914,4,1,1,1
+extra,68b20eab670b78fcc3,NEAR,challenge,inverse_head_shoulders,2026-10-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,117081edfee3736366,OGN,challenge,head_shoulders,2026-01-04,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,117081edfee3736366,OGN,challenge,inverse_head_shoulders,2026-01-04,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,2dc76c4166f0ab125a,OP,challenge,head_shoulders,2025-12-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,2dc76c4166f0ab125a,OP,challenge,inverse_head_shoulders,2025-12-09,1,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,detected,71.89849720248866,71.89849720248866,2,1,1,1,detected,71.89849720248866,71.89849720248866,2,1,1,1
+small,c5ff7da00e15e3b05f,OXT,challenge,head_shoulders,2025-08-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,c5ff7da00e15e3b05f,OXT,challenge,inverse_head_shoulders,2025-08-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,da0f1ea742eb34da16,QNT,random,head_shoulders,2025-12-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,da0f1ea742eb34da16,QNT,random,inverse_head_shoulders,2025-12-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,bee90985331f476227,RLC,challenge,head_shoulders,2024-10-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,bee90985331f476227,RLC,challenge,inverse_head_shoulders,2024-10-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,905cd65fb952555584,ROSE,random,head_shoulders,2025-01-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,905cd65fb952555584,ROSE,random,inverse_head_shoulders,2025-01-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,8cd8b6672ddbc58a1f,ROSE,challenge,head_shoulders,2025-08-19,1,1,2025-08-09 2025-08-11 2025-08-13 2025-08-14 2025-08-17,1,1,2025-08-09 2025-08-11 2025-08-13 2025-08-14 2025-08-17,1,1,2025-08-09 2025-08-11 2025-08-13 2025-08-14 2025-08-17,1,1,2025-08-09 2025-08-11 2025-08-13 2025-08-14 2025-08-17,1,1,2025-08-09 2025-08-11 2025-08-13 2025-08-14 2025-08-17,1,detected,89.72573839662448,89.72573839662448,1,1,1,1,detected,89.72573839662448,89.72573839662448,1,1,1,1
+small,8cd8b6672ddbc58a1f,ROSE,challenge,inverse_head_shoulders,2025-08-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,80863030262aca024b,SNX,challenge,head_shoulders,2026-01-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,80863030262aca024b,SNX,challenge,inverse_head_shoulders,2026-01-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8acaf7a20e1fa54701,SUI,challenge,head_shoulders,2026-09-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8acaf7a20e1fa54701,SUI,challenge,inverse_head_shoulders,2026-09-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,8b561082a24a59b289,SUSHI,challenge,head_shoulders,2025-05-30,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,2,0,0,0
+small,8b561082a24a59b289,SUSHI,challenge,inverse_head_shoulders,2025-05-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,b8c37ba8f833a8dd43,TRB,challenge,head_shoulders,2026-03-21,1,1,2026-03-12 2026-03-14 2026-03-16 2026-03-18 2026-03-20,0,1,2026-03-12 2026-03-14 2026-03-16 2026-03-18 2026-03-20,0,1,2026-03-12 2026-03-14 2026-03-16 2026-03-18 2026-03-20,0,1,2026-03-12 2026-03-14 2026-03-16 2026-03-18 2026-03-20,0,1,2026-03-12 2026-03-14 2026-03-16 2026-03-18 2026-03-20,0,detected,82.61697722567283,82.61697722567283,1,1,1,1,detected,82.61697722567283,82.61697722567283,1,1,1,1
+small,b8c37ba8f833a8dd43,TRB,challenge,inverse_head_shoulders,2026-03-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,9d4ff975352e3f2d84,UNI,challenge,head_shoulders,2024-11-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,9d4ff975352e3f2d84,UNI,challenge,inverse_head_shoulders,2024-11-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,64dd0c6ddb2d7e5c19,UNI,random,head_shoulders,2025-09-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,64dd0c6ddb2d7e5c19,UNI,random,inverse_head_shoulders,2025-09-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,75080704df94c52d4c,XRP,challenge,head_shoulders,2025-06-20,-1,1,2025-06-03 2025-06-05 2025-06-09 2025-06-14 2025-06-16,1,1,2025-06-03 2025-06-05 2025-06-09 2025-06-14 2025-06-16,1,1,2025-06-03 2025-06-05 2025-06-09 2025-06-14 2025-06-16,1,1,2025-06-03 2025-06-05 2025-06-09 2025-06-14 2025-06-16,1,1,2025-06-03 2025-06-05 2025-06-09 2025-06-14 2025-06-16,1,detected,85.85126191935954,85.85126191935954,1,1,1,1,detected,85.85126191935954,85.85126191935954,1,1,1,1
+extra,75080704df94c52d4c,XRP,challenge,inverse_head_shoulders,2025-06-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,3d59491d41f3d06969,XRP,challenge,head_shoulders,2025-11-03,0,1,2025-10-20 2025-10-22 2025-10-26 2025-10-30 2025-11-02,0,1,2025-10-20 2025-10-22 2025-10-26 2025-10-30 2025-11-02,0,1,2025-10-20 2025-10-22 2025-10-26 2025-10-30 2025-11-02,0,1,2025-10-20 2025-10-22 2025-10-26 2025-10-30 2025-11-02,0,1,2025-10-20 2025-10-22 2025-10-26 2025-10-30 2025-11-02,0,detected,80.55770478226226,80.55770478226226,2,1,1,1,detected,80.55770478226226,80.55770478226226,2,1,1,1
+small,3d59491d41f3d06969,XRP,challenge,inverse_head_shoulders,2025-11-03,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e7aadbd2eb5c6c1fb5,ZEC,challenge,head_shoulders,2025-07-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e7aadbd2eb5c6c1fb5,ZEC,challenge,inverse_head_shoulders,2025-07-08,-1,1,2025-06-27 2025-06-29 2025-07-01 2025-07-03 2025-07-07,0,1,2025-06-27 2025-06-29 2025-07-01 2025-07-03 2025-07-07,0,1,2025-06-27 2025-06-29 2025-07-01 2025-07-03 2025-07-07,0,1,2025-06-27 2025-06-29 2025-07-01 2025-07-03 2025-07-07,0,1,2025-06-27 2025-06-29 2025-07-01 2025-07-03 2025-07-07,0,detected,73.18571863902932,73.18571863902932,2,1,1,1,detected,73.18571863902932,73.18571863902932,2,1,1,1
+small,5ff71fa18b2836c2ca,ZEN,challenge,head_shoulders,2026-08-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,5ff71fa18b2836c2ca,ZEN,challenge,inverse_head_shoulders,2026-08-09,1,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,4,0,0,0
+small,46989bd189fddc763a,ZRX,challenge,head_shoulders,2024-09-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,46989bd189fddc763a,ZRX,challenge,inverse_head_shoulders,2024-09-13,1,0,,,0,,,0,,,0,,,0,,,head_lock,71.09402456191442,,1,1,1,0,head_lock,71.09402456191442,,1,1,1,0
+extra,12b8ba5b074d81f73e,ZRX,challenge,head_shoulders,2025-07-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,12b8ba5b074d81f73e,ZRX,challenge,inverse_head_shoulders,2025-07-09,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+extra,263c8c9986203569f8,ZRX,random,head_shoulders,2026-10-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,263c8c9986203569f8,ZRX,random,inverse_head_shoulders,2026-10-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,ee2c04431dfe40a469,ABT,challenge,head_shoulders,2024-10-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,ee2c04431dfe40a469,ABT,challenge,inverse_head_shoulders,2024-10-18,1,0,,,1,2024-10-03 2024-10-04 2024-10-10 2024-10-14 2024-10-16,0,1,2024-10-03 2024-10-04 2024-10-10 2024-10-14 2024-10-16,0,1,2024-10-03 2024-10-04 2024-10-10 2024-10-14 2024-10-16,0,1,2024-10-03 2024-10-04 2024-10-10 2024-10-14 2024-10-16,0,detected,66.61286367571539,66.61286367571539,2,1,1,1,detected,73.27953034238205,73.27953034238205,3,1,1,1
+extra,21a312ff0197078b94,ACH,challenge,head_shoulders,2024-10-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,21a312ff0197078b94,ACH,challenge,inverse_head_shoulders,2024-10-20,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+extra,c878f668c1165365d9,ACH,random,head_shoulders,2025-02-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,c878f668c1165365d9,ACH,random,inverse_head_shoulders,2025-02-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,1357f57c7f7ed09305,ACH,challenge,head_shoulders,2025-05-04,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,1357f57c7f7ed09305,ACH,challenge,inverse_head_shoulders,2025-05-04,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,bb723802dac6000019,ACS,challenge,head_shoulders,2024-10-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,bb723802dac6000019,ACS,challenge,inverse_head_shoulders,2024-10-20,0,0,,,1,2024-10-03 2024-10-07 2024-10-10 2024-10-14 2024-10-17,0,1,2024-10-03 2024-10-07 2024-10-10 2024-10-14 2024-10-17,0,1,2024-10-03 2024-10-07 2024-10-10 2024-10-14 2024-10-17,0,1,2024-10-03 2024-10-07 2024-10-10 2024-10-14 2024-10-17,0,detected,84.31150695990405,84.31150695990405,3,1,1,1,detected,84.31150695990405,84.31150695990405,3,1,1,1
+extra,51cb4837792c52d211,ACS,random,head_shoulders,2026-01-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,51cb4837792c52d211,ACS,random,inverse_head_shoulders,2026-01-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,ed9d0741299c9b9e3e,AERGO,random,head_shoulders,2025-01-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,ed9d0741299c9b9e3e,AERGO,random,inverse_head_shoulders,2025-01-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8e9014d6137f6c290d,AERO,random,head_shoulders,2024-12-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8e9014d6137f6c290d,AERO,random,inverse_head_shoulders,2024-12-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8550fb220cc4f4cb1a,AGLD,challenge,head_shoulders,2024-07-31,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8550fb220cc4f4cb1a,AGLD,challenge,inverse_head_shoulders,2024-07-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d096cc719c59e80ff5,AGLD,random,head_shoulders,2025-06-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d096cc719c59e80ff5,AGLD,random,inverse_head_shoulders,2025-06-26,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,70d5f7544d4e58916c,AGLD,challenge,head_shoulders,2025-12-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,70d5f7544d4e58916c,AGLD,challenge,inverse_head_shoulders,2025-12-09,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,1,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,detected,77.24879477013357,77.24879477013357,2,1,1,1,detected,77.24879477013357,77.24879477013357,4,1,1,1
+extra,cb8b1c0a691cf5b194,AGLD,challenge,head_shoulders,2026-10-07,-1,1,2026-09-22 2026-09-23 2026-09-25 2026-09-30 2026-10-03,0,1,2026-09-22 2026-09-23 2026-09-25 2026-09-30 2026-10-03,0,1,2026-09-22 2026-09-23 2026-09-25 2026-09-30 2026-10-03,0,1,2026-09-22 2026-09-23 2026-09-25 2026-09-30 2026-10-03,0,1,2026-09-22 2026-09-23 2026-09-25 2026-09-30 2026-10-03,0,detected,62.323953690143334,62.323953690143334,1,1,1,1,detected,62.323953690143334,62.323953690143334,2,1,1,1
+extra,cb8b1c0a691cf5b194,AGLD,challenge,inverse_head_shoulders,2026-10-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d2663c700e4c529727,AIOZ,random,head_shoulders,2024-09-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d2663c700e4c529727,AIOZ,random,inverse_head_shoulders,2024-09-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,deacf93ee1e797fb57,AIOZ,challenge,head_shoulders,2025-07-29,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,deacf93ee1e797fb57,AIOZ,challenge,inverse_head_shoulders,2025-07-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,0c57ea4f84d83b7213,AKT,challenge,head_shoulders,2024-10-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,0c57ea4f84d83b7213,AKT,challenge,inverse_head_shoulders,2024-10-20,1,1,2024-10-03 2024-10-05 2024-10-10 2024-10-14 2024-10-17,0,1,2024-10-03 2024-10-05 2024-10-10 2024-10-14 2024-10-17,0,1,2024-10-03 2024-10-05 2024-10-10 2024-10-14 2024-10-17,0,1,2024-10-03 2024-10-05 2024-10-10 2024-10-14 2024-10-17,0,1,2024-10-03 2024-10-05 2024-10-10 2024-10-14 2024-10-17,0,detected,87.20909374247393,87.20909374247393,2,1,1,1,detected,87.20909374247393,87.20909374247393,3,1,1,1
+extra,d166cdd3ff6cd97a2f,AKT,random,head_shoulders,2025-04-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d166cdd3ff6cd97a2f,AKT,random,inverse_head_shoulders,2025-04-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,1,0,0,0
+extra,8fa4f9221ab342d58d,AKT,challenge,head_shoulders,2025-07-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8fa4f9221ab342d58d,AKT,challenge,inverse_head_shoulders,2025-07-09,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,2,0,0,0
+extra,da35374e4b4d77edd9,ALCX,random,head_shoulders,2026-08-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,da35374e4b4d77edd9,ALCX,random,inverse_head_shoulders,2026-08-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,260b884918946837c3,ALEPH,random,head_shoulders,2026-01-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,260b884918946837c3,ALEPH,random,inverse_head_shoulders,2026-01-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,cfbd94527cf2d1e14e,ALICE,challenge,head_shoulders,2026-07-13,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+small,cfbd94527cf2d1e14e,ALICE,challenge,inverse_head_shoulders,2026-07-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,365711845028eb8369,AMP,random,head_shoulders,2026-02-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,365711845028eb8369,AMP,random,inverse_head_shoulders,2026-02-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,6c6917f5c1b6834666,API3,random,head_shoulders,2025-07-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,6c6917f5c1b6834666,API3,random,inverse_head_shoulders,2025-07-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,c30e17a8109eb5cb9f,APT,challenge,head_shoulders,2025-03-10,0,1,2025-02-19 2025-02-24 2025-03-02 2025-03-04 2025-03-05,0,0,,,0,,,0,,,0,,,filter,,,3,0,0,0,filter,,,6,0,0,0
+extra,c30e17a8109eb5cb9f,APT,challenge,inverse_head_shoulders,2025-03-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,3c78294366ee4f9aee,APT,challenge,head_shoulders,2025-08-19,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,3c78294366ee4f9aee,APT,challenge,inverse_head_shoulders,2025-08-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b5ffecf75e22517d40,APT,random,head_shoulders,2026-09-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b5ffecf75e22517d40,APT,random,inverse_head_shoulders,2026-09-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,2c5df1c16a43935479,ARKM,random,head_shoulders,2025-07-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,2c5df1c16a43935479,ARKM,random,inverse_head_shoulders,2025-07-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,54d58fca46481f9795,ARKM,challenge,head_shoulders,2026-05-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,54d58fca46481f9795,ARKM,challenge,inverse_head_shoulders,2026-05-06,1,1,2026-04-22 2026-04-24 2026-04-30 2026-05-02 2026-05-04,1,1,2026-04-22 2026-04-24 2026-04-30 2026-05-02 2026-05-04,1,1,2026-04-22 2026-04-24 2026-04-30 2026-05-02 2026-05-04,1,1,2026-04-22 2026-04-24 2026-04-30 2026-05-02 2026-05-04,1,1,2026-04-22 2026-04-24 2026-04-30 2026-05-02 2026-05-04,1,detected,67.85218702865764,67.85218702865764,1,1,1,1,detected,67.85218702865764,67.85218702865764,2,2,2,2
+extra,d170dc375d715b0953,ARKM,challenge,head_shoulders,2026-10-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,1,0,0,0
+extra,d170dc375d715b0953,ARKM,challenge,inverse_head_shoulders,2026-10-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,48593b16d34f6aab7c,ARPA,challenge,head_shoulders,2026-05-22,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,1,0,0,0
+small,48593b16d34f6aab7c,ARPA,challenge,inverse_head_shoulders,2026-05-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,f8fce44c91b260fdc3,ASM,random,head_shoulders,2024-08-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,f8fce44c91b260fdc3,ASM,random,inverse_head_shoulders,2024-08-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,66a5fcf1b06d603bd6,ASM,challenge,head_shoulders,2025-02-02,0,1,2025-01-17 2025-01-19 2025-01-20 2025-01-27 2025-01-30,0,1,2025-01-17 2025-01-19 2025-01-20 2025-01-27 2025-01-30,0,1,2025-01-17 2025-01-19 2025-01-20 2025-01-27 2025-01-30,0,1,2025-01-17 2025-01-19 2025-01-20 2025-01-27 2025-01-30,0,1,2025-01-17 2025-01-19 2025-01-20 2025-01-27 2025-01-30,0,detected,72.50470945995038,72.50470945995038,2,1,1,1,detected,72.50470945995038,72.50470945995038,2,1,1,1
+extra,66a5fcf1b06d603bd6,ASM,challenge,inverse_head_shoulders,2025-02-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d6fce3e4f345506f8f,AST,random,head_shoulders,2025-07-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d6fce3e4f345506f8f,AST,random,inverse_head_shoulders,2025-07-21,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,30f345c594d6aa136e,AUCTION,random,head_shoulders,2025-05-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,30f345c594d6aa136e,AUCTION,random,inverse_head_shoulders,2025-05-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,37b0f1cbda6572d8b3,AUCTION,challenge,head_shoulders,2025-07-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,37b0f1cbda6572d8b3,AUCTION,challenge,inverse_head_shoulders,2025-07-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1bb6a4fbc5ef1ab373,AVT,random,head_shoulders,2026-03-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1bb6a4fbc5ef1ab373,AVT,random,inverse_head_shoulders,2026-03-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,0a04b7709b44daa95f,AXL,random,head_shoulders,2024-08-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,0a04b7709b44daa95f,AXL,random,inverse_head_shoulders,2024-08-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b4160d44615f657874,AXL,challenge,head_shoulders,2024-11-11,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b4160d44615f657874,AXL,challenge,inverse_head_shoulders,2024-11-11,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,f0953e043891e0514e,AXL,challenge,head_shoulders,2025-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,f0953e043891e0514e,AXL,challenge,inverse_head_shoulders,2025-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,43c47a59ad8dbff396,AXL,challenge,head_shoulders,2026-05-13,1,1,2026-05-02 2026-05-03 2026-05-04 2026-05-07 2026-05-10,0,1,2026-05-02 2026-05-03 2026-05-04 2026-05-07 2026-05-10,0,1,2026-05-02 2026-05-03 2026-05-04 2026-05-07 2026-05-10,0,1,2026-05-02 2026-05-03 2026-05-04 2026-05-07 2026-05-10,0,1,2026-05-02 2026-05-03 2026-05-04 2026-05-07 2026-05-10,0,detected,58.52190469062941,58.52190469062941,1,1,1,1,detected,58.52190469062941,58.52190469062941,1,1,1,1
+small,43c47a59ad8dbff396,AXL,challenge,inverse_head_shoulders,2026-05-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,fd46b55f7b3b23981a,BICO,random,head_shoulders,2024-12-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,fd46b55f7b3b23981a,BICO,random,inverse_head_shoulders,2024-12-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d644f03d7ba21b13a7,BIGTIME,challenge,head_shoulders,2024-11-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d644f03d7ba21b13a7,BIGTIME,challenge,inverse_head_shoulders,2024-11-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,2ffc4280bb1e88bdad,BIGTIME,random,head_shoulders,2025-08-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,2ffc4280bb1e88bdad,BIGTIME,random,inverse_head_shoulders,2025-08-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,ae903943d23abf73fc,BIGTIME,challenge,head_shoulders,2026-03-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,ae903943d23abf73fc,BIGTIME,challenge,inverse_head_shoulders,2026-03-16,0,1,2026-03-03 2026-03-05 2026-03-08 2026-03-11 2026-03-14,0,1,2026-03-03 2026-03-05 2026-03-08 2026-03-11 2026-03-14,0,1,2026-03-03 2026-03-05 2026-03-08 2026-03-11 2026-03-14,0,1,2026-03-03 2026-03-05 2026-03-08 2026-03-11 2026-03-14,0,1,2026-03-03 2026-03-05 2026-03-08 2026-03-11 2026-03-14,0,detected,73.98066505043248,73.98066505043248,2,1,1,1,detected,73.98066505043248,73.98066505043248,3,1,1,1
+small,c16373d5541e2acb99,BIGTIME,challenge,head_shoulders,2026-08-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,c16373d5541e2acb99,BIGTIME,challenge,inverse_head_shoulders,2026-08-20,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,4058967b16efd516d1,BLUR,random,head_shoulders,2025-12-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,4058967b16efd516d1,BLUR,random,inverse_head_shoulders,2025-12-17,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b46629eec8df7a9ec1,BLZ,random,head_shoulders,2024-07-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b46629eec8df7a9ec1,BLZ,random,inverse_head_shoulders,2024-07-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1dda1b2f92ef41309e,BLZ,challenge,head_shoulders,2026-04-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1dda1b2f92ef41309e,BLZ,challenge,inverse_head_shoulders,2026-04-22,-1,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+extra,ba979ed4cbd1449d04,BOBA,challenge,head_shoulders,2024-10-08,0,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,3,0,0,0
+extra,ba979ed4cbd1449d04,BOBA,challenge,inverse_head_shoulders,2024-10-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,92f3a4363a8e1cd37e,BOBA,random,head_shoulders,2025-08-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,92f3a4363a8e1cd37e,BOBA,random,inverse_head_shoulders,2025-08-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,563ccb97bba6377a3f,BOBA,challenge,head_shoulders,2025-10-09,0,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,2,0,0,0
+extra,563ccb97bba6377a3f,BOBA,challenge,inverse_head_shoulders,2025-10-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,f976948535f8a1cde4,BTRST,random,head_shoulders,2026-05-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,f976948535f8a1cde4,BTRST,random,inverse_head_shoulders,2026-05-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,15e8b7f0cf55b08732,C98,random,head_shoulders,2024-07-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,15e8b7f0cf55b08732,C98,random,inverse_head_shoulders,2024-07-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,54c3778edd49127521,C98,challenge,head_shoulders,2025-08-18,-1,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+extra,54c3778edd49127521,C98,challenge,inverse_head_shoulders,2025-08-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,1fef8083c138f65577,CELR,challenge,head_shoulders,2025-06-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,1fef8083c138f65577,CELR,challenge,inverse_head_shoulders,2025-06-29,0,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,0,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,0,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,0,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,0,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,0,detected,76.97208538587847,76.97208538587847,1,1,1,1,detected,76.97208538587847,76.97208538587847,1,1,1,1
+small,4da161cd05dc749cfd,CELR,challenge,head_shoulders,2025-08-25,1,1,2025-08-13 2025-08-14 2025-08-16 2025-08-19 2025-08-22,0,1,2025-08-13 2025-08-14 2025-08-16 2025-08-19 2025-08-22,0,1,2025-08-13 2025-08-14 2025-08-16 2025-08-19 2025-08-22,0,1,2025-08-13 2025-08-14 2025-08-16 2025-08-19 2025-08-22,0,1,2025-08-13 2025-08-14 2025-08-16 2025-08-19 2025-08-22,0,detected,73.17529932128419,73.17529932128419,3,1,1,1,detected,73.17529932128419,73.17529932128419,5,1,1,1
+small,4da161cd05dc749cfd,CELR,challenge,inverse_head_shoulders,2025-08-25,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,9c577bded51f661e24,CELR,challenge,head_shoulders,2026-01-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,9c577bded51f661e24,CELR,challenge,inverse_head_shoulders,2026-01-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e2cb254087b6f884a3,CELR,random,head_shoulders,2026-03-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e2cb254087b6f884a3,CELR,random,inverse_head_shoulders,2026-03-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,cc3605e7f9f6a9e111,CGLD,random,head_shoulders,2024-12-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,cc3605e7f9f6a9e111,CGLD,random,inverse_head_shoulders,2024-12-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,70933699f85ab3bc7b,COTI,challenge,head_shoulders,2025-02-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,70933699f85ab3bc7b,COTI,challenge,inverse_head_shoulders,2025-02-15,0,0,,,0,,,0,,,0,,,0,,,head_lock,72.01397984145466,,1,1,1,0,head_lock,72.01397984145466,,1,1,1,0
+extra,f521bbcedf6fd9dedd,COTI,challenge,head_shoulders,2025-06-29,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,f521bbcedf6fd9dedd,COTI,challenge,inverse_head_shoulders,2025-06-29,-1,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,1,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,1,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,1,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,1,1,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,1,detected,77.96588486140726,77.96588486140726,2,1,1,1,detected,77.96588486140726,77.96588486140726,2,1,1,1
+extra,11adc1c63e6a0f0c9e,COTI,random,head_shoulders,2026-04-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,11adc1c63e6a0f0c9e,COTI,random,inverse_head_shoulders,2026-04-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,85e4487afc51d589f2,CRO,random,head_shoulders,2025-05-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,85e4487afc51d589f2,CRO,random,inverse_head_shoulders,2025-05-10,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,0e3ba0b089ee6f2f1d,CRO,challenge,head_shoulders,2026-02-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,0e3ba0b089ee6f2f1d,CRO,challenge,inverse_head_shoulders,2026-02-14,-1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e525a6868f9d6a67dd,CTX,random,head_shoulders,2025-07-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e525a6868f9d6a67dd,CTX,random,inverse_head_shoulders,2025-07-09,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,a78e3ba2925b8450b8,CVC,random,head_shoulders,2025-07-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,a78e3ba2925b8450b8,CVC,random,inverse_head_shoulders,2025-07-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,e5f596ec993945a419,CVC,challenge,head_shoulders,2026-11-03,-1,1,2026-10-21 2026-10-22 2026-10-27 2026-10-29 2026-11-01,0,1,2026-10-21 2026-10-22 2026-10-27 2026-10-29 2026-11-01,0,1,2026-10-21 2026-10-22 2026-10-27 2026-10-29 2026-11-01,0,1,2026-10-21 2026-10-22 2026-10-27 2026-10-29 2026-11-01,0,1,2026-10-21 2026-10-22 2026-10-27 2026-10-29 2026-11-01,0,detected,85.8583544720738,85.8583544720738,1,1,1,1,detected,85.8583544720738,85.8583544720738,1,1,1,1
+extra,e5f596ec993945a419,CVC,challenge,inverse_head_shoulders,2026-11-03,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d0fe8d55c646de7215,CVX,random,head_shoulders,2024-09-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d0fe8d55c646de7215,CVX,random,inverse_head_shoulders,2024-09-20,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,70289dde486f69efd6,DEXT,challenge,head_shoulders,2025-06-05,1,1,2025-05-22 2025-05-23 2025-05-28 2025-05-31 2025-06-03,0,1,2025-05-22 2025-05-23 2025-05-28 2025-05-31 2025-06-03,0,1,2025-05-22 2025-05-23 2025-05-28 2025-05-31 2025-06-03,0,1,2025-05-22 2025-05-23 2025-05-28 2025-05-31 2025-06-03,0,1,2025-05-22 2025-05-23 2025-05-28 2025-05-31 2025-06-03,0,detected,89.59876543209876,89.59876543209876,2,2,2,2,detected,89.59876543209876,89.59876543209876,4,2,2,2
+small,70289dde486f69efd6,DEXT,challenge,inverse_head_shoulders,2025-06-05,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,31bad32080d5cbdcba,DEXT,random,head_shoulders,2025-09-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,31bad32080d5cbdcba,DEXT,random,inverse_head_shoulders,2025-09-23,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,f04b03bce822b6202e,DIA,random,head_shoulders,2024-07-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,1,0,0,0
+extra,f04b03bce822b6202e,DIA,random,inverse_head_shoulders,2024-07-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,867a8b062f7261c333,EGLD,random,head_shoulders,2025-11-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,867a8b062f7261c333,EGLD,random,inverse_head_shoulders,2025-11-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,45378477396898e771,EGLD,challenge,head_shoulders,2026-02-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,45378477396898e771,EGLD,challenge,inverse_head_shoulders,2026-02-13,1,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,4f2864dd192f1e1e02,ELA,challenge,head_shoulders,2024-12-14,1,1,2024-11-30 2024-12-03 2024-12-07 2024-12-10 2024-12-11,0,1,2024-11-30 2024-12-03 2024-12-07 2024-12-10 2024-12-11,0,1,2024-11-30 2024-12-03 2024-12-07 2024-12-10 2024-12-11,0,1,2024-11-30 2024-12-03 2024-12-07 2024-12-10 2024-12-11,0,1,2024-11-30 2024-12-03 2024-12-07 2024-12-10 2024-12-11,0,detected,73.42187635050028,73.42187635050028,2,1,1,1,detected,73.42187635050028,73.42187635050028,2,1,1,1
+small,4f2864dd192f1e1e02,ELA,challenge,inverse_head_shoulders,2024-12-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,264721c37f168cd6f1,ELA,challenge,head_shoulders,2025-07-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,264721c37f168cd6f1,ELA,challenge,inverse_head_shoulders,2025-07-02,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,4,0,0,0
+extra,98994c7f722efb295f,ELA,random,head_shoulders,2026-10-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,98994c7f722efb295f,ELA,random,inverse_head_shoulders,2026-10-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,7e8b1f37ac097915ae,FARM,random,head_shoulders,2025-04-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,7e8b1f37ac097915ae,FARM,random,inverse_head_shoulders,2025-04-30,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,8754d4a03bea5f099b,FIDA,challenge,head_shoulders,2024-09-14,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,8754d4a03bea5f099b,FIDA,challenge,inverse_head_shoulders,2024-09-14,1,1,2024-09-03 2024-09-04 2024-09-07 2024-09-10 2024-09-11,0,1,2024-09-03 2024-09-04 2024-09-07 2024-09-10 2024-09-11,0,1,2024-09-03 2024-09-04 2024-09-07 2024-09-10 2024-09-11,0,1,2024-09-03 2024-09-04 2024-09-07 2024-09-10 2024-09-11,0,1,2024-09-03 2024-09-04 2024-09-07 2024-09-10 2024-09-11,0,detected,82.41118943949135,82.41118943949135,2,1,1,1,detected,82.41118943949135,82.41118943949135,2,1,1,1
+extra,528dc083556eebdd7c,FIDA,random,head_shoulders,2025-03-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,528dc083556eebdd7c,FIDA,random,inverse_head_shoulders,2025-03-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,957f358eddbb145f51,FIDA,challenge,head_shoulders,2026-10-07,-1,1,2026-09-22 2026-09-23 2026-09-27 2026-09-29 2026-10-03,0,1,2026-09-22 2026-09-23 2026-09-27 2026-09-29 2026-10-03,0,1,2026-09-22 2026-09-23 2026-09-27 2026-09-29 2026-10-03,0,1,2026-09-22 2026-09-23 2026-09-27 2026-09-29 2026-10-03,0,1,2026-09-22 2026-09-23 2026-09-27 2026-09-29 2026-10-03,0,detected,82.24808957177298,82.24808957177298,1,1,1,1,detected,82.24808957177298,82.24808957177298,4,1,1,1
+extra,957f358eddbb145f51,FIDA,challenge,inverse_head_shoulders,2026-10-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,bc89841d098b6909a2,FORT,random,head_shoulders,2025-01-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,bc89841d098b6909a2,FORT,random,inverse_head_shoulders,2025-01-13,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,fb486995f9f9892d07,FOX,challenge,head_shoulders,2024-07-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,fb486995f9f9892d07,FOX,challenge,inverse_head_shoulders,2024-07-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,ded3429f459c598529,FOX,random,head_shoulders,2026-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,ded3429f459c598529,FOX,random,inverse_head_shoulders,2026-01-27,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8bc0ec08bf194479af,GHST,random,head_shoulders,2026-01-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,8bc0ec08bf194479af,GHST,random,inverse_head_shoulders,2026-01-22,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,7d3881ddbbd8847954,GLM,random,head_shoulders,2025-03-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,7d3881ddbbd8847954,GLM,random,inverse_head_shoulders,2025-03-16,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b20e3b396ce95c98ce,GNO,random,head_shoulders,2024-12-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b20e3b396ce95c98ce,GNO,random,inverse_head_shoulders,2024-12-06,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,2ed17c8394cd8ab0a0,GODS,challenge,head_shoulders,2024-09-15,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,2ed17c8394cd8ab0a0,GODS,challenge,inverse_head_shoulders,2024-09-15,0,1,2024-09-01 2024-09-02 2024-09-06 2024-09-09 2024-09-11,0,1,2024-09-01 2024-09-02 2024-09-06 2024-09-09 2024-09-11,0,1,2024-09-01 2024-09-02 2024-09-06 2024-09-09 2024-09-11,0,1,2024-09-01 2024-09-02 2024-09-06 2024-09-09 2024-09-11,0,1,2024-09-01 2024-09-02 2024-09-06 2024-09-09 2024-09-11,0,detected,86.72404962928775,86.72404962928775,2,1,1,1,detected,86.72404962928775,86.72404962928775,4,1,1,1
+extra,078c9d627475efc465,GODS,random,head_shoulders,2025-05-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,078c9d627475efc465,GODS,random,inverse_head_shoulders,2025-05-08,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,84705f6f642c284b88,GTC,challenge,head_shoulders,2025-07-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,filter,,,1,0,0,0
+extra,84705f6f642c284b88,GTC,challenge,inverse_head_shoulders,2025-07-31,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,2605c5df2e6f33d2fd,HFT,challenge,head_shoulders,2025-06-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,2605c5df2e6f33d2fd,HFT,challenge,inverse_head_shoulders,2025-06-28,0,1,2025-06-14 2025-06-16 2025-06-22 2025-06-24 2025-06-26,0,1,2025-06-14 2025-06-16 2025-06-22 2025-06-24 2025-06-26,0,1,2025-06-14 2025-06-16 2025-06-22 2025-06-24 2025-06-26,0,1,2025-06-14 2025-06-16 2025-06-22 2025-06-24 2025-06-26,0,1,2025-06-14 2025-06-16 2025-06-22 2025-06-24 2025-06-26,0,detected,60.66423098428878,60.66423098428878,1,1,1,1,detected,60.66423098428878,60.66423098428878,1,1,1,1
+extra,fb5f1858cffca764c0,HIGH,random,head_shoulders,2026-06-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,fb5f1858cffca764c0,HIGH,random,inverse_head_shoulders,2026-06-28,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,ee78d3e4cf71e09ce5,HNT,challenge,head_shoulders,2024-08-02,0,1,2024-07-23 2024-07-24 2024-07-27 2024-07-31 2024-08-01,0,1,2024-07-23 2024-07-24 2024-07-27 2024-07-31 2024-08-01,0,1,2024-07-23 2024-07-24 2024-07-27 2024-07-31 2024-08-01,0,1,2024-07-23 2024-07-24 2024-07-27 2024-07-31 2024-08-01,0,1,2024-07-23 2024-07-24 2024-07-27 2024-07-31 2024-08-01,0,detected,82.89604262757737,82.89604262757737,1,1,1,1,detected,82.89604262757737,82.89604262757737,1,1,1,1
+small,ee78d3e4cf71e09ce5,HNT,challenge,inverse_head_shoulders,2024-08-02,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1356d46551e517b8ee,HNT,challenge,head_shoulders,2025-03-19,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,1356d46551e517b8ee,HNT,challenge,inverse_head_shoulders,2025-03-19,0,0,,,0,,,0,,,0,,,0,,,filter,,,2,0,0,0,filter,,,2,0,0,0
+small,12cd2241fb5a39b7d8,HNT,challenge,head_shoulders,2025-07-07,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+small,12cd2241fb5a39b7d8,HNT,challenge,inverse_head_shoulders,2025-07-07,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+extra,d80f58f06e551f6816,HNT,random,head_shoulders,2026-04-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,d80f58f06e551f6816,HNT,random,inverse_head_shoulders,2026-04-18,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,682dfb18cef19e9da8,HONEY,random,head_shoulders,2026-05-12,0,0,,,0,,,0,,,0,,,0,,,filter,,,1,0,0,0,filter,,,1,0,0,0
+extra,682dfb18cef19e9da8,HONEY,random,inverse_head_shoulders,2026-05-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b9c3ad942edb40699e,HOPR,random,head_shoulders,2025-09-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0
+extra,b9c3ad942edb40699e,HOPR,random,inverse_head_shoulders,2025-09-12,0,0,,,0,,,0,,,0,,,0,,,timing_or_form,,,0,0,0,0,timing_or_form,,,0,0,0,0

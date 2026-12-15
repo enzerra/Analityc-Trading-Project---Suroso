@@ -1,5 +1,9 @@
 # BackSketch · API Solana
 
+**[Head & Shoulders dan Inverse HS-08](research/shoulders/hs08/README.md)** · Modul riset dari [trading-suroso](https://github.com/sropi/trading-suroso/tree/6e247f00aaf775f415967dc0c0bc9b4c9b9af934). Jalankan `.\backsketch.ps1 shoulders` untuk memindai candle SOL/USD harian yang sudah tutup dari cache CoinGecko yang sama dengan Retest. Hasil berisi tanggal konfirmasi dan lima pivot di `.local/shoulders/hs08-sol.csv`. Data tetap lokal. [Laporan PDF](output/pdf/BackSketch-HS-08.pdf). Kedua pola masih di bawah target pada panel pasar. Preset default tetap 3.1.5.
+
+Perintah `.\backsketch.ps1 check` juga menguji modul HS-01 sampai HS-08. Semua berkas publik diperiksa. Satu tes tambahan memeriksa metadata Coinbase privat bila `.local/zec-to-sol/coinbase/metadata.json` tersedia.
+
 **[Bullish dan Bearish Pin Bar SOL/USD](research/pinbar/README.md)** · Jalankan `.\backsketch.ps1 pinbar` dengan cache CoinGecko dan Bitstamp. Kandidat V2 mencapai ambang presisi, recall dan F1 pada pilot AI. Penilaian independen masih menunggu dua formulir lengkap. Backtest arah harga tersedia terpisah.
 
 **[Bullish Retest SOL/USD v2](research/focus3/RETEST-TIGHT.md)** · Versi eksperimen dapat dipantau lewat `retest-check` dan `retest-live`. Dengan cache empat sumber, jalankan `.\backsketch.ps1 retest-benchmark` untuk uji ulang dan `.\backsketch.ps1 retest-blind` untuk meninjau grafik anonim. Uji independen lewat `retest-shape` masih menunggu data dan penilaian baru.

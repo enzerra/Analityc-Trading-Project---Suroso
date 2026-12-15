@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("setup", "start", "stop", "check", "status", "demo", "demo-methods", "start-methods", "stop-methods", "demo-draw", "retest-live", "retest-check", "retest-shape", "retest-benchmark", "retest-blind", "pinbar")]
+    [ValidateSet("setup", "start", "stop", "check", "status", "demo", "demo-methods", "start-methods", "stop-methods", "demo-draw", "retest-live", "retest-check", "retest-shape", "retest-benchmark", "retest-blind", "pinbar", "shoulders")]
     [string]$Action = "start",
     [string]$StartDate = "2022-01-01",
     [string]$EndDate = "2025-12-31",
@@ -96,6 +96,10 @@ $oldPath = $env:PYTHONPATH
 try {
     $env:PYTHONUTF8 = "1"
     if ($Watch -and $Action -ne "retest-live") { throw "Gunakan -Watch dengan retest-live." }
+    if ($Action -eq "shoulders") {
+        Invoke-Checked $python @("-m", "scripts.shoulders_sol")
+        return
+    }
     if ($Action -eq "pinbar") {
         Invoke-Checked $python @("-m", "scripts.pinbar_v2")
         return

@@ -1,0 +1,22 @@
+{
+  "config": {
+    "asymmetry": 0.3,
+    "depth": 0.1,
+    "step": 0.1
+  },
+  "independent_market": false,
+  "revision": "HS-02",
+  "seeds": [
+    151216,
+    151231
+  ],
+  "source": {
+    "PROTOCOL_02.md": "3f6545b567600b9f95515a788fc28b48b4d3921c18ad7ba879781afef124d425",
+    "calibrate.py": "e1989ed53d1c6c85526ae5ab127e8501c4e1daf777f206009e07901b6e92ab79",
+    "grid02.csv": "c58bc0e6f7a8fbb2323178f17385d53d0381af5b685ad6ac2085f69743791701",
+    "local.py": "c8cc03407a106001752a97bc3e62603c75cc9604a04dda213e786d06655dfe99",
+    "profile.json": "1d99f41d84430c75e92e1b836024608cdb39abc18f2400738ba4ba3a49a64dd0",
+    "second.py": "7c9cfa541af8be5a96fe3b4338b117373a2fa7c20adf218d9fe88f227b4940ef"
+  },
+  "validation": "0a83d50668b2ac44f60e21c0c956fe91bc1dac09ab95218b6e80e175ff42237d"
+}

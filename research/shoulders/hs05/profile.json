@@ -1,0 +1,89 @@
+{
+  "assets": [
+    "1INCH",
+    "AAVE",
+    "ADA",
+    "ALGO",
+    "ANKR",
+    "APE",
+    "ATOM",
+    "AVAX",
+    "AXS",
+    "BAND",
+    "BAT",
+    "BCH",
+    "BTC",
+    "CHZ",
+    "COMP",
+    "CRV",
+    "DASH",
+    "DOGE",
+    "DOT",
+    "ETH",
+    "FLOW",
+    "GMT",
+    "INJ",
+    "KSM",
+    "LINK",
+    "LTC",
+    "MANA",
+    "MASK",
+    "NEAR",
+    "OGN",
+    "OXT",
+    "QNT",
+    "SNX",
+    "SOL",
+    "STX",
+    "SUI",
+    "SUSHI",
+    "UMA",
+    "UNI",
+    "XLM",
+    "XTZ",
+    "YFI",
+    "ZEC",
+    "ZEN"
+  ],
+  "development": "30b8fba13b4d5cca83e7453959c4a8e3c5c138eb5db2c3c359e5861d0240baee",
+  "id": "HS-05",
+  "independent": false,
+  "index": {
+    "head_shoulders": 34,
+    "inverse_head_shoulders": 15
+  },
+  "n": 88,
+  "parents": {
+    "head_shoulders": "HS-02",
+    "inverse_head_shoulders": "HS-04"
+  },
+  "profile": {
+    "inverse": {
+      "clarity": 0.35,
+      "lead": 0.3,
+      "retracement": 0.35,
+      "skew": 0.25
+    },
+    "ordinary": {
+      "clarity": 0.45,
+      "lead": 0.3,
+      "retracement": 0.5,
+      "skew": 0.25
+    }
+  },
+  "sources": {
+    "apps/api/shoulders/hs03/calibrate.py": "01f99d0b3ffc4608749432181718717f12f775475af98400f3aa81c444809f2a",
+    "apps/api/shoulders/hs03/panels.py": "eeeaefe143ba9b64f9d560608eb2914c5b72f287bce304793d302e305382ada4",
+    "apps/api/shoulders/hs05/calibrate.py": "7d47c155799f6f83ba3c47b33e45ac8f7b93f9dc43ac8a3ac1be99093f99f47d",
+    "apps/api/shoulders/hs05/detector.py": "86759bb4bf45e74c899cd352917159c1a0ef022425be4b8eddcb6a01a628ba28",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/shoulders/hs04/decisions.csv": "2c6c2fb012612009d0f72ad1b3bcc686996639e278d882422b4f64668bc0f01d",
+    "research/shoulders/hs04/profile.json": "47d8bd4af41a7b41efd0f21d7f181bd440e8f9b2ad1dd9a6a33468a65a2f594a",
+    "research/shoulders/hs04/proof.json": "89f9d6bc3cdde4d840e3d74e331081052e0a39fa3d1e6119501850b0f7b716d8",
+    "research/shoulders/hs05/PROTOCOL.md": "bdc865faf924620482b299b684832f82680a1ff3701c5479c3b03487615f64fe",
+    "research/shoulders/hs05/folds.csv": "8372cefcafcb2cbf83ef00a3d00b940d6b313a1116c11e1d41195f1043b5c9dc",
+    "research/shoulders/hs05/grid.csv": "dad018a871564809406d78753758cb53dea54cc66b330bbbd04e5d4a6ce5fce5",
+    "research/shoulders/hs05/oof.csv": "ee4d51b909b5cd30b20a92fca548e6fcff418ffb095f5a639de85ab40ab253d5"
+  },
+  "split_before": "2024-06-01"
+}

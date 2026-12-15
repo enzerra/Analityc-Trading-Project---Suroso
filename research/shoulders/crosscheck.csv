@@ -1,0 +1,7 @@
+model,rule,coingecko,coinbase,both,union
+HS-01,head_shoulders,5,6,4,7
+HS-01,inverse_head_shoulders,7,9,7,9
+geometri,head_shoulders,15,14,12,17
+geometri,inverse_head_shoulders,13,14,11,16
+HS-02,head_shoulders,16,14,11,19
+HS-02,inverse_head_shoulders,16,16,13,19

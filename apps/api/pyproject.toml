@@ -25,7 +25,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "shoulders"]
 pythonpath = ["."]
 markers = ["live: consumes real CoinGecko credits", "performance: repeated end-to-end benchmark"]
 addopts = "-m 'not live and not performance'"

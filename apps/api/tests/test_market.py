@@ -14,6 +14,23 @@ END = date(2025, 1, 12)
 URL = "/api/v1/market/solana?start=2025-01-01&end=2025-01-12"
 
 
+def test_demo_hint_only_for_empty_market_without_key(client):
+    from app.market import CoinGecko
+
+    route = "/api/v1/coins"
+    header = "X-BackSketch-Market"
+    fake = client.app.state.fetch
+    assert header not in client.get(route).headers
+    client.app.state.fetch = CoinGecko("fixture")
+    assert header not in client.get(route).headers
+    client.app.state.fetch = CoinGecko(None)
+    assert client.get(route).headers[header] == "unconfigured"
+    client.app.state.fetch = fake
+    assert client.get(URL).status_code == 200
+    client.app.state.fetch = CoinGecko(None)
+    assert header not in client.get(route).headers
+
+
 def test_t04_calendar(bars):
     from app.market import parse
 

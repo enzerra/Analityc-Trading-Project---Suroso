@@ -9,3 +9,15 @@
 /research/labels18/holdout314/*.json text eol=lf
 /research/labels18/holdout315/*.csv text eol=lf
 /research/labels18/holdout315/*.json text eol=lf
+
+# HS-01 through HS-08 verify raw SHA-256 digests of these inputs and reports.
+/research/shoulders/** text eol=lf
+# Two original proof files were published with CRLF.
+/research/shoulders/proof*.json -text !eol whitespace=cr-at-eol
+/apps/api/shoulders/**/*.py text eol=lf
+/apps/api/app/engine/*.py text eol=lf
+/apps/api/dataset/*.py text eol=lf
+/apps/api/recognition316/*.py text eol=lf
+/apps/api/tests/labels.json text eol=lf
+/apps/api/uv.lock text eol=lf
+/research/v4/manifest.json text eol=lf

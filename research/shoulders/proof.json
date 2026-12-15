@@ -1,0 +1,21 @@
+{
+  "cutoff": "2026-01-01T00:00:00+00:00",
+  "dataset": "0ea8d7b3462b09f2cc634be7c1c2b026168a4b38e0fde2ba54e4ed6c4f082567",
+  "independent_market": false,
+  "outputs": {
+    "breakdown.csv": "418ff0f9c388335ba72cf6b1439bff1fe71273c6173a01742f388b1eb9a20e13",
+    "decisions.csv": "507924caadb0d3ec564d6d4efb8519e3daa3a6eec7c73cee1199171e3538f95d",
+    "direction.csv": "b8edb59e0d79203a448429602fb6ec9d174ddf7921601367362d5d5ee38584a0",
+    "events.csv": "3c74a93f51d18780a4eb7f983a3fbcb5a193c40f04c4360e646e71ed8dea7018",
+    "grid.csv": "d0b1e52d0cfcaa99853c81603da3f26a80f17c2fa0441e5e02fd3d94d4501afa",
+    "metrics.csv": "9bcbe5eb877ffb9aabe5da44b27a432b7bd69f9ef5e3a1b37c837d2cf74faccd",
+    "timing.csv": "b544fc58f86a289c004410fee5bf959f54ff0d45e5acdb713bc30d419231185a"
+  },
+  "p95_ms": 82.92463999932808,
+  "panel315": "45352ff71c59a8c4ec8e191f348709971e01f7aafdaef42d8098802986aa5211",
+  "prefix_checks": 12,
+  "profile": "1d99f41d84430c75e92e1b836024608cdb39abc18f2400738ba4ba3a49a64dd0",
+  "stress": "f513ade3c8dbc6b05380baf4dbff5042cf9e363425f440cc52ddef4476b8d7b4",
+  "suffix_checks": 12,
+  "t35_labels": "d6a7f93859122c4f83c9a508ad885f228035a0d7b1988b386737174e0db9ae49"
+}

@@ -1,0 +1,66 @@
+{
+  "archive315": "45352ff71c59a8c4ec8e191f348709971e01f7aafdaef42d8098802986aa5211",
+  "comparison_known": 347,
+  "dirty": true,
+  "git_head": "d28642e9d52a44452541b74b427946b3e9e2af27",
+  "independent": false,
+  "matched_old_rows": 2137,
+  "median_p95_ms": {
+    "HS-05": [
+      211.32474999831175,
+      400.9225100027834
+    ],
+    "HS-06": [
+      643.7378499977058,
+      1003.3518350017403
+    ]
+  },
+  "numpy": "2.5.5",
+  "outputs": {
+    "research/shoulders/hs06/ablation.csv": "be0d1d128382e162aeaf21f95f70f873a8bc43dcc1bd11e126b99caceb992434",
+    "research/shoulders/hs06/crosscheck.csv": "f829fc3e518e98df3b0c0ffa435e666387a6f7356c5e60f9efedd3c6554a3020",
+    "research/shoulders/hs06/decisions.csv": "06ea0cefa7f0a95cf93f18c130a3e4010d1b06e77add99dbfd63e8c800cf34be",
+    "research/shoulders/hs06/direction.csv": "baa982a4e41b0d2fff4f88bc45c41533f9767aad3dba223c94c70029b17d00a7",
+    "research/shoulders/hs06/events.csv": "1ee48287b585d370ccb2490c5d931eebd84903b3de9f3c4ddaf10161184b6680",
+    "research/shoulders/hs06/metrics.csv": "cfc51d8de1c7ad7673ed7d51e21657a3b74e1d66924013a5e8331dc6fc98dcf7",
+    "research/shoulders/hs06/proposals.csv": "7b8765d4afb0c0242e3ccb42bf0f8fa06f45d4621178be404954845e96c47708",
+    "research/shoulders/hs06/recovery.csv": "a3ba070115917d04e7386306f19c323b2751995209a01d91774facfe43356eac",
+    "research/shoulders/hs06/timing.csv": "3da32576df8443d6a5591b4f64b50433d497ca6d18dbd244a7cf1aea417161e8"
+  },
+  "prefix_and_suffix_checks": [
+    8,
+    10
+  ],
+  "profile": "ed86db8a5ec6d0eab21e8c59f29a8e02c9088211f16d67e23543b683a3c7083e",
+  "python": "3.12.10",
+  "seeds": [
+    180314,
+    180315,
+    314018,
+    151209,
+    151231
+  ],
+  "sources": {
+    ".local/zec-to-sol/coinbase/metadata.json": "d55bd7246fb4f0abcbb808d30035d8a241af12e95a2a31f728d7dc8cb6c984cd",
+    "apps/api/app/engine/evaluate.py": "cbc76a3b0a6698f7e7cd87900d1a27ddaf6f37ce45bbc1fc336c67c9bb6da7f6",
+    "apps/api/dataset/holdout314.py": "ad8804f0b98b8342b3ec8d13e06931dc4eb8c50161733b78a77fb48749d14e8f",
+    "apps/api/recognition316/inputs.py": "7b84739379faa3cf96c0b0f99722f1073742fb2110c8c152e361fa97d48dcb4f",
+    "apps/api/shoulders/hs03/benchmark.py": "1f3cfc5bc575c70c1b43fa8852e7400060c17e3c1861364771df63f7554e8307",
+    "apps/api/shoulders/hs03/compare.py": "0b2823913af3da2c88eebb22d248e1ada5094497e1d40eb2cf9c9115900a97d5",
+    "apps/api/shoulders/hs05/compare.py": "a69e98e73200f705b0e4ffd74aecc11678b03525f7f2e8e74705a1feb9ee8d8e",
+    "apps/api/shoulders/hs06/benchmark.py": "34b946babbce8ac443569c14d7975a9c77c188fad8da28a8bfc455e967b97571",
+    "apps/api/shoulders/hs06/compare.py": "5cb614e46f6b2a61321dd8aa618041f0110191e4bedad281213e0a25fc2b2c9e",
+    "apps/api/shoulders/local.py": "c8cc03407a106001752a97bc3e62603c75cc9604a04dda213e786d06655dfe99",
+    "apps/api/shoulders/replay.py": "e0a790fe664cc50e29030c3d0d890ea718727f2db7469d28a60d4fc49a79e147",
+    "apps/api/shoulders/second.py": "7c9cfa541af8be5a96fe3b4338b117373a2fa7c20adf218d9fe88f227b4940ef",
+    "apps/api/shoulders/synthetic.py": "2157550ff3795d234f9d9138f02624c70251d6f3430fc1686136e69ae672c27a",
+    "apps/api/tests/labels.json": "d6a7f93859122c4f83c9a508ad885f228035a0d7b1988b386737174e0db9ae49",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/labels18/holdout314/inputs.json": "0b12872e3c80a2b18157e673f923ed1c1f87dd81ce6445126cf728c77c18fd55",
+    "research/labels18/holdout314/pilot.json": "ff3e258944aca4125a31ed5d69f237bbfa13eca8795ce889f46508b133081239",
+    "research/labels18/holdout315/manifest.json": "ec0a1ee2258f4b0b58a15a013c6efbb028bb2d43aab9a0e936f6e43d56de09fb",
+    "research/shoulders/hs05/decisions.csv": "18094291d5c14e9379ba747393680feaab387506033ac282534f94f03afb1f5f"
+  },
+  "t35_cutoff": "2026-01-01T00:00:00+00:00",
+  "t35_dataset": "0ea8d7b3462b09f2cc634be7c1c2b026168a4b38e0fde2ba54e4ed6c4f082567"
+}
