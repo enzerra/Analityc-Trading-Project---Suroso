@@ -7,11 +7,13 @@ from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import create_engine
 from starlette.exceptions import HTTPException
 
 from app import comparisons, market, results, runs, strategy
-from app.config import Settings
+from app.config import ROOT, Settings
 from app.errors import ApiError, Failure, forbidden, invalid, missing
 
 logger = logging.getLogger("uvicorn.error")
@@ -29,7 +31,7 @@ class InputGuard:
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
         request = Request(scope, receive)
-        if request.query_params:
+        if request.query_params and request.url.path.startswith("/api/"):
             if "coin_id" in request.query_params:
                 return await invalid("coin_id").response()(scope, receive, send)
             path = request.url.path.rstrip("/")
@@ -107,6 +109,19 @@ def create_app(settings=None, db=None):
     api.state.fetch = market.CoinGecko(key.get_secret_value() if key else None)
     api.include_router(strategy.router, prefix="/api/v1")
     api.include_router(market.router, prefix="/api/v1")
+
+    # Keep the session cookie first-party. Never expose tests or the project root.
+    web = ROOT / "apps" / "web" / "dist"
+    if web.is_dir():
+        api.mount("/workspace", StaticFiles(directory=web / "workspace", html=True))
+        api.mount("/assets", StaticFiles(directory=web / "assets"))
+
+        @api.get("/", include_in_schema=False)
+        @api.get("/index.html", include_in_schema=False)
+        @api.get("/universe.js", include_in_schema=False)
+        @api.get("/style.css", include_in_schema=False)
+        async def landing(request: Request):
+            return FileResponse(web / (request.url.path.split("/")[-1] or "index.html"))
 
     @api.exception_handler(ApiError)
     async def api_error(request, exc):

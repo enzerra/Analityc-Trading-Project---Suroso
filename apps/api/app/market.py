@@ -309,6 +309,10 @@ def list_coins(request: Request, response: Response) -> CoinList:
             select(prices.c.date).filter_by(**SERIES).order_by(prices.c.date)
         ).all()
     cov = coverage(dates[0], dates[-1], dates) if dates else None
+    # Let the same-origin workspace offer an explicit local demo before fetching.
+    provider = request.app.state.fetch
+    if not dates and isinstance(provider, CoinGecko) and not provider.key:
+        response.headers["X-BackSketch-Market"] = "unconfigured"
     return CoinList(items=[Coin(symbol=coin.symbol, name=coin.name, coverage=cov)])
 
 

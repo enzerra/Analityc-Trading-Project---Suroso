@@ -149,7 +149,7 @@ try {
     Start-BackSketchServer
     $coin = (Invoke-RestMethod "$url/api/v1/coins" -TimeoutSec 5).items[0]
     if ($coin.coin_id -ne "solana") { throw "Katalog SOL gagal dimuat." }
-    "BackSketch aktif di $url/docs"
+    "BackSketch aktif di $url/ (API: $url/docs)"
     if ($Action -eq "demo") { Invoke-Checked $python @("-m", "scripts.demo") }
     if ($Action -eq "demo-methods") {
         $params = @("-m", "scripts.methods_demo", "--start", $StartDate, "--end", $EndDate,

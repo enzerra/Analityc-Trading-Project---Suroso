@@ -1,4 +1,10 @@
-# BackSketch · API Solana
+# BackSketch · SOL/USD
+
+**[Buka aplikasi lokal](http://127.0.0.1:8100/)** · [Workspace](http://127.0.0.1:8100/workspace/) · [Simulasi](http://127.0.0.1:8100/workspace/?demo=1) · [Dokumentasi API](http://127.0.0.1:8100/docs)
+
+Jalankan `.\backsketch.ps1 setup` sekali dari root di Windows, lalu `.\backsketch.ps1 start` untuk sesi berikutnya. Lihat [persiapan Windows](#windows-dengan-powershell) atau [panduan frontend dan tes integrasi](apps/web/README.md). FastAPI menyajikan landing page, workspace dan API pada port yang sama. Tidak perlu build frontend.
+
+Workspace menggunakan API utama untuk strategi custom, Double Bottom / Top dan Head & Shoulders / Inverse. Pengambilan OHLC baru membutuhkan CoinGecko Pro di server. Jika cache kosong dan key belum tersedia, pilih **Use simulated data** untuk mencoba antarmuka. Simulasi dan CSV diproses di browser. Heatmap memakai snapshot terpisah. Demo riset sembilan metode tetap tersedia secara terpisah.
 
 **[Gambar pola sendiri dan bandingkan dengan metode bawaan](docs/draw-pattern.md)** · Demo lokal SOL/USD 1D. Setelah membuat laporan `demo-methods`, jalankan `.\backsketch.ps1 demo-draw` dan buka [127.0.0.1:8102](http://127.0.0.1:8102). Pilih arah, gambar pola lalu klik **Cari pola**. Demo membaca snapshot laporan yang sama dan tidak menyimpan sketsa.
 

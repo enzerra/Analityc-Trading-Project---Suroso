@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="backsketch-api" content="/api/v1">
+<title>Overview · BackSketch</title>
+<link rel="icon" href="../assets/mark.svg">
+<link rel="preload" href="../assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="heatmap.css">
+<link rel="stylesheet" href="drawings.css">
+<script defer src="scan.js"></script>
+<script defer src="chart.js"></script>
+<script defer src="api.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="heatmap.js"></script>
+<script defer src="drawings.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><div class="headbar">
+<a class="brand" href="../index.html" aria-label="BackSketch home"><img src="../assets/mark.svg" width="34" height="34" alt="">BackSketch</a>
+<nav><a href="#overview">Overview</a><a href="#workspace">Workspace</a><a href="#heatmap">Heatmap</a><a href="#strategies">Strategies</a><a href="#results">Results</a></nav>
+<div class="tools"><button class="icon" data-do="help" title="BackSketch guide" aria-label="BackSketch guide" data-i="help"></button><button data-do="import" class="outline" data-i="database">Manage data</button></div>
+</div></header>
+<main>
+<section id="connection" class="wrap" hidden aria-live="polite"></section>
+<section id="overview" class="page wrap" hidden>
+ <div class="marketHead">
+  <div>
+   <div class="asset"><i class="sol"></i><div><h1>Solana <span class="unitName">/ U.S. Dollar</span></h1><div class="subtitle">SOLUSD <span>·</span> 1D <span>·</span> <button class="dataLink" data-do="import"></button></div></div></div>
+   <div class="quote"><strong id="lastPrice"></strong> <span>USD</span><b id="delta"></b></div>
+   <div class="sub" id="stamp"></div>
+  </div>
+  <div class="row entryActions"><button class="outline" data-do="draw" data-i="draw">Draw pattern</button><a href="#workspace" class="btn primary">Open workspace <span data-i="arrow"></span></a></div>
+ </div>
+ <div class="board">
+  <div class="boardMain">
+   <section class="priceChart">
+    <div class="between">
+     <div class="row"><h2>Price chart</h2><span id="rangeChange"></span></div>
+     <div class="row chartButtons">
+       <button class="icon" id="ovType" data-i="area" title="Toggle area or line chart" aria-label="Toggle area or line chart"></button>
+       <button class="icon" data-do="expand" data-i="expand" title="Expand chart" aria-label="Expand chart"></button>
+     </div>
+    </div>
+    <div id="ovPlot" class="plot"><svg class="graph" role="img" aria-label="Daily Solana prices in US dollars"></svg><div class="tip" hidden></div></div>
+    <div id="quick" class="row"></div>
+   </section>
+   <section class="explore">
+    <div class="between"><h2>Start with a pattern</h2><a href="#strategies" class="blue">All strategies ↗</a></div>
+    <div id="picks" class="tiles"></div>
+   </section>
+   <section class="recent"><div class="between"><h2>Recent backtests</h2><a href="#results" class="blue">View results ↗</a></div><div id="recentRuns"></div></section>
+   <section class="learn"><h2>How BackSketch works</h2>
+    <details><summary>What does a backtest measure?</summary><p>Choose a price pattern and a direction. BackSketch looks for similar shapes in the daily SOL/USD series, then checks whether the price moved in that direction after the number of days you chose.</p></details>
+    <details><summary>How do I create my own pattern?</summary><p>In the workspace, choose Draw my own. Mark at least three points from left to right, then set the expected move. You can draw a separate version for each direction and save both as one strategy.</p><button data-do="draw" class="blue">Draw a pattern</button></details>
+    <details><summary>How should I read the results?</summary><p>Accuracy divides correct calls by all calls with a known outcome. Combined accuracy counts both directions together. Matches can overlap, and a high score on a small sample can be misleading.</p></details>
+   </section>
+  </div>
+  <aside class="facts">
+    <div id="personal" hidden></div><h2>Market snapshot</h2><div id="stats"></div>
+    <h2>Price change</h2><div id="performance"></div>
+    <h2>Data coverage</h2><div id="coverage"></div>
+    <button class="textLink" data-do="import" data-i="database">Manage data</button>
+  </aside>
+ </div>
+</section>
+<section id="workspace" class="page" hidden>
+ <div class="bar">
+   <div class="row symbol"><i class="sol"></i><b>SOL/USD</b><span>1D</span><button data-do="import" class="dataLink"></button></div>
+   <div class="row options">
+    <button id="sketch" data-tool="draw" data-i="draw">Draw pattern</button>
+    <button id="drawingTools" aria-label="Drawing tools" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawingMenu" data-menu="all"><span>Drawings</span></button>
+    <select id="type" aria-label="Chart style"><option value="candles">Candles</option><option value="line">Line</option><option value="area">Area</option></select>
+    <button id="indicators" data-i="indicator">Indicators</button>
+    <button class="icon" data-do="expand" data-i="expand" title="Expand chart" aria-label="Expand chart"></button>
+   </div>
+ </div>
+ <div class="workGrid">
+  <aside class="setup">
+   <div class="between"><h2 data-i="sliders">Backtest setup</h2><button class="icon" id="reset" title="Reset to defaults" aria-label="Reset to defaults" data-i="reset"></button></div>
+   <label for="pattern">Strategy</label>
+   <select id="pattern"><option value="double">Double bottom / top</option><option value="head">Head &amp; shoulders</option><option value="wave">Elliott Wave · visual</option><option value="custom">Draw my own</option></select>
+   <div id="preset">
+    <div id="example"></div>
+    <label>Direction</label>
+    <div role="group" aria-label="Direction" id="direction" class="seg"><button data-val="both">Both</button><button data-val="up">Bullish</button><button data-val="down">Bearish</button></div>
+   </div>
+   <div id="editor" hidden>
+    <label for="strategyName">Strategy name</label><input id="strategyName" placeholder="My pattern" maxlength="44" autocomplete="off">
+    <label>Draw each direction</label>
+    <div class="seg" id="draftSide" role="group" aria-label="Sketch direction"><button data-val="up">Bullish</button><button data-val="down">Bearish</button></div>
+    <div class="row between saveRow"><button class="blue" id="editPoints" aria-label="Edit points by date and price"><span id="pivotCount"></span> · Edit</button><button id="save" class="blue" data-i="save">Save</button></div>
+   </div>
+   <div id="draftStatus" class="sub" hidden></div><div class="between periodLabel">Test period<button class="textLink" id="customDates" data-i="calendar">Dates</button></div>
+   <div role="group" aria-label="Test period" id="period" class="seg"><button data-val="1">1Y</button><button data-val="2">2Y</button><button data-val="3">3Y</button><button data-val="4">4Y</button><button data-val="all">All</button></div>
+   <div id="dateInputs" hidden><label for="from">Start date</label><input type="date" id="from"><label for="to">End date</label><input type="date" id="to"></div>
+   <div id="rangeLabel" class="sub" role="status"></div>
+   <label for="threshold">Minimum similarity <output id="pct"></output></label>
+   <input type="range" id="threshold" min="60" max="100" step="1" value="85">
+   <label for="horizon">Evaluation horizon</label>
+   <div class="units"><input type="number" id="horizon" min="1" max="365" value="14" required><span>days</span></div>
+   <div class="row shortcuts"><button data-days="7">7 days</button><button data-days="14">14 days</button><button data-days="30">30 days</button></div>
+   <details id="advanced"><summary>Advanced settings</summary>
+    <label for="move">Minimum move</label><div class="units"><input id="move" type="number" min="0" max="999" step="0.1" value="0" required><span>%</span></div>
+   </details>
+   <button id="run" class="btn primary" data-i="play">Run backtest</button>
+   <p class="warn" id="error" role="alert"></p>
+   <button id="retry" class="blue" hidden>Retry backtest</button>
+  </aside>
+  <div class="station">
+   <div class="canvasBox">
+    <div class="rail" role="group" aria-label="Chart tools">
+     <button class="icon" data-tool="pan" data-i="hand" title="Pan chart" aria-label="Pan chart"></button>
+     <button class="icon" data-tool="draw" data-i="draw" title="Draw pattern" aria-label="Draw pattern"></button>
+     <button class="icon" data-tool="predict" data-i="predict" title="Draw prediction" aria-label="Draw prediction"></button>
+     <hr>
+     <div id="drawRail"></div>
+    </div>
+    <div class="centerPlot">
+     <div class="between plotHead"><div id="plotName"></div><button id="showTemplate" aria-pressed="true" hidden>Template</button><div class="row zoom"><div class="row editHistory">
+     <button class="icon" id="undo" data-i="undo" title="Undo" aria-label="Undo"></button>
+     <button class="icon" id="redo" data-i="redo" title="Redo" aria-label="Redo"></button>
+     <button class="icon" id="clear" data-i="trash" title="Clear current sketch" aria-label="Clear current sketch"></button>
+     </div><button class="icon" id="less" title="Zoom out" aria-label="Zoom out" data-i="minus"></button><button id="fit" title="Show full test period">Fit</button><button class="icon" id="more" title="Zoom in" aria-label="Zoom in" data-i="plus"></button></div></div>
+     <div id="workPlot" class="plot"><svg class="graph" role="img" aria-label="Interactive daily price chart"></svg><div class="tip" hidden></div></div>
+     <div class="below"><span id="legend"></span><span id="clockLabel">UTC</span></div>
+     <div id="navigator" hidden>
+      <svg aria-hidden="true" preserveAspectRatio="none"></svg>
+      <input id="chartWindow" type="range" aria-label="Pan across the test period" min="0" step="1">
+     </div>
+    </div>
+   </div>
+   <div id="drawStrip" hidden></div>
+   <div id="drawingMenu" role="dialog" aria-labelledby="drawingTitle" hidden></div>
+   <div id="toolHint" role="tooltip" hidden></div>
+   <div id="inspector" hidden aria-live="polite"></div>
+   <div id="guide"><span id="guideText"></span><button id="quickReplay" data-i="play" hidden>Replay <span></span></button></div>
+  </div>
+  <aside class="analysis">
+   <div class="between"><h2 data-i="bars"><span id="analysisTitle">Test summary</span></h2><button class="icon" data-do="help" data-i="info" aria-label="How accuracy works" title="How accuracy works"></button></div>
+   <div id="summary" aria-live="polite"></div>
+  </aside>
+  <section id="draftSheet" hidden></section>
+  <section class="matches">
+   <div class="between resultsTop"><div class="row tabBar" role="group" aria-label="Result view"><button data-panel="matches" class="on">Matches <span id="count"></span></button><button data-panel="metrics">Statistics</button></div>
+    <div class="row"><select id="filter" aria-label="Filter matches"><option value="all">All matches</option><option value="up">Bullish</option><option value="down">Bearish</option><option value="right">Correct</option><option value="wrong">Incorrect</option><option value="unknown">Unresolved</option></select>
+    <button id="export" title="Export matches CSV" aria-label="Export matches CSV" class="icon" data-i="download"></button></div>
+   </div>
+   <div id="table" class="table"></div>
+  </section>
+ </div>
+</section>
+<section id="heatmap" class="page" hidden>
+ <div class="between heatHeading">
+  <div>
+   <div class="row"><h1>Liquidity heatmap</h1><button class="icon" id="heatInfo" data-i="info" aria-label="How to read the heatmap" title="How to read the heatmap"></button></div>
+   <div class="row heatSymbol"><i class="sol"></i><b>SOL/USD</b><span>UTC</span><a href="https://www.coingecko.com/en/coins/solana" rel="noopener noreferrer" target="_blank">Data by CoinGecko ↗</a></div>
+  </div>
+  <div class="row heatActions">
+   <span class="sub" id="levelSource" role="status">Loading snapshot…</span>
+   <button class="icon" id="reloadHeat" data-i="reset" title="Reload saved snapshot" aria-label="Reload saved snapshot"></button>
+   <button class="outline" id="jumpDepth" data-i="heat">±2% depth</button>
+  </div>
+ </div>
+ <div id="heatPanel">
+  <div class="between heatTools">
+   <div class="row heatFilters">
+    <h2>Price activity</h2>
+    <select id="heatSide" aria-label="Rolling activity window" title="Activity lookback"><option value="3">3-day roll</option><option value="7">7-day roll</option><option value="14" selected>14-day roll</option><option value="30">30-day roll</option></select>
+    <label class="palette"><i></i><select id="palette" aria-label="Heatmap color scale"><option value="ocean">Ocean</option><option value="iris">Iris</option><option value="ember">Ember</option></select></label>
+    <label class="intensity">Intensity <input type="range" aria-label="Minimum intensity percentage" id="intensity" min="0" max="100" value="0"><output for="intensity" id="heatPercent"></output></label>
+   </div>
+   <div class="row heatViews">
+    <div id="heatPeriods" class="row" role="group" aria-label="Visible days"><button data-val="7">7D</button><button data-val="14">14D</button><button data-val="28">28D</button><button data-val="all">All</button></div>
+    <select id="heatStyle" aria-label="Price overlay"><option value="line">Hourly line</option><option value="candles">1D candles</option><option value="none">No price</option></select>
+    <button class="icon" id="heatReset" data-i="reset" title="Reset view" aria-label="Reset heatmap view"></button>
+    <button class="icon" id="heatExpand" data-i="expand" title="Expand heatmap" aria-label="Expand heatmap"></button>
+   </div>
+  </div>
+  <div id="heatGraph">
+   <canvas id="heatCanvas" aria-label="Price levels by day. Use arrow keys to explore levels, Enter to pin and Escape to release." tabindex="0"></canvas>
+   <div id="heatCursor" hidden><i></i><b></b></div>
+   <div id="levelTip" hidden></div>
+   <div id="heatNotice" hidden></div>
+   <div id="heatSourceTag">SOL/USD · CoinGecko</div>
+  </div>
+  <div class="between heatScale">
+   <div class="row"><span id="heatLow"></span><i class="scaleStrip"></i><span id="heatHigh"></span><span id="heatUnits"></span></div>
+   <div class="row" id="heatPan">
+    <button id="heatPrev" class="icon" aria-label="Earlier dates" title="Earlier dates">‹</button>
+    <input type="range" id="heatWindow" min="0" step="1" aria-label="Move the visible date range">
+    <button id="heatNext" class="icon" aria-label="Later dates" title="Later dates">›</button>
+    <span id="heatDates"></span>
+   </div>
+  </div>
+ </div>
+ <p id="heatNote"></p>
+ <section id="depthPanel" tabindex="-1">
+  <div class="between levelHead"><div><h2>Market depth <span>±2%</span></h2><p>Reported cost in USD to move SOL/USD by 2% on each exchange.</p></div>
+   <div class="row"><span id="levelHint" class="sub"></span><select id="sortDepth" aria-label="Sort exchanges"><option value="total">Total depth</option><option value="down">−2% depth</option><option value="up">+2% depth</option><option value="name">Exchange A–Z</option></select></div>
+  </div>
+  <div id="levelList"></div>
+  <div id="depthDetail" role="status"></div>
+ </section>
+</section>
+<section id="strategies" class="page wrap collection" hidden>
+ <div class="between"><h1>Strategies</h1><button class="btn primary" data-i="plus" data-do="draw">New strategy</button></div>
+ <p>Test a template on SOL/USD or build your own strategy, one pivot at a time.</p>
+ <div class="between catalogTools"><div class="row tabBar" id="catalogTabs"><button data-scope="all" class="on">All</button><button data-scope="builtin">Built-in</button><button data-scope="saved">Saved</button></div>
+ <label class="searchBox" data-i="search"><input type="search" id="strategyQuery" aria-label="Search strategies" placeholder="Search strategies"></label></div>
+ <div id="builtinsHead" class="between"><h2>Pattern library</h2><div class="seg" id="librarySide"><button data-val="up">Bullish</button><button data-val="down">Bearish</button></div></div>
+ <div id="library" class="tiles"></div>
+ <h2 id="savedHead">My strategies</h2><div id="saved"></div>
+</section>
+<section id="results" class="page wrap collection" hidden>
+ <div class="between"><h1>Backtest results</h1><a href="#workspace" class="btn primary" data-i="chart">Workspace</a></div>
+ <p>Review each test and its matches. Run history clears on reload.</p>
+ <div id="report"></div>
+ <div id="runHeading" class="between" hidden><h2>Run history</h2><label class="searchBox" data-i="search"><input id="runQuery" type="search" aria-label="Filter run history" placeholder="Filter by strategy"></label></div>
+ <div class="table" id="history"></div>
+</section>
+</main>
+<dialog id="modal"><div class="between"><h2 id="modalTitle"></h2><button class="icon" data-i="close" title="Close" aria-label="Close" id="close"></button></div><div id="contents"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

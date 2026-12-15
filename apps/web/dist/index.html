@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BackSketch — Visual backtesting for Solana</title>
+<meta name="description" content="Draw a price pattern, look for matches on a daily SOL/USD chart, and check what happened next.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="prefetch" href="workspace/index.html">
+<link rel="prefetch" href="workspace/lab.css">
+<link rel="prefetch" href="workspace/scan.js">
+<link rel="prefetch" href="workspace/api.js">
+<link rel="prefetch" href="workspace/lab.js">
+<link rel="prefetch" href="workspace/chart.js">
+<link rel="prefetch" href="workspace/studio.css">
+<link rel="prefetch" href="workspace/studio.js">
+<script src="universe.js" defer></script>
+</head>
+<body>
+<main class="journey">
+<div class="screen">
+<canvas id="sky" aria-hidden="true"></canvas><div id="flash"></div>
+<nav class="chapters" aria-label="Page sections">
+ <button data-stop="0" aria-label="Introduction"></button>
+ <button data-stop="1.46" aria-label="Double bottom example"></button>
+ <button data-stop="2.57" aria-label="Head and shoulders example"></button>
+ <button data-stop="4.13" aria-label="Pattern builder"></button>
+ <button data-stop="5.98" aria-label="Galaxy"></button>
+</nav>
+<section id="intro" class="scene active">
+<div class="eyebrow identity"><img src="assets/mark.svg" alt="">BackSketch</div>
+<h1>Draw a price pattern.<br>See how it played out.</h1>
+<p>Find similar patterns on a daily SOL/USD chart and see<br class="wide"> how often the price moved in the direction you expected.</p>
+<div class="actions"><a class="primary" href="workspace/index.html">Open workspace<span></span></a><a href="#match">How it works</a></div>
+<a href="#match" class="scrollCue" aria-label="Scroll to pattern examples">Scroll to explore<i></i></a>
+</section>
+<section id="match" class="scene" inert>
+<div class="patternCopy">
+ <div class="eyebrow"><img src="assets/mark.svg" alt=""><span>Bullish reversal</span></div>
+ <div class="patternText"><h2>Double bottom</h2><p></p></div>
+ <div class="parameters"><div><strong>85%</strong>Min. similarity</div><div><strong>14 days</strong>Test horizon</div></div>
+ <div class="try"><a class="primary" href="workspace/index.html?pattern=double">Test this pattern<span></span></a>
+ <div role="group" aria-label="Show pattern"><button type="button" aria-label="Double bottom" title="Double bottom"></button><button type="button" aria-label="Head and shoulders" title="Head and shoulders"></button></div></div>
+</div>
+</section>
+<section id="draw" class="scene split" inert>
+<div><div class="eyebrow"><img src="assets/mark.svg" alt="">Pattern builder</div><h2>Start with a shape<br>you recognize.</h2></div>
+<div><p>Try a double bottom or mark your own turning points. Choose up or down, then run the same test across the chart.</p>
+<div class="actions"><a class="primary" href="workspace/index.html?mode=draw">Draw a pattern<span></span></a><a href="workspace/index.html#strategies">Try a template</a></div></div>
+</section>
+<section id="end" class="scene" inert>
+<div class="eyebrow"><img src="assets/mark.svg" alt="">BackSketch</div>
+<h2>One pattern.<br>Every match in view.</h2>
+<a class="galaxyLink" href="workspace/index.html" tabindex="-1" aria-label="Enter through the galaxy"></a>
+<div class="bottom"><p>Inspect each match and see where your call was right or wrong.<br class="wide"> Accuracy measures direction, not trading returns.</p>
+<div class="actions"><a class="primary" href="workspace/index.html">Open workspace<span></span></a><a href="#intro">Back to top</a></div></div>
+</section>
+</div>
+</main>
+</body></html>
