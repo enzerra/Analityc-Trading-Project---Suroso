@@ -1,0 +1,15 @@
+{
+  "13": "D menutup di 119,52, sedikit di bawah batas 119,72 untuk dasar 11, 21, 35. Selisih belum melewati margin konfirmasi.",
+  "32": "Mesin menerima gugus puncak lokal 29, 32, 35. Keduanya melihat harga masih berada di bawah sumbu yang lebih menonjol pada 25.",
+  "35": "Saat 37 diperiksa, mesin mengelompokkan puncak 32 dan 35 dengan puncak lama yang sudah ditembus. Tidak ada breakout aktif untuk diuji pada 38.",
+  "37": "Low 36 disusul low lebih rendah pada 37. Mesin belum punya dua lembah lokal terkonfirmasi di area yang ditandai penilai.",
+  "46": "Mesin menganggap sumbu 36 sebagai resistance tersendiri. Penilai menyoroti pergerakan mendekati dasar, dengan puncak lokal yang terlalu lemah.",
+  "53": "Mesin menerima puncak 35 meski sumbu 37 lebih tinggi. Penilai membaca konsolidasi di area puncak 35–37.",
+  "62": "Mesin bertumpu pada puncak 32 di dalam rentang mendatar. Kedua penilai melihat gerak di dekat batas bawah rentang itu.",
+  "109": "Sumbu doji melintasi dua zona. Mesin menghitung pantulan di 34 sekaligus penolakan di 33. Kedua penilai hanya menerima penolakan.",
+  "134": "Dua penilai memilih acuan berbeda. Pada acuan dekat 36, penutupan 36 dan 37 sudah berada di dalam zona sehingga arah kedatangan gagal.",
+  "151": "Acuan 37 belum punya tetangga kanan sebelum D. Zona terkonfirmasi di 34 berakhir di 108,98 dan low D 112,41 belum menyentuhnya.",
+  "157": "Mesin mencatat retest pada zona lebih rendah dari 11, 22, 31 sekaligus breakout pada zona 22, 26, 31. Penilai baru mengakui breakout pada D.",
+  "162": "High D 140,99 belum mencapai zona puncak 35 yang bermula di 142,14. Penilai memakai tepi badan atau batas pantulan 36.",
+  "164": "Mesin mengunci gugus 2, 21, 32 saat breakout. Low D 168,80 masih di atas batas 168,45. Gugus 32 dan 35 yang dipilih penilai lebih tinggi."
+}

@@ -1,0 +1,181 @@
+id	s	r	up	down	test	note
+180	Y:6,28,36	N	N	N	N	Sumbu rendah kembali ke lantai 6 dan 36 lalu ditutup hijau di atasnya.
+179	?:31,32	N	N	N	?:31,32,35	Ekor turun ke badan puncak 31 setelah 35 naik tetapi kedua puncak terlalu berdekatan.
+178	?:13	N	N	N	N	Ekor menyentuh tipis puncak 13 yang baru dilewati 37 tanpa dasar kedua.
+177	N	N	N	N	N	Badan kecil 38 masih di dalam kumpulan harga 35 hingga 37.
+176	N	N	N	?:2,4,34	N	Penutupan melewati dasar 34 tetapi masih setinggi ujung sumbu 2.
+175	N	N	Y:33,37	N	N	Dorongan hijau besar menutup jauh di atas atap 33 dan 37.
+174	?:9	N	N	N	N	Ekor menguji puncak 9 yang dilewati 37 dengan selisih tipis.
+173	N	N	N	?:28,34	N	Penutupan di bawah dasar 34 masih berimpit dengan sumbu panjang 28.
+172	N	N	N	Y:13,36	N	Penutupan panjang turun menembus kedua dasar 13 dan 36.
+171	N	N	?:34,37	N	N	Penutupan hanya sedikit di atas atap 34 dan 37 yang rapat.
+170	?:32,35	N	?:34,36	N	N	Sumbu mendekati lantai pendek 32 dan badan baru melewati puncak 34 serta 36 secara tipis.
+169	?:29	N	N	N	N	Sumbu berhenti di dasar 29 tetapi badan merah masih ditutup di tepi zona.
+168	?:25,35	N	N	N	N	Pantulan kecil dari dasar 37 dekat bekas puncak 25 belum jelas.
+167	N	?:22,24	N	N	N	Sumbu atas hampir mencapai penutupan 22 namun zona itu tak punya puncak kuat.
+166	N	N	N	Y:32,35,37	N	Badan merah keluar jauh dari deretan dasar 32 hingga 37.
+165	?:10,20	N	N	N	N	Harga pulih di atas dasar 10 dan 20 setelah 37 sudah ditutup lebih rendah.
+164	Y:32,35	N	N	N	Y:32,35,37	Puncak 32 dan 35 dilewati 37 lalu diuji tepat oleh sumbu bawah 38.
+163	?:26,29	N	?:26,29	N	?:26,29,37	Tutup 37 hanya sedikit melewati puncak 29 sehingga waktu tembus dan uji ulang meragukan.
+162	N	Y:35	N	N	N	Sumbu atas menyentuh kembali tepi badan puncak 35 dan ditutup merah lebih rendah.
+161	N	N	?:5,27	N	N	Harga jauh di atas puncak 5 tetapi puncak lain 27 jauh lebih rendah.
+160	N	N	N	N	N	Tangga naik berhenti dan badan 38 tidak mencapai puncak 34.
+159	N	N	N	N	N	Doji pendek berada di tengah rentang 36 dan 37.
+158	N	?:27,29	N	N	N	Sumbu atas mendekati badan puncak 27 dan 29 tetapi masih jauh dari ekstrem 29.
+157	N	N	Y:25,36	N	N	Setelah 37 sejajar dengan puncak 25 harga menutup lebih tinggi dengan jelas.
+156	N	N	N	N	N	Batas atas datar 28 hingga 34 sudah dilewati oleh 37.
+155	N	N	N	N	N	Penutupan merah kecil berada di batas bawah konsolidasi 25 hingga 37.
+154	N	?:34,36	N	N	N	Sumbu atas kembali ke tepi badan puncak 34 tetapi tidak mendekati ekor tertinggi.
+153	?:4,5	N	N	N	N	Ekor mencapai dasar lama 4 tetapi pantulannya kecil dan masih merah.
+152	Y:35	N	N	N	N	Sumbu bawah kembali sejajar dengan dasar 35 lalu harga ditutup hijau.
+151	Y:33,34	N	N	N	N	Ekor turun ke area dasar 33 dan 34 lalu harga berbalik hijau.
+150	N	N	N	Y:24,26,32,34	N	Penutupan 38 turun jelas melewati ujung sumbu 32 dan 34.
+149	?:35,37	N	N	N	N	Sumbu menguji kawasan rendah 35 dan 37 yang baru terbentuk tanpa pemulihan kuat sebelumnya.
+148	N	Y:27,31	N	N	N	Sumbu atas menyentuh tepi puncak 31 lalu badan menutup merah.
+147	?:16	N	N	N	N	Ekor kecil dekat dasar 16 setelah 37 sempat menusuk lebih dalam.
+146	N	N	N	N	N	Kenaikan berlanjut di atas rentang yang sudah ditembus 37 tanpa menyentuhnya.
+145	N	N	N	N	N	Harga terus mendaki tetapi belum tiba di puncak 25.
+144	Y:33,34	N	N	N	N	Ekor bawah mencapai tepi badan lembah 33 dan kembali ke atas.
+143	?:33,36	N	N	N	N	Sumbu kecil bertahan sedikit lebih tinggi dari dasar 36 dekat kaki kenaikan 33.
+142	Y:34,35	N	N	N	N	Ekor bawah panjang kembali ke lantai 34 dan penutupan jauh lebih tinggi.
+141	Y:14,16	N	N	N	Y:14,16,37	Sumbu 38 menguji lagi puncak 14 dan 16 setelah 37 menutup jelas di atas.
+140	?:14	N	N	N	?:14,19,32	Sumbu mendekati puncak 14 setelah kenaikan 32 tetapi puncak 19 lebih rendah dan badan merah masih dekat batas.
+139	N	N	N	N	N	Dasar 26 dan 32 sudah dilewati saat 37 ditutup.
+138	N	N	N	?:26,36	N	Harga baru sedikit melewati dasar 36 sedangkan dasar 26 sudah dilampaui sebelumnya.
+137	N	N	N	N	N	Lonjakan besar berasal dari tangga puncak yang terus meninggi tanpa atap sejajar.
+136	?:31,34	N	N	N	N	Harga bertahan di sekitar ujung sumbu tinggi 31 dan 34 yang juga disentuh 37.
+135	N	N	N	Y:12,20,24	N	Badan merah besar menutup jauh di bawah lantai 12 dan 20.
+134	Y:8,12	N	N	N	N	Ekor kecil tertahan di tepi atas dasar lama 8 hingga 12 dan ditutup hijau.
+133	?:6,30	N	N	N	?:6,30,36	Ekor menguji puncak 30 tetapi 37 sudah dekat ke zona 6 dan penutupan kembali di batas.
+132	N	?:33	N	N	N	Sumbu atas menguji bagian bawah 33 yang baru ditembus tanpa puncak lokal jelas.
+131	N	N	N	N	N	Penutupan 37 sebelumnya sudah jatuh di bawah dasar 30 dan 33.
+130	Y:24,34	N	N	N	N	Harga kembali hijau setelah ekor menyentuh dasar 34 di atas lembah 24.
+129	N	N	N	?:26,32,34	N	Harga jatuh jauh dari dasar datar tetapi penutupan 37 sudah sedikit di bawahnya.
+128	N	N	Y:17,33	N	N	Candle 37 masih menyentuh area puncak dan 38 menutup jelas di atas 17 serta 33.
+127	Y:14,34	N	N	N	N	Ekor panjang turun tepat ke lantai 14 dan 34 lalu kembali ke atas.
+126	N	N	N	N	N	Pantulan dari titik rendah baru 37 belum menguji lembah terpisah.
+125	N	N	N	N	N	Badan kecil berada di tengah wilayah antara atap 35 dan dasar 37.
+124	N	N	N	N	N	Gerak turun dari puncak 34 belum menyentuh plafon lama 28.
+123	N	?:25,29	N	N	N	Sumbu mencapai batas badan puncak 25 dan 29 tetapi penutupan hijau masih di area itu.
+122	?:36	N	N	N	N	Ekor menguji titik rendah 36 dan 37 yang masih satu lembah.
+121	N	N	?:3,31,37	N	N	Harga melewati puncak 31 tetapi hampir sejajar dengan sumbu 3 dan 37.
+120	?:32	N	N	N	?:26,32,37	Sumbu pendek berhenti agak di atas ujung puncak 32 setelah 37 melampauinya.
+119	N	N	N	N	N	Pelemahan beruntun sudah menembus titik rendah 30 pada bar sebelumnya.
+118	N	N	Y:27,33	N	N	Dorongan hijau menembus atap 27 dan 33 hingga jauh di atas sumbunya.
+117	Y:24	N	N	N	Y:8,19,24,37	Sumbu panjang menguji wilayah puncak 19 dan 24 setelah 37 melewatinya dan harga kembali ke atas.
+116	?:32,36	N	N	N	N	Harga dekat lantai 32 dan 36 namun hampir tanpa ekor bawah setelah 37 memantul.
+115	N	N	N	N	N	Harga sudah jauh di bawah dasar 30 dan 32 sejak 36.
+114	N	N	N	Y:22,36	N	Harga menutup tajam di bawah lembah 22 dan dasar baru 36 hingga 37.
+113	N	N	Y:3,9,28	N	N	Batang hijau besar melewati seluruh puncak 3 dan 9 serta 28.
+112	N	N	N	N	N	Badan merah kembali ke kisaran 35 hingga 37 tanpa ekor yang jelas.
+111	Y:24,25	N	N	N	N	Ekor menyentuh kembali bekas puncak datar 24 hingga 25 dan ditutup di atas.
+110	N	N	N	Y:2,29	N	Badan menutup jelas di bawah dasar besar 2 serta lembah 29.
+109	N	Y:34,35	N	N	N	Doji menyapu kembali tepi atas badan 34 dan 35 kemudian kembali ke bawah.
+108	N	N	N	N	N	Batang merah meluncur dari jajaran datar 34 hingga 37 dengan ekor sangat kecil.
+107	N	N	N	N	N	Harga sudah menanjak bebas sejak 35 tanpa menyentuh puncak 30.
+106	N	N	N	N	N	Dasar 33 dan 35 sudah lebih dulu pecah pada 37.
+105	Y:26,33	N	N	N	Y:26,33,37	Ekor 38 menguji lagi kisaran sumbu 26 dan 33 sesudah tembus kuat pada 37.
+104	?:23	N	?:23,28	N	?:23,28,37	Tutup 37 tepat di batas tinggi 23 sehingga penetrasi baru tegas di 38 dan waktu uji ulang ambigu.
+103	N	N	N	N	N	Badan kecil bertahan di kisaran bar 37 dan jauh dari lembah 33.
+102	N	N	N	N	N	Kenaikan sudah melewati puncak 24 beberapa bar sebelum 38.
+101	N	Y:35	N	N	N	Sumbu atas mencapai puncak 35 dan badan kecil kembali ditutup di bawah.
+100	N	N	?:27,30	N	N	Penutupan melampaui puncak 30 dengan jarak sangat kecil dari ujung ekornya.
+99	N	N	N	?:2,35	N	Penurunan besar melewati dasar lama 2 tetapi tidak ada lembah kedua yang jelas di dekatnya.
+98	?:33,35	N	N	N	N	Pantulan berawal di dekat dasar 35 dengan ekor bawah nyaris tidak terlihat.
+97	N	N	N	N	N	Puncak baru mengikuti rentetan kenaikan dan tidak ada dua puncak sejajar.
+96	Y:30,34	N	N	N	N	Ekor menyentuh lagi area rendah 30 dan 34 kemudian harga menguat.
+95	N	N	Y:5,20	N	N	Penutupan 37 masih di bawah ekstrem 20 sebelum 38 melewati atap lama 5 dan 20.
+94	N	N	?:33,37	N	N	Tutup tinggi melampaui sumbu 33 dan 37 yang hanya dipisahkan gerak datar kecil.
+93	N	Y:33	N	N	N	Ekor atas kecil mendekati puncak 33 dan badan ditutup turun jelas.
+92	Y:31,32	N	N	N	N	Sumbu panjang kembali ke area bawah 31 dan 32 lalu ditutup hijau tinggi.
+91	N	N	N	N	N	Badan pendek berada di tengah batas atas 36 tanpa pengujian puncak lebih tinggi.
+90	?:27,31	N	N	N	N	Ekor doji berhenti sedikit di atas lantai 31 yang juga sudah didekati 36.
+89	N	N	N	?:26,31	N	Penutupan hanya tipis di bawah ekor 26 dan 31 sesudah beberapa bar turun kecil.
+88	N	N	N	?:33,37	N	Sumbu menembus dalam tetapi penutupan masih berimpit dengan dasar 33 dan 37.
+87	N	N	N	N	N	Badan merah tanpa sumbu atas membuka di dekat puncak 22 yang sudah dilewati 37.
+86	?:20	N	N	N	N	Ekor mencapai sekitar puncak lama 20 yang juga sempat disentuh 36 dan ditutup merah.
+85	N	?:32,33	N	N	N	Ekor atas mendekati puncak kecil 33 di tengah rentang luas 34.
+84	?:8,32	N	?:8,32	N	?:8,32,37	Penutupan 37 di antara puncak 8 dan 32 membuat batas antara tembus dan uji ulang kurang jelas.
+83	?:21,25	N	N	?:21,25	N	Ekor melewati dasar 25 tetapi harga ditutup di tengah zona ekor 21 dan 25.
+82	N	N	N	Y:19,29,33	N	Batang merah turun jelas menembus jajaran lantai 19 dan 29 serta 33.
+81	?:34,36	N	N	N	N	Ekor kecil mengenai dasar 36 tetapi penutupan merah masih di tepi dasar 34.
+80	Y:27,31	N	N	N	N	Sumbu kembali menguji lantai 31 dan berhenti di atasnya seperti 37.
+79	Y:10,33	N	N	N	?:10,33,37	Ujung ekor kembali ke puncak 10 dan 33 tetapi ujung 36 dan penutupan 35 sudah dekat batas.
+78	?:21	N	?:1,35	N	N	Ekor bertahan dekat puncak lama 21 dan penutupan melewati 35 yang hanya berdekatan tinggi dengan bar pertama.
+77	N	N	N	N	N	Batang 38 masih di dalam rentang puncak 34 hingga 36.
+76	N	N	Y:16,33	N	N	Bar 37 masih sejajar ekstrem 16 lalu 38 melewati kedua puncak dengan jelas.
+75	Y:32,33	N	N	N	N	Ekor bawah menguji dasar 33 dan harga pulih setelah penurunan 37.
+74	N	Y:34,36	N	N	N	Harga menguji lagi wilayah puncak 34 dan 36 lalu jatuh jauh dari sana.
+73	N	N	Y:29,32,35	N	N	Tutup hijau jelas di atas deretan puncak 29 dan 32 serta 35.
+72	N	N	N	?:33,36	N	Badan menutup di bawah kelompok badan 35 namun masih tepat di ujung sumbu 33 dan 36.
+71	N	N	N	N	N	Batang merah kecil kembali ke rentang datar tanpa menyentuh ekstrem bawah 36 dan 37.
+70	N	N	N	?:24,36	N	Tutup jatuh melewati 36 tetapi hanya tipis di bawah sumbu terdalam 24.
+69	N	?:31	N	N	N	Ekor atas menyentuh bekas batas bawah 31 tetapi badan naik dan tetap dekat batas.
+68	?:34,36	N	N	N	N	Ujung ekor berhenti di dasar kecil 34 dan 36 tanpa jarak pantulan besar.
+67	?:35	N	N	N	N	Ekor panjang kembali ke tengah badan kenaikan 35 tanpa mencapai puncak lama 17.
+66	Y:24,34	N	N	N	N	Ekor bawah menguji lantai 34 dan sumbu lama 24 lalu badan naik jelas.
+65	?:20,23	N	N	N	N	Harga berbalik sebelum benar-benar mengenai atap lama 20 dan 23.
+64	N	N	?:34,36	N	N	Harga melewati deretan atas 34 hingga 36 yang masih satu puncak pendek.
+63	N	N	Y:6,8,33	N	N	Penutupan tinggi jauh melampaui atap lama 6 dan 8 serta puncak 33.
+62	?:28,33	N	N	N	N	Ekor kembali ke titik rendah 28 dan 33 namun penutupan merah dekat lantai.
+61	N	Y:34,37	N	N	N	Kembali ke kisaran puncak 34 dan 37 lalu ditutup lebih rendah dengan badan merah.
+60	Y:7,31	N	N	N	Y:7,31,37	Ekor bawah doji menyentuh kembali kawasan puncak 7 dan 31 setelah tembus 37.
+59	N	N	N	N	N	Penurunan masuk lagi ke area puncak lama 11 tanpa bertahan di atasnya.
+58	N	N	N	Y:12,35	N	Harga menutup kuat di bawah ujung sumbu lembah 12 dan 35.
+57	?:32,33	N	N	N	N	Ujung bawah menyentuh badan puncak 32 tetapi harga ditutup di kawasan sumbunya.
+56	Y:24,26	N	N	N	N	Ekor panjang mencapai lantai 24 dan 26 serta kembali ke atas walau badan turun besar.
+55	N	N	N	?:16,31	N	Harga melewati dasar pendek 31 tetapi masih di atas ekor panjang 16.
+54	N	N	N	N	N	Batang merah turun dari puncak baru 37 tanpa menyentuh kembali dasar 36.
+53	N	N	N	N	N	Harga bergerak kecil di dalam zona atas 35 sampai 37.
+52	N	N	N	N	N	Harga baru kembali ke puncak 32 dan 34 dan masih lebih rendah dari ekor 33.
+51	N	N	?:27,32	N	N	Tutup melewati atap badan 26 dan 32 tetapi masih setara sumbu 27.
+50	N	Y:8,13	N	N	N	Ekor atas mencapai badan puncak lama 8 dan 13 lalu turun kembali meski badan hijau.
+49	N	N	?:1,7,21	N	N	Kenaikan melampaui badan puncak 1 dan 21 tetapi tidak melampaui ujung ekor 21.
+48	N	N	N	N	N	Bar 38 bergerak di bawah puncak 36 tanpa mencapai kawasan dasar 30.
+47	N	?:29	N	N	N	Sumbu atas melintasi puncak 29 namun harga hijau ditutup di dekat batasnya.
+46	?:12,22	N	N	?:12,22	N	Ekor mencapai dasar 12 tetapi penutupan merah masih setinggi dasar 22 dan 36.
+45	N	N	N	N	N	Batang kecil tertahan di dalam kisaran 35 dan 36 setelah koreksi.
+44	N	?:7	N	N	N	Ekor atas kembali ke wilayah dasar lama 7 namun levelnya lebar setelah penurunan besar.
+43	?:31	N	N	N	N	Sumbu menyentuh tepi atas 31 tetapi sebelumnya 37 sudah menyapu jauh ke bawah.
+42	N	N	Y:2,33,36	N	N	Badan hijau melewati puncak 2 serta ujung kembar 33 dan 36.
+41	N	N	N	N	N	Harga pulih ke badan puncak 36 tetapi masih di bawah sumbu 37.
+40	?:13	N	N	N	N	Sumbu mendekati puncak lama 13 tetapi tidak menyentuh sejelas bar 37.
+39	N	N	N	N	N	Penutupan 37 sudah melewati lantai datar 26 hingga 34.
+38	N	N	N	Y:7,32,34	N	Turun tegas menembus dasar 7 dan konsolidasi rendah 32 hingga 36.
+37	N	N	N	Y:2,32,36	N	Badan merah besar meninggalkan dasar 2 serta lembah 32 dan 36.
+36	N	N	N	?:3,34	N	Penutupan melewati dasar awal 3 tetapi masih setara ujung sumbu 34.
+35	Y:32,35	N	N	N	Y:30,32,35,37	Sumbu turun ke zona puncak 30 dan 32 serta 35 sesudah ditembus 37 dan tutup bertahan di atas.
+34	N	N	N	N	N	Harga mundur dari puncak 35 ke area tengah kenaikan tanpa dasar lokal kuat.
+33	N	N	Y:32,35,37	N	N	Kenaikan jelas melewati barisan puncak 32 hingga 37 setelah beberapa kali tertahan.
+32	N	N	N	N	N	Harga baru berada di tepi badan puncak 24 dan masih di bawah sumbu 25.
+31	N	N	?:4,36	N	N	Tutup melewati puncak 4 dan 36 tetapi di antara keduanya harga pernah jauh lebih tinggi.
+30	N	N	?:28,37	N	N	Lonjakan melewati 28 dan 37 tetapi puncak dominan 14 baru terlampaui sedikit.
+29	?:4,6	N	N	N	N	Ujung bawah bertahan di area datar awal 4 hingga 6 tanpa dasar lokal baru di sana.
+28	?:33,34	N	N	N	N	Penutupan masih setinggi dasar 34 setelah ekor menembus sedikit ke bawah.
+27	Y:31,34	N	N	N	N	Ekor panjang kembali ke area puncak 31 dan 34 kemudian harga ditutup di atasnya.
+26	N	N	N	?:27,29,33	N	Penutupan di bawah lantai 27 dan 33 tetapi masih di sekitar ekor 29.
+25	N	N	Y:31,33	N	N	Penutupan tinggi melampaui puncak 31 dan 33 yang sebelumnya menahan kenaikan.
+24	N	?:12,15	N	N	N	Sumbu kembali ke area asal penurunan 12 tetapi tidak ada puncak setara dekat 37.
+23	?:30,33	N	N	N	N	Ekor turun di bawah puncak 30 dan 33 tetapi badan ditutup sangat dekat batas.
+22	Y:35,36	N	N	N	N	Ekor sangat panjang turun tepat ke dasar 35 dan 36 kemudian ditutup tinggi.
+21	N	N	?:35,37	N	N	Penutupan jauh di atas badan 35 dan 37 tetapi masih di bawah sumbu 36.
+20	?:36	N	N	N	N	Sumbu kecil berada di sekitar badan dasar 36 dan masih satu lembah dengan 37.
+19	N	Y:34,35	N	N	N	Ekor atas kembali ke badan puncak 34 dan 35 lalu harga ditutup di bawahnya.
+18	?:6,8	N	N	N	N	Ekor mencapai dasar lama 6 dan 8 tetapi badan merah ditutup dekat batas bawah.
+17	Y:32,36	N	N	N	N	Ekor menyentuh wilayah dasar 32 hingga 36 dan batang ditutup hijau.
+16	Y:28,31	N	N	N	?:28,31,34	Ekor panjang kembali ke puncak 28 dan 31 namun sumbu tinggi 32 membuat sentuhan pertama kurang pasti.
+15	?:27,30	N	N	N	N	Ekor turun ke dasar 27 dan 30 sementara penutupan merah masih dekat lantai.
+14	Y:34,36	N	N	N	N	Sumbu kembali ke dasar 34 dan 36 lalu badan pulih dengan jelas.
+13	N	Y:35	N	Y:12,21,35	N	Sumbu menyentuh sisi bawah badan 35 lalu ditutup jelas di bawah dasar 12 dan 21.
+12	N	N	N	?:25,29	N	Tutup sedikit di bawah deret ekor 25 hingga 29 dan penembusannya tipis.
+11	Y:25,30	N	N	N	N	Ekor kembali ke dasar pendek 30 dan area rendah 25 lalu tutup di atas walau merah.
+10	?:34	N	N	N	N	Ekor pendek hanya mendekati dasar 34 tanpa mencapai titik terendah 32.
+9	Y:32,33	N	N	N	N	Ekor kembali ke tepi badan lembah 32 hingga 33 dan ditutup lebih tinggi.
+8	N	N	N	N	N	Badan hijau sangat kecil masih di dalam kisaran datar 25 hingga 37.
+7	N	?:33	N	N	N	Ekor atas mendekati badan puncak 33 tetapi bar 37 sebelumnya sudah masuk ke wilayah itu.
+6	N	N	N	N	N	Batang kecil masuk lagi ke rentang 36 tanpa menyentuh dasar 35.
+5	N	N	Y:33,36	N	N	Batang hijau melampaui kedua ujung sumbu tinggi 33 dan 36.
+4	Y:32,33	N	N	N	?:32,35,37	Ekor menguji tepi badan puncak 32 dan 33 tetapi tembus awal 36 hanya tipis sehingga waktu pengujian sulit dipastikan.
+3	?:5,35	N	N	N	N	Ekor menembus dasar 5 dan 35 tetapi penutupan masih dekat dasar dalam badan merah.
+2	N	?:36	N	Y:25,28	N	Tutup di bawah dasar 25 dan 28 dengan sumbu atas mendekati puncak kecil 36.
+1	N	N	N	N	N	Penurunan sudah melewati dasar 29 dan 34 pada bar sebelumnya.

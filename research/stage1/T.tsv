@@ -1,0 +1,181 @@
+id	up	down	test	note
+1	N	N	N	Penutupan masih di atas dasar 35 dan 36.
+2	N	N	N	Kenaikan melewati atap kecil 29 dan 32 sudah terjadi di 36.
+3	N	N	N	Seusai lonjakan 33 harga sudah kembali ke zona puncak 21 pada 35.
+4	N	N	N	D mendekati dasar 31 tetapi belum melewati ekor 32.
+5	N	N	N	D masih dalam rentang datar sesudah penurunan 22.
+6	N	N	N	Doji akhir hampir sejajar penutupan 37 tanpa lantai ganda baru.
+7	N	N	N	Lonjakan 36 kembali turun ke tengah rentang 23 sampai 35.
+8	N	N	N	Kenaikan D belum mencapai puncak 24 dan puncak 19.
+9	N	N	N	Ekor D tinggi tetapi penutupan tertahan di bawah puncak 29.
+10	N	N	N	Pantulan dari posisi 37 masih di bawah titik rendah 34.
+11	N	N	N	D turun sesudah puncak 34 dan masih jauh dari dasar 24 dan 27.
+12	N	N	N	Pantulan D dari dasar 35 dan 36 belum melewati dua puncak.
+13	N	N	N	D kembali sekitar puncak 36 dan masih di bawah 26 dan 27.
+14	N	N	N	Penembusan puncak 9 dan 14 terjadi di 25 sebelum rentang uji.
+15	N	N	N	D membuat dasar baru tanpa dua lembah terpisah di level 36 dan 37.
+16	N	N	N	Ekor D lebih rendah tetapi penutupan naik dari dasar 37.
+17	N	N	N	D masih sejajar dasar 19 dan 26 setelah turun di 37.
+18	N	N	N	Setelah 35 menembus puncak lama harga sudah kembali ke zona pada 36 dan 37.
+19	?:26,32	N	N	D melampaui badan 32 tetapi penutupan masih sejajar ekor tinggi 26 dan 32.
+20	?:29,35	N	N	Penutupan sedikit di atas badan 35 tetapi belum lewat ujung ekor 29 dan 35.
+21	N	N	N	D merosot kembali di sekitar puncak 31 sesudah kenaikan kecil 36 dan 37.
+22	N	N	Y:27,31,36	D menyentuh lagi atap 27 dan 31 untuk pertama kali setelah 36 lalu tutup di atas.
+23	N	N	N	Pantulan kecil 35 sampai 37 belum mengangkat D melewati hambatan lama.
+24	N	N	N	Penutupan 37 sudah di bawah dasar 24 dan 27 sebelum D turun lebih jauh.
+25	N	N	N	D tetap dekat dasar setelah lonjakan 35 seluruhnya berbalik di 36.
+26	N	N	N	Penutupan D hampir sejajar dasar 33 dan 35 tanpa tembus tegas.
+27	N	N	N	Harga sudah menembus puncak 31 dan 35 pada 37 dan D bertahan jauh di atas.
+28	N	N	N	Deretan dasar menurun 33 sampai 37 tanpa dua pantulan di satu level.
+29	N	N	N	D masih di atas ekor 36 dan lantai sebelumnya telah dilewati di 35.
+30	N	N	N	Kenaikan melewati puncak kecil 29 dan 33 sudah diikuti sentuhan 36.
+31	N	N	N	Pantulan D mengembalikan harga ke kisaran 33 dan 34.
+32	N	N	N	D melewati puncak 23 ke bawah setelah penurunan bertahap dari 33.
+33	N	N	N	D turun ke tengah rentang panjang antara puncak 28 dan dasar 27.
+34	N	N	N	D mendatar antara puncak 33 dan dasar 31.
+35	N	N	?:26,30,35	D bertahan di atas atap 26 dan 30 tetapi ekor 37 tampak sudah menyentuhnya.
+36	N	?:32,35	N	D menutup di bawah dua dasar yang menurun tipis dan hanya sedikit di bawah ekor 37.
+37	N	N	N	D hampir menyamai dasar 18 dan masih di atas ekornya.
+38	N	N	N	Penutupan D tertahan di bawah atap datar 29 sampai 31 dan 36.
+39	Y:19,26,35	N	N	D menutup di atas semua ekor puncak 19 dan 26 serta 35 setelah 37 masih tertahan.
+40	N	N	N	D mendatar dekat 37 tanpa melewati puncak 31 dan 32.
+41	N	N	N	D mendekati puncak 34 tanpa menutup di atasnya.
+42	N	N	N	Setelah penembusan 35 harga sudah kembali ke zona 23 dan 32 sebelum D.
+43	N	N	N	D bertahan di bawah puncak 36 setelah pembalikan cepat di 37.
+44	N	N	N	D masih di dalam rentang 37 dan di atas dasar 36.
+45	N	N	N	D nyaris tanpa badan setelah pantulan 36 gagal berlanjut.
+46	N	N	N	Penutupan D baru mencapai ujung bawah 33 dan 36.
+47	N	N	N	D mendatar dan belum melewati titik terendah 36.
+48	N	N	N	D turun mendekati dasar 32 dan masih jauh di atas ekor 33.
+49	N	N	N	Pantulan D melampaui 35 saja tanpa dua puncak yang sejajar.
+50	N	N	N	D kembali ke lantai 20 dan 29 tanpa menutup di bawahnya.
+51	N	N	N	D kecil di sekitar dasar 26 dan 30 tanpa penembusan.
+52	N	N	N	Harga akhir mendatar di antara puncak 35 dan dasar 34.
+53	N	N	N	Penembusan 33 sudah diikuti pengujian puncak 11 di 34 dan 35.
+54	N	N	N	D memantul dari 36 tetapi belum melewati puncak 27 dan 33.
+55	N	N	Y:28,32,34	Ekor D mencapai atap 28 dan 32 setelah 34 melampauinya dan penutupan tetap di atas.
+56	N	N	N	Penutupan D baru menyamai puncak datar 30 sampai 33.
+57	N	N	N	Pantulan dari dasar 35 masih di bawah puncak 32 dan 34.
+58	N	N	N	Kenaikan 37 belum menutup di atas ekor 26 dan D berbalik tajam.
+59	N	N	N	D masih di bawah puncak 24 dan 31 dalam kisaran sempit.
+60	Y:29,33	N	N	Penutupan D tegas di atas dua puncak sejajar 29 dan 33 setelah 37 masih di bawah.
+61	N	N	N	Setelah 34 keluar dari rentang datar D tetap jauh di atas atap lama.
+62	N	N	N	D merosot tetapi masih menutup di atas ekor bawah 35.
+63	N	N	N	Penurunan melewati lantai 30 dan 32 terjadi di 36 dan D mendatar.
+64	?:21,31	N	N	D melewati badan 20 dan 31 tetapi berhenti sekitar ujung ekor 21 dan 31.
+65	N	N	N	Pantulan D dari 35 melewati puncak kecil terdekat saja.
+66	N	N	N	D bergerak mendatar dekat penutupan 34 dan masih di atas ekornya.
+67	N	N	N	D masih bertahan di atas lembah 30 dan 31.
+68	N	N	N	D menutup dekat dasar lama 14 dan di atas titik rendah 37.
+69	N	N	N	D tetap di rentang sempit sesudah 33 dan di bawah puncak 32.
+70	N	N	Y:17,24,36	D pertama menyentuh lagi zona puncak 17 dan 24 sekitar 141 setelah 36 lalu tutup di atas.
+71	N	N	N	Doji D di bawah puncak 28 dan ekor tinggi 37.
+72	N	?:33,37	N	D melampaui dasar 33 dan 37 ke bawah tetapi keduanya dipisahkan pantulan sangat kecil.
+73	N	N	N	D memantul setelah ekornya turun di bawah 36 dan penutupan kembali dekat 33.
+74	N	N	N	Sesudah kenaikan 37 D kembali ke tengah rentang 30 sampai 36.
+75	N	N	N	D sedikit turun setelah 37 dan tidak melewati puncak 30.
+76	N	N	N	D mendatar di sekitar puncak 30 yang berulang kali tersentuh sejak 33.
+77	N	N	N	D turun tetapi bertahan di atas titik rendah 35 dan 37.
+78	N	N	N	D mengangkat harga di atas 36 saja dan masih di bawah 30.
+79	N	N	N	D bergerak turun bertahap dengan 36 dan 37 sebagai satu dasar berdekatan.
+80	N	N	N	D masih di sekitar atap 29 sampai 32 setelah pantulan 36 dan 37.
+81	N	N	N	Ekor D turun melampaui dasar 35 dan 36 tetapi penutupan masih sejajar badan 35.
+82	N	N	N	D memantul tipis di atas dasar 36 dan tertahan di bawah puncak 35.
+83	N	N	N	D kembali ke lembah tunggal 32 dan 33 tanpa penutupan di bawah ekornya.
+84	N	N	N	D di tengah rentang 32 sampai 37 dan belum melewati dua batasnya.
+85	N	N	N	D memantul tipis dari dasar 36 tanpa melampaui puncak 37.
+86	N	N	N	Pantulan 37 dan D masih di bawah puncak 25 dan 32.
+87	N	N	N	Penutupan D mendatar sesudah 37 membatalkan pantulan 36.
+88	N	N	N	Harga D dekat penutupan 37 setelah pantulan dari ekor bawah panjang.
+89	N	N	N	D jatuh kembali di bawah puncak 24 dan 33 sesudah 36 menembusnya.
+90	N	?:30,35	N	D keluar dari dasar 30 dan 35 tetapi selisih penutupan dari ekor 35 sangat tipis.
+91	N	N	N	Sesudah 34 melampaui puncak 26 dan 31 ekor 37 sudah kembali ke sana.
+92	N	N	N	D memantul tetapi gagal melampaui harga tertinggi 30 dan 35.
+93	N	N	N	Ekor D mendekati lembah 22 dan 34 lalu harga tutup di tengah rentang.
+94	N	N	N	D baru mencapai badan 30 dan 31 dalam pantulan dari dasar 37.
+95	N	N	N	D nyaris sejajar puncak 37 setelah 37 sendiri melewati kisaran 33 sampai 36.
+96	N	N	N	D kecil dan masih lebih tinggi dari dasar 30 dan 37.
+97	N	N	N	D kembali ke tengah kisaran di bawah puncak 23 dan 33.
+98	N	N	N	Pantulan D menutup di atas harga akhir 37 dan di bawah puncak 36.
+99	N	N	N	D turun kembali ke rentang setelah upaya menembus puncak 29 di 36.
+100	N	N	N	Harga naik tipis dari 37 dan masih tertahan di bawah puncak 30 dan 34.
+101	N	N	N	D turun sesaat di bawah 37 tetapi harga akhir naik sedikit.
+102	N	N	N	D hanya sejajar puncak 33 tanpa melewati ujung ekor 34.
+103	N	N	N	Harga D tetap di dalam rentang pantulan 37 dari dasar 36.
+104	N	Y:8,31	N	D pertama ditutup di bawah kedua dasar sekitar 38 hingga 39 setelah 37 masih di atas.
+105	N	N	N	D kembali ke penutupan 33 dan belum melewati dasar 34.
+106	N	N	N	D naik sedikit di dekat 36 tetapi jauh di bawah puncak 29.
+107	N	N	N	D masih bergerak datar dekat 37 di bawah atap 30 dan 32.
+108	N	N	N	D tertahan di antara puncak 36 dan dasar 34.
+109	N	N	N	Penutupan D masih di bawah puncak 28 dan ekor 34.
+110	N	N	N	D memantul dari 36 tanpa melampaui puncak 32 dan 35.
+111	N	N	N	Pantulan D belum mencapai puncak 31 dan harga sudah turun ke bawah zona lama di 33.
+112	N	N	N	D masih lebih rendah dari ekor puncak 33 dan 36.
+113	N	N	N	Penutupan D di bawah puncak 27 setelah ekor 37 sempat melampauinya.
+114	N	N	N	Ekor D menembus dasar 32 dan 37 tetapi harga akhir kembali di atas.
+115	N	N	N	Kenaikan D mengembalikan harga ke area badan 30 sampai 34.
+116	N	N	N	D kembali dekat dasar 34 dan 36 tanpa melewati titik rendah 35.
+117	?:29,32	N	N	Penutupan D melampaui badan 29 dan 32 tetapi tertahan di bawah ujung ekornya.
+118	N	N	Y:25,34,37	Ekor D pertama kembali ke zona atas 25 dan 34 setelah 37 menembusnya lalu harga tutup di atas.
+119	Y:33,37	N	N	D melampaui dua puncak pendek 33 dan 37 dengan badan hijau panjang.
+120	N	N	N	D turun tetapi tetap di atas dasar 32 dan 33.
+121	N	N	N	D bergerak di tengah kisaran kecil tanpa melewati puncak 29 dan 35.
+122	N	N	N	D berhenti sekitar harga akhir 37 di bawah puncak besar 24.
+123	N	N	N	D turun ke area dasar 34 dan 35 tetapi masih di atas ekor keduanya.
+124	N	N	N	D turun dari deret datar 35 sampai 37 tetapi dasar 33 masih utuh.
+125	N	N	N	Pantulan D belum melewati puncak 33 dan masih di bawah 35.
+126	N	N	N	Ekor D mendekati dasar 34 dan penutupan kembali naik sedikit.
+127	N	N	N	D turun di dalam rentang 34 dan 35 setelah ekor tinggi 37.
+128	N	N	?:27,31,33	Ekor D mencapai zona puncak kecil 27 dan 31 tetapi ekor 37 juga sangat dekat.
+129	N	N	N	D memantul dari 37 setelah dasar lama 12 sudah ditembus.
+130	N	N	N	D berimpit dengan badan 33 dan 37 dalam rentang sempit.
+131	N	N	N	D tertahan di bawah puncak 24 dan 34 pada akhir rentang datar.
+132	N	N	N	Lonjakan pertama melewati atap 8 dan 26 sudah terjadi di 36 lalu D melanjutkan.
+133	N	N	N	D hampir tanpa badan di area harga 35 sampai 37.
+134	N	N	N	D turun tipis dekat puncak awal 3 dan 4 tanpa melewati ekornya.
+135	N	Y:29,33	N	D menutup jelas di bawah dasar 29 dan 33 setelah 37 hanya menyentuh lantai.
+136	N	N	N	D turun lebih jauh setelah 34 sudah jatuh kembali di bawah puncak 20 dan 29.
+137	N	N	N	D memantul dari 37 tetapi belum melewati atap 31 sampai 34.
+138	N	N	N	Harga akhir D di dalam rentang 37 dan di bawah puncak 30 dan 36.
+139	?:27,36	N	N	D melampaui badan puncak 27 tetapi masih tertahan di dalam zona ekor 27 dan 36.
+140	N	N	N	D mendatar dekat penutupan 37 dan belum melewati dasar 34 dan 37.
+141	N	N	N	Ekor D sempat naik melewati 32 dan 33 tetapi penutupan kembali di bawah.
+142	N	N	N	D masih menutup di atas dasar 8 dan 17 meski ekornya lebih rendah.
+143	N	N	N	Harga D turun di bawah puncak lama 15 setelah 37 gagal melampauinya dengan jelas.
+144	N	N	N	D sudah turun di bawah area puncak 30 dan 32 yang dilalui saat naik.
+145	N	N	N	Ekor panjang D menyapu dasar 30 dan 32 tetapi harga tutup jauh di atas keduanya.
+146	N	N	N	D tetap sejajar 36 dan 37 sesudah pantulan dari ekor 35.
+147	N	N	N	D memantul dari titik rendah baru di bawah 37 tanpa menembus puncak.
+148	N	N	N	D turun sedikit setelah 37 dan masih di atas dasar 28 dan 35.
+149	N	N	N	Penurunan tajam D melanjutkan 37 tanpa dua lembah sejajar sebelumnya.
+150	N	N	N	Puncak 28 dan 31 sudah dilampaui pada 35 lalu disentuh kembali di 36 dan 37.
+151	N	N	N	D membalik pantulan 37 tetapi tetap di atas dasar 35 dan 36.
+152	N	N	N	D datar di bawah puncak 30 dan ekor 36.
+153	N	N	N	Kenaikan melewati atap 13 dan 20 terjadi di 29 dan ekor 36 telah mendekatinya.
+154	N	N	N	D turun tetapi masih di atas dasar 32 dan 26.
+155	N	N	N	D hampir setara dengan dasar 20 dan 27 tanpa penutupan lebih rendah yang jelas.
+156	N	N	N	D masih di kisaran 34 hingga 37 dan di atas ekor 36.
+157	N	N	N	D memantul tipis di dekat 37 dan tetap di bawah puncak 30 dan 35.
+158	N	?:33,35	N	D turun di bawah dasar 33 dan 35 tetapi jarak dan pantulan antara keduanya kecil.
+159	N	?:35,37	N	D hanya sedikit di bawah ekor 35 dan dasar 37 kurang terpisah.
+160	N	N	N	Penutupan D hampir sama dengan 34 dan 35 tanpa melewati ekornya.
+161	N	N	N	D sedikit turun sesudah pantulan 36 tanpa melewati dasar 34.
+162	N	N	N	Penutupan D hanya mendekati puncak 34 dan masih di bawah ekor 35.
+163	N	N	N	D jatuh ke bawah area puncak 30 dan 36 sesudah kenaikan 37.
+164	N	N	N	D kembali masuk area puncak 31 yang sudah disentuh 35 dan 36.
+165	N	N	N	Penutupan D turun menuju 35 tetapi belum melewati ekornya.
+166	N	N	N	Setelah 34 melampaui puncak 22 dan 31 harga sudah turun kembali di 35 dan 36.
+167	N	N	N	Doji D bertahan dekat penutupan 36 dan 37 setelah pantulan.
+168	N	N	N	Pantulan D tetap jauh di bawah puncak 32 yang diikuti penurunan panjang.
+169	?:30,32	N	N	D melampaui puncak 30 dan badan 32 tetapi belum melampaui ekor tinggi 32.
+170	N	N	N	D turun ke area 30 dan 31 sesudah kenaikan 34 dan sudah di bawah puncak lama.
+171	N	N	N	D sedikit naik setelah 37 turun di bawah dasar 34 dan 36.
+172	N	N	N	D hampir tanpa badan di bawah puncak 27 dan 36.
+173	N	N	N	D kembali turun ke kisaran 34 sampai 36 dan tetap di bawah puncak 30.
+174	N	N	N	D kembali di bawah puncak 25 dan 31 setelah kenaikan 37.
+175	N	N	N	Doji D di dasar 37 setelah penurunan sebelumnya melewati 34.
+176	N	N	N	D kecil di tengah rentang antara puncak 32 dan dasar 36.
+177	?:20,28	N	N	Ekor D melampaui puncak 20 dan 28 tetapi penutupannya baru mencapai badan 27.
+178	N	N	N	D kembali menuju puncak 33 dan ekor 37 sudah menguji area 25 dan 30.
+179	N	N	N	D mendatar di atas lantai 26 dan 27 jauh sesudah penurunan 14.
+180	N	N	N	D turun tipis tetapi tetap menutup di atas lembah 30 dan 34.

@@ -1,0 +1,1265 @@
+{
+ "sha256": "bff4f76f81962bb0a32c19192f40099094d098fb59aebdf2d408f0ae760bc6f0",
+ "charts": [
+  {
+   "day": "2022-05-09",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 1,
+   "hash": "aa5a4aff1bec393fc971a72291ffa2674dc1c67dd0a4392ff6d3a8de7721c6a0"
+  },
+  {
+   "day": "2022-01-20",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 2,
+   "hash": "01a2173271b71bbf8e0a8857bc440501195d77b755e94930b5c443305fb19aba"
+  },
+  {
+   "day": "2023-05-11",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 3,
+   "hash": "39093f2432152cc42deb5973ec24954cf5a3b3557a6ec44cfe5fb98e85716665"
+  },
+  {
+   "day": "2021-08-12",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 4,
+   "hash": "2f469365a55c26f0fa339986be4b93be16adbef06d68ecc1d4ab72882a95c040"
+  },
+  {
+   "day": "2026-08-27",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 5,
+   "hash": "f6af6870bf2e3de2d661de058680eaff6675c250a52aaa3419a31db4c2213e14"
+  },
+  {
+   "day": "2024-12-13",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 6,
+   "hash": "1387ecbbb3be778e5c23d34fefb0607de46a7cf05e942bce56a32606c2e4fbdb"
+  },
+  {
+   "day": "2022-08-02",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 7,
+   "hash": "0f525599e9419ba99d7b4d058881f82ced4ca9e25135d5599a3dd4ca48fe0cc3"
+  },
+  {
+   "day": "2022-12-06",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 8,
+   "hash": "1e84b8b50226c0d28160e3abb6c9cc8289bb832256edc3037d3e16e8781d3bab"
+  },
+  {
+   "day": "2024-01-13",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 9,
+   "hash": "48a9ac7690d05ab7f419f271831e1721cb94c72af515b4b1a46a3db99f4a2f67"
+  },
+  {
+   "day": "2025-03-17",
+   "fold": "test",
+   "stratum": "random",
+   "id": 10,
+   "hash": "723d65525f30d81fb600e3a467368873085a9c54e4023c2700617dfad258b308"
+  },
+  {
+   "day": "2025-05-28",
+   "fold": "test",
+   "stratum": "random",
+   "id": 11,
+   "hash": "ad2933767663f5b6596f53bcd73813c1d924ed90726053331e4ed54e297f3d31"
+  },
+  {
+   "day": "2023-05-21",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 12,
+   "hash": "c09725a530b5dc03e9e02a70b60560d0e0fcfeae18c97aacc513fe2cded0740e"
+  },
+  {
+   "day": "2025-12-18",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 13,
+   "hash": "0519c0d968100f9333adc0cc11dc5fcfdf38722866cde16f4b0227b1b4963428"
+  },
+  {
+   "day": "2024-11-15",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 14,
+   "hash": "bd1703b5963d6bec6b8385918232374fe2f9e42d1a5dfa306d34e88a4b52d8b8"
+  },
+  {
+   "day": "2025-03-29",
+   "fold": "test",
+   "stratum": "random",
+   "id": 15,
+   "hash": "b01120a10bc4778807df1644f0c0a98cede93fafe2b09f3a830ffcd5d81ece8c"
+  },
+  {
+   "day": "2024-03-11",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 16,
+   "hash": "ac7279c45ef47ee6e4cd0caa6df57c0b1d29bdb968ea7c9f534cbb457540b54a"
+  },
+  {
+   "day": "2021-09-30",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 17,
+   "hash": "a8944a009a2e3dd5fd002eb171947fd458c7d3a6871bccb226e1bb229714b73c"
+  },
+  {
+   "day": "2024-06-14",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 18,
+   "hash": "ff25f3efef2a22e0d0155a0896f30a8af385dd86cd60f2df8a3bc9d5ef658ad8"
+  },
+  {
+   "day": "2024-12-04",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 19,
+   "hash": "6c7340e35ce52402d84def1fcb212b689ee37485b1fa56cf9b03a20e3e2a7a25"
+  },
+  {
+   "day": "2025-02-20",
+   "fold": "test",
+   "stratum": "random",
+   "id": 20,
+   "hash": "d06def819a1319d5d7f23402ab2f1c28255c077211fca1a0c9ea5bf90dafe742"
+  },
+  {
+   "day": "2021-09-02",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 21,
+   "hash": "f176d06b176510735b25f577c8a15359ab752f53dab0b0a3c4fe5c187f7ab04a"
+  },
+  {
+   "day": "2021-09-07",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 22,
+   "hash": "46ebae26d75b8f48cf97f3a9f7ae0cfa5e801b71930d96316fe6c5dd97d5d12b"
+  },
+  {
+   "day": "2026-08-30",
+   "fold": "test",
+   "stratum": "random",
+   "id": 23,
+   "hash": "2697c058646b92642846926f23dc0cdbdae2affcc5ff1e784ae9fba2af9f00c5"
+  },
+  {
+   "day": "2022-09-13",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 24,
+   "hash": "de7cb1a5d464980944429d485bd982fd65c5ab093f01c53321bbf34d0f3a3d2b"
+  },
+  {
+   "day": "2023-10-30",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 25,
+   "hash": "fde64d4ea5f4b8392a2c1e2ebce2b1b8c3012fae5a54fc2b930293de5622a5fb"
+  },
+  {
+   "day": "2025-03-09",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 26,
+   "hash": "1a2b35bff77bd18044ba8909f7b69ed3e97cb432008e0cfb4a774d4ea447f49e"
+  },
+  {
+   "day": "2023-02-22",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 27,
+   "hash": "3a58029e5bedc39b400cb7c5d02d86c05f59301a0c05fdc50014182c9e83edb0"
+  },
+  {
+   "day": "2025-05-17",
+   "fold": "test",
+   "stratum": "random",
+   "id": 28,
+   "hash": "a75584665f83dfc7f815b6891fb2265b0eb0f440bd08fb1cb12023616677a6d9"
+  },
+  {
+   "day": "2024-09-21",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 29,
+   "hash": "710f5fd241b70f982b1ffb81c082d8c153dd855c1724a652e9b65b4dbe48e40d"
+  },
+  {
+   "day": "2022-07-18",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 30,
+   "hash": "4cd715d5128f0c7120fd0c13d89ede1b86f05041726ac680e34043ea00e1d14a"
+  },
+  {
+   "day": "2025-10-01",
+   "fold": "test",
+   "stratum": "random",
+   "id": 31,
+   "hash": "2916fb27602be5201d64f23802397e891f07a8f808053165bac8e5492694d258"
+  },
+  {
+   "day": "2025-06-29",
+   "fold": "test",
+   "stratum": "random",
+   "id": 32,
+   "hash": "61c7445b287653da7f74211a4f7ffe53eb0acf3a388f39051fe845c527ffbd6a"
+  },
+  {
+   "day": "2024-11-17",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 33,
+   "hash": "46bb214ead4c53c40c64943953449423bc198152b0c7db0eb6e289aa69a8ee81"
+  },
+  {
+   "day": "2023-12-28",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 34,
+   "hash": "a96311b511293e6d89cf126cd4846bea611198e0b5967469b5a95d2f13b63435"
+  },
+  {
+   "day": "2025-04-20",
+   "fold": "test",
+   "stratum": "random",
+   "id": 35,
+   "hash": "3d30b948979e8b77dbe0b41183a138fd1653040752395b2605ef883d20941315"
+  },
+  {
+   "day": "2026-01-29",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 36,
+   "hash": "ceb6d70e7ea5d58304f4f5b73f258734cdf291fcbf56717ebb04b19ddf6e6d5c"
+  },
+  {
+   "day": "2026-01-31",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 37,
+   "hash": "b723e6bf8ad55ec2a378064dd502d1d0706ab39645886fb486351a99f8e97953"
+  },
+  {
+   "day": "2022-08-26",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 38,
+   "hash": "7c1789b06267351bdfe3cb3706a74643b793fab2f4d27aed79b2cc3581cc61a9"
+  },
+  {
+   "day": "2025-02-18",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 39,
+   "hash": "3238efd691b486f1009048a694f879d484172330ea61960f9e694f3e7712f74b"
+  },
+  {
+   "day": "2021-10-28",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 40,
+   "hash": "bc688101a9c0dcf17decf7ec944ec964437ad05a49b831184abcd38b68f534ea"
+  },
+  {
+   "day": "2023-12-10",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 41,
+   "hash": "227b8cf766ff76f81f17626c68ad8357b20ed835917df757d3c0fe7b39f6755b"
+  },
+  {
+   "day": "2025-07-16",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 42,
+   "hash": "93a6b6093e99c323f7e5f1044250deea82f8ec7968800a153b9f3614d023bb0a"
+  },
+  {
+   "day": "2024-03-06",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 43,
+   "hash": "1147913d9fdcd47a361ca16b7a81cc46273fee85460a0c21231b2b991c1a9330"
+  },
+  {
+   "day": "2022-01-13",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 44,
+   "hash": "5b8846f1664c160c0b67162d96510a7c0823d90d1d6f043f0739c728236740c7"
+  },
+  {
+   "day": "2025-07-27",
+   "fold": "test",
+   "stratum": "return",
+   "id": 45,
+   "hash": "72f3fa568c2ce244fbdfc27c7a8bfa571480a5b259c37accbb2b50f9805bff4e"
+  },
+  {
+   "day": "2025-12-17",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 46,
+   "hash": "b8ef5b9bc43bedde80dc4c38205a3676018aa8bc55cfb3306416994f8bd74b57"
+  },
+  {
+   "day": "2022-03-18",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 47,
+   "hash": "e2088b467598dd039ae849f173dd22b879ab48cc23ae9994d37343410804bb36"
+  },
+  {
+   "day": "2024-04-25",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 48,
+   "hash": "e9848ce635124680f1d558361bd528c9729b85b3a52c7b3a89ee678483a5611f"
+  },
+  {
+   "day": "2021-10-20",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 49,
+   "hash": "112e01db3614cb195e965431725b583736b5189616d2d6f1ed378644f0a96c35"
+  },
+  {
+   "day": "2022-10-29",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 50,
+   "hash": "56cb9b2eee304683fe0fb53a5a2d2c26aa1398596e48b3f47190c6b6f5486798"
+  },
+  {
+   "day": "2025-09-09",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 51,
+   "hash": "dc7e6454dde0347a0e484109b916d3fae200fe0c4e02570d79567219b5f6b6f5"
+  },
+  {
+   "day": "2023-12-14",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 52,
+   "hash": "1557ef351d7163cbbe98819a1eaddca183cbd84ea7a4dc57718f2de7350dfe03"
+  },
+  {
+   "day": "2025-04-26",
+   "fold": "test",
+   "stratum": "return",
+   "id": 53,
+   "hash": "fa8a02e07dd225ecca4d702685504143a13f3beb2c33fc9fcfb33dbe123ddd6c"
+  },
+  {
+   "day": "2023-10-24",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 54,
+   "hash": "90b5eb75a5be2f866b180b1db907c5276698686962bd605f79d53db52501b2d6"
+  },
+  {
+   "day": "2022-06-03",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 55,
+   "hash": "98a59861c65748f25a9f2a45414911de5aa8752ee3404ba32314f7e9a618488d"
+  },
+  {
+   "day": "2023-06-05",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 56,
+   "hash": "1f27725f1200944eda2ca0fccfc445b68fae8e0f645b43b26e5cd0dd9a741f20"
+  },
+  {
+   "day": "2025-07-24",
+   "fold": "test",
+   "stratum": "return",
+   "id": 57,
+   "hash": "a89eb4a97d007c7304ba6e4b3f8bf1baba53d535059f27a40c5ff859b5134c58"
+  },
+  {
+   "day": "2025-04-06",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 58,
+   "hash": "f6bafa2ff510f6be4c4c5f35b67a132501e9c30b0eeb8bf0ad7dcced8493d101"
+  },
+  {
+   "day": "2025-09-24",
+   "fold": "test",
+   "stratum": "random",
+   "id": 59,
+   "hash": "724371c0c4e28bc0ab252389e0c5a70e85d6004dad951ceb4589810999946c89"
+  },
+  {
+   "day": "2021-08-07",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 60,
+   "hash": "2b807c608204435166b521d81b170e53783bb2d8f1f8a5b1f46cc2adaa4bed2a"
+  },
+  {
+   "day": "2026-08-06",
+   "fold": "test",
+   "stratum": "random",
+   "id": 61,
+   "hash": "0df746779656f945a655491dd5887bc660ff08061b489f78cfca3ef40702b290"
+  },
+  {
+   "day": "2026-09-09",
+   "fold": "test",
+   "stratum": "random",
+   "id": 62,
+   "hash": "998a66ad3bd498ecb8fba77a97616ce2345073d3bcea6b35ffa0f7f0eb2f08e4"
+  },
+  {
+   "day": "2022-11-05",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 63,
+   "hash": "99833efcf41b35703c9acbafddbc545ce5b4bd0d9c33641c6c9de8b26ccba945"
+  },
+  {
+   "day": "2026-09-25",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 64,
+   "hash": "100fc7035e9712eef8ecd9fa7386aff9f34eb9bec64b85138d1e62e56761f0d2"
+  },
+  {
+   "day": "2023-07-26",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 65,
+   "hash": "18fe740f4c856de36233ae3ec4443a3f35adbf7fbdba2d22eae7df3eaf39e22a"
+  },
+  {
+   "day": "2023-09-05",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 66,
+   "hash": "9cf1a317c3102e9e0ef564a44b5941d707f5dba15e3093068c2dce9339bb3277"
+  },
+  {
+   "day": "2021-10-24",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 67,
+   "hash": "90628d7124b380ffb556fd57cf2ca2da4ba912507e4113b359ebfb7cea3a47de"
+  },
+  {
+   "day": "2024-03-29",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 68,
+   "hash": "39f453f8b84ce74ddb480aa2bb3427bd819601f99bbf8c5ee8d873feeec3fc67"
+  },
+  {
+   "day": "2025-03-15",
+   "fold": "test",
+   "stratum": "random",
+   "id": 69,
+   "hash": "e7d136f8c2555de398011292f2b1dc3e738dd78ee34529a863f5c81ed720c8ce"
+  },
+  {
+   "day": "2023-06-07",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 70,
+   "hash": "f8c36d7479841b5fd228f258d5c762dcf32596eeb0875cfb0078058da714ab4b"
+  },
+  {
+   "day": "2022-09-20",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 71,
+   "hash": "02e4fd67a86cc28e3d6eaaf49b6b7916e057deaf0ebed4d1318e80cfe1428a15"
+  },
+  {
+   "day": "2024-06-23",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 72,
+   "hash": "bcb52c05c0500712e2e463f463f766e738609acffa74ec10ce89aac30c251750"
+  },
+  {
+   "day": "2021-08-27",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 73,
+   "hash": "88821536e7f66296cf87c8839ff1b72a0a41932538b82c1454caf99fc099b75d"
+  },
+  {
+   "day": "2025-10-07",
+   "fold": "test",
+   "stratum": "random",
+   "id": 74,
+   "hash": "605f0bf703cf8a04bc9f7af644f77ed5201025c8f5b921b0de9c52878c35b4b4"
+  },
+  {
+   "day": "2024-10-26",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 75,
+   "hash": "aed9ec7ec35c13dc584f24fc3e1285cd6e16ba6df527e39ede5f2069ad0a82be"
+  },
+  {
+   "day": "2023-12-08",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 76,
+   "hash": "66e9be91adde756a6071a24d868bee06b87c820450521e0622b09baf72587ef3"
+  },
+  {
+   "day": "2023-10-29",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 77,
+   "hash": "671400400b0ebf2b2a6728043b24d5f464ee2c3b67ada7e8d7c72e095a766cf7"
+  },
+  {
+   "day": "2024-07-19",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 78,
+   "hash": "3157f3257cf051cc47e8448f0edfea9fd0c8cbb4c410a2ccfe7114fdfc7cd344"
+  },
+  {
+   "day": "2022-03-30",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 79,
+   "hash": "c61eb785b015961039fea0dd052536767469c66439be2133567cfa4d3031c3f9"
+  },
+  {
+   "day": "2025-02-13",
+   "fold": "test",
+   "stratum": "random",
+   "id": 80,
+   "hash": "435855bd3f66f30e390a83e7d89ba0a1757fea4e69babd29867bf86c57e33004"
+  },
+  {
+   "day": "2025-05-15",
+   "fold": "test",
+   "stratum": "return",
+   "id": 81,
+   "hash": "38cf23fc0ab0f9251802448fbd2a7580dcb0ef73fe501f8bfe1a2685f6fc920a"
+  },
+  {
+   "day": "2023-09-10",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 82,
+   "hash": "a60895179dfefdda01c3b5aef087a41c020b21137000c6d80d2f73f2236f9be1"
+  },
+  {
+   "day": "2024-04-30",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 83,
+   "hash": "5696fb78d5aa753e95dd4ba6b35596c1eb91bfcf775ba5b0b09100b4d36eaa0b"
+  },
+  {
+   "day": "2021-08-06",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 84,
+   "hash": "54073945cdc503a73b8ae6eef509e8cc6a2f2a2bda8c59c67ab94bc846174535"
+  },
+  {
+   "day": "2025-03-06",
+   "fold": "test",
+   "stratum": "random",
+   "id": 85,
+   "hash": "0bad6965092c2b8c5c0a2408659ac0aa69f6fa179c969720b796f8f63cb95575"
+  },
+  {
+   "day": "2021-11-12",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 86,
+   "hash": "0cbe1ae8499b542446e4d051c4878f43defdb1f213d5d00c3d50a28960b2fe8c"
+  },
+  {
+   "day": "2021-10-04",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 87,
+   "hash": "9b5b108f87e2097623673727cb8abb44ba0465bf9f4d9c89955f29510606cabe"
+  },
+  {
+   "day": "2023-08-22",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 88,
+   "hash": "1c5d3543d5fd07b443bd00d5f2820256945dad2435e6444b522d7af0bf2e755d"
+  },
+  {
+   "day": "2022-11-21",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 89,
+   "hash": "ea50a861dbae12d83f1c751727a6a49418fc51b2c1b64bbaebdf8c5cf24911ef"
+  },
+  {
+   "day": "2021-09-15",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 90,
+   "hash": "f51e6353d6d61f30c1f9ad716f0972c6c95473a2698ee3f031d0d4a8803e0b0c"
+  },
+  {
+   "day": "2025-07-26",
+   "fold": "test",
+   "stratum": "return",
+   "id": 91,
+   "hash": "37e930dca7c4d5aaba4cfcf9e1adb292dc1a1fcc1e750d4ca4b2205c82bb6a2b"
+  },
+  {
+   "day": "2023-12-18",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 92,
+   "hash": "b89299b23f9ce8a1a52723a66cfc5011a3ca5e3c8a5620b909ad86807572eeb1"
+  },
+  {
+   "day": "2024-12-26",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 93,
+   "hash": "0fb79828277ca5d91a6b632cb62fd3edd5e8207ece4dba4721a44f0f7e9c01e6"
+  },
+  {
+   "day": "2024-03-13",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 94,
+   "hash": "109ae73b11738e556472c8804fe71b933cc44385fb8e25dd1ce2e2177bcb4aae"
+  },
+  {
+   "day": "2021-10-21",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 95,
+   "hash": "93a349ef5b786dc0cd5f7b98fb371e07cc52392b865bf23d94ec43c02ea87e94"
+  },
+  {
+   "day": "2025-05-21",
+   "fold": "test",
+   "stratum": "random",
+   "id": 96,
+   "hash": "004c5c4bee7fc9d0c744a0c28a2e078e594efd1a0a225b5764d65090fb5d3b67"
+  },
+  {
+   "day": "2021-08-13",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 97,
+   "hash": "6f3e6577b9200cb57f0c0cc784fa9bddc833ac49b209c11948e523b3a1c7d1c1"
+  },
+  {
+   "day": "2024-07-26",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 98,
+   "hash": "d8d45238441741091ab3307966740dd559e7c0b3ce32d5af350ee724d1fb5d0c"
+  },
+  {
+   "day": "2022-12-28",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 99,
+   "hash": "8792dfc960c369ccde66ab5745270781dd48b211a809532d56db25cecdcc167a"
+  },
+  {
+   "day": "2021-11-02",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 100,
+   "hash": "6147ff57d3bec662f7b3d1644114dfd700917e87148dcee8754d04b548e0c994"
+  },
+  {
+   "day": "2021-12-19",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 101,
+   "hash": "cbb36aaff53ecd77e223835080366d369bdef00705284983e4d93ba3831afb61"
+  },
+  {
+   "day": "2025-09-12",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 102,
+   "hash": "a57e560f313a3d3dde4a29a2ced764493d12688c5c932e0a2696791faeef4893"
+  },
+  {
+   "day": "2021-09-05",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 103,
+   "hash": "c44182838104cd946f4c9fe2aedd4dd6c21a6a2e940c211b46361e0f38abce94"
+  },
+  {
+   "day": "2024-02-29",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 104,
+   "hash": "17d448c9f84d70e41b9bdf0cfcb73afaf4836c32d3e87473494637ed711a4614"
+  },
+  {
+   "day": "2026-01-03",
+   "fold": "test",
+   "stratum": "random",
+   "id": 105,
+   "hash": "6754a103fe480e4f099236f7fb09ec5b139286b6dd05fd4897a9692d92eff90f"
+  },
+  {
+   "day": "2026-02-05",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 106,
+   "hash": "4882731f59afa9fdce1a4f25b6e877165b0b469cbda56cfa68462d73759cef2e"
+  },
+  {
+   "day": "2023-12-23",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 107,
+   "hash": "3db2c4db9cbaaf879f0179b67dc956158e68138a889dc13ac5f15850691aabd6"
+  },
+  {
+   "day": "2023-08-13",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 108,
+   "hash": "96548d0d2f7a55c5c6ec14646293848d89343bac085d77c2bfba2ff19c360fdf"
+  },
+  {
+   "day": "2025-04-28",
+   "fold": "test",
+   "stratum": "random",
+   "id": 109,
+   "hash": "93dff2a6e33a22288552a440635008fdcacf10628f4d9dd4eada227ae7adee5c"
+  },
+  {
+   "day": "2024-12-19",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 110,
+   "hash": "e122894a8e14d0ecb067abd1ac2a85fd4fa29835de56aa52f14b07978e5f40e2"
+  },
+  {
+   "day": "2021-10-07",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 111,
+   "hash": "29160ae642b5a4e9b9daa025aa9b3f1c467babfb05515e65c6749b01fdf89519"
+  },
+  {
+   "day": "2021-09-19",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 112,
+   "hash": "b2a27bd9b965c2d332120ab8b46475f3b87018a22192fc2460195def82a07931"
+  },
+  {
+   "day": "2026-08-19",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 113,
+   "hash": "04d85b99f8964e06378b73941cc0c37c9cd2e9cf529c5d9def8a3cdc27d79dbf"
+  },
+  {
+   "day": "2023-06-09",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 114,
+   "hash": "37693c1efcc9b4ca50dd815106d654cba339c0481e890cb7100977adf81a3d96"
+  },
+  {
+   "day": "2022-08-28",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 115,
+   "hash": "bd83e7cc388a2282c233c27ebd4d539e2f287d7207e0ae060c87e252448291b3"
+  },
+  {
+   "day": "2022-11-15",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 116,
+   "hash": "31f549869595d5964281828e5f70cede3252365d89e3f2118538df715dc2026b"
+  },
+  {
+   "day": "2024-07-16",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 117,
+   "hash": "0ab1e0c66c15e728c564b653cd49242447f41836493f886707a9254399db1a4d"
+  },
+  {
+   "day": "2023-12-20",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 118,
+   "hash": "303d1e78595f4ca061f2f31eee3a158a0a295543889aecf290c1bfd1b6f203ca"
+  },
+  {
+   "day": "2022-05-08",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 119,
+   "hash": "922c14c804f5d97e1e55561f249ece1b5854b0c6d47dae9a5e7664ea4627fc95"
+  },
+  {
+   "day": "2023-12-21",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 120,
+   "hash": "b8bf7e2cbf8b2afde6632885230666d6fe22f99699cd6ec1b5903e5229130ef5"
+  },
+  {
+   "day": "2026-01-13",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 121,
+   "hash": "fa78b36887d31db8435053b9824dc14c79baed95c678923f789e0dc24310f08d"
+  },
+  {
+   "day": "2022-06-15",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 122,
+   "hash": "527685cee7892db9c4972d3e9450f3b1ec57b8ef6ed84a4ad70a68c464db3543"
+  },
+  {
+   "day": "2026-05-05",
+   "fold": "test",
+   "stratum": "random",
+   "id": 123,
+   "hash": "e48fcae29410868d6bf39b2fc38aed0598360c8ba168d3487e94f4d549f8d7f7"
+  },
+  {
+   "day": "2023-07-18",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 124,
+   "hash": "9d8442d62250a84fc192e75f25ca16ddf84b7264724c1adde9cce098e22603fb"
+  },
+  {
+   "day": "2025-05-26",
+   "fold": "test",
+   "stratum": "random",
+   "id": 125,
+   "hash": "0c16a597f9740a335207c14fd129f9d2f7cf8a202af73efa189ef264dac13195"
+  },
+  {
+   "day": "2022-05-10",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 126,
+   "hash": "f01e61a56fcef29c15607c61a61d32e557dbcda84fabc2af8f0b06984faf76b6"
+  },
+  {
+   "day": "2025-12-11",
+   "fold": "test",
+   "stratum": "random",
+   "id": 127,
+   "hash": "1c150af3f31fd1fc84ea0c8218b7dc9ee7f7ec6d223100c3b0100b609b16aa9f"
+  },
+  {
+   "day": "2024-10-20",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 128,
+   "hash": "028d05b7a77535ccc4e8b56861230b2ef483f2addbbfb9a14fbdbf7d23acee7c"
+  },
+  {
+   "day": "2022-04-30",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 129,
+   "hash": "41cb86ea0f4ea6e3c14fbd5d975423ef401277a58432124dfe579a5d2cbec5f6"
+  },
+  {
+   "day": "2024-04-06",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 130,
+   "hash": "84aad5a59eec6e98f23fb46ec9f4fccddfef3a6cff90fe34bfc989246a600a1c"
+  },
+  {
+   "day": "2022-06-12",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 131,
+   "hash": "3d8096a819333cfbc1f3c694ee671b0dd69e5e01a924644fc7f8b2f7ed00d347"
+  },
+  {
+   "day": "2025-08-05",
+   "fold": "test",
+   "stratum": "random",
+   "id": 132,
+   "hash": "9bcffb9e44759796bab48ecdf5f1cd673ff39f2bba240fa622dd9e073b4301ac"
+  },
+  {
+   "day": "2021-08-08",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 133,
+   "hash": "b14f497289003515884eb3a3056513dbbdfec556c09a7468e5b125003a12f63d"
+  },
+  {
+   "day": "2025-02-08",
+   "fold": "test",
+   "stratum": "random",
+   "id": 134,
+   "hash": "a7f0383c9ad99a80d8c187ce252cfde6a93b2cf94d69cfa84cc523fb116c12fa"
+  },
+  {
+   "day": "2022-11-08",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 135,
+   "hash": "fc2b2106f430c255b48ca36c213c8bf8ca85d9c57abc2fa6bfc649c71f305fe1"
+  },
+  {
+   "day": "2026-08-29",
+   "fold": "test",
+   "stratum": "return",
+   "id": 136,
+   "hash": "ffd1c92cc6e6a8303d644b6b6312b2e2924c1b6acb92c9914b9c4368dcee07d6"
+  },
+  {
+   "day": "2021-08-15",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 137,
+   "hash": "3d40d2b7336e5ae8415129e1b6f29178ab9b1314648a2c851b655430284ac256"
+  },
+  {
+   "day": "2023-05-24",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 138,
+   "hash": "03049aea9886769644bb1affee8d1d5204eb7dc65e15cf1b7ecf12af1efebfe0"
+  },
+  {
+   "day": "2025-03-10",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 139,
+   "hash": "98c010406cd278dc3c9c34b8062d3a3f79898690ac4214dd14bb5ae205474b38"
+  },
+  {
+   "day": "2021-10-27",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 140,
+   "hash": "6f9535ea933363d516519bcbf9f84ac0c19e1ab35c5384865fdb1831233fb7ff"
+  },
+  {
+   "day": "2024-10-21",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 141,
+   "hash": "85da13669b45577d9fe412e803b0f01f111df4513bd9416619d47ee90a98603e"
+  },
+  {
+   "day": "2024-05-23",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 142,
+   "hash": "aebbf9170e88d8c02e8a046bac69e73c89997b9db454c22b111f4ac6af3ac3f9"
+  },
+  {
+   "day": "2025-09-17",
+   "fold": "test",
+   "stratum": "return",
+   "id": 143,
+   "hash": "3f99dec5607391deb021d956ef5114ca9f0a7c8601038d558baf0e6a274dd08b"
+  },
+  {
+   "day": "2021-09-26",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 144,
+   "hash": "9931ca2d7430d4ef8d493545fd6bfcb253518410c23e9242002c7a3d94fc2b17"
+  },
+  {
+   "day": "2025-08-10",
+   "fold": "test",
+   "stratum": "random",
+   "id": 145,
+   "hash": "77c49ad510ce506ecf331574745c956a227f99a86e4d8788ef33bfefc9fe39b2"
+  },
+  {
+   "day": "2025-05-09",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 146,
+   "hash": "938c3ecb9a5dc53ce560114baddbc8e4efa1c21805271b45852ec589e05d8a7b"
+  },
+  {
+   "day": "2026-03-30",
+   "fold": "test",
+   "stratum": "random",
+   "id": 147,
+   "hash": "a0a07cb54c68bf7808eea85245bc0b01347d98130b3db7931e19904f75528e2f"
+  },
+  {
+   "day": "2026-06-27",
+   "fold": "test",
+   "stratum": "random",
+   "id": 148,
+   "hash": "862929c5493180a1ceaed0e473fc91f928abd3270d06f8e1ae45f1abdc414e5d"
+  },
+  {
+   "day": "2023-12-29",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 149,
+   "hash": "fe9177f4d348c0d32e09f699aa7681110ce7535888b43c6db37e63146a069380"
+  },
+  {
+   "day": "2021-12-10",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 150,
+   "hash": "77c098f1c8134d1150db77a8d7300da07cb07dfcbc1070199f8349a67e506411"
+  },
+  {
+   "day": "2026-09-24",
+   "fold": "test",
+   "stratum": "return",
+   "id": 151,
+   "hash": "c91a01cd8ba7f3545db0f5ebb4153ab9cca23d2897744e3f7b6835050881f9b9"
+  },
+  {
+   "day": "2021-08-23",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 152,
+   "hash": "bc4c9ef2d5d15876b3a900b583cd34f7b75ed8fb98582ef2a817d3422f09fe3c"
+  },
+  {
+   "day": "2022-12-25",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 153,
+   "hash": "becc4e885ddae2ef8eb6823827ab8562a174b6937e1b7f6601b5ae7a48fdfc01"
+  },
+  {
+   "day": "2023-10-05",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 154,
+   "hash": "a48fc9a06f8c31b40a53938d43c82e767309901482497fbc497146f24af108b6"
+  },
+  {
+   "day": "2022-04-24",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 155,
+   "hash": "f2d925bcea8430be93d1cb404df6d1bf8d2314395a2bd417eed674a39a6ececc"
+  },
+  {
+   "day": "2023-06-21",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 156,
+   "hash": "b4ebef767405f3d903bcacc18dad327b13b84d8b67b687763d20c23d34f5e587"
+  },
+  {
+   "day": "2025-09-10",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 157,
+   "hash": "6cb2429a1a2ea0ebb2ae9802cb9d224f876b9036d977d3002c06d0d98f76de38"
+  },
+  {
+   "day": "2022-08-08",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 158,
+   "hash": "85d4b05ce28e01c76b9b48bc64ca9095130c2f4791067b6341b37b7903367dac"
+  },
+  {
+   "day": "2024-12-08",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 159,
+   "hash": "73231cfa608644ff57d5f26e5382cdf906f2fc1ca36f7f7aa32822d8de058837"
+  },
+  {
+   "day": "2026-01-17",
+   "fold": "test",
+   "stratum": "return",
+   "id": 160,
+   "hash": "c877d96681c4b6e65a5dad5a05b9ac7e90559bd32c13f3e63de9fbe1f7817ed2"
+  },
+  {
+   "day": "2023-10-01",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 161,
+   "hash": "f09e79ff5bf904bc8d1d91a46682cce37b599ab22db6cadb31ddfe7fdc136b62"
+  },
+  {
+   "day": "2026-01-09",
+   "fold": "test",
+   "stratum": "random",
+   "id": 162,
+   "hash": "68ba64c6420f6d43d5861fd51a6935dd502c09a52a824bff268f26a7e922509b"
+  },
+  {
+   "day": "2021-11-03",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 163,
+   "hash": "64ff5fc012676aae41f61c12a81d57942d260906ba7f5d9a00c4036c0bba0d5f"
+  },
+  {
+   "day": "2025-07-17",
+   "fold": "test",
+   "stratum": "return",
+   "id": 164,
+   "hash": "a818ea6bde92323829f53c9c1b247e69606e32c54ddf4f6c6be764bc9929568c"
+  },
+  {
+   "day": "2025-12-19",
+   "fold": "test",
+   "stratum": "random",
+   "id": 165,
+   "hash": "67e64c5be91b6ec4576a1eb86b2e6e5b6755baedbfb356d979346bb34cf5571c"
+  },
+  {
+   "day": "2025-02-24",
+   "fold": "test",
+   "stratum": "random",
+   "id": 166,
+   "hash": "b173b30a432d6a4aa1cbfa35c79743f35257cf07252ca025246bab6f396f5ab6"
+  },
+  {
+   "day": "2022-10-26",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 167,
+   "hash": "97d6583f1d2433bc1908ae29ce2f0ffaec434421635dbfca7706cce56f54c6d5"
+  },
+  {
+   "day": "2022-04-09",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 168,
+   "hash": "25dc186cef775e08ad2249eaf0fa989d39e76a7537790bf370209f3e5c5c7602"
+  },
+  {
+   "day": "2025-06-14",
+   "fold": "test",
+   "stratum": "lower",
+   "id": 169,
+   "hash": "fc4f0fc56305175bbcbfc06b72d0c793c4ff6a6a03a2ad6be2fbd75ec04cc654"
+  },
+  {
+   "day": "2023-04-27",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 170,
+   "hash": "09b329b06c097e8c6a7520ac32af05ee7e0115c92bcd4ab2dc9fbbd7faba97d9"
+  },
+  {
+   "day": "2021-08-10",
+   "fold": "dev",
+   "stratum": "return",
+   "id": 171,
+   "hash": "060f8b27ab0659353ad70049f2d84e6e3b53ca8ca4b91d12788eae7e7c41ca31"
+  },
+  {
+   "day": "2022-01-07",
+   "fold": "dev",
+   "stratum": "lower",
+   "id": 172,
+   "hash": "1c68360a35cae98e7122cda9fc87ec171b729d164ef5738689ff85b92c459beb"
+  },
+  {
+   "day": "2023-09-01",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 173,
+   "hash": "74b2e3b18209f7463c3b0189be3202a76d7147585e923660b921804e04a35855"
+  },
+  {
+   "day": "2025-04-23",
+   "fold": "test",
+   "stratum": "upper",
+   "id": 174,
+   "hash": "b93601af4acc8bdda094979dcf76f4bfcad0c5e6efc7076e95aa463612193af9"
+  },
+  {
+   "day": "2023-07-13",
+   "fold": "validation",
+   "stratum": "upper",
+   "id": 175,
+   "hash": "d49db0056c5ca25a78fea78fe2a52488d7161fcfd43c21b5447df55ff33b13c0"
+  },
+  {
+   "day": "2024-06-18",
+   "fold": "validation",
+   "stratum": "lower",
+   "id": 176,
+   "hash": "03a2963c43b6f0f1afae4fd7e3fb02ddbd13ef70869f6e7a952291e37309b478"
+  },
+  {
+   "day": "2024-03-28",
+   "fold": "validation",
+   "stratum": "random",
+   "id": 177,
+   "hash": "7d33e8e7415b6f14be5efa876f9cc55e8de9d7d653418ac6c03a1fe2510afcd8"
+  },
+  {
+   "day": "2022-07-19",
+   "fold": "dev",
+   "stratum": "upper",
+   "id": 178,
+   "hash": "9242368de63461141fcd3bd81993d8eb507bc8851d15ef9f17ec18a69022a258"
+  },
+  {
+   "day": "2024-11-24",
+   "fold": "validation",
+   "stratum": "return",
+   "id": 179,
+   "hash": "36e0528709a00e60c551234dcd0095e59a9547f504f140fc700c7d8f7424f25a"
+  },
+  {
+   "day": "2021-11-28",
+   "fold": "dev",
+   "stratum": "random",
+   "id": 180,
+   "hash": "a5de64f92f713a7815595ec615c42f25892c30783ccb837ec108f5f6e045bd25"
+  }
+ ]
+}
