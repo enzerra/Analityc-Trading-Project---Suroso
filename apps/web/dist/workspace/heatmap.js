@@ -1,9 +1,10 @@
-// The heatmap owns its viewport. It never alters a sketch, test range or result.
-function setupHeatmap(){
+// The detailed inspector has its own viewport. The daily layer follows the main price chart.
+function setupHeatmap(chart){
  const panel=$('heatPanel'),box=$('heatGraph'),canvas=$('heatCanvas'),ctx=canvas.getContext('2d');
  const cursor=$('heatCursor'),tip=$('levelTip'),input=$('heatWindow'),notice=$('heatNotice');
 
  const palettes={
+  graphite:['#f3f3f4','#dededf','#bcbcbf','#87878b','#515154','#18181b'],
   ocean:['#def7fb','#8bdee9','#48acd9','#3977ca','#284b9d','#0a2964'],
   iris:['#eeeafd','#c4b4fa','#9e82de','#7c56cc','#5131a1','#2b185e'],
   ember:['#ffefc8','#ffc888','#ed9453','#da5643','#a9384a','#692239']
@@ -27,6 +28,75 @@ function setupHeatmap(){
  const stampLabel=stamp=>fmt(stamp)+' · '+new Date(stamp).toISOString().slice(11,16)+' UTC';
  let run=null,archive=null,live=null,timer,controller,stepUSD=.1,nextCheck=0;
  const samples=[];
+ const layer=$('chartHeatmap'),toggleButton=$('chartHeat');
+ let overlay=false;
+ function toggleOverlay(enabled){
+  overlay=enabled;
+  if(enabled&&!historical()){
+   $('heatMode').value='test';
+   showPeriod();
+  }
+  chart.draw();
+ }
+ toggleButton.onclick=()=>{
+  if(remote()&&layer.hidden)openHeatmap();
+  else toggleOverlay(!overlay||!historical());
+ };
+
+ // Both views count the same closes in the same USD bands, using only days up to each column.
+ function activity(){
+  const side=+value('heatSide');
+  if(!cached||cached.side!==side)cached={side,snapshots:priceActivity(data,side,stepUSD)};
+  return cached.snapshots;
+ }
+ function activityRamp(palette,minimum,peak){
+  const cutoff=peak?minimum/peak:0;
+  const ramp=Array.from({length:8},(_,i)=>palette[Math.round(100*Math.sqrt(cutoff+(1-cutoff)*i/7))]);
+  return 'linear-gradient(90deg,'+ramp.join(',')+')';
+ }
+ function paint({first,last,x,y,left,right,top,bottom,stepX,relative}){
+  const active=overlay&&historical()&&!relative&&run?.rows===chart.data;
+  layer.hidden=!active;
+  toggleButton.setAttribute('aria-pressed',String(active));
+  toggleButton.title=active?'Hide daily price activity':remote()?'SOL/USDT liquidation heatmap · 5m':'Show daily price activity';
+  toggleButton.setAttribute('aria-controls',!active&&remote()?'futuresBoard':'chartHeatmap');
+  toggleButton.setAttribute('aria-label',toggleButton.title);
+  if(!active)return;
+  const ctx=layer.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+  layer.width=Math.round(layer.clientWidth*dpr);
+  layer.height=Math.round(layer.clientHeight*dpr);
+  ctx.scale(dpr,dpr);
+  ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+  const snapshots=activity(),palette=colors[value('palette')];
+  const thickness=clamp(Math.abs(y(stepUSD)-y(0))*.85,1,10);
+  let peak=0;
+  for(let i=first;i<=last;i++){
+   for(const cell of snapshots[i]){
+    const py=y(cell.price);
+    if(py+thickness/2>=top&&py-thickness/2<=bottom)peak=Math.max(peak,cell.amount);
+   }
+  }
+  const minimum=Math.max(1,Math.ceil(peak*Number(value('intensity'))/100));
+  for(let i=first;i<=last;i++){
+   const start=Math.round((x(i)-stepX/2)*dpr)/dpr;
+   const end=Math.round((x(i)+stepX/2)*dpr)/dpr;
+   for(const {price,amount} of snapshots[i]){
+    const py=y(price);
+    if(amount<minimum||py+thickness/2<top||py-thickness/2>bottom)continue;
+    ctx.fillStyle=palette[Math.round(100*Math.sqrt(amount/peak))];
+    ctx.fillRect(start,py-thickness/2,Math.max(1/dpr,end-start),thickness);
+   }
+  }
+  const key=document.createElement('span');
+  key.className='activityKey';
+  key.title='Daily closes per $'+num(stepUSD)+' price band over the last '+value('heatSide')+' days';
+  if(peak){
+   const swatch=document.createElement('i');
+   swatch.style.background=activityRamp(palette,minimum,peak);
+   key.append(swatch,(minimum===peak?peak:minimum+'–'+peak)+(peak===1?' close · ':' closes · ')+value('heatSide')+'D');
+  }else key.textContent='No full '+value('heatSide')+'D window in view';
+  $('legend').append(key);
+ }
  function rememberDepth(feed){
   const t=Math.max(...feed.markets.map(m=>Date.parse(m.timestamp)));
   if(feed.stale||t<=(samples.at(-1)?.t??0))return;
@@ -52,7 +122,7 @@ function setupHeatmap(){
  }
  $('historySide').onchange=renderHistory;
  const historical=()=>value('heatMode')==='test';
- const visible=()=>!!run&&!$('workspace').hidden&&!$('heatBody').hidden&&!document.hidden;
+ const visible=()=>!!run&&!$('heatBody').closest('[hidden]')&&!document.hidden;
  function showPeriod(){
   frame=cached=null;
   const daily=historical();
@@ -148,16 +218,22 @@ function setupHeatmap(){
   if(folded)leave();else if(visible()){requestDraw();refresh()}
  }
  function sync(next){
-  if(next!==run){
+  if(next?.rows!==run?.rows){
    leave();run=next;$('heatmap').hidden=!next;
    if(!run)return;
    $('heatMode').value='test';$('heatSide').value=run.rows.length>=180?'90':'14';showPeriod();displayDepth();fold(false);
-  }else if(!visible())leave();
-  else if(!timer&&!loading){requestDraw();refresh()}
+  }else{
+   const changed=run!==next;
+   run=next;
+   if(!visible())leave();
+   else{
+    if(changed||!timer)requestDraw();
+    if(!timer&&!loading)refresh()
+   }
+  }
  }
- function reveal(){if(run){fold(false);$('heatmap').scrollIntoView({block:'start'})}}
+ function reveal(){if(run){fold(false);toggleOverlay(true)}}
  $('foldHeat').onclick=()=>fold(!$('heatBody').hidden);
- $('viewHeat').onclick=reveal;
  document.addEventListener('visibilitychange',()=>sync(run));
  $('heatMode').onchange=async()=>{
   const origin=run;
@@ -197,6 +273,7 @@ function setupHeatmap(){
   panel.style.setProperty('--ramp','linear-gradient(90deg,'+palettes[value('palette')].join(',')+')');
   $('heatDates').textContent=fmt(data[first].date)+' – '+fmt(data[last].date);
   input.setAttribute('aria-valuetext',$('heatDates').textContent);
+  if(overlay)chart.draw();
   requestDraw();
  }
  function requestDraw(){
@@ -212,8 +289,7 @@ function setupHeatmap(){
   const left=width<560?8:16,right=width-(width<560?62:80),top=17,bottom=height-35;
   const series=data.slice(first,last+1),count=series.length,step=(right-left)/count;
   const side=value('heatSide'),palette=colors[value('palette')];
-  if(!cached||cached.side!==side)cached={side,snapshots:priceActivity(data,+side,stepUSD)};
-  const cells=cached.snapshots.slice(first,last+1).flat();
+  const cells=activity().slice(first,last+1).flat();
   const peak=cells.reduce((n,c)=>Math.max(n,c.amount),0);
   const minimum=Math.max(1,Math.ceil(peak*Number(value('intensity'))/100));
   const visible=cells.filter(c=>c.amount>=minimum);
@@ -302,9 +378,7 @@ function setupHeatmap(){
   }
   notice.hidden=!!visible.length;
   if(!visible.length)notice.textContent='This section has no complete rolling windows. Move to later dates or shorten the lookback.';
-  const cutoff=peak?minimum/peak:0;
-  const ramp=Array.from({length:8},(_,i)=>palette[Math.round(100*Math.sqrt(cutoff+(1-cutoff)*i/7))]);
-  panel.querySelector('.scaleStrip').style.background='linear-gradient(90deg,'+ramp.join(',')+')';
+  panel.querySelector('.scaleStrip').style.background=activityRamp(palette,minimum,peak);
   const unit=historical()?'d':'h';
   $('heatLow').textContent=peak?minimum+unit:'—';
   $('heatHigh').textContent=peak?peak+unit:'—';
@@ -431,7 +505,7 @@ function setupHeatmap(){
  });
  $('heatExpand').onclick=expandMap;
  $('heatReset').onclick=()=>{
-  $('heatSide').value=historical()&&data.length>=180?'90':data.length>=14?'14':'3';$('palette').value='ocean';$('heatStyle').value='line';$('intensity').value='0';fitDays(historical()?data.length:28)
+  $('heatSide').value=historical()&&data.length>=180?'90':data.length>=14?'14':'3';$('palette').value='graphite';$('heatStyle').value='line';$('intensity').value='0';fitDays(historical()?data.length:28)
  };
  $('intensity').oninput=update;
  $('heatStyle').onchange=$('heatSide').onchange=$('palette').onchange=update;
@@ -445,8 +519,8 @@ function setupHeatmap(){
   $('depthPanel').focus({preventScroll:true});
   $('depthPanel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'})
  };
- $('heatInfo').onclick=()=>modal('Liquidity heatmap',`<h3>Test period</h3><p>Each column counts daily closes in rolling price bands. Dots show test outcomes at confirmation. The hourly option uses a separate saved CoinGecko price sample.</p><h3>Market depth</h3><p>CoinGecko estimates the USD cost to move SOL/USD down or up 2% on each exchange. Select an exchange for its quote time. When connected, the workspace checks every two minutes while open. Offline data is marked as saved.</p><p>Price activity does not measure liquidations. Current depth never enters historical backtests.</p>`);
+ $('heatInfo').onclick=()=>modal('Price activity',`<h3>Test period</h3><p>Each column counts daily closes in rolling price bands. Dots show test outcomes at confirmation. The hourly option uses a separate saved CoinGecko price sample.</p><h3>Market depth</h3><p>CoinGecko estimates the USD cost to move SOL/USD down or up 2% on each exchange. Select an exchange for its quote time. When connected, the workspace checks every two minutes while open. Offline data is marked as saved.</p><p>Price activity does not measure liquidations. Current depth never enters historical backtests.</p>`);
  new ResizeObserver(requestDraw).observe(box);
  document.fonts.ready.then(()=>{if(record)requestDraw()});
- return {sync,reveal,leave}
+ return {sync,reveal,leave,paint,toggleOverlay}
 }

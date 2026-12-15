@@ -1,5 +1,5 @@
-// BackSketch v1, served by the same FastAPI origin. No credentials or provider keys in client config.
-const BackSketchAPI = (() => {
+// Xemem v1, served by the same FastAPI origin. No credentials or provider keys in client config.
+const XememAPI = (() => {
  const rulePairs={
   support_bounce:'resistance_rejection',resistance_breakout:'support_breakdown',
   bullish_retest:'bearish_retest',ascending_triangle:'descending_triangle',triple_bottom:'triple_top',
@@ -124,9 +124,10 @@ const BackSketchAPI = (() => {
    try{
     response=await fetch(root+path,{method,signal:signal?AbortSignal.any([signal,timeout]):timeout,
      credentials:'include',headers,body:data?JSON.stringify(data):undefined});
+    if(response.status===401 && document.querySelector('meta[name="xemem-user"]'))location.replace(location.href);
    }catch(e){
     if(signal?.aborted) throw e;
-    throw Error(timeout.aborted?'The request timed out. Try again.':'Cannot reach the BackSketch API. Check your connection.');
+    throw Error(timeout.aborted?'The request timed out. Try again.':'Cannot reach the Xemem API. Check your connection.');
    }
    const body=await response.json().catch(()=>null);
    if(!response.ok){
@@ -143,6 +144,9 @@ const BackSketchAPI = (() => {
    requireData(body);
    if(path==='/coins'&&response.headers.get('X-BackSketch-Market')==='unconfigured'){
     return {...body,unconfigured:true};
+   }
+   if(path==='/coins'&&response.headers.get('X-Xemem-Market')==='refresh'){
+    return {...body,refresh:true};
    }
    return body;
   }
@@ -186,7 +190,12 @@ const BackSketchAPI = (() => {
      const end=asset.coverage.actual_end,first=new Date(Date.parse(end)+day);
      first.setUTCFullYear(first.getUTCFullYear()-4);
      const start=[asset.coverage.actual_start,dateStr(first)].sort().at(-1);
-     prices=market(start,end,signal);
+     // After UTC midnight, prefer the new close once the provider has published it.
+     const cached=()=>market(start,end,signal);
+     prices=coins.refresh?request('/market/solana',signal).catch(error=>{
+      if(signal?.aborted)throw error;
+      return cached();
+     }):cached();
     }else prices=request('/market/solana',signal);
     const [response,entries]=await Promise.all([prices,pages('/strategies',signal)]);
     const builtins={},versions=[];

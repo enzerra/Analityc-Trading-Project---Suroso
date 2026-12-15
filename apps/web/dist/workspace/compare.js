@@ -23,14 +23,22 @@ function accuracySeries(report,first,eligible){
 
 function setupComparison(){
  const box=$('comparison'),button=$('compareMethods');
- const colors=['#2962ef','#00896c','#923dcc','#ca5322','#bb3362','#27788f','#766230','#415074','#874655'];
+ const colors=['#00896c','#2463df','#923dcc','#ca5322','#bb3362','#27788f','#766230','#415074','#874655'];
  let emphasis=-1;
  let anchor,choices=[],picks=[],reports=[],direction,controller,common=null,shared=false,periodDays=0;
  const sides=d=>['up','down'].filter(s=>d==='both'||d===s);
  const keyOf=r=>r.kind==='custom'?'saved-'+r.editing:r.kind;
  const label=c=>c.entry?c.entry.name+' · v'+c.entry.version:c.label;
  const supports=(c,d)=>!c.entry||sides(d).every(k=>c.entry.draft[k].points.length>=3);
+ const stage=$('compareOutput');
+ function present(active=!$('dockCompare').hidden){
+  const visible=active&&!box.hidden&&stage.childElementCount>0;
+  stage.hidden=!visible;
+  stage.closest('.workGrid').classList.toggle('comparing',visible);
+  $('historicalTools').inert=visible;
+ }
  function close(){
+  stage.replaceChildren();present(false);
   controller?.abort();controller=null;box.hidden=true;box.replaceChildren();
   button.setAttribute('aria-expanded','false');
  }
@@ -53,16 +61,18 @@ function setupComparison(){
   picks=[base,valid.find(c=>c!==base)].filter(Boolean);
   box.hidden=false;button.setAttribute('aria-expanded','true');
   box.innerHTML='<div class="between compareTitle"><div><h2>Compare methods</h2><p id="compareConfig"></p></div><button class="icon" id="closeCompare" aria-label="Close comparison">'+icon('close')+'</button></div>'+
-   '<div id="compareEditor"></div><div id="compareOutput"></div>';
-  $('closeCompare').onclick=()=>{close();button.focus()};
+   '<div id="compareEditor"></div><div id="compareDetails"></div>';
+  $('closeCompare').onclick=()=>{showDock('results');$('showResults').focus()};
   periodDays=0;shared=false;
   edit();
-  box.scrollIntoView({block:'start'});
+ }
+ function describeRange(first){
+  $('compareConfig').textContent='SOL/USD · '+fmt(anchor.rows[first].date)+' – '+fmt(anchor.rows.at(-1).date)+' · '+anchor.horizon+'d horizon · '+anchor.move+'% min. move · '+sourceName(anchor);
  }
  function edit(){
   controller?.abort();controller=null;
-  $('compareOutput').replaceChildren();
-  $('compareConfig').textContent='SOL/USD · '+fmt(anchor.rows[0].date)+' – '+fmt(anchor.rows.at(-1).date)+' · '+anchor.horizon+'d horizon · '+anchor.move+'% min. move · '+sourceName(anchor);
+  stage.replaceChildren();$('compareDetails').replaceChildren();present(false);
+  describeRange(0);
   $('compareEditor').innerHTML=`<div class="between chooseSides"><b>Select 2–9 methods</b>
     <select id="compareDir" aria-label="Comparison direction">${['both','up','down'].map(d=>'<option value="'+d+'" '+(direction===d?'selected':'')+'>'+directionName(d)+'</option>').join('')}</select></div>
     <div class="compareChoices">${choices.map((c,i)=>{
@@ -74,7 +84,8 @@ function setupComparison(){
     <div role="status" id="compareStatus"></div>`;
   const boxes=all('.compareChoices input');
   function update(){
-   picks=boxes.filter(b=>b.checked).map(b=>choices[b.value]);
+   picks=boxes.filter(b=>b.checked).map(b=>choices[b.value])
+    .sort((a,b)=>Number(b.key===keyOf(anchor))-Number(a.key===keyOf(anchor)));
    for(const b of boxes)b.disabled=!supports(choices[b.value],direction)||(!b.checked&&picks.length>=9);
    $('pickHint').textContent=picks.length+' selected · Saved sketches must support the selected direction.';
    $('runComparison').disabled=picks.length<2;
@@ -114,12 +125,18 @@ function setupComparison(){
     common=new Set(dates);
    }
    emphasis=-1;reports=output;editor.replaceChildren();draw();
+   $('dockBody').scrollTop=0;
+   if(!stage.hidden)stage.scrollIntoView({block:'nearest'});
   }catch(e){
    if(!signal.aborted)status.textContent=e.message;
   }finally{editor.inert=false}
  }
  function draw(){
-  const n=anchor.rows.length,first=periodDays?Math.max(0,n-periodDays):0;
+  const n=anchor.rows.length,end=anchor.rows.at(-1).date;
+  const cutoff=periodDays<=0?end.slice(0,4)+'-01-01':
+   new Date(Date.parse(end)-(periodDays-1)*86400000).toISOString().slice(0,10);
+  const first=periodDays?anchor.rows.findIndex(row=>row.date>=cutoff):0;
+  describeRange(first);
   const series=reports.map(r=>accuracySeries(r,first,shared?common:null));
   const target=$('compareOutput');
   target.innerHTML=`<div class="between compareHead"><div><b>Directional accuracy</b> · ${directionName(direction)}</div>
@@ -128,11 +145,14 @@ function setupComparison(){
    <div class="methodCards">${series.map(({stats:t},i)=>`<button type="button" style="--trace:${colors[i]}" data-series="${i}" aria-pressed="${emphasis===i}" title="Highlight this method on the chart"><span class="methodTitle"><i></i>${esc(label(picks[i]))}</span><strong>${pct(t.accuracy,1)}</strong><span>${t.evaluated?t.correct+' / '+t.evaluated+' correct':'None evaluated'}</span></button>`).join('')}</div>
    <div id="compareGraph" tabindex="0" role="img" aria-label="Running accuracy by evaluation date. Use left and right arrows to inspect."></div>
    <div class="between comparePeriods"><span>${fmt(anchor.rows[first].date)} – ${fmt(anchor.rows.at(-1).date)}</span>
-    <div class="row">${[[90,'90D'],[180,'6M'],[365,'1Y'],[0,'All']].filter(([d])=>d<n).map(([d,l])=>'<button data-window="'+d+'" aria-pressed="'+(d===periodDays)+'">'+l+'</button>').join('')}</div></div>
-   <p class="compareExplain">Select a method to highlight its line. Running accuracy restarts at the first evaluation in each range. ${shared?'Only confirmation dates eligible for every method are included.':'Each method uses all its own signals.'} ${picks.some(c=>c.entry)?'Saved sketches may include in-sample matches. ':''}Small samples can be misleading. Accuracy measures direction only.</p>
+    <div class="row">${[[7,'1W'],[30,'1M'],[90,'3M'],[180,'6M'],[-1,'YTD'],[365,'1Y'],[0,'All']].filter(([d])=>d<n).map(([d,l])=>'<button data-window="'+d+'" aria-pressed="'+(d===periodDays)+'">'+l+'</button>').join('')}</div></div>
+   `;
+  present();
+  $('compareDetails').innerHTML=`<p class="compareExplain">Each line shows correct calls divided by evaluated signals in this range. ${shared?'Only confirmation dates eligible for every method are included.':'Each method uses all its own signals.'} ${picks.some(c=>c.entry)?'Saved sketches may include in-sample matches. ':''}Small samples can be misleading. Accuracy measures direction only.</p>
    <div class="table compareTable">${thead(['Method','Evaluated','Correct','Incorrect','Unresolved','Accuracy'])}
     ${series.map(({stats:t},i)=>'<tr>'+td(['<span style="--trace:'+colors[i]+'"><i></i>'+esc(label(picks[i]))+'</span>',t.evaluated,t.correct,t.incorrect,t.unresolved,pct(t.accuracy,1)])+'</tr>').join('')}</tbody></table></div>`;
-  $('editComparison').onclick=edit;
+  $('editComparison').onclick=()=>{edit();$('compareDir').focus()};
+  $('closeCompare').onclick=()=>{showDock('results');$('showResults').focus()};
   if(common)$('sharedDays').onchange=e=>{shared=e.target.checked;draw()};
   for(const b of all('[data-window]'))b.onclick=()=>{periodDays=+b.dataset.window;draw()};
   for(const b of all('.methodCards button'))b.onclick=()=>{
@@ -145,13 +165,14 @@ function setupComparison(){
  }
  function renderGraph(series,first,last){
   const graph=$('compareGraph');
-  const w=Math.max(250,graph.clientWidth),h=242,left=10,right=w-45,x=i=>left+(i-first)/(last-first)*(right-left),y=v=>210-1.88*v;
+  const w=Math.max(250,graph.clientWidth),h=Math.max(140,graph.clientHeight),left=10,right=w-52,
+   x=i=>left+(i-first)/Math.max(1,last-first)*(right-left),y=v=>h-32-(h-49)*v/100;
   let svg='';
-  for(const v of [0,25,50,75,100])svg+=poly([[left,y(v)],[right,y(v)]],'#e1e7f0',1)+txt(w-2,y(v)+4,v+'%','end');
-  const ticks=Math.max(2,Math.min(6,Math.floor(w/106)));
+  for(const v of [0,25,50,75,100])svg+=poly([[left,y(v)],[right,y(v)]],'#ebebec',1)+txt(w-2,y(v)+4,v+'%','end');
+  const ticks=Math.min(last-first+1,Math.max(2,Math.min(7,Math.floor(w/106))));
   for(let j=0;j<ticks;j++){
-   const i=Math.round(first+(last-first)*j/(ticks-1));
-   svg+=txt(x(i),233,fmt(anchor.rows[i].date,last-first>270?'year':'short'),j===0?'start':j===ticks-1?'end':'middle');
+   const i=Math.round(first+(last-first)*j/Math.max(1,ticks-1));
+   svg+=txt(x(i),h-8,fmt(anchor.rows[i].date,last-first>270?'year':'short'),j===0?'start':j===ticks-1?'end':'middle');
   }
   const order=series.map((_,i)=>i).sort((a,b)=>Number(a===emphasis)-Number(b===emphasis));
   order.forEach(i=>{
@@ -166,7 +187,7 @@ function setupComparison(){
   const tip=$('compareTip'),cursor=$('compareCursor');
   function inspect(i){
    dayIndex=clamp(i,first,last);
-   const xx=x(dayIndex);cursor.setAttribute('d','M'+xx+' 12V213');
+   const xx=x(dayIndex);cursor.setAttribute('d','M'+xx+' 12V'+(h-31));
    tip.hidden=false;
    tip.innerHTML='<strong>'+fmt(anchor.rows[dayIndex].date)+'</strong>'+series.map(({points},j)=>{
     const p=points.findLast(([d])=>d<=dayIndex);
@@ -182,10 +203,12 @@ function setupComparison(){
    if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();inspect(dayIndex+(e.key==='ArrowRight'?1:-1))}
   };
  }
- let width;
  new ResizeObserver(()=>{
-  if($('compareGraph')&&box.clientWidth!==width){width=box.clientWidth;draw()}
- }).observe(box);
- button.onclick=()=>box.hidden?open():close();
- return {close,sync};
+  if(stage.hidden||!reports.length||!$('compareGraph'))return;
+  const svg=$('compareGraph').querySelector('svg')?.viewBox.baseVal;
+  const graph=$('compareGraph');
+  if(!svg||svg.width!==Math.max(250,graph.clientWidth)||svg.height!==Math.max(140,graph.clientHeight))draw();
+ }).observe(stage);
+ function reveal(){if(box.hidden)open()}
+ return {close,sync,reveal,present};
 }

@@ -28,13 +28,13 @@ class ApiError(Exception):
 
 def invalid(field):
     if field == "coin_id":
-        return ApiError(422, "UNSUPPORTED_ASSET", "Hanya SOL/USD yang didukung.", {"field": field})
-    return ApiError(422, "VALIDATION_ERROR", "Periksa parameter permintaan.", {"field": field})
+        return ApiError(422, "UNSUPPORTED_ASSET", "Only SOL/USD is supported.", {"field": field})
+    return ApiError(422, "VALIDATION_ERROR", "Check the request parameters.", {"field": field})
 
 
 def forbidden():
-    return ApiError(403, "FORBIDDEN", "Akses ditolak.")
+    return ApiError(403, "FORBIDDEN", "Access denied.")
 
 
 def missing():
-    return ApiError(404, "NOT_FOUND", "Data tidak ditemukan.")
+    return ApiError(404, "NOT_FOUND", "Resource not found.")

@@ -75,11 +75,11 @@ class MarketSeries(BaseModel):
 
 
 def upstream():
-    return ApiError(502, "UPSTREAM_ERROR", "Respons penyedia harga tidak valid.")
+    return ApiError(502, "UPSTREAM_ERROR", "Invalid price provider response.")
 
 
 def timeout():
-    return ApiError(503, "UPSTREAM_TIMEOUT", "Waktu pengambilan harga habis.")
+    return ApiError(503, "UPSTREAM_TIMEOUT", "Price request timed out.")
 
 
 class CoinGecko:
@@ -128,7 +128,7 @@ class CoinGecko:
                         error = ApiError(
                             429,
                             "RATE_LIMITED",
-                            "Tunggu sebelum mencoba kembali.",
+                            "Please wait before retrying.",
                             retry_after=delay,
                         )
                     elif res.status_code >= 500:
@@ -287,7 +287,10 @@ def load_series(state, start, end, deadline, *, refresh=False):
     cov = coverage(start, end, [row["date"] for row in rows])
     if cov.actual_start != start or cov.actual_end != end:
         raise ApiError(
-            422, "INSUFFICIENT_DATA", "Batas periode tidak tersedia.", cov.model_dump(mode="json")
+            422,
+            "INSUFFICIENT_DATA",
+            "The requested period is unavailable.",
+            cov.model_dump(mode="json"),
         )
     series = MarketSeries(
         coverage=cov,
@@ -313,6 +316,8 @@ def list_coins(request: Request, response: Response) -> CoinList:
     provider = request.app.state.fetch
     if not dates and isinstance(provider, CoinGecko) and not provider.key:
         response.headers["X-BackSketch-Market"] = "unconfigured"
+    if dates and dates[-1] < today() - DAY and isinstance(provider, CoinGecko) and provider.key:
+        response.headers["X-Xemem-Market"] = "refresh"
     return CoinList(items=[Coin(symbol=coin.symbol, name=coin.name, coverage=cov)])
 
 

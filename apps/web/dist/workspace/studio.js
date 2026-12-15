@@ -20,15 +20,13 @@ function templateArt(kind,side,points=null){
  if(!levels||levels.length<2)return '';
  const path=levels.map((v,i)=>[22+244*(points?points[i][0]/points.at(-1)[0]:i/(levels.length-1)),104-68*v+(up?4:-4)]);
  const [lastX,lastY]=path.at(-1),endY=clamp(lastY+(up?-43:43),11,129);
- const reference=(kind==='double'||kind==='head')?poly([[9,path[kind==='double'?Math.floor(path.length/2):2][1]],[311,path[kind==='double'?Math.floor(path.length/2):2][1]]],'#9eacc3',1,'stroke-dasharray="4 4"'):'';
- const shadow=path.map(([x,y])=>[x,y+2]);
- const area=`<polygon fill="#245bfa" opacity=".055" points="22,123 ${path.join(' ')} 266,123"/>`;
+ const reference=(kind==='double'||kind==='head')?poly([[9,path[kind==='double'?Math.floor(path.length/2):2][1]],[311,path[kind==='double'?Math.floor(path.length/2):2][1]]],'#b3b3b5',1,'stroke-dasharray="4 4"'):'';
  const arrow=poly([[lastX,lastY],[301,endY]],color,2.4,'stroke-dasharray="4 5"');
  const angle=Math.atan2(endY-lastY,301-lastX);
  const head=poly([angle-.65,0,angle+.65].map((a,i)=>i===1?[301,endY]:[301-10*Math.cos(a),endY-10*Math.sin(a)]),color,2.4);
  return `<svg viewBox="0 0 320 140" class="templateArt" aria-hidden="true">
-  ${reference}${area}${poly(shadow,'#fff',5)}${poly(path,'#245bfa',2.5)}${path.length>=3?arrow+head:''}
-  ${path.length<=40?path.map(([x,y])=>circle(x,y,4,'white','stroke="#245bfa" stroke-width="2.2"')).join(''):''}
+  ${reference}${poly(path,'#19191b',2.5)}${path.length>=3?arrow+head:''}
+  ${path.length<=40?path.map(([x,y])=>circle(x,y,4,'white','stroke="#19191b" stroke-width="2.2"')).join(''):''}
  </svg>`;
 }
 // Reuse the library artwork with relative day offsets. The dashed projection is illustrative.
@@ -56,7 +54,7 @@ function renderSketch(){
    <p>${reminder}</p>
   </div>
  </div>`;
- const heading=`<div class="between"><h2>${dir} pivots</h2><button class="blue" id="openPivots">${count?'Edit pivots':'Enter dates and prices'}</button></div>`;
+ const heading=`<div class="between"><h2>${dir} pivots</h2><button class="textAction" id="openPivots">${count?'Edit pivots':'Enter dates and prices'}</button></div>`;
  const sheet=$('draftSheet');
  sheet.innerHTML=heading+(count?
   '<div class="table">'+thead(['Pivot','Preview date','Price (USD)','Day','Change'])+
@@ -73,20 +71,10 @@ function tile(kind,side,more){
  return `<button class="tile" data-kind="${kind}" data-dir="${side}">
   <span class="art">${templateArt(kind,side)}</span>
   <span class="desc">
-   <span class="disposition ${side}">${side==='up'?'↗':'↘'} ${directionName(side)}</span>
    <strong>${info[i]}</strong>
+   <span class="strategyStatus" data-status="${strategyStatus(kind)}">${strategyStatus(kind)}</span>
    ${more?`<span class="explain">${info[i+2]}</span><span class="tileFoot">${builtins[kind]?.rule?'OHLC rule':templatePoints(kind,side).at(-1)[0]+'d template'} <b>Test pattern ${icon('arrow')}</b></span>`:icon('arrow')}
   </span></button>`;
-}
-function activity(){
- $('recentRuns').innerHTML=runs.length?runs.slice(0,3).map((r,i)=>`<button class="runLink" data-history="${i}">
-  <span><strong>${esc(runName(r))}</strong><small>${runSide(r)} · ${esc(sourceName(r))} · ${r.horizon}d horizon</small></span>
-  <span>${r.total.found} matches</span><span>${pct(r.total.accuracy,1)}<small>Accuracy</small></span>${icon('arrow')}</button>`).join(''):
-  `<div class="startHere">${icon('bars')}<div><b>Your first backtest starts with a shape</b><p>Pick a pattern above or draw your own on the daily chart.</p></div><button class="outline" data-do="draw">Draw pattern</button></div>`;
- const seen=new Set();
- const saved=versions.map((v,i)=>({v,i})).filter(({v})=>!seen.has(v.id)&&seen.add(v.id)).slice(0,3);
- $('personal').hidden=!saved.length;
- $('personal').innerHTML='<h2>My strategies</h2>'+saved.map(({v,i})=>`<button data-open="${i}" class="runLink"><span>${esc(v.name)}</span><small>v${v.version}</small>${icon('arrow')}</button>`).join('');
 }
 function library(){
  toggle('librarySide',librarySide);
@@ -100,7 +88,7 @@ function library(){
  }
  $('builtinsHead').hidden=$('library').hidden=!builtinsVisible;
  $('savedHead').hidden=$('saved').hidden=!savedVisible;
- const cards=Object.keys(methods).filter(k=>(!remote()||builtins[k])&&matches(methods[k][librarySide==='up'?0:1]));
+ const cards=Object.keys(methods).filter(k=>(!remote()||builtins[k])&&matches(methods[k][librarySide==='up'?0:1])).sort(betaFirst);
  $('library').innerHTML=cards.map(k=>tile(k,librarySide,true)).join('')||blank('No templates found','Try the other direction or a different name.');
  $('saved').innerHTML=versions.map((v,i)=>{
   if(!matches(v.name))return '';
@@ -131,13 +119,13 @@ function manageVersion(i){
    initMethod('custom','both',entry);
    editing=editingVersion=null;unsaved=true;
    $('strategyName').value=entry.name.slice(0,37)+' (copy)';
-   sync();go('workspace');
+   sync();selectSide('setup');go('workspace');
   });
  };
  if(!local)return;
  const commit=(next,message)=>{
   try{
-   localStorage.setItem('backsketch.strategies',JSON.stringify(next));
+   localStorage.setItem(userStorageKey('backsketch.strategies'),JSON.stringify(next));
   }catch{return toast('Could not update browser storage.')}
   if(editing===entry.id&&editingVersion===entry.version){
    if(!next[i]||next[i].id!==entry.id||next[i].version!==entry.version){
@@ -167,11 +155,12 @@ function stacked(t){
  return `<div class="stacked" aria-hidden="true"><i style="flex:${t.correct}"></i><i style="flex:${t.incorrect}"></i><i style="flex:${t.unresolved}"></i></div>`;
 }
 function directionBars(run){
- return ['up','down'].map(side=>{
-  const group=run[side];
-  const ratio=group.evaluated?`<small title="Correct / evaluated">${group.correct} / ${group.evaluated}</small>`:'';
-  return `<div class="dirStat"><div class="between"><span>${directionName(side)}</span>${ratio}<b>${pct(group.accuracy,1)}</b></div>
-   <div class="meter"><i style="width:${group.accuracy||0}%"></i></div></div>`;
+ return run.patterns.map(({dir})=>{
+  const group=run[dir];
+  const ratio=group.evaluated?group.correct+' / '+group.evaluated:'—';
+  return `<div class="dirStat"><span>${directionName(dir)}</span>
+   <span class="meter" aria-hidden="true"><i style="width:${group.accuracy||0}%"></i></span>
+   <small title="Correct / evaluated">${ratio}</small><b>${pct(group.accuracy,1)}</b></div>`;
  }).join('');
 }
 function outcomeList(t,interactive=false){
@@ -185,26 +174,28 @@ function outcomeList(t,interactive=false){
 function scoreBlock(r){
  const {total:t,patterns}=r;
  const title=patterns.length===2?'Combined':directionName(patterns[0].dir);
- const rate=t.accuracy??0;
- return `<div class="scoreBlock">
-  <div class="rateDial" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100" stroke-dasharray="${rate} 100"/></svg><b>${t.correct}<small>/${t.evaluated}</small></b></div>
-  <div><span>${title} accuracy</span><div class="scoreValue">${pct(t.accuracy,1)}</div>
-  <div class="scoreSub">${t.correct} correct · ${t.evaluated} evaluated</div></div>
-  </div><div class="outcomes">${stacked(t)}${outcomeList(t,true)}</div><div class="breakdown">${directionBars(r)}</div>`;
+ return `<div class="resultStrip">
+   <div class="accuracy">
+    <div class="scoreValue">${pct(t.accuracy,1)}</div>
+    <div><strong>${title} accuracy</strong><div class="scoreSub">${t.correct} correct · ${t.evaluated} evaluated</div></div>
+   </div>
+   ${outcomeList(t,true)}
+   <div class="directionStats">${directionBars(r)}</div>
+  </div>`;
 }
 function summaryNotes(r){
  const t=r.total,notes=new Set();
  if(!t.found)notes.add(r.rule?'No matches. Try a longer period.':'No matches. Try lowering similarity.');
  else if(!t.evaluated)notes.add('No matches with enough future data.');
- else if(t.evaluated<30)notes.add('Small sample · '+t.evaluated+' evaluated');
+ else if(t.evaluated<30)notes.add('Small sample');
  else if(r.warnings?.includes('LOW_SAMPLE_SIZE'))notes.add('Small sample in one direction');
  if(r.kind==='custom')notes.add('May include in-sample matches.');
  if(r.patterns.length===1)notes.add('Combined accuracy needs both directions.');
  if(r.warnings?.includes('DIRECTION_CONFLICT'))notes.add('Some dates have opposing signals.');
  const experimental=r.warnings?.includes('EXPERIMENTAL_ENGINE');
  return `<div class="testNotes">${[...notes].map(note=>'<p>'+note+'</p>').join('')}
-  <div>${r.engine?'Engine '+esc(r.engine)+(experimental?' · Experimental':''):esc(r.source)} · ${r.horizon}d</div>
-  ${t.found?'<button class="blue jumpResults" id="inspectFirst">Inspect matches '+icon('chart')+'</button>':''}</div>`;
+  <div>${r.engine?'Engine '+esc(r.engine)+(experimental?' · Experimental':''):esc(r.source)}</div>
+  ${t.found?'<button class="textAction jumpResults" id="inspectFirst">Inspect matches '+icon('arrow')+'</button>':''}</div>`;
 }
 
 // Reports are always derived from one immutable run and one direction selection.
@@ -257,7 +248,7 @@ function enableReportMatches(run,list){
   shown=bin==='all'?list:list.filter(m=>moveBin(m.change)===bin);
   const label=bin==='all'?'All price changes':binDescriptions[bin];
   tray.innerHTML=`<div class="between"><h3>${label} · ${shown.length} ${shown.length===1?'match':'matches'}</h3>
-    ${bin==='all'?'':'<button class="blue" data-all>Show all</button>'}</div>
+    ${bin==='all'?'':'<button class="textAction" data-all>Show all</button>'}</div>
     <div class="table" role="region" aria-label="Historical matches" tabindex="0">`+
     thead(['Confirmation','Pattern','Direction','Similarity','Change','Outcome','Replay'])+
     shown.map((m,i)=>{
@@ -309,7 +300,7 @@ function renderReport(){
  <div class="between reportBottom"><p>${group.evaluated<30?'Small sample. ':''}${!both?'Combined accuracy needs both directions. ':''}Matches can overlap. Accuracy measures direction, not profit.${r.kind==='custom'?' Matches may be in-sample.':''}</p>
  <div class="row">
   ${list.length?`<button class="outline" id="toggleMatches" aria-controls="reportMatches" aria-expanded="false">View matches (${list.length})</button>`:''}
-  <button class="blue" id="reportOpen">Open in workspace ${icon('arrow')}</button></div></div>`;
+  <button class="textAction" id="reportOpen">Open in workspace ${icon('arrow')}</button></div></div>`;
  enableReportMatches(r,list);
  if(both){
   toggle('reportSide',reportSide);
@@ -341,7 +332,7 @@ function historyView(){
   $('history').innerHTML=`<div class="emptyHistory"><div class="art">${templateArt('double','up')}</div>
    <h2>No backtests yet</h2><p>Test a pattern to see your matches, accuracy and price changes here.</p>
    <button class="btn primary" data-kind="double" data-dir="both">Test double bottom / top ${icon('arrow')}</button>
-   <button class="blue" data-do="draw">Draw a pattern</button></div>`;
+   <button class="textAction" data-do="draw">Draw a pattern</button></div>`;
   return;
  }
  if(!runs.includes(activeReport)){activeReport=runs[0];reportSide='all'}
@@ -393,7 +384,7 @@ function setupStudio(){
   b.title+=' ('+key.toUpperCase()+')';b.setAttribute('aria-keyshortcuts',key);
  }
  document.addEventListener('keydown',e=>{
-  if(e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('modal').open||$('workspace').hidden||
+  if(e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('modal').open||workspaceMode==='live'||!$('futuresBoard').hidden||!ready||
    e.target.matches('input,select,textarea,[contenteditable]'))return;
   const key=e.key.toLowerCase();
   if(Object.hasOwn(bindings,key)){setTool(bindings[key]);return}
@@ -439,10 +430,10 @@ function replay(run,match){
   let plot='';
   for(let i=-2;i<=2;i++){
    const p=(lo+hi)/2+span*i/4;
-   plot+=poly([[10,y(p)],[w-73,y(p)]],'#e3e8f0',1)+txt(w-4,y(p)+4,num(p),'end');
+   plot+=poly([[10,y(p)],[w-73,y(p)]],'#e9e9ea',1)+txt(w-4,y(p)+4,num(p),'end');
   }
   if(frame>=confirm){
-   plot+=rect(x(confirm),8,x(frame)-x(confirm),h-16,'#f1f4fd','opacity=".65"')+confirmationBand(x(confirm),step,23,h-8);
+   plot+=rect(x(confirm),8,x(frame)-x(confirm),h-16,'#f5f5f6','opacity=".65"')+confirmationBand(x(confirm),step,23,h-8);
    plot+=poly([[x(confirm),8],[x(confirm),h-8]],ink,1,'stroke-dasharray="4 4"');
    plot+=txt(x(confirm)+(x(confirm)>w/2?-5:5),18,'Signal',x(confirm)>w/2?'end':'start',ink);
   }
@@ -450,9 +441,9 @@ function replay(run,match){
    plot+=candleSeries(visible,x,y,step);
   }else{
   if(line.length>1)plot+=poly(line.slice(0,confirm+1),dirColor,2.6);
-  if(frame>confirm)plot+=poly(line.slice(confirm),blue,2.6);
+  if(frame>confirm)plot+=poly(line.slice(confirm),chartInk,2.6);
   if(frame>=confirm)plot+=circle(x(confirm),y(prices[confirm]),4,ink);
-  plot+=circle(x(frame),y(latest),8,blue,'opacity=".14"')+circle(x(frame),y(latest),4.6,blue,'stroke="white" stroke-width="2"');
+  plot+=circle(x(frame),y(latest),8,chartInk,'opacity=".14"')+circle(x(frame),y(latest),4.6,chartInk,'stroke="white" stroke-width="2"');
   }
   svg.innerHTML=plot;
   $('replayPrice').textContent='$'+num(latest);

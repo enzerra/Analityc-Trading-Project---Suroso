@@ -7,7 +7,7 @@
 .heatSymbol{margin-top:5px;font-size:var(--body);gap:8px}
 .heatSymbol .sol{width:23px;height:23px}
 .heatSymbol span{color:var(--sub);padding:0 11px;border-right:1px solid var(--line);border-left:1px solid var(--line)}
-.heatSymbol a{color:var(--blue);font-size:var(--small)}
+.heatSymbol a{color:var(--ink);font-size:var(--small)}
 .heatSymbol a:hover{text-decoration:underline}
 .heatActions{gap:6px}
 #jumpDepth{margin-left:12px;height:35px;padding:0 11px;font-size:var(--small)}
@@ -16,52 +16,52 @@
 .heatTools h2{font-size:var(--section);margin-right:5px}
 .heatFilters,.heatViews{gap:8px}
 .heatTools select,#sortDepth{width:auto;padding:7px 27px 7px 10px;background-position:right 7px center;border-color:transparent;background-color:var(--soft);font-size:var(--small);font-weight:500;line-height:1.42;border-radius:7px}
-.heatTools select:hover,#sortDepth:hover{border-color:#bbc7da}
+.heatTools select:hover,#sortDepth:hover{border-color:#ceced0}
 #heatStyle{width:120px}
 .palette{position:relative;display:flex;align-items:center}
 #palette{padding-left:47px}
 .palette i,.scaleStrip{background:var(--ramp);height:11px;border-radius:3px}
 .palette i{width:31px;position:absolute;left:9px;pointer-events:none}
 .intensity{display:flex;gap:9px;align-items:center;margin-left:9px;font-size:var(--small);color:var(--sub)}
-#heatPercent{color:#1d293d;width:50px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#heatPercent{color:#262629;width:50px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #intensity,#heatWindow{cursor:pointer;appearance:none;height:29px;padding:0;border:none;background:transparent;width:clamp(80px,9vw,180px)}
 #intensity::-webkit-slider-runnable-track{background:var(--ramp);height:9px;border-radius:4px}
 #intensity::-moz-range-track{background:var(--ramp);height:9px;border-radius:4px}
-#intensity::-webkit-slider-thumb,#heatWindow::-webkit-slider-thumb{appearance:none;border:2px solid #fff;background:#2555aa;width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1px #a0b3cb;margin-top:-3px}
-#heatWindow::-webkit-slider-runnable-track{height:4px;background:#e1e8f5;border-radius:3px}
+#intensity::-webkit-slider-thumb,#heatWindow::-webkit-slider-thumb{appearance:none;border:2px solid #fff;background:var(--ink);width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1px #858589;margin-top:-3px}
+#heatWindow::-webkit-slider-runnable-track{height:4px;background:var(--soft);border-radius:3px}
 #heatWindow::-webkit-slider-thumb{height:13px;width:13px;margin-top:-4.5px}
-#heatWindow::-moz-range-track{height:4px;background:#e1e8f5}
+#heatWindow::-moz-range-track{height:4px;background:var(--soft)}
 #heatPeriods{gap:2px;margin-right:5px}
-#heatPeriods button{height:32px;padding:0 10px;color:#566378;font-size:var(--small);font-weight:500;border-radius:6px}
+#heatPeriods button{height:32px;padding:0 10px;color:var(--sub);font-size:var(--small);font-weight:500;border-radius:6px}
 #heatPeriods button:hover{background:var(--soft)}
-#heatPeriods button.on{color:var(--blue);background:#eaf1ff;font-weight:600}
-.heatViews .icon,#heatPan .icon{height:31px;width:31px;color:#4a596f}
+#heatPeriods button.on{color:var(--ink);background:var(--soft);font-weight:600}
+.heatViews .icon,#heatPan .icon{height:31px;width:31px;color:var(--sub)}
 .heatViews .icon .ico{width:17px}
-#heatGraph{position:relative;isolation:isolate;height:clamp(335px,49vh,630px);background:#fbfcfe;overflow:hidden}
+#heatGraph{position:relative;isolation:isolate;height:clamp(335px,49vh,630px);background:var(--muted);overflow:hidden}
 #heatCanvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 #heatCanvas:focus-visible{outline-offset:-2px}
-#heatSourceTag{position:absolute;bottom:34px;right:85px;pointer-events:none;font-size:var(--caption);color:#64758e;padding:2px 4px;background:#ffffffbf;border-radius:4px}
+#heatSourceTag{position:absolute;bottom:34px;right:85px;pointer-events:none;font-size:var(--caption);color:var(--sub);padding:2px 4px;background:#ffffffbf;border-radius:4px}
 #heatCursor,#heatCursor i,#heatCursor b{position:absolute;pointer-events:none}
 #heatCursor{inset:0}
-#heatCursor i{left:var(--x);height:calc(100% - 30px);border-left:1px dashed #26344cb3}
-#heatCursor b{top:var(--y);width:calc(100% - 60px);border-top:1px dashed #26344cb3}
-#levelTip,#heatNotice{position:absolute;pointer-events:none;background:#fff;box-shadow:0 4px 22px #1123401c;border:1px solid #dce4ed;border-radius:9px;font-size:var(--small);padding:12px 14px;font-variant-numeric:tabular-nums;z-index:2}
+#heatCursor i{left:var(--x);height:calc(100% - 30px);border-left:1px dashed #131315b3}
+#heatCursor b{top:var(--y);width:calc(100% - 60px);border-top:1px dashed #131315b3}
+#levelTip,#heatNotice{position:absolute;pointer-events:none;background:#fff;box-shadow:0 4px 22px #1313151c;border:1px solid var(--line);border-radius:9px;font-size:var(--small);padding:12px 14px;font-variant-numeric:tabular-nums;z-index:2}
 #levelTip{width:min(236px,94%);color:var(--sub)}
 #levelTip .between{margin-top:7px;font-size:var(--caption)}
 #levelTip .between span+span{font-weight:600;color:var(--ink)}
 #heatNotice{left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,90%);text-align:center}
-.heatScale{padding:8px 14px 8px 18px;border-top:1px solid var(--line);font-size:var(--caption);color:#475773}
+.heatScale{padding:8px 14px 8px 18px;border-top:1px solid var(--line);font-size:var(--caption);color:var(--sub)}
 .scaleStrip{width:124px;height:8px}
 #heatPan{gap:5px}
 #heatPan .icon{font-size:1.28rem}
 #heatWindow{width:110px}
 #heatDates{width:206px;text-align:right}
-#heatUnits,#levelHint,#levelSource{font-size:var(--small);color:#616f82}
-#heatNote,.levelHead p{font-size:var(--small);line-height:1.55;color:#59697c}
+#heatUnits,#levelHint,#levelSource{font-size:var(--small);color:var(--sub)}
+#heatNote,.levelHead p{font-size:var(--small);line-height:1.55;color:var(--sub)}
 #heatNote{margin-top:11px}
 #depthPanel{margin-top:27px;outline:none}
 #depthPanel h2{font-size:1.2rem}
-#depthPanel h2 span{color:#58667d;font-size:var(--body);margin-left:3px;font-weight:500}
+#depthPanel h2 span{color:var(--sub);font-size:var(--body);margin-left:3px;font-weight:500}
 .levelHead p{margin:4px 0 0}
 #levelList{display:flex;gap:5px;margin:15px 0;overflow:auto;padding:3px}
 #levelList .depthLabels,#levelList button{display:grid;gap:4px;grid-template-rows:26px 42px 42px;font-size:var(--small);text-align:center;align-items:stretch}
@@ -69,10 +69,10 @@
 #levelList .depthLabels span{align-self:center}
 #levelList button{min-width:98px;flex:1;justify-content:stretch;grid-template-columns:minmax(0,1fr);border-radius:6px;font-variant-numeric:tabular-nums}
 #levelList button b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
-#levelList button[aria-pressed=true] b{color:var(--blue);font-weight:600}
+#levelList button[aria-pressed=true] b{color:var(--ink);font-weight:600}
 #levelList button:hover b{text-decoration:underline}
 .depthAmount{display:flex;align-items:center;justify-content:center;border-radius:5px;font-weight:600}
-#depthDetail{display:flex;gap:6px 26px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:8px;background:#f6f8fb;font-variant-numeric:tabular-nums;font-size:var(--small);color:#334359}
+#depthDetail{display:flex;gap:6px 26px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:8px;background:var(--muted);font-variant-numeric:tabular-nums;font-size:var(--small);color:#262629}
 #depthDetail span:last-child{color:var(--sub);margin-left:auto}
 #heatPanel.fullHeat{position:fixed;inset:0;z-index:22;display:flex;flex-direction:column;border:none;border-radius:0;overflow:auto}
 .fullHeat #heatGraph{flex:1;min-height:250px}

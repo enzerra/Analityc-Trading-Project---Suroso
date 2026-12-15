@@ -105,7 +105,7 @@ def as_strategy(row, slots=None):
 
 
 def key_conflict():
-    return ApiError(409, "IDEMPOTENCY_CONFLICT", "Key sudah digunakan untuk input berbeda.")
+    return ApiError(409, "IDEMPOTENCY_CONFLICT", "Key already used with different input.")
 
 
 @router.post("", status_code=201)
@@ -200,9 +200,7 @@ def list_strategies(
     if request.app.state.settings.matching_engine_version in ("3.1.4", "3.1.5"):
         for item in items:
             if item.patterns.bullish and item.patterns.bullish.rule_type == "bullish_pin_bar":
-                item.description = (
-                    "Sumbu dominan minimal 65% dan badan terlihat minimal 4% rentang candle."
-                )
+                item.description = "The dominant wick must cover at least 65% and the body at least 4% of the range."
     return Page(items=items, total_items=total, **params.model_dump())
 
 
@@ -215,7 +213,7 @@ def put_pattern(
     with request.app.state.db.begin() as conn:
         strategy = get_strategy(conn, owner, id, lock=True)
         if strategy.type == "builtin":
-            raise ApiError(403, "READ_ONLY", "Strategi bawaan tidak dapat diubah.")
+            raise ApiError(403, "READ_ONLY", "Built-in strategies are read-only.")
         current = getattr(active(conn, [strategy])[id], direction)
         version = current.version if current else 0
         data = body.model_dump(exclude={"expected_version"})
@@ -226,7 +224,9 @@ def put_pattern(
         ):
             return current
         if body.expected_version != version:
-            raise ApiError(409, "VERSION_CONFLICT", "Muat ulang versi aktif.", {"version": version})
+            raise ApiError(
+                409, "VERSION_CONFLICT", "Reload the active version.", {"version": version}
+            )
         row = conn.execute(
             patterns.insert()
             .values(
@@ -251,7 +251,10 @@ def resolve(conn, owner, sid, directions):
         pattern = getattr(slots, direction)
         if not pattern:
             raise ApiError(
-                422, "MISSING_PATTERN", "Simpan pola untuk arah ini.", {"direction": direction}
+                422,
+                "MISSING_PATTERN",
+                "Save a pattern for this direction.",
+                {"direction": direction},
             )
         result.append(pattern)
     return result

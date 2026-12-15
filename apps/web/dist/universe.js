@@ -1,4 +1,4 @@
-// BackSketch • The same particle grid folds into each successive surface.
+// Xemem • The same particle grid folds into each successive surface.
 (()=>{
 const canvas=document.querySelector('#sky'), ctx=canvas.getContext('2d',{alpha:true});
 const scenes=[...document.querySelectorAll('.scene')],flash=document.querySelector('#flash');

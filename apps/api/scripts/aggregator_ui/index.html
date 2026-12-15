@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Aggregator · Xemem</title>
+  <link rel="stylesheet" href="/assets/aggregator.css">
+  <script type="module" src="/assets/aggregator.js"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <div class="brand"><span class="logo" aria-hidden="true">▟</span> Xemem</div>
+    <span class="internal">Internal demo</span>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div><h1>AI Aggregator</h1><p>Find patterns on the SOL/USD chart and follow similar setups through history.</p></div>
+      <form id="controls" class="controls">
+        <label>UTC date<input id="date" name="date" type="date" aria-describedby="date-hint"></label>
+        <label>Horizon<select id="horizon" name="horizon">
+          <option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option>
+        </select></label>
+        <button id="live" type="button" class="secondary">Today</button>
+      </form>
+      <span id="date-hint" hidden>Clear the date to return to today.</span>
+    </div>
+    <div class="dashboard">
+      <section class="panel market" aria-labelledby="pair">
+        <div class="panel-head">
+          <div><h2 id="pair">SOL<span class="pair-divider">/</span>USD</h2><p>Coinbase Exchange · 1D · UTC</p></div>
+          <span id="market-status" class="status" role="status">Loading</span>
+        </div>
+        <div class="quote"><strong id="price">—</strong><span id="change"></span></div>
+        <div class="plot">
+          <canvas id="chart" role="img" aria-label="38 daily SOL/USD candles"></canvas>
+          <div id="tooltip" class="tooltip" hidden></div>
+        </div>
+        <div class="chart-footer"><span id="chart-range">38 daily candles</span><span id="chart-update"></span></div>
+        <p id="chart-message" class="notice" hidden></p>
+      </section>
+      <section class="panel ranking" aria-labelledby="ranking-title">
+        <div class="panel-head">
+          <div><h2 id="ranking-title">Top patterns</h2><p id="ranking-date">Ranked by historical accuracy</p></div>
+          <button id="refresh" type="button" class="secondary">Refresh</button>
+        </div>
+        <div id="card-status" class="empty" role="status">Analyzing Coinbase candles…</div>
+        <p id="ranking-note" class="notice" role="status" hidden></p>
+        <ol id="cards" class="cards"></ol>
+      </section>
+    </div>
+    <p class="footnote">Live scores are measured against the median for reference charts without the pattern. Historical accuracy counts similar events that moved in the expected direction at the chosen horizon.</p>
+  </main>
+  <dialog id="backtest" aria-labelledby="backtest-title">
+    <div class="modal-head">
+      <div><h2 id="backtest-title">Backtest</h2><p id="backtest-summary" role="status"></p></div>
+      <form method="dialog"><button class="secondary">Close</button></form>
+    </div>
+    <div id="backtest-details" class="table-wrap"></div>
+    <button id="backtest-reload" type="button" class="secondary" hidden>Refresh recommendations</button>
+  </dialog>
+  <template id="card-template">
+    <li class="card">
+      <div class="card-title"><h3></h3><span class="direction"></span></div>
+      <span class="pattern-state" hidden></span>
+      <div class="metrics">
+        <div><span>Historical accuracy</span><strong class="accuracy"></strong></div>
+        <div><span class="similarity-label">Best shape score</span><strong class="similarity"></strong></div>
+      </div>
+      <p class="comparison" hidden></p>
+      <p class="sample"></p><span class="small-sample" hidden>Small sample</span>
+      <div class="analysis"><h4>Pattern evidence</h4><p class="ai-selection" hidden></p><ul></ul></div>
+      <button type="button" class="primary">Open backtest <span aria-hidden="true">↗</span></button>
+    </li>
+  </template>
+</body>
+</html>

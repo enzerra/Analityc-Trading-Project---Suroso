@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),all=selector=>[...document.querySelectorAll(selector)];
-const blue='#2962ff',green='#009977',red='#e14a55',muted='#646c7c';
+const chartInk='#171719',green='#008774',red='#d14a52',muted='#626265';
 const formatNumbers=new Map();
 const num=(v,n=2)=>{
  if(!formatNumbers.has(n))formatNumbers.set(n,new Intl.NumberFormat('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}));
@@ -42,13 +42,13 @@ function picture(kind,dir,small=false,custom=null){
  const c=dir==='up'?green:red;
  const target=[271,clamp(pts.at(-1)[1]+(dir==='up'?-41:41),8,h-8)];
  const id='pattern'+Math.random().toString(36).slice(2);
- let s='<svg class="preview" viewBox="0 0 300 '+h+'" aria-label="'+(dir==='up'?'Bullish':'Bearish')+' pattern"><defs><pattern width="13" height="13" patternUnits="userSpaceOnUse" id="'+id+'">'+circle(3,3,.8,'#ced7e7')+'</pattern></defs>';
- s+=rect(0,0,w,h,'#f6f8fd')+rect(0,0,w,h,'url(#'+id+')');
- if(kind==='double'||kind==='head')s+=poly([[10,pts[kind==='double'?Math.floor(n/2):2][1]],[288,pts[kind==='double'?Math.floor(n/2):2][1]]],'#b2becf',1.2,'stroke-dasharray="4 4"');
- s+=poly(pts,blue,small?3:2.5)+poly([pts.at(-1),target],c,2.5,'stroke-dasharray="5 5"');
+ let s='<svg class="preview" viewBox="0 0 300 '+h+'" aria-label="'+(dir==='up'?'Bullish':'Bearish')+' pattern"><defs><pattern width="13" height="13" patternUnits="userSpaceOnUse" id="'+id+'">'+circle(3,3,.8,'#d5d5d7')+'</pattern></defs>';
+ s+=rect(0,0,w,h,'#fafafa')+rect(0,0,w,h,'url(#'+id+')');
+ if(kind==='double'||kind==='head')s+=poly([[10,pts[kind==='double'?Math.floor(n/2):2][1]],[288,pts[kind==='double'?Math.floor(n/2):2][1]]],'#a8a8ab',1.2,'stroke-dasharray="4 4"');
+ s+=poly(pts,chartInk,small?3:2.5)+poly([pts.at(-1),target],c,2.5,'stroke-dasharray="5 5"');
  const [x,y]=target,d=dir==='up'?1:-1;
  s+=poly([[x-10,y+d],[x,y],[x-2,y+d*10]],c,2.3);
- if(n<18)pts.forEach(([x,y])=>s+=circle(x,y,small?4.7:4.1,'white','stroke="'+blue+'" stroke-width="2.4"'));
+ if(n<18)pts.forEach(([x,y])=>s+=circle(x,y,small?4.7:4.1,'white','stroke="'+chartInk+'" stroke-width="2.4"'));
  return s+'</svg>';
 }
 function average(data,len,ema){
@@ -61,7 +61,7 @@ function average(data,len,ema){
 }
 const studies=[['SMA 20',20,false,'#d88a16'],['SMA 50',50,false,'#8b53df'],['EMA 12',12,true,'#14a78f']];
 // The same wick/body geometry is used on the USD chart, normalized comparison and replay.
-const candleUp='#0c806f',candleDown='#c44259';
+const candleUp='#008774',candleDown='#d14a52';
 const candleColor=row=>row.price>=row.open?candleUp:candleDown;
 function candleSeries(series,x,y,step){
  const width=clamp(step*.66,.6,25),stroke=clamp(step*.096,.65,1.9);
@@ -85,7 +85,7 @@ function candleSeries(series,x,y,step){
 }
 function confirmationBand(x,step,top,bottom){
  const width=clamp(step,7,34);
- return rect(x-width/2,top,width,bottom-top,'#dceeff','class="confirmBand"');
+ return rect(x-width/2,top,width,bottom-top,'#e3e3e4','class="confirmBand"');
 }
 function candleHeading(row,previous){
  const color=candleColor(row);
@@ -99,8 +99,8 @@ function shapeOverlay(target,values,start,end,x,y){
  const lo=Math.min(...values),span=Math.max(...values)-lo;
  const t0=target[0][0],duration=target.at(-1)[0]-t0;
  const reference=target.map(([t],i)=>[x(start+(t-t0)*(end-start)/duration),y(lo+levels[i]*span)]);
- let s=poly(reference,'#fff',4.6,'opacity=".9"')+poly(reference,blue,2.25,'stroke-dasharray="5 4"');
- if(reference.length<=40)for(const [a,b] of reference)s+=circle(a,b,3.3,'white','stroke="'+blue+'" stroke-width="2"');
+ let s=poly(reference,'#fff',4.6,'opacity=".9"')+poly(reference,chartInk,2.25,'stroke-dasharray="5 4"');
+ if(reference.length<=40)for(const [a,b] of reference)s+=circle(a,b,3.3,'white','stroke="'+chartInk+'" stroke-width="2"');
  return '<g class="templateTrace">'+s+'</g>';
 }
 function chartNavigator(data,first,last,visible){
@@ -118,7 +118,7 @@ function chartNavigator(data,first,last,visible){
    const x=m.end*1000/(n-1),color=m.dir==='up'?green:red;
    return rect(x-1.5,m.dir==='up'?28:0,3,7,color,'opacity=".8"')
   }).join('');
-  svg.innerHTML='<polygon points="0,35 '+pts.join(' ')+' 1000,35" fill="#e8eef9"/>'+poly(pts,'#8199c7',1,'vector-effect="non-scaling-stroke"')+marks;
+  svg.innerHTML='<polygon points="0,35 '+pts.join(' ')+' 1000,35" fill="#eeeeef"/>'+poly(pts,'#909094',1,'vector-effect="non-scaling-stroke"')+marks;
  }
  const size=last-first+1;
  input.max=n-size;
@@ -223,12 +223,12 @@ class Chart {
   const xx=x(i),yy=y(r.price),cursorY=this.work?b:yy;
   const pointer=this.svg.querySelector('.cursor');
   const dash='stroke-dasharray="4 4"';
-  pointer.innerHTML=poly([[xx,4],[xx,bottom]],'#8794ab',1,dash)+poly([[1,cursorY],[right,cursorY]],'#8794ab',1,dash)+circle(xx,yy,4.5,blue,'stroke="white" stroke-width="2"');
+  pointer.innerHTML=poly([[xx,4],[xx,bottom]],'#929295',1,dash)+poly([[1,cursorY],[right,cursorY]],'#929295',1,dash)+circle(xx,yy,4.5,chartInk,'stroke="white" stroke-width="2"');
   const sketching=this.work&&custom()&&!selected&&tool!=='pan';
   if(sketching){
    const {points}=activeDraft(),last=points.at(-1),aim=tool==='predict';
    const valid=(!last||i>last[0])&&(!aim||points.length>=3&&(side==='up'?price(b)>last[1]:price(b)<last[1]));
-   const color=aim?(side==='up'?green:red):'#162446';
+   const color=aim?(side==='up'?green:red):'#18181b';
    const line=last&&valid?poly([[x(last[0]),y(last[1])],[xx,b]],color,1.8,dash):'';
    const mark=valid?circle(xx,b,5,'white','stroke="'+color+'" stroke-width="2"'):'';
    pointer.insertAdjacentHTML('beforeend','<g clip-path="url(#maskworkPlot)">'+line+mark+'</g>');
@@ -239,8 +239,8 @@ class Chart {
   const axisText=relative?num(clamp((price(b)-map.min)/map.span,0,1),3):num(this.work?price(b):r.price);
   const labelY=clamp(cursorY,11,bottom-10);
   pointer.insertAdjacentHTML('beforeend',
-   rect(dateX-51,bottom+5,102,23,'#192335','rx="4"')+txt(dateX,bottom+21,fmt(r.date),'middle','white')+
-   rect(right+4,labelY-11,61,22,'#192335','rx="4"')+txt(right+34,labelY+4,axisText,'middle','white'));
+   rect(dateX-51,bottom+5,102,23,'#1b1b1c','rx="4"')+txt(dateX,bottom+21,fmt(r.date),'middle','white')+
+   rect(right+4,labelY-11,61,22,'#1b1b1c','rx="4"')+txt(right+34,labelY+4,axisText,'middle','white'));
   const info=this.style==='candles'?'<br>Open '+num(r.open)+' · High '+num(r.high)+'<br>Low '+num(r.low)+' · Close '+num(r.price):'<br><b>$'+num(r.price)+'</b>';
   if(sketching||bars&&!relative&&right>=495){this.tip.hidden=true;return}
   this.tip.innerHTML=fmt(r.date)+info;
@@ -274,20 +274,20 @@ class Chart {
   const price=b=>Math.max(.001,map.min+map.span*(bottom-b)/(bottom-top));
   this.m={x,y,index,price,map,right,bottom,relative,bars:candles};this.markers=[];
   const id=this.box.id;
-  let s='<defs><linearGradient id="fade'+id+'" x2="0" y2="1"><stop stop-color="#2962ff" stop-opacity=".21"/><stop offset="1" stop-color="#488aff" stop-opacity=".012"/></linearGradient><clipPath id="mask'+id+'">'+rect(0,0,right+4,bottom+5,'white')+'</clipPath></defs>';
+  let s='<defs><linearGradient id="fade'+id+'" x2="0" y2="1"><stop stop-color="#171719" stop-opacity=".21"/><stop offset="1" stop-color="#232325" stop-opacity=".012"/></linearGradient><clipPath id="mask'+id+'">'+rect(0,0,right+4,bottom+5,'white')+'</clipPath></defs>';
   const step=map.span/(h>320?5:4),magnitude=10**Math.floor(Math.log10(step)),tick=magnitude*[1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*magnitude>=step*.84);
   const lastY=y(prices.at(-1));
   if(relative){
    for(let k=0;k<=4;k++){
     const yy=y(map.min+map.span*k/4);
-    s+=poly([[left,yy],[right,yy]],'#dde3e9',1)+txt(right+9,yy+4,num(k/4,3),'start','#4f6275');
+    s+=poly([[left,yy],[right,yy]],'#e8e8e9',1)+txt(right+9,yy+4,num(k/4,3),'start','#525254');
    }
-   s+=txt(left,h-7,'D−'+(last-first),'start','#4f6275')+txt(Math.min(right-3,x(last)),h-7,'D','middle','#4f6275');
+   s+=txt(left,h-7,'D−'+(last-first),'start','#525254')+txt(Math.min(right-3,x(last)),h-7,'D','middle','#525254');
   }else{
   for(let j=0;j<10;j++){
    const n=(Math.ceil(map.min/tick)+j)*tick,yy=y(n);
    if(yy<3)break;
-   s+=poly([[left,yy],[right,yy]],'#e8ebf1',1);
+   s+=poly([[left,yy],[right,yy]],'#ebebec',1);
    if(Math.abs(lastY-yy)>22)s+=txt(right+12,yy+4,num(n,tick<.1?3:2))
   }
   const count=Math.max(2,Math.min(last-first+1,Math.floor(right/85)));
@@ -305,23 +305,23 @@ class Chart {
    const xx=x(i),text=fmt(data[i].date,unit);
    if(xx-lastLabel<65)continue;
    lastLabel=xx;
-   if(work&&!candles)s+=poly([[xx,top],[xx,bottom]],'#eff1f5',1);
+   if(work)s+=poly([[xx,top],[xx,bottom]],'#efeff0',1);
    s+=txt(xx,h-6,text,xx<38?'start':xx>right-24?'end':'middle')
   }
   }
   s+='<g clip-path="url(#mask'+id+')">';
   if(work&&selected){
    const {start,end}=selected;
-   if(!relative)s+=rect(x(start)-stepX/2,top,(end-start+1)*stepX,bottom-top,'#f1f6ff','opacity=".78"');
+   if(!relative)s+=rect(x(start)-stepX/2,top,(end-start+1)*stepX,bottom-top,'#f6f6f7','opacity=".78"');
    s+=confirmationBand(x(end),stepX,relative?5:top,relative?bottom+5:bottom);
-   if(!relative)s+=poly([[x(end),top],[x(end),bottom]],'#6397ec',1.1,'stroke-dasharray="4 4"')
+   if(!relative)s+=poly([[x(end),top],[x(end),bottom]],'#565658',1.1,'stroke-dasharray="4 4"')
   }
   const pts=prices.map((p,i)=>[x(i+first),y(p)]);
   if(candles){
    s+=candleSeries(segment,i=>x(first+i),y,stepX);
   }else{
    if(!relative&&this.style==='area')s+='<polygon fill="url(#fade'+id+')" points="'+left+','+bottom+' '+pts.join(' ')+' '+right+','+bottom+'"/>';
-   s+=poly(pts,relative?'#344d63':blue,segment.length>600?1.5:2.15)
+   s+=poly(pts,relative?'#535356':chartInk,segment.length>600?1.5:2.15)
   }
   for(const [avg,c] of extras)s+=poly(avg.map((p,i)=>p===null?null:[x(i+first),y(p)]).filter(Boolean),c,1.6);
   if(work&&current){
@@ -330,7 +330,7 @@ class Chart {
     if(relative){
      if(this.overlay)s+=shapeOverlay(current.patterns.find(p=>p.dir===dir).points,prices,start,end,x,y);
     }else{
-    if(!candles)s+=poly(data.slice(start,end+1).map((r,i)=>[x(start+i),y(r.price)]),blue,3);
+    if(!candles)s+=poly(data.slice(start,end+1).map((r,i)=>[x(start+i),y(r.price)]),chartInk,3);
     const sign=dir==='up'?1:-1,anchor=data[end];
     const ax=x(end),ay=y(sign===1?anchor.low??anchor.price:anchor.high??anchor.price)+sign*12;
     s+='<path class="callArrow" d="M '+ax+' '+(ay-6*sign)+' l6 '+9*sign+' h-3 v'+5*sign+' h-6 v'+(-5*sign)+' h-3Z" stroke="white" fill="'+c+'"/>';
@@ -338,7 +338,7 @@ class Chart {
      s+=poly([[x(end),y(data[end].price)],[x(future),y(data[future].price)]],'#161821',1.8,'stroke-dasharray="4 4"');
      s+=circle(x(future),y(data[future].price),5,'#171821','stroke="white" stroke-width="2"')
     }
-    s+=circle(x(end),y(data[end].price),3.9,blue,'stroke="white" stroke-width="1.6"')
+    s+=circle(x(end),y(data[end].price),3.9,chartInk,'stroke="white" stroke-width="1.6"')
     }
    }else for(const match of filtered()){
     if(match.end<first||match.end>last)continue;
@@ -352,7 +352,7 @@ class Chart {
    const path=drawing.points.map(([i,p])=>[x(i),y(p)]);
    if(path.length){
     const c=side==='up'?green:red;
-    s+=poly(path,'white',5.5)+poly(path,'#122042',2.7)+path.map(([a,b])=>circle(a,b,4.8,'white','stroke="#162446" stroke-width="2.4"')).join('');
+    s+=poly(path,'white',5.5)+poly(path,'#1a1a1d',2.7)+path.map(([a,b])=>circle(a,b,4.8,'white','stroke="#18181b" stroke-width="2.4"')).join('');
     const [a,b]=path.at(-1),d=side==='up'?-1:1;
     if(path.length>=3&&tool!=='predict'){
      const target=drawing.arrow;
@@ -364,7 +364,7 @@ class Chart {
   }
   s+='</g>';
   if(!relative){
-  const lineColor=candles?candleColor(segment.at(-1)):blue;
+  const lineColor=candles?candleColor(segment.at(-1)):chartInk;
   s+=poly([[left,lastY],[right,lastY]],lineColor,.9,'stroke-dasharray="2 4" opacity=".6"');
   if(!candles)s+=circle(right,lastY,4,lineColor,'stroke="white" stroke-width="1.5"');
   s+=rect(right+5,lastY-11,60,22,lineColor,'rx="5"')+txt(right+35,lastY+4,num(prices.at(-1)),'middle','white');
@@ -384,19 +384,20 @@ class Chart {
    $('fit').title=recent?'Focus on the latest daily candles':'Fit the entire test period (F)';
    chartNavigator(data,first,last,!relative&&segment.length<data.length&&!selected);
    $('plotName').innerHTML=relative?'<b>Normalized</b> <span class="sub">0–1 · '+segment.length+' days</span>':candles?candleHeading(segment.at(-1),data[last-1]):'<b>$'+num(prices.at(-1))+'</b> &nbsp; <span class="sub">'+fmt(segment.at(-1).date)+'</span>';
-   const entries=current&&!selected?current.patterns.filter(p=>!['up','down'].includes(value('filter'))||p.dir===value('filter')).map(p=>p.dir==='up'?['Bullish',green]:['Bearish',red]):[['SOL/USD',blue]];
+   const entries=current&&!selected?current.patterns.filter(p=>!['up','down'].includes(value('filter'))||p.dir===value('filter')).map(p=>p.dir==='up'?['Bullish',green]:['Bearish',red]):[['SOL/USD',chartInk]];
    if(relative){
     entries.length=0;
-    entries.push([candles?'OHLC':'Price','#526476']);
-    if(this.overlay)entries.push(['Scaled template',blue]);
+    entries.push([candles?'OHLC':'Price','#525255']);
+    if(this.overlay)entries.push(['Scaled template',chartInk]);
    }else{
-    if(selected)entries.splice(0,entries.length,['Pattern','#91b7fa'],[directionName(selected.dir)+' call',selected.dir==='up'?green:red],...(selected.correct===null?[]:[['Day '+current.horizon,'#161821']]));
-    if(data[0].open===undefined)entries.push(['Price only · no OHLC','#98a2b5']);
+    if(selected)entries.splice(0,entries.length,['Pattern','#969699'],[directionName(selected.dir)+' call',selected.dir==='up'?green:red],...(selected.correct===null?[]:[['Day '+current.horizon,'#161821']]));
+    if(data[0].open===undefined)entries.push(['Price only · no OHLC','#98989c']);
     for(const [name,,,c] of studies)if(this.studies.has(name))entries.push([name,c]);
    }
    $('legend').innerHTML=entries.map(([name,c])=>'<span><i style="background:'+c+'"></i>'+name+'</span>').join('');
    this.svg.style.cursor=!relative&&(tool==='pan'||selected)?'grab':'crosshair';
    this.svg.style.touchAction=tool==='pan'||selected?'pan-y':'none';
+   this.heatmap?.paint({first,last,x,y,left,right,top,bottom,stepX,relative});
    this.drawings?.render(relative)
   }
  }

@@ -41,11 +41,11 @@ def main(setup):
             f.write(f"POSTGRES_PASSWORD={secrets.token_hex(32)}\nCOINGECKO_API_KEY=\n")
     settings = Settings()
     if settings.database_url or not settings.postgres_password:
-        sys.exit("Mode lokal memerlukan POSTGRES_PASSWORD dan DATABASE_URL kosong.")
+        sys.exit("Local mode requires POSTGRES_PASSWORD and an empty DATABASE_URL.")
 
     if not (DATA / "PG_VERSION").exists():
         if not setup:
-            sys.exit("Jalankan backsketch.ps1 setup untuk membuat database lokal.")
+            sys.exit("Run backsketch.ps1 setup to create the local database.")
         if not ADMIN.exists():
             with ADMIN.open("x", encoding="ascii") as f:
                 f.write(secrets.token_hex(32) + "\n")

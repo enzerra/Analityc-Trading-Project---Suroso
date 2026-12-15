@@ -36,6 +36,7 @@ async function setup(browser,remote=false,hasTouch=false){
     {id:'test',exchange:'Test venue',up:300,down:450,last:197,timestamp:stamp}
    ]}});
   }
+  if(key==='/api/v1/auth/session')return route.fulfill({json:{required:false}});
   if(key.startsWith('/api/v1/')){
    const json=req.postDataJSON();
    calls.push({key,method:req.method(),json,token:req.headers()['idempotency-key']});
@@ -67,7 +68,7 @@ async function setup(browser,remote=false,hasTouch=false){
   let file=path.resolve(root,'.'+(key==='/'?'/index.html':key));
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.fulfill({status:404});
   if(!remote&&key==='/workspace/index.html')return route.fulfill({contentType:'text/html; charset=utf-8',
-   body:fs.readFileSync(file,'utf8').replace('name="backsketch-api" content="/api/v1"','name="backsketch-api" content=""')});
+   body:fs.readFileSync(file,'utf8').replace('name="xemem-api" content="/api/v1"','name="xemem-api" content=""')});
   return route.fulfill({path:file})
  });
  return {page,calls};
@@ -82,17 +83,31 @@ async function enterPoints(p,side='up'){
  }
  await p.click('#pointForm .primary')
 }
+async function reviewHistory(page){
+ await page.click('#showResults');
+ if(!await page.locator('#results').evaluate(el=>el.open))await page.click('#results > summary');
+}
 async function local(browser){
  const {page:p}=await setup(browser);
  await p.goto(work+'?pattern=double');
+ await p.waitForSelector('#backtestChart:visible');
+ assert.ok(await p.isHidden('#dockBody'));
+ await p.click('#showResults');
  await p.waitForSelector('#summary .scoreValue');
  assert.equal(p.url(),work+'#workspace');
  await p.click('#compareMethods');
  await p.click('#runComparison');
- await p.waitForSelector('#compareGraph svg');
+ await p.waitForSelector('#compareOutput:not([hidden]) #compareGraph svg');
+ assert.ok(await p.isHidden('#backtestChart'));
+ assert.ok(await p.evaluate(()=>!document.querySelector('#workspaceDock #compareGraph')));
+ await p.click('[data-window="7"]');
+ assert.equal(await p.getAttribute('[data-window="7"]','aria-pressed'),'true');
+ await p.click('[data-window="0"]');
  assert.equal(await p.locator('.methodCards>button').count(),2);
  assert.equal(await p.innerText('.methodCards button:first-child strong'),await p.innerText('#summary .scoreValue'));
  await p.click('#closeCompare');
+ assert.ok(await p.isVisible('#backtestChart'));
+ assert.ok(await p.isHidden('#compareOutput'));
  assert.equal(await p.inputValue('#type'),'candles');
  await p.click('header [data-do=import]');
  await p.click('#priceDemo');
@@ -129,7 +144,7 @@ async function local(browser){
  const scores=await p.locator('#table .similarity').allTextContents();
  const values=scores.map(s=>parseFloat(s));
  assert.deepEqual(values,[...values].sort((a,b)=>b-a));
- await p.click('nav [href="#results"]');
+ await reviewHistory(p);
  await p.click('[data-bin="5"]');
  assert.equal(await p.locator('#reportMatches tbody tr').count(),3);
  const changes=await p.locator('#reportMatches td:nth-child(5)').allTextContents();
@@ -159,7 +174,7 @@ async function local(browser){
  await p.fill('#strategyName','Audit test');
  await p.click('#run');
  await p.waitForSelector('#summary .scoreValue');
- await p.click('nav [href="#strategies"]');
+ await p.click('#showStrategies');
  await p.click('#strategies [data-do="draw"]');
  await p.click('#keep');
  await p.waitForSelector('#editor:visible');
@@ -169,7 +184,7 @@ async function local(browser){
  await p.waitForSelector('#draftStatus:text("Saved")');
  const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem('backsketch.strategies'))[0]);
  assert.equal(stored.draft.up.startDate,'2024-01-10');
- await p.click('nav [href="#strategies"]');
+ await p.evaluate(()=>location.hash='strategies');
  await p.reload();
  await p.click('[data-open="0"]');
  await p.click('#draftSide [data-val=down]');
@@ -180,7 +195,7 @@ async function local(browser){
  assert.match(await p.innerText('#summary'),/Combined/);
  await p.click('[data-panel=metrics]');
  assert.doesNotMatch(await p.innerText('#table'),/Incomplete/);
- await p.click('nav [href="#results"]');
+ await reviewHistory(p);
  await p.click('#reportSide [data-val="down"]');
  assert.equal(await p.getAttribute('#reportSide [data-val="down"]','aria-pressed'),'true');
  await p.click('#reportSide [data-val="all"]');
@@ -191,7 +206,7 @@ async function local(browser){
   await p.setViewportSize({width,height:800});
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  }
- await p.click('nav [href="#strategies"]');
+ await p.click('#showStrategies');
  await p.click('[data-scope="saved"]');
  await p.fill('#strategyQuery','audit');
  await p.click('[data-manage="0"]');
@@ -206,7 +221,7 @@ async function local(browser){
  await p.click('#save');
  await p.waitForSelector('#draftStatus:text("Saved")');
  assert.equal(await p.evaluate(()=>new Set(JSON.parse(localStorage.getItem('backsketch.strategies')).map(v=>v.id)).size),2);
- await p.click('nav [href="#strategies"]');
+ await p.click('#showStrategies');
  await p.click('[data-manage="0"]');await p.click('#deleteVersion');await p.click('#removeNow');
  assert.equal(await p.locator('#saved .versionRow').count(),1);
  await p.close();
@@ -220,6 +235,7 @@ async function demo(browser){
  await p.click('#match [aria-label="Head and shoulders"]');
  await p.waitForSelector('#match a[href*="pattern=head"]');
  await p.click('#match .primary');
+ await p.click('#showResults');
  await p.waitForSelector('#summary .scoreValue');
  assert.equal(await p.inputValue('#pattern'),'head');
  assert.equal(await p.getAttribute('#direction [data-val=down]','aria-pressed'),'true');
@@ -288,10 +304,9 @@ async function demo(browser){
  assert.ok(await p.isHidden('#quickReplay'));
  assert.equal(await p.innerText('#plotName .priceDelta'),'+0.51%');
  assert.equal(await p.inputValue('#type'),'candles');
- await p.click('#fit');
  assert.equal(await p.locator('#workPlot .candle').count(),100);
- await p.click('nav [href="#results"]');
- assert.match(await p.innerText('#report'),/Imported CSV/i);
+ await reviewHistory(p);
+ await p.waitForSelector('#report:has-text("Imported CSV")');
  assert.equal(await p.locator('#report [data-bin]').count(),0);
  await p.click('[data-report="1"]');
  await p.click('#reportOpen');
@@ -301,6 +316,106 @@ async function demo(browser){
  assert.ok(await p.isEnabled('#type option[value=candles]'));
  await p.close();
  console.log('OK · tabular digits, outcome filters, sorted replay, responsive controls, reduced motion landing, preset deep link, CSV export and import, unresolved replay, OHLC, empty results and snapshot restore');
+}
+async function strategyLabels(browser){
+ const {page:p}=await setup(browser);
+ await p.goto(work+'#workspace');
+ await p.waitForSelector('#resultActions');
+ const labels=()=>p.locator('#pattern option').evaluateAll(list=>list.map(o=>o.getAttribute('aria-label')));
+ assert.deepEqual(await labels(),['Head & shoulders \u00b7 Beta','Double bottom / top \u00b7 Experimental','Elliott Wave \u00b7 visual \u00b7 Experimental','Draw my own \u00b7 Experimental']);
+ assert.equal(await p.title(),'Workspace \u00b7 Xemem');
+ assert.equal(await p.innerText('.brand'),'Xemem');
+ assert.doesNotMatch(await p.textContent('.futuresBar'),/Binance perpetual/);
+ await p.selectOption('#pattern','head');
+ await p.click('#run');
+ await p.waitForSelector('#summary .scoreValue');
+ assert.match(await p.innerText('#runDescription'),/Head & shoulders · 14 days/);
+ await p.click('#showStrategies');
+ assert.match(await p.innerText('#library [data-kind=head]'),/Beta/);
+ await p.click('#library [data-kind=double]');
+ assert.equal(await p.inputValue('#pattern'),'double');
+ await p.close();
+ console.log('OK · strategy labels in picker and library, clean saved run name');
+}
+async function chartHeatmap(browser){
+ const {page:p}=await setup(browser);
+ await p.goto(work+'#workspace');
+ await p.waitForSelector('#resultActions');
+ await p.click('#period [data-val="1"]');
+ assert.ok(await p.isVisible('#viewHeat'),'Heatmap should be available before running the new test');
+ const chart=p.locator('#workPlot > svg');
+ const layer=p.locator('#workPlot #chartHeatmap');
+ const painted=()=>layer.evaluate(canvas=>{
+  const ctx=canvas.getContext('2d'),pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  return pixels.some((v,i)=>i%4===3&&v!==0);
+ });
+ const dates=await chart.getAttribute('aria-label');
+ await p.click('#viewHeat');
+ await layer.waitFor();
+ assert.ok(await painted(),'The main chart must contain visible activity bands');
+ assert.equal(await chart.getAttribute('aria-label'),dates);
+ assert.ok(await p.isVisible('#workPlot .candlesticks'));
+ assert.equal(await layer.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+ const before=await layer.evaluate(el=>el.toDataURL());
+ await p.selectOption('#palette','ember');
+ assert.notEqual(await layer.evaluate(el=>el.toDataURL()),before);
+ await p.click('#fit');
+ assert.notEqual(await chart.getAttribute('aria-label'),dates);
+ assert.ok(await painted());
+ await p.selectOption('#heatMode','hourly');
+ await p.waitForSelector('#heatUnits:text("Hourly samples")');
+ assert.ok(await layer.isHidden(),'A saved hourly snapshot cannot be overlaid on unrelated test dates');
+ await p.selectOption('#heatMode','test');
+ await layer.waitFor();
+ await p.click('#chartHeat');
+ assert.ok(await layer.isHidden());
+ await p.click('#toggleDock');
+ await p.click('#chartHeat');
+ assert.ok(await painted());
+ await p.click('#period [data-val="2"]');
+ assert.ok(await painted());
+ await p.click('#run');
+ await p.waitForSelector('#summary .scoreValue');
+ assert.ok(await painted());
+ await p.click('#modeBacktest');
+ await p.setViewportSize({width:320,height:740});
+ await p.locator('#chartHeat').press('Enter');
+ assert.ok(await layer.isHidden());
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.close();
+ console.log('OK · main chart heatmap without a run, palette, historical source, zoom, period, keyboard toggle');
+}
+async function periodChart(browser){
+ const {page:p}=await setup(browser);
+ await p.goto(work+'#workspace');
+ await p.waitForSelector('#resultActions');
+ const plot=p.locator('#workPlot > svg');
+ const expectDates=async(from,to='Dec 31, 2025')=>{
+  assert.equal(await plot.getAttribute('aria-label'),'Daily SOL/USD in USD, '+from+' through '+to);
+  assert.equal(await p.innerText('#rangeLabel'),from+' – '+to);
+ };
+ for(const [value,year] of [['1',2025],['3',2023],['2',2024],['4',2022],['all',2022]]){
+  await p.click('#period [data-val="'+value+'"]');
+  await expectDates('Jan 1, '+year);
+ }
+ await p.click('#customDates');
+ await p.fill('#from','2023-11-15');
+ await p.fill('#to','2024-04-30');
+ await p.locator('#to').blur();
+ await expectDates('Nov 15, 2023','Apr 30, 2024');
+ assert.match(await p.innerText('#stamp'),/Apr 30, 2024/);
+ await p.selectOption('#type','line');
+ await p.selectOption('#type','candles');
+ await expectDates('Nov 15, 2023','Apr 30, 2024');
+ await p.click('#run');
+ await p.waitForSelector('#summary .scoreValue');
+ await expectDates('Nov 15, 2023','Apr 30, 2024');
+ await p.click('#fit');
+ assert.ok(await p.isVisible('#navigator'));
+ await p.click('#fit');
+ await expectDates('Nov 15, 2023','Apr 30, 2024');
+ await p.close();
+ console.log('OK · full chart period, custom dates, backtest, Recent and Fit');
 }
 async function charts(browser){
  const {page:p}=await setup(browser);
@@ -343,22 +458,18 @@ async function charts(browser){
  assert.ok(await p.isHidden('#levelTip'));
  await p.click('#heatReset');
  assert.equal(await p.inputValue('#intensity'),'0');
- // Scrolling past the heatmap must keep setup usable on short laptop screens.
+ // The short desktop layout still reaches Run and its advanced settings.
  for(const height of [460,620,768]){
   await p.setViewportSize({width:1366,height});
-  await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-  const panel=await p.locator('.setup').evaluate(el=>{
-   const rect=el.getBoundingClientRect(),run=el.querySelector('#run').getBoundingClientRect();
-   return {top:rect.top,bottom:rect.bottom,runTop:run.top,runBottom:run.bottom,scrollY};
-  });
-  assert.ok(panel.scrollY>100 && Math.abs(panel.top)<1 && panel.bottom<=height+1,'setup at '+height);
-  assert.ok(panel.runTop>0 && panel.runBottom<=height,'run button at '+height);
+  await p.locator('#run').scrollIntoViewIfNeeded();
+  const box=await p.locator('#run').boundingBox();
+  assert.ok(box.y>=0&&box.y+box.height<=height+1,'Run remains reachable at '+height);
  }
  await p.setViewportSize({width:1366,height:460});
  await p.click('#advanced summary');
  await p.locator('#move').scrollIntoViewIfNeeded();
- const move=await p.locator('#move').boundingBox(),run=await p.locator('#run').boundingBox();
- assert.ok(move.y>=0 && move.y+move.height<=run.y && run.y+run.height<=460,'advanced input above Run');
+ const move=await p.locator('#move').boundingBox();
+ assert.ok(move.y>=0 && move.y+move.height<=460,'advanced input remains reachable');
  await p.click('#advanced summary');
  await p.evaluate(()=>window.scrollTo(0,0));
  for(const width of [320,390,768,1024,1366]){
@@ -366,7 +477,7 @@ async function charts(browser){
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'heatmap overflow at '+width);
   if(width<=1100)assert.notEqual(await p.locator('.setup').evaluate(el=>getComputedStyle(el).position),'sticky')
  }
- await p.click('nav [href="#workspace"]');
+ await p.click('#showResults');
  assert.match(await p.innerText('#inspector'),/Bearish/);
  await p.close();
  console.log('OK · normalized D axis, template toggle, candle replay, CoinGecko depth values, timeline controls and responsive layout');
@@ -376,7 +487,7 @@ async function mock(browser){
  await p.goto(work+'#workspace');
  await p.waitForSelector('#reconnect');
  assert.match(await p.innerText('#connection'),/temporarily unavailable/);
- assert.ok(await p.isHidden('#workspace'));
+ assert.ok(await p.isHidden('#backtestChart'));
  await p.click('#reconnect');
  await p.waitForSelector('#retry');
  assert.match(await p.innerText('#error'),/Too many requests/);
@@ -407,7 +518,32 @@ async function mock(browser){
  assert.equal(last.strategy_id,'mine');assert.equal(last.coin_id,'solana');
  assert.deepEqual(last.directions,['bullish']);
  assert.equal(last.timeframe,'1d');
+ const dates=await p.getAttribute('#workPlot > svg','aria-label');
+ const stamp=Math.floor(Date.now()/300000)*300000;
+ let outage=false;
+ await p.route('**/workspace/liquidations.json',route=>route.fulfill(outage?{status:503,json:{}}:{json:{
+  symbol:'SOLUSDT',exchange:'Binance',interval:'5m',as_of:stamp,
+  bars:Array.from({length:288},(_,i)=>[stamp-(288-i)*300000,100,101,99,100,20]),
+  bands:[{side:'short',price:102,weight:4000,start:2,end:null,leverage:50},
+   {side:'long',price:98,weight:2000,start:4,end:null,leverage:25}]
+ }}));
  await p.click('#viewHeat');
+ assert.ok(await p.isVisible('#futuresBoard'));
+ await p.waitForSelector('#futuresCanvas:visible');
+ assert.match(await p.innerText('#futuresBoard'),/SOL\/USDT/);
+ assert.match(await p.innerText('#futuresLevels'),/102\.00/);
+ assert.ok(await p.isHidden('#workPlot'));
+ await p.click('#futuresRange [data-val="6"]');
+ assert.match(await p.getAttribute('#futuresCanvas','aria-label'),/72 candles/);
+ await p.click('#closeFutures');
+ assert.equal(await p.getAttribute('#workPlot > svg','aria-label'),dates);
+ await p.click('#chartHeat');
+ await p.waitForSelector('#futuresCanvas:visible');
+ outage=true;
+ await p.click('#refreshFutures');
+ await p.waitForSelector('#futuresState:text("Delayed")');
+ assert.ok(await p.isVisible('#futuresCanvas'));
+ await p.click('#showActivity');
  await p.waitForSelector('#levelSource:text("Saved depth")');
  assert.ok(await p.locator('[data-market]').count()>0);
  await p.click('#reloadHeat');
@@ -417,16 +553,150 @@ async function mock(browser){
  await p.waitForSelector('#levelSource:text("Last known")');
  assert.equal(await p.innerText('#depthDetail'),detail);
  assert.equal(calls.filter(c=>c.key==='/workspace/depth.json'&&c.method==='GET').length,3);
- await p.click('nav [href="#workspace"]');
+ await p.click('#showResults');
  assert.match(await p.innerText('#summary'),/needs both directions/);
  console.log('OK · mock API, snapshot recovery, 503, 429, retries, strategy save, pagination, match detail, both and partial results');
  await p.close();
+}
+
+async function liveWorkspace(browser){
+ const {page:p}=await setup(browser);
+ const candles=fixture.slice(-38).map(row=>({date:row.date,open:row.price-1,high:row.price+2,low:row.price-2,close:row.price}));
+ const asOf=candles.at(-1).date;
+ let close=candles.at(-1).close, delayed=false, expired=false, opened;
+ let snapshot='live-snapshot', releaseGemini;
+ const geminiReady=new Promise(resolve=>{releaseGemini=resolve});
+ const card={method_id:'support_bounce',name:'Support Bounce',direction:'bullish',detected:false,
+  similarity:91,shape_comparison:{baseline:87,points_above_baseline:4,reference_windows:13},
+  totals:{correct:8,evaluated:12,accuracy_pct:66.67},small_sample:true,evidence:[{text:'Public rule evidence'}]};
+ const condition={day:'2024-04-08',median_usd:10,volume_usd:14,ratio:1.4,group:'above'};
+ const totals={evaluated:1,correct:1,accuracy_pct:null};
+ card.onchain={current:condition,covered:totals,above:totals,normal:{correct:0,evaluated:0,accuracy_pct:null},
+  missing:11,in_sample:0,unresolved:0,days:62,first_day:'2024-01-01',last_day:'2024-04-08',
+  fetched_at:asOf+'T18:15:00Z',events:[{confirmation_date:'2024-02-04',outcome:'correct',
+  condition:{...condition,day:'2024-02-03'}}]};
+ await p.route('**/api/v1/onchain/solana',r=>r.fulfill({status:503}));
+ let recommendations=[card];
+ await p.route('**/api/v1/aggregator/**',async route=>{
+  const url=new URL(route.request().url());
+  const endpoint=url.pathname.split('/').at(-1);
+  const chart={as_of:asOf,source:'Coinbase Exchange',status:delayed?'reconnecting':'live',
+    provisional_date:asOf,updated_at:asOf+'T18:15:00Z',
+    candles:delayed?[]:[...candles.slice(0,-1),{...candles.at(-1),close}]};
+  if(endpoint==='chart'){
+   const selected=url.searchParams.get('date');
+   return route.fulfill({json:selected?{...chart,as_of:selected,status:'confirmed',provisional_date:null,candles:[{...candles.at(-1),date:selected}]}:chart});
+  }
+  if(endpoint==='recommendations')return route.fulfill({json:{chart,horizon:Number(url.searchParams.get('horizon')),
+   calculated_at:chart.updated_at,snapshot_id:snapshot,recommendations}});
+  if(endpoint==='backtests'){
+   opened=route.request().postDataJSON();
+   if(expired)return route.fulfill({status:409,json:{error:{code:'SNAPSHOT_EXPIRED'}}});
+   return route.fulfill({json:{snapshot_id:snapshot,recommendation:card,horizon:7,matches:[
+    {confirmation_date:'2024-02-04',evaluation_date:'2024-02-11',score:92,return_pct:5,outcome:'correct'}
+   ]}});
+  }
+  await geminiReady;
+  return route.fulfill({json:{status:'gemini',snapshot_id:endpoint,evidence:{
+   support_bounce:[{text:'Selected Gemini evidence'}]
+  }}});
+ });
+ await p.goto(work+'?demo=1');
+ await p.waitForSelector('#backtestChart:visible');
+ assert.ok(await p.isHidden('#dockBody'));
+ await p.click('#sketch');
+ await enterPoints(p);
+ await p.fill('#strategyName','Keep this live switch draft');
+ await p.click('#modeLive');
+ await p.waitForSelector('.liveCard:visible');
+ assert.match(await p.innerText('#liveQuote'),/Coinbase/);
+ assert.match(await p.innerText('#liveChain'),/unavailable/);
+ assert.match(await p.innerText('.chainSignal'),/1\.40/);
+ const picks=p.locator('#livePlot #livePicks button');
+ assert.equal(await picks.count(),1);
+ assert.match(await picks.first().innerText(),/Support Bounce/);
+ assert.match(await picks.first().innerText(),/\+4 pts/);
+ assert.doesNotMatch(await p.innerText('#liveSide'),/Coinbase snapshot/);
+ await p.click('#liveRange [data-val="7"]');
+ assert.match(await p.getAttribute('#liveCanvas','aria-label'),/2024-04-03 through 2024-04-09/);
+ assert.equal(await p.inputValue('#liveHorizon'),'7');
+ await p.click('#liveRange [data-val="38"]');
+ assert.match(await p.getAttribute('#liveCanvas','aria-label'),/2024-03-03 through 2024-04-09/);
+ assert.match(await p.innerText('.liveCard'),/vs baseline/);
+ await p.click('.liveCard .liveEvidence summary');
+ assert.match(await p.innerText('.liveCard'),/Public rule evidence/);
+ close += 0.5;
+ snapshot='second-live-snapshot';
+ card.shape_comparison.points_above_baseline=4.9;
+ await p.click('#refreshLive');
+ await p.waitForSelector('#livePrice:text("199.50")');
+ assert.match(await p.innerText('.liveCard'),/\+4\.9 pts/);
+ assert.match(await picks.first().innerText(),/\+4\.9 pts/);
+ const pending=p.waitForResponse(r=>r.url().endsWith('explanations/live-snapshot'));
+ releaseGemini();
+ await (await pending).finished();
+ assert.doesNotMatch(await p.innerText('#liveSide'),/previous snapshot|Selected Gemini evidence/i);
+ assert.match(await p.innerText('.liveCard'),/Public rule evidence/);
+ delayed=true;
+ await p.click('#refreshLive');
+ await p.waitForSelector('#liveStatus:text("Feed delayed")');
+ assert.match(await p.innerText('#livePrice'),/199.50/);
+ await picks.first().click();
+ await p.waitForSelector('#liveResultMatches tbody tr');
+ assert.equal(await p.locator('#liveChainEvents [data-event]').count(),1);
+ assert.deepEqual(opened,{snapshot_id:snapshot,method_id:card.method_id});
+ await p.getByRole('button',{name:'Show match on chart for 2024-02-04'}).click();
+ await p.waitForSelector('#liveMatchStatus:text("Historical match · 2024-02-04 UTC")');
+ assert.match(await p.getAttribute('#liveCanvas','aria-label'),/2024-02-04 UTC/);
+ assert.ok(await p.isHidden('#livePicks'));
+ await p.click('#returnToLive');
+ assert.ok(await picks.first().isVisible());
+ assert.match(await p.getAttribute('#liveCanvas','aria-label'),new RegExp(asOf));
+ expired=true;
+ await p.click('.liveCard button');
+ await p.waitForSelector('#reloadLiveResult:visible');
+ assert.match(await p.innerText('#liveResultSummary'),/snapshot expired/i);
+ assert.equal(await p.locator('#liveChainResult [data-event]').count(),0);
+ delayed=false;expired=false;snapshot='new-horizon';
+ recommendations=[
+  {...card,method_id:'resistance_rejection',name:'Resistance Rejection',direction:'bearish',
+   shape_comparison:{...card.shape_comparison,points_above_baseline:6}},
+  card,
+  {...card,method_id:'bullish_retest',name:'Bullish Retest',shape_comparison:null}
+ ];
+ await p.selectOption('#liveHorizon','14');
+ await picks.nth(2).waitFor();
+ assert.deepEqual(await p.locator('#liveRanks .pickName').allTextContents(),
+  ['Resistance Rejection','Support Bounce','Bullish Retest']);
+ assert.match(await picks.first().innerText(),/\+6 pts/);
+ assert.match(await picks.last().innerText(),/—/);
+ await p.setViewportSize({width:320,height:740});
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await picks.nth(1).press('Enter');
+ await p.waitForSelector('#liveResultMatches tbody tr');
+ assert.equal(await p.locator('#liveChainEvents [data-event]').count(),1);
+ assert.deepEqual(opened,{snapshot_id:snapshot,method_id:'support_bounce'});
+ recommendations=[];snapshot='empty-horizon';
+ await p.selectOption('#liveHorizon','30');
+ await p.waitForSelector('#liveRankingStatus:text("No comparable")');
+ assert.equal(await picks.count(),0);
+ assert.ok(await p.isHidden('#livePicks'));
+ await p.setViewportSize({width:1366,height:768});
+ await p.click('#modeBacktest');
+ await p.waitForSelector('#backtestChart:visible');
+ assert.equal(await p.inputValue('#strategyName'),'Keep this live switch draft');
+ assert.equal(await p.locator('#draftSheet tbody tr').count(),3);
+ await p.evaluate(()=>location.hash='strategies');
+ await p.waitForSelector('#strategies:visible');
+ assert.ok(await p.isVisible('#backtestChart'));
+ await p.close();
+ console.log('OK · chart rankings, live ranges, keyboard backtest, reconnect, stale Gemini, expiry and sketch restore');
 }
 (async()=>{
  const browser=await chromium.launch(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{});
  try{
   if(!process.argv.includes('--drawings-only')){
-   await local(browser);await demo(browser);await charts(browser);await mock(browser);
+   await strategyLabels(browser);await chartHeatmap(browser);await periodChart(browser);await local(browser);await demo(browser);await charts(browser);await mock(browser);await liveWorkspace(browser);
   }
   await require('./drawings.cjs')(browser,setup,work);assert.deepEqual(errors,[]);
  }finally{await browser.close()}

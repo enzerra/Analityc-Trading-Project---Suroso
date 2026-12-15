@@ -33,7 +33,7 @@ def lookup(request, owner, rid, *, complete=False):
     with request.app.state.db.begin() as conn:
         row = read_run(conn, owner, rid)
     if complete and row.status != "completed":
-        raise ApiError(409, "RUN_NOT_COMPLETE", "Run belum selesai.")
+        raise ApiError(409, "RUN_NOT_COMPLETE", "Run is still pending.")
     return row
 
 

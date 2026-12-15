@@ -1,28 +1,6 @@
 /* Result tools share the chart grid and its existing Inter type scale. */
-.rulePreview{display:grid;gap:4px;color:#516078;font-size:var(--small);line-height:1.5;padding:10px 12px;background:var(--soft);border-radius:7px}
-.rulePreview b{color:#22324a}
-.analysis #summary .scoreBlock{display:flex;align-items:center;gap:12px;line-height:1.4}
-.scoreBlock>div:last-child>span{font-weight:540;color:#405069;font-size:var(--small)}
-#summary .scoreValue{display:block;font-size:clamp(1.7rem,2.25vw,2.3rem);margin:0;font-weight:640;letter-spacing:-.05em}
-#summary .scoreSub{font-size:var(--caption)}
-.rateDial{position:relative;flex:none;width:clamp(56px,4.8vw,74px);aspect-ratio:1;display:grid;place-items:center}
-.rateDial svg{position:absolute;inset:0;transform:rotate(-90deg);width:100%;height:100%}
-.rateDial circle{fill:none;stroke:#ebeff5;stroke-width:7}
-.rateDial circle+circle{stroke:var(--blue);stroke-linecap:butt}
-.rateDial b{font-size:var(--body);font-weight:640}
-.rateDial small{font-size:.75em;color:var(--sub);font-weight:480}
-.outcomes .stacked{height:5px;margin:16px 0 8px;gap:2px}
-#summary .breakdown{margin-top:10px;padding-top:9px}
-#summary .dirStat .between b{min-width:48px;text-align:right}
-#summary .dirStat:first-child .meter i{background:#039779}
-#summary .dirStat:last-child .meter i{background:#da5263}
-#summary .testNotes{font-size:var(--caption);color:var(--sub);line-height:1.5;margin-top:14px}
-#summary .testNotes p{font-size:inherit;margin:2px 0;color:#725018}
-#summary .jumpResults{margin:7px 0 0;font-size:var(--small)}
-#resultActions{margin-top:13px;display:grid;justify-items:center;gap:9px}
-#resultActions .btn{width:100%;height:36px;font-size:var(--body);font-weight:560}
-#viewHeat{display:inline-flex;gap:6px;align-items:center;font-size:var(--small);font-weight:530}
-#viewHeat .ico{color:inherit}
+.rulePreview{display:grid;gap:4px;color:var(--sub);font-size:var(--small);line-height:1.5;padding:10px 12px;background:var(--soft);border-radius:7px}
+.rulePreview b{color:#262629}
 #workspace .matches{container:insights / inline-size}
 #heatmap,#comparison{padding:19px clamp(14px,1.65vw,26px);max-width:none;border-bottom:1px solid var(--line);scroll-margin-top:68px;font-variant-numeric:tabular-nums}
 #heatmap .heatHeading{gap:8px 16px;margin-bottom:14px}
@@ -43,7 +21,7 @@
 #heatmap .heatFilters .intensity{flex:1}
 #heatmap #intensity{flex:1;min-width:45px;max-width:180px}
 #heatmap #heatPeriods{margin-right:auto}
-#heatmap #heatMode{font-weight:600;color:#20344b}
+#heatmap #heatMode{font-weight:600;color:#262629}
 #heatmap .heatScale{gap:8px;padding:10px 12px}
 #heatNote{margin:7px 0 0;color:var(--sub);line-height:1.55;font-size:var(--caption)}
 #heatmap #depthPanel{margin:0}
@@ -73,14 +51,14 @@
 #compareEditor:not(:empty),#compareOutput:not(:empty){margin-top:15px;border-top:1px solid var(--line);padding-top:15px}
 #compareDir{width:auto;min-width:145px}
 .compareChoices{margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr));gap:8px}
-.compareChoices label{display:flex;gap:9px;align-items:center;cursor:pointer;padding:12px;border:1px solid var(--line);border-radius:8px;color:#1a2941;font-size:var(--body);font-weight:570;line-height:1.4;overflow-wrap:anywhere;margin:0}
-.compareChoices label:hover{border-color:#acc3f8}
-.compareChoices label:has(:checked){border-color:#769afa;background:#f6f9ff}
+.compareChoices label{display:flex;gap:9px;align-items:center;cursor:pointer;padding:12px;border:1px solid var(--line);border-radius:8px;color:#262629;font-size:var(--body);font-weight:570;line-height:1.4;overflow-wrap:anywhere;margin:0}
+.compareChoices label:hover{border-color:#ceced0}
+.compareChoices label:has(:checked){border-color:#858589;background:var(--muted)}
 .compareChoices label:has(:disabled){opacity:.55;cursor:default}
-#comparison input[type=checkbox]{width:16px;height:16px;appearance:auto;flex:none;accent-color:var(--blue);margin:0;vertical-align:middle}
+#comparison input[type=checkbox]{width:16px;height:16px;appearance:auto;flex:none;accent-color:var(--ink);margin:0;vertical-align:middle}
 .compareChoices small{display:block;color:var(--sub);font-size:var(--caption);font-weight:450;margin-top:3px}
 #compareStatus:not(:empty){margin-top:12px;color:#794a0d}
-#compareEditor[inert] #compareStatus{color:var(--blue)}
+#compareEditor[inert] #compareStatus{color:var(--ink)}
 .compareHead label{font-size:var(--small);margin:0}
 .compareHead .row{gap:12px}
 .methodCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:16px 0 8px}
@@ -89,7 +67,7 @@
 .methodCards i,.compareTable i{display:inline-block;flex:none;width:4px;height:16px;border-radius:2px;background:var(--trace)}
 .methodCards strong{display:block;font-size:1.6rem;color:var(--trace);line-height:1.4;letter-spacing:-.04em;margin-top:5px}
 .methodCards span{font-size:var(--small);color:var(--sub)}
-.methodCards .methodTitle{color:#17243b;line-height:1.4}
+.methodCards .methodTitle{color:#262629;line-height:1.4}
 .methodCards button:hover,.methodCards button[aria-pressed=true]{border-color:var(--trace)}
 .methodCards button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--trace)}
 .methodCards button[aria-pressed=true] .methodTitle{color:var(--trace)}
@@ -100,21 +78,15 @@
 }
 #compareGraph{position:relative;touch-action:pan-y}
 #compareGraph svg{width:100%;display:block}
-#compareTip{position:absolute;top:5%;background:white;border-radius:8px;padding:12px;box-shadow:0 3px 18px #0b244021;border:1px solid var(--line);pointer-events:none;max-width:90%;font-size:var(--small);overflow-wrap:anywhere}
+#compareTip{position:absolute;top:5%;background:white;border-radius:8px;padding:12px;box-shadow:0 3px 18px #13131521;border:1px solid var(--line);pointer-events:none;max-width:90%;font-size:var(--small);overflow-wrap:anywhere}
 #compareTip .between{margin-top:4px}
 .noEvaluations{position:absolute;top:44%;left:5%;background:#fff;font-size:var(--small)}
 .comparePeriods .row{gap:3px}
-.comparePeriods button{padding:6px 11px;border-radius:6px;color:#526079;font-weight:550}
-.comparePeriods button[aria-pressed=true]{background:#17243b;color:white}
+.comparePeriods button{padding:6px 11px;border-radius:6px;color:var(--sub);font-weight:550}
+.comparePeriods button[aria-pressed=true]{background:#262629;color:white}
 #comparison .compareExplain{margin:10px 0 17px;font-size:var(--caption)}
 #comparison .compareTable td,#comparison .compareTable th{white-space:nowrap;text-align:right;padding:10px}
 #comparison .compareTable :is(td,th):first-child{position:sticky;left:0;background:white;text-align:left;max-width:175px;white-space:normal;overflow-wrap:anywhere}
-@media(max-width:1100px){
- #summary .testNotes{grid-column:1/-1;margin:0}
- #resultActions{display:flex;justify-content:flex-start;gap:18px}
- #resultActions .btn{width:auto}
- .outcomes .stacked{margin-top:0}
-}
 @container insights (max-width:875px){
  #heatBody{grid-template-columns:minmax(0,1fr)}
  #jumpDepth{display:inline-flex}
@@ -136,16 +108,8 @@
  .methodCards>button{padding:10px}
  .methodCards strong{font-size:1.32rem}
 }
-@media(max-width:700px){
- .analysis #summary .scoreBlock{justify-content:flex-start;grid-column:1/-1}
- .rateDial{width:58px}
- #resultActions{gap:12px;flex-wrap:wrap}
- #resultActions .btn{flex:1;padding-inline:8px;font-size:var(--small)}
- #viewHeat{font-size:var(--small)}
-}
-
 #depthHistory{grid-column:1/-1;min-width:0;font-size:var(--small)}
-#depthHistory summary{cursor:pointer;color:var(--blue);font-weight:560}
+#depthHistory summary{cursor:pointer;color:var(--ink);font-weight:560}
 #depthHistory .between{flex-wrap:wrap;gap:6px;margin:10px 0}
 #historySide{width:auto}
 #depthTimeline table{width:auto;border-spacing:3px;border-collapse:separate}
@@ -155,28 +119,4 @@
  .methodCards:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .methodCards:has(>button:nth-child(3):last-child) .methodTitle{font-size:12px;align-items:start;min-height:34px;gap:5px;line-height:1.25}
  .methodCards:has(>button:nth-child(3):last-child) span{font-size:11px}
-}
-/* The setup column spans the chart and results only on wide screens. */
-.setupFields{display:contents}
-@media(max-width:700px){
- .setupFields> :where(:not(.units,.shortcuts)){grid-column:1/-1}
-}
-@media(min-width:1101px){
- .workGrid::before{content:"";grid-area:setup;border-right:1px solid var(--line);pointer-events:none}
- .workGrid .setup{
-  position:sticky;top:0;align-self:start;display:flex;flex-direction:column;
-  max-height:100vh;max-height:100dvh;overflow-y:auto
- }
- .setup>:not(.setupFields){flex:none}
- .setupFields{
-  display:block;overflow-y:auto;scroll-padding-block:8px;
-  margin-inline:-10px;padding-inline:10px;margin-bottom:8px;
-  scrollbar-width:thin;scrollbar-color:#c6cfdf transparent
- }
- .setup #advanced{margin-bottom:4px}
- .setup .warn:empty{display:none}
-}
-@media(min-width:1101px) and (max-height:640px){
- .setup label,.setup .periodLabel{margin-block:8px 5px}
- .setup #advanced summary{padding-block:9px}
 }

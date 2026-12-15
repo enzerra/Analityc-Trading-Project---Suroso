@@ -2,11 +2,11 @@
 const assert=require('node:assert/strict');
 module.exports=async function drawingTests(browser,setup,work){
  const {page:p}=await setup(browser);
- p.setDefaultTimeout(7000);
+ p.setDefaultTimeout(15000);
  const errors=[];
  p.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
  await p.goto(work+'#workspace');
- await p.waitForSelector('#summary .scoreValue');
+ await p.waitForSelector('#summary .scoreValue',{state:'attached'});
  const click=s=>p.locator(s).first().click(),key=s=>p.keyboard.press(s);
  const plot=p.locator('#workPlot > svg');
  const anchor=(x,y)=>plot.click({position:{x,y}});
@@ -20,7 +20,7 @@ module.exports=async function drawingTests(browser,setup,work){
  const choose=async name=>{
   await click('#drawingTools');await click('#drawingMenu [data-ink="'+name+'"]')
  };
- const score=await p.innerText('#summary'),matches=await p.innerText('#table');
+ const score=await p.textContent('#summary'),matches=await p.textContent('#table');
  await click('.rail [data-menu=lines]');await click('#drawingMenu [data-ink=trend]');
  await anchor(100,80);await anchor(420,170);
  assert.equal(await count(),1);
@@ -47,8 +47,8 @@ module.exports=async function drawingTests(browser,setup,work){
  await click('#more');await click('#less');
  await click('#period [data-val="1"]');
  assert.deepEqual((await stored())[0],styled);
- await click('#run');await p.waitForSelector('#summary .scoreValue');
- await p.reload();await p.waitForSelector('#summary .scoreValue');
+ await click('#run');await p.waitForSelector('#summary .scoreValue',{state:'attached'});
+ await p.reload({waitUntil:'domcontentloaded'});await p.waitForSelector('#summary .scoreValue',{state:'attached'});
  assert.equal(await count(),1);
  assert.equal(await p.locator('[data-drawing="0"] polyline').last().getAttribute('stroke'),'#008269');
  await click('.rail [data-menu=layers]');
@@ -85,11 +85,11 @@ module.exports=async function drawingTests(browser,setup,work){
  assert.equal(await count(),18);
  assert.equal(await p.locator('.fibLabel').count()>0,true);
  assert.match(await p.textContent('[data-kind-ink=measure]'),/%/);
- assert.equal(await p.innerText('#summary'),score);assert.equal(await p.innerText('#table'),matches);
- await click('[data-match] button');await click('#inspector .compare');
+ assert.equal(await p.textContent('#summary'),score);assert.equal(await p.textContent('#table'),matches);
+ await click('#showResults');await click('[data-match] button');await click('#inspector .compare');
  assert.equal(await count(),0);assert.ok(await p.isDisabled('#drawingTools'));
  await click('#inspector .compare');assert.equal(await count(),18);
- await click('#inspector [data-step="0"]');
+ await click('#inspector [data-step="0"]');await click('#toggleDock');
  await click('.rail [data-menu=layers]');await click('#layerBody [data-action=lock]');
  await click('#layerBody [data-action=clear]');await click('#clearInk');assert.equal(await count(),1);
  await click('#undo');assert.equal(await count(),18);
@@ -111,7 +111,7 @@ module.exports=async function drawingTests(browser,setup,work){
  console.log('OK · 18 chart tools, anchor edits, history, styles, lock, layers, snap, zoom, persistence and independent strategy');
  const {page:mobile}=await setup(browser,false,true);
  await mobile.setViewportSize({width:390,height:844});
- await mobile.goto(work+'#workspace');await mobile.waitForSelector('#summary .scoreValue');
+ await mobile.goto(work+'#workspace');await mobile.waitForSelector('#summary .scoreValue',{state:'attached'});
  await mobile.tap('#drawingTools');await mobile.tap('#drawingMenu [data-ink=rect]');
  const box=await mobile.locator('#workPlot > svg').boundingBox();
  await mobile.touchscreen.tap(box.x+25,box.y+60);

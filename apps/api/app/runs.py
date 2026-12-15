@@ -74,7 +74,7 @@ def result(row):
 
 
 def expired():
-    return ApiError(503, "BACKTEST_TIMEOUT", "Batas waktu backtest terlampaui.")
+    return ApiError(503, "BACKTEST_TIMEOUT", "Backtest timed out.")
 
 
 def pending(row):
@@ -141,7 +141,7 @@ def claim(db, owner, key, body, settings, remaining):
             templates = resolve(conn, owner, body.strategy_id, body.directions)
             if templates[0].rule_type in RULES:
                 if row.engine_version not in METHOD_PROFILES:
-                    raise ApiError(422, "UNSUPPORTED_METHOD", "Metode ini memerlukan mesin 3.1.x.")
+                    raise ApiError(422, "UNSUPPORTED_METHOD", "This method requires engine 3.1.x.")
                 config.match_mode = "rule"
                 config.rule_profile = METHOD_PROFILES[row.engine_version]
                 row = conn.execute(
@@ -155,9 +155,7 @@ def claim(db, owner, key, body, settings, remaining):
     if previous.request_hash != checksum:
         raise key_conflict()
     if previous.status == "running":
-        raise ApiError(
-            409, "RUN_IN_PROGRESS", "Backtest sedang diproses.", {"id": str(previous.id)}
-        )
+        raise ApiError(409, "RUN_IN_PROGRESS", "Backtest in progress.", {"id": str(previous.id)})
     if previous.status == "failed":
         error = previous.error
         raise ApiError(error["status"], **error["problem"], retry_after=error["retry_after"])
@@ -197,7 +195,7 @@ def compute(series, templates, config, deadline, engine_version: EngineVersion):
             raise ApiError(
                 422,
                 "INSUFFICIENT_DATA",
-                "Hari berurutan tidak cukup.",
+                "Not enough consecutive days.",
                 series.coverage.model_dump(mode="json"),
             )
         counts[pattern.direction] = counter
@@ -294,12 +292,12 @@ def backtest(request: Request, owner: Owner, key: RequestKey, body: RunRequest) 
         return result(row)
     try:
         if not state.slots.acquire(blocking=False):
-            raise ApiError(503, "SERVICE_BUSY", "Kapasitas backtest penuh.", retry_after=1)
+            raise ApiError(503, "SERVICE_BUSY", "Backtest capacity reached.", retry_after=1)
         try:
             claimed = monotonic()
             series = load_series(state, body.start_date, body.end_date, deadline)
             if body.expected_dataset_hash and body.expected_dataset_hash != series.dataset_hash:
-                raise ApiError(409, "DATASET_CHANGED", "Harga telah berubah. Muat ulang chart.")
+                raise ApiError(409, "DATASET_CHANGED", "Prices changed. Reload the chart.")
             loaded = monotonic()
             output = compute(
                 series, templates, RunConfig(**row.config), deadline, row.engine_version
@@ -327,7 +325,7 @@ def backtest(request: Request, owner: Owner, key: RequestKey, body: RunRequest) 
             logger.error(
                 "request=%s run=%s failure=%s", request.state.request_id, row.id, type(exc).__name__
             )
-            error = ApiError(500, "INTERNAL_ERROR", "Backtest gagal.")
+            error = ApiError(500, "INTERNAL_ERROR", "Backtest failed.")
         with state.db.begin() as conn:
             mark_failed(conn, row, error)
         raise error from None

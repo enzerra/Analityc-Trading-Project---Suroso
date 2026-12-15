@@ -10,14 +10,15 @@ async function test(){
  page.on('pageerror',error=>errors.push(error.message));
  page.on('response',r=>{
   if(r.status()>=400)errors.push(r.status()+' '+r.url());
-  if(r.url().includes('/api/v1/'))requests.push(r);
+  if(r.url().includes('/api/v1/')&&!r.url().includes('/auth/'))requests.push(r);
  });
  try{
   await page.goto(base+'/');
   await page.locator('a.primary[href="workspace/index.html"]').first().click();
-  await page.waitForSelector('#overview:visible');
+  await page.waitForSelector('#backtestChart:visible');
+  assert.ok(await page.isHidden('#dockBody'));
   assert.ok((await page.context().cookies()).some(c=>c.name==='bs_session'&&c.httpOnly));
-  await page.click('nav [href="#workspace"]');
+  await page.click('#showResults');
   await page.waitForSelector('#summary .scoreValue');
   assert.equal(await page.inputValue('#type'),'candles');
   assert.equal(requests[0].url(),base+'/api/v1/coins');
@@ -27,6 +28,23 @@ async function test(){
   assert.equal(initial.directions.length,2);
   assert.equal(initial.engine_version,'3.1.5');
   assert.equal(await page.locator('#pattern option[data-rule]').count(),7);
+  const options=await page.locator('#pattern option').evaluateAll(list=>list.map(o=>[o.value,o.getAttribute('aria-label')]));
+  assert.deepEqual(options.slice(0,4).filter(([,label])=>label.endsWith(' · Beta')).map(([value])=>value),
+   ['head','support_bounce','bullish_retest','bullish_pin_bar']);
+  assert.equal(options.slice(4).filter(([,label])=>label.endsWith(' · Experimental')).length,7);
+  await page.click('#showChain');
+  await page.waitForSelector('#dockChain [data-group="covered"]');
+  assert.match(await page.innerText('#dockChain'),/Orca/);
+  assert.equal(await page.locator('#chainEvents [data-event]').count(),initial.summary.overall.evaluated);
+  await page.setViewportSize({width:320,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+  await page.setViewportSize({width:1440,height:900});
+  await page.click('#dockChain [data-group="above"]');
+  assert.equal(await page.getAttribute('#dockChain [data-group="above"]','aria-pressed'),'true');
+  await page.click('#showResults');
+  await page.click('#viewHeat');
+  await page.waitForSelector('#futuresCanvas:visible');
+  await page.click('#showActivity');
   await page.waitForSelector('#heatmap [data-market]');
   await page.click('#depthHistory summary');
   await page.waitForSelector('#depthTimeline tbody td');
@@ -43,6 +61,8 @@ async function test(){
   await page.click('[data-window="90"]');
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.locator('.compareTable tr:first-child th:visible').count(),6);
+  assert.ok((await page.innerText('#compareConfig')).includes(await page.innerText('.comparePeriods span')));
+  assert.ok(await page.locator('.methodTitle').evaluateAll(items=>items.every(el=>el.scrollWidth<=el.clientWidth+1)));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.setViewportSize({width:1440,height:900});
   await page.click('#closeCompare');
@@ -73,6 +93,10 @@ async function test(){
   assert.equal(custom.config.horizon_days,7);
   assert.notEqual(initial.dataset_hash,custom.dataset_hash);
   assert.ok(custom.summary.bullish.found>0);
+  await page.click('#showChain');
+  await page.waitForSelector('#chainEvents [data-event]');
+  assert.ok(await page.locator('#chainEvents [data-event]').count()>0);
+  await page.click('#showResults');
   const detail=page.waitForResponse(r=>r.url().includes('/matches/'));
   await page.click('[data-match] button');
   assert.equal((await (await detail).json()).backtest_id,custom.id);
@@ -83,16 +107,23 @@ async function test(){
   assert.match(await page.innerText('.methodCards'),/Cycle test/);
   assert.equal(await page.locator('#sharedDays').count(),0);
   await page.goto(base+'/workspace/?mode=draw');
-  await page.waitForSelector('#workspace:visible');
+  await page.waitForSelector('#backtestChart:visible');
+  await page.waitForSelector('#editor:visible');
   assert.equal(await page.inputValue('#pattern'),'custom');
-  await page.click('nav [href="#strategies"]');
+  await page.click('#showStrategies');
   await page.waitForSelector('#saved .versionRow:has-text("Cycle test")');
   await page.click('#saved [data-open]');
   assert.equal(await page.inputValue('#strategyName'),'Cycle test');
   await page.click('#run');
   await page.waitForSelector('#summary .scoreValue');
   await page.click('#viewHeat');
+  await page.waitForSelector('#futuresCanvas:visible');
+  await page.click('#showActivity');
   await page.waitForSelector('[data-market]');
+  await page.goto(base+'/workspace/index.html#onchain');
+  await page.waitForSelector('#chainReport [data-group="covered"]');
+  assert.equal(await page.inputValue('#pattern'),'support_bounce');
+  assert.equal(await page.inputValue('#horizon'),'7');
   assert.deepEqual(errors,[]);
   console.log('OK · browser → FastAPI → PostgreSQL, synthetic OHLC, session, custom v2, period hash, detail, reload, heatmap');
  }catch(e){

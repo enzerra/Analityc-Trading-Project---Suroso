@@ -1,4 +1,7 @@
 const glyphs={
+ pulse:'M2 12h5l3-9 4 18 3-9h5',
+ sidebar:'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M15 4v16',
+ chevron:'M6 15l6-6 6 6',
  heat:'M2 5h12m4 0h4M6 9h16M2 13h6m4 0h7M3 17h11m3 0h5M8 21h12',
  arrow:'M4 12h16m-7-7 7 7-7 7',
  search:'M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2.5 6 5 5',
@@ -26,8 +29,7 @@ const glyphs={
 };
 const icon=name=>'<svg class="ico" viewBox="0 0 24 24" fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+glyphs[name]+'"/></svg>';
 all('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.i)));
-all('nav a').forEach((a,i)=>a.insertAdjacentHTML('afterbegin',icon(['grid','chart','heat','layers','bars'][i])));
-all('.sol').forEach((el,i)=>el.innerHTML='<svg viewBox="0 0 30 24" aria-hidden="true"><defs><linearGradient id="sol'+i+'" x1=".25" x2=".72" y1="1" y2="0"><stop stop-color="#9945ff"/><stop offset=".55" stop-color="#4f96ec"/><stop offset="1" stop-color="#14f195"/></linearGradient></defs><path fill="url(#sol'+i+')" d="M0 5 5 0H30L25 5ZM0 9H25L30 14H5ZM0 23 5 18H30L25 23Z"/></svg>');
+all('.sol').forEach(el=>el.innerHTML='<svg viewBox="0 0 30 24" aria-hidden="true"><path fill="white" d="M0 5 5 0H30L25 5ZM0 9H25L30 14H5ZM0 23 5 18H30L25 23Z"/></svg>');
 // Rule illustrations are for the library only. The API evaluates real OHLC bars.
 const ruleMethods={
  support_bounce:['Support / resistance','Support bounce','Resistance rejection','A support test closes above the zone.','A resistance test closes below the zone.',[1,.18,.66,.13,.48,.17,.74]],
@@ -43,6 +45,9 @@ const methods={
  head:['Inverse head & shoulders','Head & shoulders','Three lows form a deeper center trough. Look for a recovery above the neckline.','Three highs form a taller middle peak. Look for a drop below the neckline.'],
  wave:['Elliott Wave · visual','Elliott Wave · visual','Five waves up followed by an A–B–C correction. Shape matching only, without formal Elliott Wave validation.','Five waves down followed by an A–B–C correction. Shape matching only, without formal Elliott Wave validation.']
 };
+const betaStrategies=new Set(['support_bounce','head','bullish_pin_bar','bullish_retest']);
+const strategyStatus=kind=>betaStrategies.has(kind)?'Beta':'Experimental';
+const betaFirst=(a,b)=>Number(betaStrategies.has(b))-Number(betaStrategies.has(a));
 function installMethods(){
  $('pattern').querySelectorAll('[data-rule]').forEach(el=>el.remove());
  for(const [kind,[label,...details]] of Object.entries(ruleMethods)){
@@ -52,6 +57,16 @@ function installMethods(){
   const option=new Option(label,kind);
   option.dataset.rule='';$('pattern').add(option,$('pattern').querySelector('[value=custom]'));
  }
+ // Native pickers use label. Keep option.text clean for report names and comparisons.
+ const picker=$('pattern'),selected=picker.value;
+ for(const option of [...picker.options].sort((a,b)=>betaFirst(a.value,b.value))){
+  picker.append(option);
+  option.dataset.status=strategyStatus(option.value);
+  const label=option.text+' · '+option.dataset.status;
+  option.setAttribute('aria-label',label);
+  if(!CSS.supports('appearance','base-select'))option.label=label;
+ }
+ picker.value=selected;
 }
 const directionName=d=>d==='up'?'Bullish':d==='down'?'Bearish':'Both directions';
 const empty=()=>({points:[],arrow:null}),newPair=()=>({up:empty(),down:empty()});
@@ -59,10 +74,9 @@ const blank=(h,t,action='')=>'<div class="blank"><h3>'+h+'</h3>'+t+action+'</div
 const pair=(title,val,c='')=>'<div class="between"><span>'+title+'</span><span class="'+c+'">'+val+'</span></div>';
 const value=id=>$(id).value,clone=obj=>JSON.parse(JSON.stringify(obj));
 const todayOf=(d,n)=>dateStr(Date.parse(d)-n*day);
-const performanceRanges=[['1W',7,'1 week'],['1M',30,'1 month'],['3M',90,'3 months'],['6M',180,'6 months'],['1Y',365,'1 year'],['2Y',730,'2 years'],['3Y',1095,'3 years'],['All',0,'All data']];
-const apiBase=document.querySelector('meta[name="backsketch-api"]').content.trim();
-const api=apiBase?BackSketchAPI.connect(apiBase):null;
-let dataset=[],rows=[],source='',period='4',range='6M',meta=null,builtins={};
+const apiBase=document.querySelector('meta[name="xemem-api"]').content.trim();
+const api=apiBase?XememAPI.connect(apiBase):null;
+let dataset=[],rows=[],source='',period='4',meta=null,builtins={};
 let ready=false,rangeValid=false,unsaved=false,saving=false,loading=false;
 let scanController,detailController,marketController,editingVersion=null;
 const remote=()=>!!meta;
@@ -71,7 +85,7 @@ const canRun=()=>ready&&rangeValid&&!busy&&!saving&&!loading;
 function updateRun(){
  $('run').disabled=!canRun();
  $('run').setAttribute('aria-busy',String(busy));
- $('run').innerHTML=busy?'Scanning…':icon('play')+'Run backtest';
+ $('run').innerHTML=busy?'Scanning…':'Run backtest'+icon('arrow');
  $('save').disabled=saving||loading;
  $('save').innerHTML=saving?'Saving…':icon('save')+'Save';
 }
@@ -79,7 +93,7 @@ function protectDraft(action){
  if(saving||loading)return toast('Please wait for the current request.');
  if(!unsaved)return action();
  modal('Unsaved sketch','<p>Opening this replaces your unsaved changes. Save the sketch first to keep a copy.</p><div class="row"><button id="keep" class="outline">Keep editing</button><button id="replace" class="outline">Discard changes</button></div>');
- $('keep').onclick=()=>{$('modal').close();initMethod('custom');go('workspace')};
+ $('keep').onclick=()=>{$('modal').close();initMethod('custom');selectSide('setup');go('workspace')};
  $('replace').onclick=()=>{$('modal').close();unsaved=false;action()};
 }
 window.addEventListener('beforeunload',e=>{
@@ -89,7 +103,9 @@ let dir='both',side='up',librarySide='up',tool='pan',panel='matches',draft=newPa
 let openComparison=false,compareShape=false,selected=null,current=null,editing=null,dirty=false,busy=false,toastTimer,revision=0;
 const custom=()=>value('pattern')==='custom';
 const activeDraft=()=>draft[side];
-const overview=new Chart('ovPlot',false),chart=new Chart('workPlot',true);
+const chart=new Chart('workPlot',true);
+let workspaceMode='backtest',sideOpen=!matchMedia('(max-width: 850px)').matches;
+let dockPane='results',dockOpen=false,liveDockOpen=false;
 function toast(message){
  clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;
  toastTimer=setTimeout(()=>$('toast').hidden=true,3000)
@@ -105,47 +121,14 @@ function toggle(id,val){
 function segmented(id,change){
  $(id).onclick=e=>{const b=e.target.closest('[data-val]');if(b)change(b.dataset.val)}
 }
-function showRange(key){
- const item=performanceRanges.find(([k])=>k===key),n=item?.[1]||0;
- range=n<dataset.length?key:'All';
- for(const b of all('#quick button'))b.classList.toggle('on',b.dataset.key===range);
- const start=range==='All'?0:dataset.length-1-n;
- const move=100*(dataset.at(-1).price/dataset[start].price-1);
- $('rangeChange').textContent=signed(move)+' · '+(range==='All'?'All data':range);
- $('rangeChange').className=cls(move);
- for(const b of all('#quick button'))b.setAttribute('aria-pressed',String(b.dataset.key===range));
- overview.set(start,dataset.length-1)
-}
-function refreshOverview(){
- const n=dataset.length,last=dataset.at(-1),prev=dataset.at(-2),change=last.price-prev.price;
- const simulated=source.startsWith('Simulated');
- all('.dataLink').forEach(b=>{b.textContent=meta?(meta.source==='coingecko'?'CoinGecko':meta.source)+' · API':source;b.title='Manage daily prices';b.classList.toggle('csv',!!meta)});
- $('lastPrice').textContent=num(last.price);
+function refreshQuote(){
+ const last=rows.at(-1),prev=rows.at(-2),change=last.price-prev.price;
+ all('.dataLink').forEach(b=>{b.textContent=source;b.title='Manage daily prices';b.classList.toggle('csv',!!meta)});
+ $('lastPrice').textContent='$'+num(last.price);
  $('delta').textContent=(change>0?'+':'')+num(change)+' ('+signed(change/prev.price*100)+')';
  $('delta').className=cls(change);
- $('stamp').textContent=fmt(last.date)+' · UTC · Daily change';
- const year=dataset.slice(-365);
- const hi=Math.max(...year.map(d=>d.high??d.price)),lo=Math.min(...year.map(d=>d.low??d.price));
- const low=n>=365?'1-year':'Period';
- $('stats').innerHTML=pair('Previous price','$'+num(prev.price))+pair(low+' high','$'+num(hi))+pair(low+' low','$'+num(lo))+
- '<div class="gauge">'+low+' price range<div class="barline" style="--progress:'+(hi===lo?50:(last.price-lo)/(hi-lo)*100)+'%"><i style="left:'+(hi===lo?50:(last.price-lo)/(hi-lo)*100)+'%"></i></div>'+pair('$'+num(lo),'$'+num(hi))+'</div>';
- $('performance').replaceChildren();$('quick').replaceChildren();
- for(const [k,d,label] of performanceRanges){
-  const b=document.createElement('button');b.textContent=k;b.dataset.key=k;b.disabled=n<=d;b.onclick=()=>showRange(k);$('quick').append(b);
-  if(d>0&&d<=365&&d<n){
-   const values=dataset.slice(-1-d).map(r=>r.price),move=(last.price/values[0]-1)*100;
-   const sample=values.length<=70?values:Array.from({length:70},(_,i)=>values[Math.round(i*d/69)]);
-   const btn=document.createElement('button');btn.innerHTML='<span>'+label+'</span>'+spark(sample)+'<span class="'+cls(move)+'">'+signed(move)+'</span>';
-   btn.onclick=()=>{showRange(k);$('ovPlot').scrollIntoView({block:'nearest'})};$('performance').append(btn)
-  }
- }
- if(!$('performance').children.length)$('performance').textContent='Less than one week of data.';
- $('coverage').innerHTML=pair('Daily prices',num(n,0))+pair('First day',fmt(dataset[0].date))+pair('Last day',fmt(last.date))+
- '<p>'+(meta?esc(meta.source)+' · '+esc(meta.price_kind.toUpperCase())+' · UTC<br>Fetched '+esc(fmt(meta.fetched_at)):simulated?'This chart uses simulated SOL/USD prices to demonstrate pattern testing. Import daily prices to analyze your own dataset.':'Imported prices are unverified and stay in this tab. Reloading the page clears this import.')+'</p>';
- $('picks').innerHTML=tile('double','up')+tile('head','down')+(remote()&&!builtins.wave?'':tile('wave','up'));
- showRange(range);
+ $('stamp').textContent=fmt(last.date)+' · UTC';
 }
-$('ovType').onclick=()=>{overview.style=overview.style==='line'?'area':'line';$('ovType').innerHTML=icon(overview.style==='area'?'area':'chart');overview.draw()};
 function setBounds(){
  for(const id of ['from','to']){
   $(id).min=dataset[0].date;$(id).max=dataset.at(-1).date;
@@ -202,12 +185,13 @@ function setPeriod(p){
    }
   }
  }
+ refreshQuote();
  $('rangeLabel').textContent=fmt(a)+' – '+fmt(z);
  invalidate();fit()
 }
-function fit(full=false){
+function fit(full=true){
  compareShape=false;selected=null;
- // Candle width is a viewport decision. The scan still uses all dates in the chosen period.
+ // Only the explicit Recent control narrows the selected test period.
  const last=rows.length-1;
  const windowSize=chart.style==='candles'&&!full?chart.windowSize():rows.length;
  chart.set(Math.max(0,last-windowSize+1),last);guide();
@@ -253,7 +237,7 @@ function setTool(mode){
 }
 function guide(){
  $('inspector').hidden=!selected;
- $('guide').hidden=!!selected;
+ $('guide').hidden=!!selected||!!(current?.matches.length&&value('pattern')!=='wave');
  if(!selected){compareShape=false;detailController?.abort()}
  let s;
  if(selected){
@@ -262,8 +246,9 @@ function guide(){
  }else if(custom()&&!current){
   s=tool==='predict'?'Place the arrow to the right of the final point, '+(side==='up'?'above':'below')+' it. The arrow is excluded from matching.':tool==='draw'?'Click at least 3 points from left to right. Drag a point to edit. The dashed arrow sets the expected move.':'Drag to pan. Select the zigzag tool to continue drawing.'
  }else if(value('pattern')==='wave')s='Visual 1–5 and A–B–C template only. No formal Elliott Wave validation.';
- else s=current?.matches.length?'Choose a match to inspect it.':'Drag to pan, use + to zoom, or select the zigzag tool to sketch a pattern.';
+ else s='Drag to pan, use + to zoom, or select the zigzag tool to sketch a pattern.';
  $('guideText').textContent=s;
+
 }
 function sync(){
  const v=+value('threshold');
@@ -271,7 +256,11 @@ function sync(){
  $('threshold').hidden=document.querySelector('label[for=threshold]').hidden=!!rule;
  const min=+$('threshold').min;
  $('pct').value=v+'%';$('threshold').style.setProperty('--pct',100*(v-min)/(100-min)+'%');
- all('[data-days]').forEach(b=>b.classList.toggle('on',b.dataset.days===value('horizon')));
+ all('[data-days]').forEach(b=>{
+  const active=b.dataset.days===value('horizon');
+  b.classList.toggle('on',active);
+  b.setAttribute('aria-pressed',String(active));
+ });
  $('example').innerHTML=rule?'<div class="rulePreview"><b>OHLC rule</b><span>'+methods[value('pattern')].slice(dir==='down'?3:2,dir==='up'?3:4).join(' ')+'</span></div>':custom()?'':dir==='both'?['up','down'].map(d=>picture(value('pattern'),d,true)).join(''):picture(value('pattern'),dir,true);
  const obj=activeDraft(),count=obj.points.length;
  $('pivotCount').textContent=count+' point'+(count===1?'':'s')+(count>1?' · '+(obj.points.at(-1)[0]-obj.points[0][0])+'d':'');
@@ -334,7 +323,7 @@ function editPoints(){
   '<button type="button" class="icon" aria-label="Remove point">'+icon('trash')+'</button></div>';
  modal(directionName(side)+' pivots','<p>Enter daily dates in order and prices in USD. Use at least three points over '+minSpan()+' days. Editing resets the prediction arrow.</p>'+
   '<form id="pointForm"><div id="pointRows">'+(obj.points.length?obj.points:[[],[],[]]).map(pointRow).join('')+'</div>'+
-  '<button type="button" class="blue" id="addPivot">+ Add point</button><p id="pointError" class="warn" role="alert"></p>'+
+  '<button type="button" class="textAction" id="addPivot">+ Add point</button><p id="pointError" class="warn" role="alert"></p>'+
   '<button class="btn primary">Apply points</button></form>');
  $('pointRows').onclick=e=>e.target.closest('button')?.closest('.pointRow').remove();
  $('addPivot').onclick=()=>{
@@ -382,8 +371,8 @@ function templates(){
 function syncStorage(){
  if(remote())return;
  try{
-  versions=JSON.parse(localStorage.getItem('backsketch.strategies')||'[]');
-  const old=localStorage.getItem('backsketch.strategies')===null?JSON.parse(localStorage.getItem('backsketch.v1')||'[]'):[];
+  versions=JSON.parse(localStorage.getItem(userStorageKey('backsketch.strategies'))||'[]');
+  const old=localStorage.getItem(userStorageKey('backsketch.strategies'))===null?JSON.parse(localStorage.getItem(userStorageKey('backsketch.v1'))||'[]'):[];
   old.forEach((entry,i)=>{
    if(!versions.some(x=>x.id==='v1-'+i)){
     const draft=newPair();draft[entry.dir].points=entry.points;
@@ -419,7 +408,7 @@ async function save(){
   }
   const id=editing||Date.now().toString(36),version=1+Math.max(0,...versions.filter(t=>t.id===id).map(t=>t.version),...runs.filter(r=>r.kind==='custom'&&r.editing===id).map(r=>r.editingVersion||0));
   const next=[{id,version,name,updated:Date.now(),draft:normalized},...versions];
-  try{localStorage.setItem('backsketch.strategies',JSON.stringify(next))}catch{throw Error('Allow local storage to save strategies.')}
+  try{localStorage.setItem(userStorageKey('backsketch.strategies'),JSON.stringify(next))}catch{throw Error('Allow local storage to save strategies.')}
   versions=next;editing=id;editingVersion=version;unsaved=false;sync();toast('Saved '+name+' · v'+version+' in Strategies');$('error').textContent=''
  }catch(e){$('error').textContent=e.message;toast(e.message)}
  finally{saving=false;updateRun();if(!$('strategies').hidden)library()}
@@ -472,14 +461,13 @@ async function run(manual=false){
   panel='matches';$('filter').value='all';selected=null;
   if(custom())setTool('pan');
   fit();summary();table();
-  if(openComparison&&location.hash==='#workspace'&&report.matches.length){
+  if(openComparison&&workspaceMode==='backtest'&&report.matches.length){
    compareShape=true;chart.overlay=false;
    selectMatch(report.matches[0]);
   }
   openComparison=false;
-  if(!$('results').hidden)historyView();
-  if(!$('overview').hidden)activity();
-  if(manual&&innerWidth<=700&&location.hash==='#workspace')document.querySelector('.analysis')?.scrollIntoView({block:'start'});
+  if($('results').open)historyView();
+  if(manual&&workspaceMode==='backtest')showDock('results',true,innerWidth<=850);
  }catch(e){
   if(token!==revision)return;
   $('error').textContent=e.message;
@@ -496,7 +484,6 @@ function summary(){
   $('summary').innerHTML=blank('Ready to test','Run a backtest to see how often the price moved in the expected direction.');
   return
  }
- const {total:t,patterns,kind}=current,both=patterns.length===2;
  $('summary').innerHTML=scoreBlock(current)+summaryNotes(current);
 }
 // Runs are immutable. Reuse a single ordered subset while panning, drawing and stepping through results.
@@ -516,12 +503,21 @@ function patternTrace(m){
  const trace=sampled(rows.slice(m.start,m.end+1).map(r=>r.price));
  if(!trace)return '';
  const points=trace.map((price,i)=>[1+2*i,21-Math.round(price*19)]);
- return '<svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true">'+poly(points,blue,1.5)+'</svg>';
+ return '<svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true">'+poly(points,chartInk,1.5)+'</svg>';
+}
+// Price activity depends on the selected data, even when a change clears the last report.
+let heatPreview;
+function syncHeatmap(){
+ if(heatPreview?.rows!==rows)heatPreview={rows,meta,source,matches:[]};
+ $('viewHeat').hidden=workspaceMode==='live'||!ready;
+ $('viewHeat').setAttribute('aria-controls',remote()?'futuresBoard':'heatmap chartHeatmap');
+ liquidity.sync(ready&&rows.length ? current||heatPreview : null);
 }
 function table(){
- $('resultActions').hidden=!current;
+ $('resultActions').hidden=!current||workspaceMode==='live';
  comparisons.sync(current);
- liquidity.sync(current);
+ syncHeatmap();
+ if(workspaceMode==='backtest'&&dockOpen&&dockPane==='chain')chain.show(current);
  const composing=custom()&&!current&&!busy;
  const firstMatch=current&&filtered()[0];
  $('quickReplay').hidden=!firstMatch;
@@ -533,7 +529,8 @@ function table(){
  all('#summary [data-outcome]').forEach(button=>{
   button.setAttribute('aria-pressed',String(panel==='matches'&&button.dataset.outcome===value('filter')))
  });
- $('analysisTitle').textContent=composing?'Pattern preview':'Test summary';
+ $('runDescription').textContent=current?runName(current)+' · '+current.horizon+(current.horizon===1?' day':' days'):'';
+ updateRunContext();
  $('draftSheet').hidden=!composing;document.querySelector('.matches').hidden=composing;
  if(composing)return;
  const target=$('table'),stats=panel==='metrics';
@@ -574,7 +571,7 @@ function inspector(m){
  const list=filtered(),i=list.indexOf(m),at=rows[m.end+current.horizon];
  const outcomeClass=m.correct===null?'':m.correct?'up':'down';
  $('inspector').innerHTML='<div class="between"><div class="row"><strong>'+directionName(m.dir)+'</strong><span class="badge '+outcomeClass+'">'+outcome(m)+'</span><span class="sub">'+(current.rule?'OHLC rule':pct(m.score,1)+' similar')+'</span></div>'+
-  '<div class="row pager"><button id="replay" class="blue">'+icon('play')+' Replay</button><button class="compare" '+(current.rule?'hidden':'')+' aria-pressed="'+compareShape+'" title="Compare the pattern and template on a 0–1 scale through confirmation.">Compare shape</button><button class="icon" aria-label="Previous match" data-step="-1" '+(i<1?'disabled':'')+'>‹</button><span>'+(i+1)+' / '+list.length+'</span><button class="icon" aria-label="Next match" data-step="1" '+(i>=list.length-1?'disabled':'')+'>›</button><button class="icon" aria-label="Close match" data-step="0">'+icon('close')+'</button></div></div>'+
+  '<div class="row pager"><button id="replay" class="textAction">'+icon('play')+' Replay</button><button class="compare" '+(current.rule?'hidden':'')+' aria-pressed="'+compareShape+'" title="Compare the pattern and template on a 0–1 scale through confirmation.">Compare shape</button><button class="icon" aria-label="Previous match" data-step="-1" '+(i<1?'disabled':'')+'>‹</button><span>'+(i+1)+' / '+list.length+'</span><button class="icon" aria-label="Next match" data-step="1" '+(i>=list.length-1?'disabled':'')+'>›</button><button class="icon" aria-label="Close match" data-step="0">'+icon('close')+'</button></div></div>'+
   '<div class="milestones"><div>Pattern start<b>'+fmt(rows[m.start].date)+'</b></div>'+
   '<div>Confirmation<b>'+fmt(rows[m.end].date)+'</b>$'+num(rows[m.end].price)+'</div>'+
   '<div>Day '+current.horizon+'<b>'+fmt(dateStr(Date.parse(rows[m.end].date)+current.horizon*day))+'</b>'+(at?'$'+num(at.price):'Outside period')+'</div>'+
@@ -637,7 +634,7 @@ async function selectMatch(m){
   }catch(e){
    if(selected!==m)return;
    status.textContent=e.message+' ';
-   const retry=document.createElement('button');retry.className='blue';retry.textContent='Retry';
+   const retry=document.createElement('button');retry.className='textAction';retry.textContent='Retry';
    retry.onclick=()=>selectMatch(m);status.append(retry);
   }
  }
@@ -650,24 +647,24 @@ function exportData(){
   return [source,'SOL/USD',rows[m.start].date,end.date,directionName(m.dir),m.score?.toFixed(3),current.horizon,current.move,current.rule?null:current.threshold,end.price,at?.date,at?.price,m.change,outcome(m)]
  })].map(row=>row.join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
- const a=document.createElement('a');a.href=url;a.download='BackSketch-'+(source.startsWith('Simulated')?'simulation':remote()?'api':'import')+'-SOLUSD.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),8000)
+ const a=document.createElement('a');a.href=url;a.download='Xemem-'+(source.startsWith('Simulated')?'simulation':remote()?'api':'import')+'-SOLUSD.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),8000)
 }
 function restore(i){
- const r=runs[i];if(!r)return;dataset=r.dataset;source=r.source;rows=r.rows;setBounds();refreshOverview();
+ const r=runs[i];if(!r)return;dataset=r.dataset;source=r.source;rows=r.rows;setBounds();
  $('from').value=rows[0].date;$('to').value=rows.at(-1).date;
  $('horizon').value=r.horizon;$('move').value=r.move;$('threshold').value=r.threshold;
  side=r.side;editing=r.kind==='custom'?r.editing:null;editingVersion=r.kind==='custom'?r.editingVersion:null;draft=r.kind==='custom'?clone(r.draft):newPair();unsaved=r.kind==='custom'&&r.unsaved;past=[];future=[];
  $('strategyName').value=r.kind==='custom'?r.name:'';
  setPeriod(r.period);initMethod(r.kind,r.dir);current=r;dirty=false;
  sortMatches={key:'end',direction:-1};
- panel='matches';$('filter').value='all';setTool('pan');fit();summary();table();go('workspace')
+ panel='matches';$('filter').value='all';setTool('pan');fit();summary();table();go('workspace');showDock('results')
 }
 function help(){
- modal('BackSketch guide','<h3>Find a shape</h3><p>Choose a built-in strategy or use the zigzag tool to mark three or more points over at least '+minSpan()+' days. Press D to draw, P to place the prediction arrow, H to pan or F to fit the chart. Use the left and right arrow keys to step through selected matches.</p><h3>Annotate the chart</h3><p>Open Drawings or use the left toolbar. Click successive anchors or drag to draw. Use the hand to move a drawing, drag a handle to reshape it, or press Escape to cancel. These notes stay separate from the strategy. Switch back to Draw pattern to edit pivots.</p><h3>Test a direction</h3><p>The arrow shows your expected move and does not affect the shape match. Draw bullish and bearish patterns separately. Shape matching uses normalized prices. Similarity is not a probability. OHLC rules check candle and price conditions without a similarity cutoff.</p><h3>Compare methods</h3><p>Finish a test, then choose Compare methods. Select two to nine methods, including saved sketches. For a one-sided sketch, select its direction first. The lines track correct calls divided by evaluated calls over time.</p><h3>Read the results</h3><p>A correct call must move beyond the minimum in your chosen direction. A flat price is incorrect. Missing future prices are unresolved and excluded from accuracy. Combined accuracy divides all correct calls by all evaluated calls. Accuracy measures price direction only. It does not estimate profit or account for trading costs. Choose an outcome in Test summary to filter matches. Replay follows the first match in the current sort order.</p><p>Daily SOL/USD only. Demo prices are simulated. BackSketch does not place trades.</p>')
+ modal('Xemem guide','<h3>Find a shape</h3><p>Choose a built-in strategy or use the zigzag tool to mark three or more points over at least '+minSpan()+' days. Press D to draw, P to place the prediction arrow, H to pan or F to fit the chart. Use the left and right arrow keys to step through selected matches.</p><h3>Annotate the chart</h3><p>Open Drawings or use the left toolbar. Click successive anchors or drag to draw. Use the hand to move a drawing, drag a handle to reshape it, or press Escape to cancel. These notes stay separate from the strategy. Switch back to Draw pattern to edit pivots.</p><h3>Test a direction</h3><p>The arrow shows your expected move and does not affect the shape match. Draw bullish and bearish patterns separately. Shape matching uses normalized prices. Similarity is not a probability. OHLC rules check candle and price conditions without a similarity cutoff.</p><h3>Compare methods</h3><p>Finish a test, then choose Compare methods. Select two to nine methods, including saved sketches. For a one-sided sketch, select its direction first. The lines track correct calls divided by evaluated calls over time.</p><h3>Read the results</h3><p>A correct call must move beyond the minimum in your chosen direction. A flat price is incorrect. Missing future prices are unresolved and excluded from accuracy. Combined accuracy divides all correct calls by all evaluated calls. Accuracy measures price direction only. It does not estimate profit or account for trading costs. Choose an outcome in Test summary to filter matches. Replay follows the first match in the current sort order.</p><p>Backtests use daily SOL/USD. The liquidation heatmap uses separate five-minute Binance SOL/USDT perpetual data. Demo prices are simulated. Xemem does not place trades.</p>')
 }
 function importer(){
 
- if(loading||saving)return;
+ if(!ready||loading||saving)return;
  if(remote()){
   modal('Market data','<p>'+esc(meta.source)+' · SOL/USD · 1D · UTC</p><p>'+fmt(meta.actual_start)+' – '+fmt(meta.actual_end)+'<br>'+esc(meta.price_kind.toUpperCase())+' · '+num(dataset.length,0)+' daily prices</p><p>Reloading or changing data mode clears this tab’s test history. Saved strategies stay with their original data mode.</p><div class="row"><button id="refreshAPI" class="outline">Reload data</button><button id="useDemo" class="outline">Use simulation</button></div>');
   $('refreshAPI').onclick=()=>{$('modal').close();protectDraft(loadServer)};
@@ -693,10 +690,10 @@ function importer(){
 }
 function setDataset(data,name){
  if(remote())return;
- resetDraft();dataset=data;source=name;rows=dataset;past=[];future=[];refreshOverview();defaults();$('modal').close();
+ resetDraft();dataset=data;source=name;rows=dataset;past=[];future=[];defaults();$('modal').close();
 
  toast(num(data.length,0)+' daily prices loaded');
- if(!$('workspace').hidden)run()
+ if(workspaceMode==='backtest')run()
 }
 function indicators(){
  modal('Moving averages','<p>Overlay averages of daily prices on the chart. These visual references are independent of pattern matching.</p>'+
@@ -711,20 +708,22 @@ function expand(){
  chart.drawings.closeMenu();
  const active=document.querySelector('.expanded');
  if(active){active.classList.remove('expanded');$('leave')?.remove();return}
- const work=!$('workspace').hidden,box=document.querySelector(work?'.station':'.priceChart');
+ const box=$('backtestChart');
  box.classList.add('expanded');
- if(work){
-  const close=document.createElement('button');close.id='leave';close.className='icon';close.title='Exit expanded view';close.setAttribute('aria-label',close.title);close.innerHTML=icon('close');close.onclick=expand;document.querySelector('.zoom').append(close)
- }
+ const close=document.createElement('button');close.id='leave';close.className='icon';close.title='Exit expanded view';close.setAttribute('aria-label',close.title);close.innerHTML=icon('close');close.onclick=expand;document.querySelector('.zoom').append(close)
 }
 function newStrategy(){
  protectDraft(()=>{
   side='up';draft=newPair();editing=editingVersion=null;past=[];future=[];unsaved=false;$('strategyName').value='';
   if(!rangeValid)setPeriod(preferredPeriod());
-  initMethod('custom');go('workspace')
+  initMethod('custom');selectSide('setup');go('workspace')
  })
 }
-const actions={draw:newStrategy,expand,help,import:importer};
+const actions={draw:newStrategy,expand,help,import:()=>{
+ futures.close();
+ if(workspaceMode==='live')go('workspace');
+ importer()
+}};
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-do],[data-kind],[data-open],[data-history],[data-match],[data-tool],[data-days],[data-panel]');
  if(!b)return;const d=b.dataset;
@@ -734,9 +733,9 @@ document.addEventListener('click',e=>{
   if(!$('horizon').checkValidity())$('horizon').value='14';
   if(!$('move').checkValidity())$('move').value='0';
   if(!rangeValid)setPeriod(preferredPeriod());
-  initMethod(d.kind,d.dir);go('workspace');run()
+  initMethod(d.kind,d.dir);selectSide('setup');go('workspace');run(true)
  }
- if(d.open!==undefined)protectDraft(()=>{if(!rangeValid)setPeriod(preferredPeriod());initMethod('custom','both',versions[d.open]);go('workspace')})
+ if(d.open!==undefined)protectDraft(()=>{if(!rangeValid)setPeriod(preferredPeriod());initMethod('custom','both',versions[d.open]);selectSide('setup');go('workspace')})
  if(d.history!==undefined){const run=runs[+d.history];protectDraft(()=>restore(runs.indexOf(run)))}
  if(d.match!==undefined)selectMatch(current.matches[+d.match]);
  if(d.tool)setTool(d.tool);
@@ -744,9 +743,9 @@ document.addEventListener('click',e=>{
  if(d.panel){panel=d.panel;table()}
 });
 document.addEventListener('keydown',e=>{
- if($('modal').open||e.defaultPrevented)return;
+ if($('modal').open||e.defaultPrevented||workspaceMode==='live'||!$('futuresBoard').hidden)return;
  if(e.key==='Escape'&&document.querySelector('.expanded'))expand();
- else if(e.key==='Escape'&&!$('comparison').hidden&&!$('heatPanel').classList.contains('fullHeat'))comparisons.close();
+ else if(e.key==='Escape'&&dockOpen&&dockPane==='compare'&&!$('comparison').hidden)showDock('results');
  if($('workspace').hidden||!custom()||e.target.matches('input,select'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)revert(future,past);else revert(past,future)}
 });
@@ -765,9 +764,7 @@ $('less').onclick=()=>chart.zoom(1.7);$('more').onclick=()=>chart.zoom(.58);$('f
 $('indicators').onclick=indicators;
 $('type').onchange=()=>{
  chart.style=value('type');
- if(chart.style==='candles'&&!selected&&chart.last-chart.first>chart.windowSize()*2){
-  chart.set(chart.last-chart.windowSize()+1,chart.last)
- }else chart.draw()
+ chart.draw()
 };
 $('showTemplate').onclick=()=>{
  chart.overlay=!chart.overlay;chart.draw()
@@ -780,28 +777,109 @@ $('save').onclick=save;
 $('undo').onclick=()=>{if(!chart.drawings.history(false))revert(past,future)};
 $('redo').onclick=()=>{if(!chart.drawings.history(true))revert(future,past)};
 $('clear').onclick=()=>{remember();unsaved=true;draft[side]=empty();invalidate()};
-function go(page){if(location.hash!=='#'+page)location.hash=page;else route()}
+function setExpanded(button,expanded,label){
+ button.setAttribute('aria-expanded',String(expanded));
+ if(label){button.setAttribute('aria-label',label);button.title=label}
+}
+function updateSidebar(){
+ const enabled=workspaceMode==='live'||ready;
+ $('workspaceSide').hidden=!sideOpen||!enabled;
+ $('workspace').classList.toggle('sidebarClosed',!sideOpen||!enabled);
+ setExpanded($('toggleSide'),sideOpen&&enabled,sideOpen&&enabled?'Hide panel':'Show panel');
+}
+function selectSide(pane){
+ sideOpen=true;
+ $('settingsPane').hidden=$('reset').hidden=pane!=='setup';
+ $('strategies').hidden=pane!=='strategies';
+ $('showSettings').setAttribute('aria-pressed',String(pane==='setup'));
+ $('showStrategies').setAttribute('aria-pressed',String(pane==='strategies'));
+ if(pane==='strategies'&&ready)library();
+ updateSidebar();
+}
+function updateRunContext(){
+ $('runDescription').parentElement.hidden=!current||$('dockResults').hidden;
+}
+function renderDock(){
+ const liveMode=workspaceMode==='live';
+ const expanded=liveMode?liveDockOpen:dockOpen;
+ $('dockBody').hidden=!expanded;
+ $('dockLive').hidden=!liveMode||!expanded;
+ $('dockResults').hidden=liveMode||!expanded||dockPane!=='results';
+ updateRunContext();
+ $('dockCompare').hidden=liveMode||!expanded||dockPane!=='compare';
+ const chainActive=!liveMode&&expanded&&dockPane==='chain'&&remote()&&ready;
+ $('showChain').hidden=liveMode||!remote()||!ready;
+ $('dockChain').hidden=!chainActive;
+ $('showChain').setAttribute('aria-pressed',String(chainActive));
+ chain.sync(liveMode,chainActive,current);
+ $('dockHeat').hidden=liveMode||!expanded||dockPane!=='heat';
+ $('showResults').setAttribute('aria-controls',liveMode?'dockLive':'dockResults');
+ $('showResults').setAttribute('aria-pressed',String(expanded&&(liveMode||dockPane==='results')));
+ const compareVisible=!liveMode&&expanded&&dockPane==='compare';
+ comparisons.present(compareVisible);
+ $('compareMethods').setAttribute('aria-pressed',String(compareVisible));
+ $('compareMethods').setAttribute('aria-expanded',String(compareVisible));
+ $('viewHeat').setAttribute('aria-pressed',String(!liveMode&&expanded&&dockPane==='heat'));
+ $('resultActions').hidden=liveMode||!current;
+ setExpanded($('toggleDock'),expanded,expanded?'Collapse results':'Expand results');
+ syncHeatmap();
+}
+function showDock(pane='results',open=true,reveal=false){
+ if(workspaceMode==='live')liveDockOpen=open;
+ else{dockPane=pane;dockOpen=open}
+ renderDock();
+ if(open&&workspaceMode==='backtest'){
+  if(pane==='compare')comparisons.reveal();
+  if(pane==='heat'){
+   if(compareShape){
+    compareShape=false;
+    $('inspector').querySelector('.compare')?.setAttribute('aria-pressed','false');
+   }
+   liquidity.reveal();
+   if(reveal&&innerWidth<=850)$('workPlot').scrollIntoView({block:'nearest'});
+  }
+  if(pane==='results'&&$('results').open)historyView();
+ }
+ if(reveal&&open&&pane!=='heat'&&innerWidth<=850)$('workspaceDock').scrollIntoView({block:'nearest'});
+}
+function showMode(mode){
+ futures.close();
+ if(workspaceMode!==mode&&document.querySelector('.expanded'))expand();
+ workspaceMode=mode;
+ const liveMode=mode==='live';
+ $('workspace').dataset.mode=mode;
+ $('modeBacktest').setAttribute('aria-pressed',String(!liveMode));
+ $('modeLive').setAttribute('aria-pressed',String(liveMode));
+ $('connection').hidden=liveMode||ready;
+ $('backtestChart').hidden=liveMode||!ready;
+ $('backtestSide').hidden=liveMode;
+ $('historicalTools').hidden=liveMode||!ready;
+ $('historicalQuote').hidden=liveMode;
+ $('manageData').disabled=loading;
+ $('liveChart').hidden=$('liveSide').hidden=$('liveQuote').hidden=!liveMode;
+ updateSidebar();renderDock();
+ if(liveMode)liveWorkspace.start();
+ else{
+  liveWorkspace.stop();
+  if(ready)chart.draw();
+ }
+}
+function go(page){
+ const hash=page==='overview'?'workspace':page;
+ if(location.hash!=='#'+hash)location.hash=hash;else route();
+}
 function route(){
- if(!ready)return;
- const key=location.hash.slice(1),page=key==='heatmap'?'workspace':['workspace','strategies','results'].includes(key)?key:'overview';
- if(document.querySelector('.expanded'))expand();
- for(const item of all('.page'))item.hidden=item.id!==page;
- for(const a of all('nav a')){
-  const on=a.hash==='#'+page;a.classList.toggle('on',on);
-  if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ const key=location.hash.slice(1);
+ showMode(key==='live'?'live':'backtest');
+ if(workspaceMode==='live'||!ready)return;
+ if(key==='strategies')selectSide('strategies');
+ if(key==='results'){
+  $('results').open=true;
+  showDock('results');
  }
- document.title=page[0].toUpperCase()+page.slice(1)+' · BackSketch';
- if(page==='overview'){overview.draw();activity()}
- liquidity.sync(current);
- if(page!=='workspace')comparisons.close();
- if(page!=='workspace')chart.drawings.reset();
- if(page==='workspace'){
-  chart.draw();
-  if(!current&&!dirty&&!busy&&!custom())run()
- }
- if(page==='strategies')library();
- if(page==='results')historyView();
- if(key==='heatmap'&&current)liquidity.reveal();else scrollTo(0,0)
+ if(key==='onchain'&&remote())showDock('chain',true,true);
+ if(key==='heatmap')openHeatmap();
+ if(!current&&!dirty&&!busy&&!custom())run();
 }
 window.addEventListener('hashchange',route);
 function resetDraft(){
@@ -810,6 +888,7 @@ function resetDraft(){
 }
 function boot(server=null){
  loading=false;ready=true;resetDraft();runs=[];
+ if(!server&&dockPane==='chain')dockPane='results';
  meta=server?.meta||null;builtins=server?.builtins||{};
  dataset=server?.rows||candleDemo();rows=dataset;
  source=remote()?(meta.source==='coingecko'?'CoinGecko':meta.source)+' · API':'Simulated OHLC';
@@ -819,12 +898,14 @@ function boot(server=null){
  if(remote())versions=server.versions;else syncStorage();
  installMethods();
  $('pattern').querySelector('[value=wave]').disabled=remote()&&!builtins.wave;
- $('connection').hidden=true;document.querySelector('header').inert=false;
- defaults();refreshOverview();dirty=false;
+ $('connection').hidden=true;
+ defaults();dirty=false;
  const url=new URL(location.href),params=url.searchParams;
  const example=params.get('pattern');
  openComparison=params.get('view')==='compare'&&['head','double'].includes(example);
- if(['head','double'].includes(example)&&(!url.hash||url.hash==='#workspace')){
+ if(url.hash==='#onchain'&&builtins.support_bounce){
+  $('horizon').value='7';initMethod('support_bounce');dirty=false;
+ }else if(['head','double'].includes(example)&&(!url.hash||['#workspace','#overview'].includes(url.hash))){
   initMethod(example,example==='double'?'up':'down');dirty=false;url.hash='workspace';
  }else if(params.get('mode')==='draw'&&!url.hash){
   initMethod('custom');url.hash='workspace';
@@ -838,16 +919,15 @@ async function loadServer(){
  ready=false;loading=true;comparisons.close();liquidity.sync(null);revision++;scanController?.abort();detailController?.abort();busy=false;
  marketController?.abort();marketController=new AbortController();
  const {signal}=marketController;
- all('.page').forEach(el=>el.hidden=true);
- document.querySelector('header').inert=true;
- const box=$('connection');box.hidden=false;
+ showMode(workspaceMode);
+ const box=$('connection');
  box.innerHTML=blank('Loading SOL/USD…','Checking daily prices and available strategies.');
  try{
   const server=await api.load(signal);
   if(signal.aborted)return;
   if(server.unconfigured){
    loading=false;
-   box.innerHTML=blank('Explore BackSketch','The server has no cached SOL/USD history yet. Try simulated prices or import a CSV in the workspace. Server backtests require a CoinGecko Pro key on the server.',
+   box.innerHTML=blank('Explore Xemem','The server has no cached SOL/USD history yet. Try simulated prices or import a CSV in the workspace. Server backtests require a CoinGecko Pro key on the server.',
     '<div class="actions"><button class="btn primary" id="offline">Use simulated data</button><button class="outline" id="reconnect">Check server again</button></div>');
    $('reconnect').onclick=loadServer;$('offline').onclick=()=>boot();
    return;
@@ -862,7 +942,44 @@ async function loadServer(){
  }
 }
 chart.drawings=setupDrawings(chart);
-const liquidity=setupHeatmap();
+const liquidity=setupHeatmap(chart);
+chart.heatmap=liquidity;
+const futures=setupLiquidations();
 const comparisons=setupComparison();
+const chain=setupOnchain(apiBase||'/api/v1');
+$('showChain').onclick=()=>showDock('chain',true,true);
+const liveWorkspace=setupLiveWorkspace(apiBase||'/api/v1',()=>showDock('live',true,true));
+$('showSettings').onclick=()=>selectSide('setup');
+$('showStrategies').onclick=()=>selectSide('strategies');
+$('toggleSide').onclick=()=>{sideOpen=!sideOpen;updateSidebar()};
+$('modeBacktest').onclick=()=>go('workspace');
+$('modeLive').onclick=()=>go('live');
+$('showResults').onclick=()=>showDock('results',true,true);
+$('compareMethods').onclick=()=>showDock('compare',true,true);
+function openHeatmap(){
+ if(remote()){
+  if(document.querySelector('.expanded'))expand();
+  futures.open();
+ }else showDock('heat',true,true);
+}
+$('showActivity').onclick=()=>{
+ futures.close();
+ showDock('heat',true,true);
+};
+$('viewHeat').onclick=()=>{
+ if(dockOpen&&dockPane==='heat'&&$('chartHeat').getAttribute('aria-pressed')==='true'){
+  liquidity.toggleOverlay(false);
+  showDock('heat',false);
+ }else openHeatmap();
+};
+$('toggleDock').onclick=()=>showDock(dockPane,!(workspaceMode==='live'?liveDockOpen:dockOpen));
+$('results').addEventListener('toggle',()=>{if($('results').open)historyView()});
 setupStudio();
-if(api&&!new URLSearchParams(location.search).has('demo'))loadServer();else boot();
+if(api&&!new URLSearchParams(location.search).has('demo')){
+ loadServer();if(location.hash==='#live')route();
+}else boot();
+
+function userStorageKey(key){
+ const user=document.querySelector('meta[name="xemem-user"]')?.content;
+ return user&&key?'xemem.'+user+'.'+key:key;
+}

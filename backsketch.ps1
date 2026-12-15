@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("setup", "start", "stop", "check", "status", "demo", "demo-methods", "start-methods", "stop-methods", "demo-draw")]
+    [ValidateSet("setup", "start", "stop", "check", "status", "demo", "demo-methods", "start-methods", "stop-methods", "demo-draw", "demo-aggregator", "stop-aggregator")]
     [string]$Action = "start",
     [string]$StartDate = "2022-01-01",
     [string]$EndDate = "2025-12-31",
@@ -19,14 +19,15 @@ $pgBin = Join-Path $localDir "pgsql\bin"
 $pgCtl = Join-Path $pgBin "pg_ctl.exe"
 $data = Join-Path $localDir "pgdata"
 $methodsServer = $Action.EndsWith("-methods")
-$serverName = if ($methodsServer) { "methods" } else { "api" }
-$port = if ($methodsServer) { 8101 } else { 8100 }
+$aggregatorServer = $Action.EndsWith("-aggregator")
+$serverName = if ($aggregatorServer) { "aggregator" } elseif ($methodsServer) { "methods" } else { "api" }
+$port = if ($aggregatorServer) { 8103 } elseif ($methodsServer) { 8101 } else { 8100 }
 $pidFile = Join-Path $localDir "$serverName.pid"
 $url = "http://127.0.0.1:$port"
 
 function Invoke-Checked($Program, [string[]]$Arguments) {
     & $Program @Arguments
-    if ($LASTEXITCODE -ne 0) { throw "$Program gagal (exit $LASTEXITCODE)." }
+    if ($LASTEXITCODE -ne 0) { throw "$Program failed (exit $LASTEXITCODE)." }
 }
 
 function Get-BackSketchServer([string]$pidFile = $script:pidFile) {
@@ -56,7 +57,7 @@ function Install-BackSketchTools {
         if (!(Test-Path -LiteralPath $archive) -or (Get-FileHash -LiteralPath $archive).Hash -ne $sha) {
             Invoke-Checked curl.exe @("--fail", "--location", "--show-error", "--output", $archive, $source)
         }
-        if ((Get-FileHash -LiteralPath $archive).Hash -ne $sha) { throw "SHA-256 PostgreSQL berbeda." }
+        if ((Get-FileHash -LiteralPath $archive).Hash -ne $sha) { throw "PostgreSQL SHA-256 mismatch." }
         Invoke-Checked tar.exe @("-xf", $archive, "-C", $localDir, "pgsql/bin", "pgsql/share", "pgsql/lib")
     }
 }
@@ -64,9 +65,10 @@ function Install-BackSketchTools {
 function Start-BackSketchServer {
     if (Get-BackSketchServer) { return }
     if (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) {
-        throw "Port $port sedang dipakai proses lain."
+        throw "Port $port is already in use."
     }
-    $target = if ($methodsServer) { "scripts.methods_server:create --factory" } else { "app.main:app" }
+    $title = if ($aggregatorServer) { "Xemem Aggregator" } else { "Xemem" }
+    $target = if ($aggregatorServer) { "scripts.aggregator_demo:create --factory" } elseif ($methodsServer) { "scripts.methods_server:create --factory" } else { "app.main:app" }
     $server = Start-Process -FilePath $python -WorkingDirectory $api -WindowStyle Hidden -PassThru `
         -ArgumentList "-m uvicorn $target --host 127.0.0.1 --port $port --no-access-log" `
         -RedirectStandardError (Join-Path $localDir "$serverName.log") `
@@ -75,18 +77,18 @@ function Start-BackSketchServer {
     for ($attempt = 0; $attempt -lt 60 -and !$server.HasExited; $attempt++) {
         Start-Sleep -Milliseconds 500
         try { $schema = Invoke-RestMethod "$url/openapi.json" -TimeoutSec 2 } catch { continue }
-        if ($schema.info.title -ne "BackSketch") { throw "Layanan lain pada port $port." }
+        if ($schema.info.title -ne $title) { throw "Unexpected service on port $port." }
         $listener = Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort $port -State Listen
         $owner = Get-Process -Id $listener.OwningProcess
         if ($owner.Id -ne $server.Id -and
             (Get-CimInstance Win32_Process -Filter "ProcessId=$($owner.Id)").ParentProcessId -ne $server.Id) {
-            throw "Proses API tidak cocok."
+            throw "API process mismatch."
         }
         @{id=$owner.Id; started=$owner.StartTime.ToFileTimeUtc().ToString()} |
             ConvertTo-Json | Set-Content -LiteralPath $pidFile -Encoding ascii
         return
     }
-    throw "API gagal aktif. Lihat .local\$serverName.log."
+    throw "API startup failed. See .local\$serverName.log."
 }
 
 Push-Location -LiteralPath $api
@@ -94,6 +96,16 @@ $oldUtf8 = $env:PYTHONUTF8
 $oldPath = $env:PYTHONPATH
 try {
     $env:PYTHONUTF8 = "1"
+    if ($aggregatorServer) {
+        if ($Action -eq "stop-aggregator") {
+            $server = Get-BackSketchServer
+            if ($server) { Stop-Process -InputObject $server; $server.WaitForExit() }
+        } else {
+            Start-BackSketchServer
+            "Xemem Aggregator is running at $url/"
+        }
+        return
+    }
     if ($Action -eq "demo-draw") {
         $params = @("-m", "scripts.draw_demo")
         if ($OutputFolder) {
@@ -104,10 +116,10 @@ try {
         return
     }
     if ($Action -eq "status") {
-        "PostgreSQL aktif = $(Test-BackSketchDatabase)"
-        "API aktif = $([bool](Get-BackSketchServer))"
-        "API metode 3.1 aktif = $([bool](Get-BackSketchServer (Join-Path $localDir 'methods.pid')))"
-        if (Get-BackSketchServer) { (Invoke-RestMethod "$url/api/v1/coins" -TimeoutSec 5).items }
+        "PostgreSQL running = $(Test-BackSketchDatabase)"
+        "API running = $([bool](Get-BackSketchServer))"
+        "Methods API 3.1 running = $([bool](Get-BackSketchServer (Join-Path $localDir 'methods.pid')))"
+        if (Get-BackSketchServer) { Invoke-RestMethod "$url/api/v1/auth/session" -TimeoutSec 5 }
         return
     }
     if ($Action -in @("stop","stop-methods")) {
@@ -123,7 +135,7 @@ try {
     }
     if ($Action -eq "setup") { Install-BackSketchTools }
     if (!(Test-Path -LiteralPath $pgCtl) -or !(Test-Path -LiteralPath $python)) {
-        throw "Jalankan .\backsketch.ps1 setup terlebih dahulu."
+        throw "Run .\backsketch.ps1 setup first."
     }
     Invoke-Checked $python @("-m", "scripts.windows_db", $Action)
     if (!$methodsServer) { Invoke-Checked $python @("-m", "alembic", "upgrade", "head") }
@@ -134,22 +146,22 @@ try {
         Set-Location -LiteralPath (Join-Path $PSScriptRoot "research\pre-v3")
         foreach ($line in (Get-Content -LiteralPath "metrics.sha256","protocol.sha256")) {
             $hash, $name = $line -split "  "
-            if ((Get-FileHash -LiteralPath $name).Hash -ne $hash) { throw "Checksum berbeda untuk $name." }
+            if ((Get-FileHash -LiteralPath $name).Hash -ne $hash) { throw "Checksum mismatch for $name." }
         }
         Invoke-Checked $python @("-m", "pytest", "-q", "test_study.py", "test_audit.py")
         $env:PYTHONPATH = "$api;$((Get-Location).Path)"
         Set-Location -LiteralPath (Join-Path $PSScriptRoot "research\v3-evidence")
         foreach ($line in (Get-Content -LiteralPath "checksums.sha256")) {
             $hash, $name = $line -split "  "
-            if ((Get-FileHash -LiteralPath $name).Hash -ne $hash) { throw "Checksum berbeda untuk $name." }
+            if ((Get-FileHash -LiteralPath $name).Hash -ne $hash) { throw "Checksum mismatch for $name." }
         }
         Invoke-Checked $python @("-m", "pytest", "-q", "test_evidence.py")
         return
     }
     Start-BackSketchServer
-    $coin = (Invoke-RestMethod "$url/api/v1/coins" -TimeoutSec 5).items[0]
-    if ($coin.coin_id -ne "solana") { throw "Katalog SOL gagal dimuat." }
-    "BackSketch aktif di $url/ (API: $url/docs)"
+    $access = Invoke-RestMethod "$url/api/v1/auth/session" -TimeoutSec 5
+    if ($access.required) { "Log in at $url/ to open the workspace." }
+    "Xemem running at $url/ (API: $url/docs)"
     if ($Action -eq "demo") { Invoke-Checked $python @("-m", "scripts.demo") }
     if ($Action -eq "demo-methods") {
         $params = @("-m", "scripts.methods_demo", "--start", $StartDate, "--end", $EndDate,

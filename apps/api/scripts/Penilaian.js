@@ -1,4 +1,4 @@
-document.title="BackSketch · Penilaian bentuk";
+document.title="Xemem · Penilaian bentuk";
 $("layout").style.display="block";
 $("overview").hidden=true;
 $("inspector").classList.add("review");
@@ -41,6 +41,6 @@ $("download").onclick=()=>{
   const rows=data.samples.map((s,i)=>({date:s.date,rule:s.rule,answer:answers[i]||null}));
   const link=document.createElement("a");
   link.href=URL.createObjectURL(new Blob([JSON.stringify({hash:data.hash,rows},null,2)],{type:"application/json"}));
-  link.download="BackSketch-Penilaian.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  link.download="Xemem-Penilaian.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
 show();

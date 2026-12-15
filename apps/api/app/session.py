@@ -12,6 +12,8 @@ from app.tables import sessions
 
 
 def lookup(request):
+    if request.app.state.login_required:
+        return getattr(request.state, "authorized_owner", None)
     token = request.cookies.get(request.app.state.session_cookie, "")
     if len(token) != 43:
         return None
@@ -47,7 +49,7 @@ def begin_session(request: Request, response: Response):
 def require_session(request: Request):
     owner = lookup(request)
     if owner is None:
-        raise ApiError(401, "SESSION_REQUIRED", "Mulai sesi melalui GET /coins.")
+        raise ApiError(401, "SESSION_REQUIRED", "Sign in to start a session.")
     return owner
 
 

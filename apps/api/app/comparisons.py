@@ -66,13 +66,13 @@ def compare(
     with request.app.state.db.begin() as conn:
         rows = [read_run(conn, owner, rid) for rid in run_id]
         if any(r.status != "completed" for r in rows):
-            raise ApiError(409, "RUN_NOT_COMPLETE", "Semua pengujian perlu selesai.")
+            raise ApiError(409, "RUN_NOT_COMPLETE", "All runs must be complete.")
         if len({r.strategy_id for r in rows}) != len(rows):
             raise invalid("run_id")
         first = rows[0]
         key = signature(first)
         if any(signature(r) != key for r in rows[1:]):
-            raise ApiError(409, "INCOMPATIBLE_RUNS", "Samakan data, mesin dan parameter pengujian.")
+            raise ApiError(409, "INCOMPATIBLE_RUNS", "Use the same data, engine and test settings.")
         cfg = RunConfig(**first.config)
         series = MarketSeries.model_validate(
             conn.scalar(select(runs.c.dataset_snapshot).where(runs.c.id == first.id))

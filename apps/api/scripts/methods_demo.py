@@ -61,7 +61,7 @@ def all_matches(client, run):
 def collect(client, start, end, horizons, directions, methods, minimum):
     require(
         methods and len(set(methods)) == len(methods) and set(methods) <= METHODS.keys(),
-        "Metode tidak dikenal atau duplikat. Pilih " + ", ".join(METHODS),
+        "Unknown or duplicate method. Choose " + ", ".join(METHODS),
     )
     get(client, "/coins")
     catalog = {
@@ -363,9 +363,15 @@ def main():
     args = cli.parse_args()
     directions = ["bullish", "bearish"] if args.direction == "both" else [args.direction]
     if not math.isfinite(args.minimum) or args.minimum < 0:
-        cli.error("Minimum harus berupa angka nonnegatif.")
+        cli.error("The minimum must be nonnegative.")
     with httpx.Client(base_url="http://127.0.0.1:8101", timeout=65, trust_env=False) as client:
         try:
+            from getpass import getpass
+
+            if client.get("/api/v1/auth/session").raise_for_status().json()["required"]:
+                client.post(
+                    "/api/v1/auth/judge", json={"code": getpass("Local judge code: ")}
+                ).raise_for_status()
             data = collect(
                 client,
                 args.start,

@@ -12,6 +12,12 @@ from app.config import Settings
 from app.main import create_app
 
 
+@pytest.fixture(autouse=True)
+def research_sessions(monkeypatch):
+    # Existing offline research fixtures exercise anonymous demo session behavior.
+    monkeypatch.setenv("AUTH_REQUIRED", "false")
+
+
 @pytest.fixture
 def db():
     settings = Settings()

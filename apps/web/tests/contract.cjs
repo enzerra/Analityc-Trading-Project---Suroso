@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const script=name=>fs.readFileSync(path.join(__dirname,'../dist/workspace',name),'utf8');
-const {api,parseData}=Function(script('scan.js')+'\n'+script('api.js')+'\nreturn {api:BackSketchAPI,parseData}')();
+const {api,parseData}=Function(script('scan.js')+'\n'+script('api.js')+'\nreturn {api:XememAPI,parseData}')();
 const data=Array.from({length:20},(_,i)=>({date:'2024-01-'+String(i+1).padStart(2,'0'),price:90+i}));
 const metadata={source:'coingecko',dataset_hash:'a'.repeat(64),coin_id:'solana',resolution:'1d',currency:'usd',
  price_kind:'ohlc_close',coverage:{actual_start:data[0].date,actual_end:data.at(-1).date},fetched_at:'2024-02-01T00:00:00Z'};

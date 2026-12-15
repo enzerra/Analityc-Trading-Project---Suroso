@@ -15,9 +15,15 @@ EngineVersion = Literal[
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore", env_ignore_empty=True)
+    vercel: bool = False
+    auth_required: bool = True
+    privy_app_id: str = Field(default="cmxp4seth003l0hjohl2h436a", pattern=r"^[a-zA-Z0-9_-]+$")
+    judge_code_hash: SecretStr | None = None
     database_url: SecretStr | None = None
     postgres_password: SecretStr | None = None
     coingecko_api_key: SecretStr | None = None
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = Field(default="gemini-3.5-flash-lite", pattern=r"^[a-z0-9][a-z0-9.-]*$")
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     max_history_days: int = Field(default=1461, ge=1, le=1461)
     backtest_timeout_seconds: float = Field(default=30, gt=0, le=300)

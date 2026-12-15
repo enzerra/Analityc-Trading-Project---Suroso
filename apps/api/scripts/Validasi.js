@@ -2,7 +2,7 @@ const samples=data.samples;
 const full=Boolean(data.versions);
 const omissions=Boolean(data.omissions);
 const verdict={valid:"Ditemukan",tolak:"Ditolak",ragu:"Ragu",legacy:"Terlewat"};
-document.title="BackSketch · Validasi "+samples.length+" grafik";
+document.title="Xemem · Validasi "+samples.length+" grafik";
 document.querySelector("nav span:last-child").textContent=(data.versions||["3.1.0","3.1.1"]).join(" → ");
 const kept=samples.filter(s=>s.keep).length;
 const label=s=>omissions?verdict[s.status]:s.corrected?"Dikoreksi":s.thin?"Lolos · tipis":s.keep?"Lolos":"Tersaring";
@@ -42,7 +42,7 @@ if(full){
 if(omissions){
   const count=col=>data.omissions.reduce((n,row)=>n+row[col],0);
   const total=count(3).toLocaleString("id-ID");
-  document.title="BackSketch · Pola yang terlewat";
+  document.title="Xemem · Pola yang terlewat";
   $("title").textContent="Pola yang terlewat";
   $("period").textContent="SOL/USD 2022–2025 · "+total+" pasangan aturan dan tanggal tanpa sinyal. Dari "+count(4)+" kandidat, "+kept+" kini terdeteksi.";
   $("foot").textContent="SOL/USD harian UTC · "+count(2)+" sinyal lama tetap · "+count(7)+" sinyal setelah perbaikan · Dataset "+data.hash.slice(0,12);

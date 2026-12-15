@@ -1,0 +1,60 @@
+#accountAction,#access button,#access input{font:inherit;letter-spacing:-.02em;color:inherit;border:1px solid #ffffff36;background:transparent;border-radius:12px}
+#accountAction,#access button{cursor:pointer;font-weight:500;transition:background .15s}
+#accountAction{position:fixed;top:max(20px,env(safe-area-inset-top));right:clamp(18px,3vw,48px);z-index:6;background:#09090ac9;border-radius:32px;font-size:14px;line-height:20px;padding:9px 21px}
+body:has(#access[open]){overflow:hidden}
+#access{margin:auto;padding:26px 32px 30px;width:min(406px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:#111114;border:1px solid #303033;border-radius:23px;color:white;font:14px/1.45 Inter,Arial,sans-serif;box-shadow:0 32px 100px #0007;color-scheme:dark}
+#access::backdrop{background:#000a;backdrop-filter:blur(7px)}
+#access [hidden]{display:none}
+#access h2{font-size:28px;margin:27px 0 5px;letter-spacing:-.045em;font-weight:520;text-align:left}
+#access p{color:#a8a8b0;overflow-wrap:anywhere;letter-spacing:-.01em;font-size:14px;line-height:1.5}
+#access .accessTop,#access .accessTop div,#access button,#access .orLine{display:flex;align-items:center;gap:9px}
+#access .accessTop{font-weight:560;letter-spacing:-.04em;font-size:19px}
+#access .accessTop button{justify-content:center;font-size:24px;width:34px;height:34px;font-weight:300;border-radius:50%;border:0;color:#c5c5c9}
+#access #accessClose{margin-left:auto;margin-right:-6px}
+#accessForm{margin-top:24px}
+#access label{display:block;font-size:13px;margin-bottom:7px;color:#cacacf}
+#access input,#accessForm button{display:flex;width:100%;height:46px;justify-content:center}
+#access input{background:#1c1c20;padding:0 14px;font-size:16px}
+#access input:focus{outline:1px solid #eee}
+#accessForm button{margin:10px 0 0}
+#access #loginCode{text-align:center;letter-spacing:.45em;padding-left:1.2em;font-size:21px}
+#access button:hover,#accountAction:hover{background:#ffffff15}
+#access button.loginPrimary{background:white;color:#101013;border:0}
+#access button.loginPrimary:hover{background:#e6e6ea}
+#access .orLine{color:#919198;margin:17px 0;font-size:12px;gap:13px}
+#access .orLine:before,#access .orLine:after{content:'';height:1px;background:#313136;flex:1}
+#access #accessMessage:not(:empty){margin:16px 0 0;color:#dbdbe0}
+#access #accessMessage.error{color:#ffa2a2}
+#accessForm[inert]{opacity:.65}
+@media(max-width:480px){#access{padding:20px 22px 24px}#access h2{font-size:25px}}
+
+/* Judge invitation. Only the native field receives focus and input. */
+#access.judgeAccess{background:#fafafa;color:#202023;border-color:#e9e9eb;color-scheme:light}
+#access.judgeAccess .accessTop img{filter:invert(1)}
+#access.judgeAccess .accessTop button{color:#55555b}
+#access.judgeAccess .accessTop button:hover{background:#0000000b}
+#access.judgeAccess p,#access.judgeAccess #accessMessage{color:#616167}
+#access.judgeAccess #accessMessage.error{color:#ad2837}
+.judgeAccess #codeEntry label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.judgeAccess .codeField{position:relative;max-width:294px;margin:30px auto 32px}
+#access.judgeAccess #loginCode{position:absolute;inset:0;z-index:1;opacity:0;height:100%;padding:0;cursor:text;font-size:16px}
+#access #judgeCells:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.8vw,9px)}
+#judgeCells span{display:grid;place-items:center;height:clamp(46px,13vw,54px);border:1px solid #dbdbde;border-radius:10px;background:#fff;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px #00000008}
+.codeField:focus-within #judgeCells :is(.current,.selected){border-color:#28282a;box-shadow:0 0 0 2px #23232514}
+#judgeCells .selected{background:#e9e9ec}
+#loginCode[aria-invalid=true]+#judgeCells span{border-color:#b6404d}
+#access.judgeAccess .loginPrimary{background:#202023;color:white;border-radius:10px}
+#access.judgeAccess .loginPrimary:enabled:hover{background:#080809}
+#access.judgeAccess .loginPrimary:disabled{background:#343437;color:#e2e2e6;cursor:not-allowed}
+@media(forced-colors:active){.codeField:focus-within #judgeCells :is(.current,.selected){outline:2px solid Highlight}}
+
+#access #walletEntry button {
+  justify-content:flex-start; gap:14px; height:60px; padding:0 19px 0 16px;
+  font-size:16px; letter-spacing:-.025em; background:#ffffff04;
+}
+#access #walletEntry button:hover {background:#ffffff0d;border-color:#ffffff60}
+#access #walletEntry img {flex:none;object-fit:contain}
+#access #walletEntry button::after {
+  content:""; width:7px; height:7px; margin-left:auto; transform:rotate(45deg);
+  border:solid #99999f; border-width:1.5px 1.5px 0 0;
+}

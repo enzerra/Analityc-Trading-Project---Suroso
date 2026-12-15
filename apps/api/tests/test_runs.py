@@ -388,10 +388,21 @@ def test_t31_no_unknown_query(client, sid):
     assert put(client, sid, coin_id="btc").status_code == 422
 
 
-def test_t37_ten_operations(client):
+def test_t37_documented_operations(client):
     paths = client.get("/openapi.json").json()["paths"]
     expected = {
+        ("get", "/auth/session"),
+        *(
+            ("post", f"/auth/{name}")
+            for name in ("privy", "challenge", "wallet", "judge", "logout")
+        ),
+        ("get", "/aggregator/chart"),
+        ("get", "/aggregator/recommendations"),
+        ("get", "/aggregator/explanations/{snapshot_id}"),
+        ("post", "/aggregator/backtests"),
         ("get", "/coins"),
+        ("get", "/onchain/solana"),
+        ("get", "/backtests/{id}/onchain"),
         ("get", "/comparisons"),
         ("get", "/market/{coin_id}"),
         ("get", "/strategies"),
@@ -409,7 +420,7 @@ def test_t37_ten_operations(client):
         for method, spec in methods.items():
             code = "201" if method == "post" and path.endswith("/strategies") else "200"
             assert "$ref" in spec["responses"][code]["content"]["application/json"]["schema"]
-            if method == "post":
+            if method == "post" and "/auth/" not in path and path != "/api/v1/aggregator/backtests":
                 assert any(
                     p["name"] == "Idempotency-Key" and p["required"] for p in spec["parameters"]
                 )

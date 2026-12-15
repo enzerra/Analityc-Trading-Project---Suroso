@@ -42,7 +42,7 @@ function setupDrawings(view){
   const path=tools[k]?.[2]||symbols[k];
   return path?'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>':icon(k==='closeMenu'?'close':k);
  };
- const palette=['#2359dc','#008269','#ca3e55','#8249c9','#c57408','#1a2942'];
+ const palette=['#18181b','#2359dc','#008269','#ca3e55','#8249c9','#c57408','#1a2942'];
  const svg=view.svg,rail=$('drawRail'),strip=$('drawStrip'),menu=$('drawingMenu'),hint=$('toolHint');
  const station=svg.closest('.station'),title=k=>tools[k]?.[0]||'Eraser';
  const single=(k,name,attr='')=>'<button type="button" class="icon" aria-label="'+name+'" '+attr+'>'+glyph(k)+'</button>';
@@ -70,7 +70,7 @@ function setupDrawings(view){
   sheet=sessions.get(dataset);
   if(sheet)return;
   // Never persist imported market files or authenticated work in the shared browser.
-  const key=source==='Simulated OHLC'?'backsketch.draw.ohlc.v1':source==='Simulated data'?'backsketch.draw.close.v1':'';
+  const key=userStorageKey(source==='Simulated OHLC'?'backsketch.draw.ohlc.v1':source==='Simulated data'?'backsketch.draw.close.v1':'');
   sheet={data:dataset,key,items:[],undo:[],redo:[],lastEdit:false};
   sessions.set(dataset,sheet);
   if(!key)return;
@@ -180,12 +180,12 @@ function setupDrawings(view){
   const message=mode==='erase'?'Select a drawing to remove it':paintTool(k)?'Drag on the chart':
    k==='text'?'Choose a position':k==='path'?'Add points, then finish':tools[k][1]===1?'Place on the chart':
    pending.length?'Set point '+(pending.length+1)+' of '+tools[k][1]:'Drag or set the first point';
-  const dots=palette.map((c,i)=>'<button class="inkDot" data-color="'+c+'" style="--inkColor:'+c+'" aria-pressed="'+(selected.color===c)+'" aria-label="'+['Blue','Teal','Red','Purple','Amber','Navy'][i]+'">'+(selected.color===c?glyph('check'):'')+'</button>').join('');
+  const dots=palette.map((c,i)=>'<button class="inkDot" data-color="'+c+'" style="--inkColor:'+c+'" aria-pressed="'+(selected.color===c)+'" aria-label="'+['Black','Blue','Teal','Red','Purple','Amber','Navy'][i]+'">'+(selected.color===c?glyph('check'):'')+'</button>').join('');
   const width='<select id="strokeSize" aria-label="Stroke width">'+[1,2,3,4].map(n=>'<option value="'+n+'" '+(n===selected.width?'selected':'')+'>'+n+' px</option>').join('')+'</select>';
   const dash='<button class="icon" data-action="dash" aria-label="Dashed line" aria-pressed="'+selected.dash+'"><i></i></button>';
   strip.innerHTML='<b>'+glyph(k)+title(k)+'</b>'+
    (mode?'<span class="inkPrompt" role="status">'+message+'</span>':pick.locked?'<span>Locked</span>':'')+
-   (k==='path'&&mode&&pending.length>=2?'<button class="blue" data-action="finish">Finish</button>':'')+
+   (k==='path'&&mode&&pending.length>=2?'<button class="textAction" data-action="finish">Finish</button>':'')+
    (k==='erase'||pick?.locked?'':'<div class="inkColors">'+dots+'</div>'+(k==='text'?'':width+(paintTool(k)?'':dash)))+
    (pick?(canEditText(pick)?action('edit','Edit text'):'')+action(pick.locked?'unlock':'lock',pick.locked?'Unlock drawing':'Lock drawing')+
     (pick.locked?'':action('copy','Duplicate drawing')+action('trash','Delete drawing')):'')+
@@ -352,7 +352,7 @@ function setupDrawings(view){
   el.addEventListener('pointerout',()=>hint.hidden=true)
  }
  document.addEventListener('keydown',e=>{
-  if($('workspace').hidden||$('modal').open||!sheet)return;
+  if($('backtestChart').hidden||$('modal').open||!sheet)return;
   const key=e.key.toLowerCase();
   if(open){
    if(key==='escape'){trigger.focus({preventScroll:true});closeMenu();controls();e.preventDefault()}
@@ -499,12 +499,12 @@ function setupDrawings(view){
    if(coords.length){
     const p=coords.at(-1),a=view.m.x(p[0]-origin()),b=view.m.y(p[1]);
     if(!paintTool(mode)){
-     html+=poly([[0,b],[view.m.right,b]],'#8192ad',1,'stroke-dasharray="3 4" opacity=".6"')+
-      poly([[a,0],[a,view.m.bottom]],'#8192ad',1,'stroke-dasharray="3 4" opacity=".6"')
+     html+=poly([[0,b],[view.m.right,b]],'#99999b',1,'stroke-dasharray="3 4" opacity=".6"')+
+      poly([[a,0],[a,view.m.bottom]],'#99999b',1,'stroke-dasharray="3 4" opacity=".6"')
     }
     html+=figure(make(mode,coords),-1,true);
     if(!paintTool(mode)){
-     const marker=snap?'#04745b':'#223653';
+     const marker=snap?'#04745b':'#222224';
      html+=label(a+12,b-18,'$'+num(p[1]),marker);
      if(mode!=='vertical')html+=label(a-51,view.m.bottom-12,fmt(p[0]*86400000),marker)
     }

@@ -1,5 +1,6 @@
 """Exercise the local API with a fresh session and real SOL/USD candles (T39)."""
 
+from getpass import getpass
 from uuid import uuid4
 
 import httpx
@@ -17,10 +18,10 @@ def demo(client):
     chart = client.get("market/solana", params={"start": start, "end": end})
     series = chart.raise_for_status().json()
     coverage = series["coverage"]
-    print(f"SOL/USD {start} s.d. {end} | {len(series['bars'])} candle | gap {coverage['gaps']}")
+    print(f"SOL/USD {start} to {end} | {len(series['bars'])} candle | gap {coverage['gaps']}")
     catalog = [s for s in catalog if s["patterns"]["bullish"]["match_mode"] == "similarity"]
     if len(catalog) != 2:
-        raise RuntimeError("Dua strategi bawaan diperlukan untuk demo.")
+        raise RuntimeError("The demo requires two built-in strategies.")
 
     custom = post(client, "strategies", name="Demo 5 candle")
     bars = series["bars"][:5]
@@ -90,6 +91,10 @@ if __name__ == "__main__":
         base_url="http://127.0.0.1:8100/api/v1/", timeout=65, trust_env=False
     ) as client:
         try:
+            if client.get("auth/session").raise_for_status().json()["required"]:
+                client.post(
+                    "auth/judge", json={"code": getpass("Local judge code: ")}
+                ).raise_for_status()
             demo(client)
         except httpx.HTTPStatusError as exc:
             status = exc.response.status_code
