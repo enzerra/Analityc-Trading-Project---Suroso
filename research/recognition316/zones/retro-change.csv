@@ -1,0 +1,13 @@
+source,rule,ref,blocks,diff,low,high,usable
+pilot,support_bounce,315,16,0.066176,0.0,0.198548,1000
+pilot,support_bounce,316,16,0.141176,0.0,0.275,1000
+pilot,resistance_rejection,315,19,0.178571,0.0,1.0,989
+pilot,resistance_rejection,316,19,0.178571,0.0,1.0,989
+pilot,both,315,19,0.097391,0.0,0.20979,1000
+pilot,both,316,19,0.152727,0.0,0.349254,1000
+additional,support_bounce,315,11,0.0,0.0,0.0,998
+additional,support_bounce,316,11,0.251748,0.0,0.8,998
+additional,resistance_rejection,315,11,0.0,0.0,0.0,1000
+additional,resistance_rejection,316,11,0.0,0.0,0.0,1000
+additional,both,315,11,0.0,0.0,0.0,1000
+additional,both,316,11,0.1,0.0,0.291356,1000

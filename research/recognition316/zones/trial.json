@@ -1,0 +1,10 @@
+{
+  "window": 30,
+  "volatility": "blend",
+  "mode": "geometry",
+  "threshold": 85,
+  "recent": false,
+  "sweep": false,
+  "flip": true,
+  "strong": false
+}

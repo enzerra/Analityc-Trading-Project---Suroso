@@ -1,0 +1,463 @@
+panel,asset,date,group,rule,label,baseline,candidate,reason,state,anchors,waiting_bars,scale,line,width
+v2,ADA,2022-04-23,random,support_breakdown,1,0,0,no intact pair,REJECTED,,,,,
+v2,ADA,2023-07-17,challenge,bullish_retest,1,1,0,break awaiting first retest,FORMING,2023-06-30 2023-07-04 2023-07-13,,15,0.30075,0.003092
+v2,AVAX,2022-09-20,challenge,bearish_retest,1,0,0,break awaiting first retest,FORMING,2022-09-01 2022-09-07 2022-09-18,,20,18.085,0.313942
+v2,AVAX,2024-03-11,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2024-02-07 2024-02-15 2024-02-23 2024-03-03 2024-03-05,3,45,44.92,0.755
+v2,AVAX,2025-01-20,random,bearish_pin_bar,1,0,0,pin body/wick/close ratios,REJECTED,,,,,
+v2,AVAX,2025-09-10,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2025-08-22 2025-08-23 2025-08-25 2025-08-27 2025-09-01,6,20,26.74,0.425
+v2,BCH,2020-10-16,challenge,bullish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,BCH,2025-07-20,challenge,resistance_breakout,1,0,0,no intact pair,REJECTED,,,,,
+v2,BCH,2025-09-08,challenge,head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+v2,BTC,2023-09-11,challenge,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2023-08-22 2023-08-29 2023-09-06 2023-09-08,0,20,25354.0,168.239183
+v2,BTC,2023-11-15,challenge,bullish_engulfing,1,0,0,no body engulfment,REJECTED,,,,,
+v2,BTC,2024-05-01,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,BTC,2025-07-09,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,DOGE,2025-06-20,challenge,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2025-05-23 2025-06-05 2025-06-16 2025-06-17,0,30,0.16599,0.002544
+v2,DOT,2022-05-04,challenge,double_bottom,1,0,1,first close across neckline,CONFIRMED,2022-04-30 2022-05-01 2022-05-03,0,10,15.36,
+v2,DOT,2023-02-17,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2023-01-25 2023-01-29 2023-01-30 2023-02-03 2023-02-13,1,30,7.126,0.07
+v2,DOT,2025-09-14,random,bullish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,DOT,2026-01-15,challenge,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+v2,ETH,2020-11-06,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2020-10-20 2020-10-22 2020-10-30 2020-11-02 2020-11-03,0,20,421.47,5.195
+v2,ETH,2021-10-14,challenge,ascending_triangle,0,0,1,converging edges before apex,CONFIRMED,2021-09-16 2021-09-29 2021-10-08 2021-10-11,0,30,3672.96,47.81875
+v2,ETH,2022-01-28,challenge,double_bottom,0,0,1,first close across neckline,CONFIRMED,2022-01-22 2022-01-23 2022-01-27,0,10,2541.19,
+v2,ETH,2024-08-26,random,resistance_rejection,0,1,1,held level and closed away,CONFIRMED,2024-08-14 2024-08-26,0,15,2782.61,27.183413
+v2,ETH,2026-08-19,challenge,triple_bottom,1,0,0,no balanced independent triple,REJECTED,,,,,
+v2,LINK,2021-10-02,random,bullish_retest,0,0,1,first held retest,CONFIRMED,2021-09-24 2021-09-27 2021-10-01,0,10,25.495055,0.657981
+v2,LINK,2024-09-13,challenge,inverse_head_shoulders,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+v2,LINK,2026-01-20,random,support_breakdown,0,1,1,first clear break,CONFIRMED,2026-01-08 2026-01-12,2,15,12.961,0.140082
+v2,LTC,2020-09-21,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,LTC,2023-09-28,challenge,double_bottom,0,0,1,first close across neckline,CONFIRMED,2023-09-24 2023-09-25 2023-09-27,0,10,64.34,
+v2,LTC,2023-11-21,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+v2,LTC,2025-10-10,challenge,bearish_engulfing,0,1,1,opposite body enveloped after impulse,CONFIRMED,2025-10-09 2025-10-10,0,10,,
+v2,LTC,2025-12-01,challenge,descending_triangle,1,0,1,converging edges before apex,CONFIRMED,2025-11-04 2025-11-09 2025-11-21 2025-11-27,0,30,79.84,1.085048
+v2,LTC,2026-10-18,challenge,support_bounce,0,1,1,held level and closed away,CONFIRMED,2026-10-15 2026-10-18,0,10,57.16,0.686221
+v2,SOL,2021-10-26,challenge,resistance_rejection,0,1,1,held level and closed away,CONFIRMED,2021-10-22 2021-10-26,0,10,215.0,3.769712
+v2,SOL,2025-08-28,challenge,ascending_triangle,1,0,0,"converging, awaiting break",FORMING,2025-08-06 2025-08-14 2025-08-19 2025-08-25,,30,211.745,3.06375
+v2,SOL,2026-04-16,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-03-29 2026-03-31 2026-04-02 2026-04-07 2026-04-12,2,20,88.697143,
+v2,SOL,2026-04-16,random,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-03-29 2026-04-01 2026-04-02 2026-04-06 2026-04-07,6,20,86.63,1.155
+v2,XLM,2020-12-01,challenge,double_top,0,0,1,first close across neckline,CONFIRMED,2020-11-27 2020-11-29 2020-11-30,0,10,0.194349,
+v2,XLM,2024-01-10,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2024-01-03 2024-01-04 2024-01-07 2024-01-08 2024-01-09,0,10,0.118591,
+v2,XLM,2025-08-07,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-07-24 2025-07-27 2025-08-02 2025-08-04 2025-08-05,1,15,0.401823,
+v2,XLM,2025-10-26,challenge,double_bottom,1,0,0,height or endpoint imbalance,REJECTED,,,,,
+v2,XLM,2026-01-29,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,XLM,2026-09-21,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-09-02 2026-09-07 2026-09-11 2026-09-15 2026-09-16,2,20,0.1985,0.000695
+v2,1INCH,2022-07-25,challenge,head_shoulders,1,0,1,first close across neckline,CONFIRMED,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,1,10,0.67,
+v2,1INCH,2023-12-10,challenge,bullish_retest,1,0,0,break awaiting first retest,FORMING,2023-11-16 2023-11-25 2023-12-07,,30,0.378,0.004683
+v2,1INCH,2024-09-28,challenge,bullish_retest,1,0,1,first held retest,CONFIRMED,2024-08-24 2024-09-04 2024-09-26,1,45,0.2915,0.004202
+v2,AAVE,2021-09-20,challenge,triple_top,1,0,1,"three visits, both extremes cleared",CONFIRMED,2021-08-20 2021-08-26 2021-09-05 2021-09-13 2021-09-15,2,45,303.418,4.083
+v2,AAVE,2025-11-03,challenge,head_shoulders,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+v2,ALGO,2020-07-13,challenge,bullish_retest,1,1,0,break awaiting first retest,FORMING,2020-06-18 2020-06-24 2020-07-11,,30,0.25425,0.003586
+v2,ALGO,2023-05-24,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,ALGO,2023-10-20,challenge,bearish_retest,1,1,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,ALGO,2024-10-25,challenge,triple_top,1,0,1,"three visits, both extremes cleared",CONFIRMED,2024-10-07 2024-10-10 2024-10-15 2024-10-17 2024-10-21,1,20,0.1155,0.00145
+v2,ANKR,2022-01-08,challenge,triple_top,1,0,1,"three visits, both extremes cleared",CONFIRMED,2021-12-08 2021-12-15 2021-12-27 2021-12-30 2022-01-03,1,45,0.09263,0.002085
+v2,ANKR,2022-12-16,challenge,descending_triangle,1,0,1,converging edges before apex,CONFIRMED,2022-11-13 2022-11-21 2022-11-24 2022-12-13,0,45,0.01971,0.000194
+v2,ANKR,2025-04-18,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2025-04-02 2025-04-03 2025-04-06 2025-04-12 2025-04-14,3,20,0.01766,
+v2,ANKR,2025-09-22,challenge,triple_top,0,0,1,"three visits, both extremes cleared",CONFIRMED,2025-08-28 2025-09-06 2025-09-09 2025-09-11 2025-09-14,5,30,0.01447,0.00014
+v2,ANKR,2026-07-27,challenge,descending_triangle,1,0,1,converging edges before apex,CONFIRMED,2026-07-14 2026-07-15 2026-07-19 2026-07-20,4,15,0.00348,3.3e-05
+v2,APE,2023-02-20,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2023-02-10 2023-02-11 2023-02-13 2023-02-18 2023-02-19,0,10,5.741143,
+v2,APE,2026-04-16,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-04-02 2026-04-03 2026-04-07 2026-04-08 2026-04-13,0,15,0.096,0.0015
+v2,ATOM,2025-11-10,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2025-10-30 2025-11-02 2025-11-04 2025-11-07 2025-11-08,1,15,3.0454,
+v2,ATOM,2026-10-29,challenge,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2026-10-09 2026-10-18 2026-10-23 2026-10-24,2,20,1.61135,0.020245
+v2,AXS,2021-11-16,challenge,head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+v2,AXS,2022-09-15,challenge,triple_top,0,0,1,"three visits, both extremes cleared",CONFIRMED,2022-08-24 2022-08-27 2022-09-03 2022-09-07 2022-09-12,0,30,12.84,0.18
+v2,AXS,2026-04-16,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-04-02 2026-04-03 2026-04-07 2026-04-08 2026-04-13,0,15,1.161,0.006
+v2,BAND,2025-08-20,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-08-11 2025-08-13 2025-08-15 2025-08-16 2025-08-19,0,10,0.796333,
+v2,BAT,2023-10-21,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2023-10-05 2023-10-08 2023-10-11 2023-10-16 2023-10-18,2,20,0.182522,
+v2,BONK,2024-03-16,challenge,double_top,1,0,1,first close across neckline,CONFIRMED,2024-03-04 2024-03-07 2024-03-14,1,15,2.7e-05,
+v2,BONK,2026-08-07,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,CHZ,2022-07-25,challenge,head_shoulders,1,0,1,first close across neckline,CONFIRMED,2022-07-16 2022-07-17 2022-07-19 2022-07-22 2022-07-23,1,10,0.1059,
+v2,CHZ,2024-03-25,challenge,inverse_head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+v2,COMP,2021-05-27,random,bearish_engulfing,1,0,1,opposite body enveloped after impulse,CONFIRMED,2021-05-26 2021-05-27,0,10,,
+v2,COMP,2026-08-17,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2026-07-29 2026-08-04 2026-08-06 2026-08-07 2026-08-14,0,20,17.15,0.13
+v2,CRV,2021-10-22,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2021-10-06 2021-10-09 2021-10-12 2021-10-14 2021-10-19,0,20,3.1541,0.08145
+v2,CRV,2024-05-21,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2024-04-19 2024-04-24 2024-05-01 2024-05-06 2024-05-15,3,45,0.4779,0.0057
+v2,CRV,2025-11-03,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,CRV,2026-08-09,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-07-13 2026-07-14 2026-07-27 2026-07-28 2026-08-01,0,30,0.23,0.00095
+v2,CTSI,2025-09-22,challenge,support_bounce,0,1,1,held level and closed away,CONFIRMED,2025-09-04 2025-09-22,0,20,0.0728,0.001605
+v2,CTSI,2025-09-22,challenge,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+v2,DASH,2021-08-09,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,DASH,2022-10-28,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2022-10-14 2022-10-16 2022-10-20 2022-10-26 2022-10-27,0,15,42.016,
+v2,ENS,2022-05-17,challenge,bearish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,ENS,2026-09-02,challenge,head_shoulders,0,1,1,first close across neckline,CONFIRMED,2026-08-21 2026-08-25 2026-08-27 2026-08-30 2026-08-31,1,15,5.588,
+v2,ETC,2020-10-30,challenge,triple_top,1,0,1,"three visits, both extremes cleared",CONFIRMED,2020-09-28 2020-10-07 2020-10-13 2020-10-20 2020-10-22,5,45,5.326,0.0745
+v2,ETC,2022-02-24,challenge,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+v2,ETC,2024-04-13,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+v2,FET,2025-06-29,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2025-06-17 2025-06-19 2025-06-22 2025-06-23 2025-06-25,0,15,0.70025,
+v2,FIL,2022-12-02,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2022-11-14 2022-11-16 2022-11-21 2022-11-27 2022-11-28,1,20,4.545,0.048
+v2,FIL,2026-06-02,challenge,descending_triangle,0,0,1,converging edges before apex,CONFIRMED,2026-04-29 2026-05-08 2026-05-17 2026-05-27,0,45,0.89,0.018212
+v2,FLOW,2024-02-10,challenge,resistance_rejection,1,0,1,held level and closed away,CONFIRMED,2024-01-16 2024-02-10,0,30,0.866,0.009274
+v2,FLOW,2025-12-01,challenge,descending_triangle,1,0,1,converging edges before apex,CONFIRMED,2025-11-04 2025-11-11 2025-11-25 2025-11-26,2,30,0.223,0.00274
+v2,FLOW,2026-01-29,challenge,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2026-01-12 2026-01-14 2026-01-23 2026-01-25,1,20,0.071,0.002019
+v2,GMT,2026-04-29,challenge,double_top,1,0,1,first close across neckline,CONFIRMED,2026-04-20 2026-04-22 2026-04-25,0,10,0.0115,
+v2,GMT,2026-09-21,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2026-08-30 2026-09-07 2026-09-11 2026-09-13 2026-09-16,2,30,0.008186,6.6e-05
+v2,GRT,2021-12-04,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,GRT,2023-12-22,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2023-12-04 2023-12-10 2023-12-11 2023-12-14 2023-12-18,1,20,0.179,0.00305
+v2,GRT,2026-06-01,challenge,head_shoulders,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+v2,HBAR,2026-09-20,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-09-02 2026-09-07 2026-09-11 2026-09-15 2026-09-16,1,20,0.0832,0.000645
+v2,ICP,2025-02-24,challenge,triple_top,0,1,1,"three visits, both extremes cleared",CONFIRMED,2025-02-07 2025-02-09 2025-02-12 2025-02-18 2025-02-21,0,20,6.558,0.1235
+v2,ICP,2025-09-22,challenge,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2025-09-01 2025-09-13 2025-09-16 2025-09-19,0,30,4.604,0.049082
+v2,INJ,2023-03-25,challenge,head_shoulders,1,0,1,first close across neckline,CONFIRMED,2023-03-14 2023-03-16 2023-03-17 2023-03-20 2023-03-23,1,15,3.92475,
+v2,INJ,2024-03-12,challenge,triple_bottom,0,1,1,"three visits, both extremes cleared",CONFIRMED,2024-02-17 2024-02-19 2024-02-23 2024-03-02 2024-03-05,4,30,46.714,0.6445
+v2,INJ,2024-11-22,challenge,double_bottom,0,0,1,first close across neckline,CONFIRMED,2024-11-14 2024-11-16 2024-11-20,1,10,25.895,
+v2,INJ,2025-11-10,challenge,inverse_head_shoulders,1,0,0,awaiting first neckline close,FORMING,2025-11-04 2025-11-05 2025-11-06 2025-11-07 2025-11-08,,10,9.3235,
+v2,INJ,2026-07-20,challenge,ascending_triangle,0,1,1,converging edges before apex,CONFIRMED,2026-06-27 2026-07-08 2026-07-11 2026-07-13,2,30,5.1085,0.062875
+v2,KSM,2024-02-28,challenge,support_bounce,0,1,1,held level and closed away,CONFIRMED,2024-02-24 2024-02-28,0,10,44.08,0.812163
+v2,KSM,2026-09-30,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,LPT,2023-07-18,challenge,double_top,0,1,1,first close across neckline,CONFIRMED,2023-07-03 2023-07-09 2023-07-13,4,15,4.29,
+v2,MANA,2021-07-16,challenge,head_shoulders,1,0,1,first close across neckline,CONFIRMED,2021-07-07 2021-07-08 2021-07-10 2021-07-13 2021-07-14,1,10,0.6554,
+v2,MANA,2023-10-09,challenge,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2023-09-20 2023-09-24 2023-10-01 2023-10-05 2023-10-06,1,20,0.293273,
+v2,MANA,2026-04-07,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2026-03-22 2026-03-25 2026-03-29 2026-04-01 2026-04-06,0,20,0.086171,
+v2,MANA,2026-09-19,challenge,triple_bottom,1,0,0,no balanced independent triple,REJECTED,,,,,
+v2,MASK,2023-01-08,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2022-12-25 2022-12-26 2022-12-30 2023-01-06 2023-01-07,0,15,2.381818,
+v2,MASK,2023-03-03,challenge,double_top,1,0,1,first close across neckline,CONFIRMED,2023-02-20 2023-02-25 2023-03-01,1,15,3.6,
+v2,MASK,2023-12-18,challenge,support_bounce,0,1,1,held level and closed away,CONFIRMED,2023-11-21 2023-12-18,0,30,3.15,0.063221
+v2,MASK,2023-12-18,challenge,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+v2,MASK,2024-10-29,challenge,triple_bottom,0,1,1,"three visits, both extremes cleared",CONFIRMED,2024-10-10 2024-10-14 2024-10-17 2024-10-21 2024-10-25,1,20,2.44,0.04
+v2,MINA,2022-10-26,challenge,double_bottom,1,0,1,first close across neckline,CONFIRMED,2022-10-14 2022-10-17 2022-10-24,0,15,0.572,
+v2,MINA,2024-12-21,challenge,bearish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,NEAR,2023-10-09,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+v2,NEAR,2026-03-16,challenge,ascending_triangle,0,1,1,converging edges before apex,CONFIRMED,2026-02-28 2026-03-03 2026-03-08 2026-03-13,0,20,1.439,0.021125
+v2,NEAR,2026-10-17,challenge,head_shoulders,0,1,1,first close across neckline,CONFIRMED,2026-10-05 2026-10-08 2026-10-11 2026-10-14 2026-10-15,1,15,5.0878,
+v2,OGN,2026-01-04,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-12-18 2025-12-20 2025-12-25 2025-12-29 2025-12-31,2,20,0.03213,
+v2,OP,2023-12-11,challenge,bullish_retest,1,1,0,break awaiting first retest,FORMING,2023-11-24 2023-12-04 2023-12-07,,15,1.868,0.024024
+v2,OP,2025-12-09,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,0,20,0.32,
+v2,OXT,2023-03-13,challenge,bearish_retest,1,0,1,first held retest,CONFIRMED,2023-02-10 2023-02-13 2023-03-08,4,30,0.0904,0.001403
+v2,QNT,2022-07-08,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,QNT,2023-07-29,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2023-07-13 2023-07-14 2023-07-18 2023-07-24 2023-07-26,0,20,108.31,0.585
+v2,QNT,2025-12-08,random,bearish_pin_bar,0,1,1,dominant wick and visible body,CONFIRMED,2025-12-08,0,10,,
+v2,RENDER,2026-05-27,challenge,bullish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,RLC,2021-10-15,challenge,bullish_retest,1,0,1,first held retest,CONFIRMED,2021-10-03 2021-10-06 2021-10-13,1,10,4.1495,0.07975
+v2,RLC,2024-10-20,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2024-10-05 2024-10-06 2024-10-09 2024-10-14 2024-10-17,2,15,1.598975,
+v2,ROSE,2025-08-19,challenge,head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+v2,SAND,2022-08-17,challenge,triple_top,0,0,1,"three visits, both extremes cleared",CONFIRMED,2022-07-30 2022-08-03 2022-08-08 2022-08-10 2022-08-14,0,20,1.229,0.0215
+v2,SAND,2022-10-14,challenge,bearish_retest,1,1,0,break awaiting first retest,FORMING,2022-09-28 2022-10-03 2022-10-11,,15,0.8075,0.007799
+v2,SEI,2025-07-10,challenge,double_bottom,0,1,1,first close across neckline,CONFIRMED,2025-07-04 2025-07-06 2025-07-07,2,10,0.2648,
+v2,SHIB,2023-05-06,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,SHIB,2026-04-16,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2026-04-02 2026-04-06 2026-04-07 2026-04-08 2026-04-13,0,15,6e-06,0.0
+v2,STX,2023-06-20,challenge,resistance_breakout,1,0,1,first clear break,CONFIRMED,2023-05-29 2023-06-08,0,30,0.6657,0.013528
+v2,STX,2023-09-18,challenge,inverse_head_shoulders,1,1,0,head not distinct,REJECTED,,,,,
+v2,STX,2025-05-08,challenge,resistance_breakout,1,0,0,no intact pair,REJECTED,,,,,
+v2,STX,2026-03-21,challenge,triple_top,0,1,1,"three visits, both extremes cleared",CONFIRMED,2026-03-04 2026-03-08 2026-03-10 2026-03-14 2026-03-17,1,20,0.2458,0.00255
+v2,SUI,2024-03-16,random,resistance_rejection,0,1,1,held level and closed away,CONFIRMED,2024-03-13 2024-03-16,0,10,1.6985,0.042386
+v2,SUI,2026-05-16,challenge,bullish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,SUPER,2024-01-03,challenge,support_bounce,0,1,1,held level and closed away,CONFIRMED,2023-12-18 2024-01-03,0,20,0.50684,0.01559
+v2,SUPER,2024-01-03,challenge,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+v2,SUSHI,2022-08-18,challenge,triple_top,0,0,1,"three visits, both extremes cleared",CONFIRMED,2022-07-31 2022-08-02 2022-08-08 2022-08-10 2022-08-14,1,20,1.32,0.02
+v2,SUSHI,2025-05-30,challenge,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-05-18 2025-05-19 2025-05-22 2025-05-26 2025-05-28,1,15,0.721057,
+v2,SUSHI,2026-06-24,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,TRB,2022-04-28,challenge,bearish_retest,1,1,0,break awaiting first retest,FORMING,2022-04-18 2022-04-21 2022-04-26,,10,19.1,0.332692
+v2,TRB,2026-03-21,challenge,head_shoulders,1,0,1,first close across neckline,CONFIRMED,2026-03-12 2026-03-14 2026-03-16 2026-03-18 2026-03-20,0,10,16.1025,
+v2,TRB,2026-08-21,challenge,resistance_breakout,1,0,0,no intact pair,REJECTED,,,,,
+v2,UMA,2022-11-12,challenge,bearish_retest,1,1,0,break awaiting first retest,FORMING,2022-10-28 2022-11-02 2022-11-08,,15,2.152,0.026933
+v2,UMA,2026-04-19,challenge,bullish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,UNI,2020-11-18,challenge,bullish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,UNI,2024-05-20,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2024-04-17 2024-04-23 2024-05-01 2024-05-06 2024-05-15,2,45,8.361,0.1025
+v2,UNI,2026-05-13,challenge,bullish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+v2,VET,2025-04-22,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,XCN,2024-04-12,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,XCN,2024-07-09,challenge,bearish_retest,1,1,0,break awaiting first retest,FORMING,2024-06-27 2024-06-30 2024-07-04,,10,0.0016,2.5e-05
+v2,XRP,2025-11-03,challenge,inverse_head_shoulders,1,0,0,not enough confirmed turns,REJECTED,,,,,
+v2,XRP,2025-11-03,challenge,head_shoulders,0,1,1,first close across neckline,CONFIRMED,2025-10-20 2025-10-22 2025-10-26 2025-10-30 2025-11-02,0,15,2.47625,
+v2,XTZ,2020-11-21,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-11-12 2020-11-13 2020-11-15 2020-11-17 2020-11-19,1,10,2.1396,
+v2,XTZ,2022-03-18,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2022-03-11 2022-03-12 2022-03-13 2022-03-16 2022-03-17,0,10,3.15,
+v2,XTZ,2022-06-12,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+v2,YFI,2021-05-03,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2021-04-21 2021-04-22 2021-04-24 2021-05-01 2021-05-02,0,15,50845.865556,
+v2,YFI,2021-11-26,challenge,support_breakdown,1,0,0,no intact pair,REJECTED,,,,,
+v2,YFI,2022-09-09,challenge,triple_bottom,1,0,0,no balanced independent triple,REJECTED,,,,,
+v2,YFI,2024-04-12,challenge,descending_triangle,1,0,1,converging edges before apex,CONFIRMED,2024-03-20 2024-04-01 2024-04-02 2024-04-08,1,30,7945.94,103.321827
+v2,ZEC,2025-10-28,challenge,bullish_retest,1,0,1,first held retest,CONFIRMED,2025-10-11 2025-10-21 2025-10-26,1,15,304.0,11.761923
+v2,ZEC,2026-09-03,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+v2,ZEN,2026-08-09,challenge,inverse_head_shoulders,1,0,0,awaiting first neckline close,FORMING,2026-07-27 2026-07-28 2026-07-29 2026-08-02 2026-08-06,,15,4.5594,
+v2,ZRX,2024-08-02,challenge,support_breakdown,0,1,1,first clear break,CONFIRMED,2024-07-19 2024-07-25,1,15,0.335964,0.007016
+v2,ZRX,2024-09-13,challenge,inverse_head_shoulders,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+v2,ZRX,2025-07-09,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-06-26 2025-06-29 2025-07-01 2025-07-03 2025-07-07,1,15,0.224631,
+v2,ZRX,2026-10-02,random,support_bounce,0,1,1,held level and closed away,CONFIRMED,2026-09-29 2026-10-02,0,10,0.117232,0.00179
+v2,ZRX,2026-10-02,random,resistance_rejection,0,1,1,held level and closed away,CONFIRMED,2026-09-23 2026-10-02,0,10,0.12732,0.00179
+holdout314,ACS,2024-10-20,challenge,inverse_head_shoulders,0,1,1,first close across neckline,CONFIRMED,2024-10-03 2024-10-07 2024-10-10 2024-10-14 2024-10-17,1,20,0.001551,
+holdout314,AERGO,2025-01-26,random,bearish_pin_bar,0,1,1,dominant wick and visible body,CONFIRMED,2025-01-26,0,10,,
+holdout314,AERO,2024-10-19,challenge,bullish_retest,1,1,0,break awaiting first retest,FORMING,2024-10-04 2024-10-07 2024-10-13,,10,1.27747,0.023503
+holdout314,AGLD,2025-12-09,challenge,inverse_head_shoulders,0,1,1,first close across neckline,CONFIRMED,2025-11-23 2025-11-27 2025-12-01 2025-12-03 2025-12-05,3,20,0.2981,
+holdout314,AIOZ,2024-07-22,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout314,AIOZ,2026-01-18,challenge,double_top,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+holdout314,AIOZ,2026-03-22,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout314,AIOZ,2026-10-29,challenge,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2026-10-10 2026-10-18 2026-10-21 2026-10-24,2,20,0.09507,0.001951
+holdout314,AKT,2025-04-20,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout314,AKT,2025-05-29,challenge,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2025-05-09 2025-05-19 2025-05-23 2025-05-25,1,20,1.46,0.029192
+holdout314,AKT,2025-07-09,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-06-26 2025-06-29 2025-07-01 2025-07-05 2025-07-07,1,15,1.073,
+holdout314,AKT,2026-09-21,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-08-19 2026-08-22 2026-09-01 2026-09-09 2026-09-15,3,45,0.614,0.00975
+holdout314,ALCX,2026-08-14,random,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout314,AMP,2026-09-21,challenge,triple_bottom,0,1,1,"three visits, both extremes cleared",CONFIRMED,2026-09-04 2026-09-08 2026-09-10 2026-09-13 2026-09-16,2,20,0.000467,6e-06
+holdout314,API3,2026-09-13,challenge,double_bottom,0,1,1,first close across neckline,CONFIRMED,2026-08-30 2026-09-06 2026-09-10,2,15,0.23745,
+holdout314,APT,2024-07-11,challenge,bearish_retest,0,1,1,first held retest,CONFIRMED,2024-06-18 2024-06-24 2024-07-04,6,20,6.395,0.073654
+holdout314,APT,2025-03-10,challenge,head_shoulders,0,1,1,first close across neckline,CONFIRMED,2025-02-23 2025-02-24 2025-03-02 2025-03-04 2025-03-05,4,15,5.4975,
+holdout314,APT,2025-08-19,challenge,head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+holdout314,APT,2026-03-23,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-02-28 2026-03-03 2026-03-08 2026-03-10 2026-03-12,0,30,1.0372,0.02295
+holdout314,APT,2026-05-12,challenge,bullish_retest,1,0,0,break awaiting first retest,FORMING,2026-04-17 2026-05-01 2026-05-08,,30,1.04135,0.011903
+holdout314,ARKM,2026-05-06,challenge,inverse_head_shoulders,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+holdout314,ARPA,2024-11-30,challenge,ascending_triangle,0,1,1,converging edges before apex,CONFIRMED,2024-11-21 2024-11-24 2024-11-26 2024-11-27,0,10,0.06095,0.001237
+holdout314,ARPA,2025-10-13,challenge,bearish_retest,1,0,0,break awaiting first retest,FORMING,2025-09-25 2025-09-30 2025-10-10,,15,0.02035,0.000201
+holdout314,ARPA,2026-05-22,challenge,head_shoulders,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+holdout314,ARPA,2026-09-10,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout314,ARPA,2026-10-29,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout314,ASM,2024-10-10,challenge,resistance_breakout,1,0,0,no intact pair,REJECTED,,,,,
+holdout314,ASM,2025-02-02,challenge,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-01-17 2025-01-19 2025-01-20 2025-01-27 2025-01-30,2,20,0.053702,
+holdout314,ASM,2025-11-03,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout314,ASM,2026-05-28,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout314,AST,2024-10-08,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2024-09-06 2024-09-13 2024-09-16 2024-09-21 2024-10-03,2,45,0.0917,0.00055
+holdout314,AST,2025-07-21,random,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout314,AST,2025-07-21,random,bearish_engulfing,1,0,1,opposite body enveloped after impulse,CONFIRMED,2025-07-20 2025-07-21,0,10,,
+holdout314,AST,2025-11-21,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout314,AUCTION,2024-11-23,challenge,double_bottom,0,0,1,first close across neckline,CONFIRMED,2024-11-14 2024-11-16 2024-11-20,2,10,14.46,
+holdout314,AUCTION,2025-07-09,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-06-17 2025-06-18 2025-06-22 2025-06-29 2025-07-01,2,30,9.031818,
+holdout314,AUCTION,2026-05-08,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2026-04-19 2026-04-26 2026-04-28 2026-05-03 2026-05-04,0,20,5.04,0.03
+holdout314,AVT,2025-01-27,challenge,triple_bottom,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout314,AVT,2026-03-17,random,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout314,BICO,2025-07-12,challenge,bullish_retest,1,1,0,break awaiting first retest,FORMING,2025-06-30 2025-07-03 2025-07-10,,10,0.09925,0.001545
+holdout314,BIGTIME,2025-08-19,random,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2025-07-27 2025-08-06 2025-08-14 2025-08-15,1,30,0.054985,0.000832
+holdout314,BIGTIME,2026-03-16,challenge,inverse_head_shoulders,0,1,1,first close across neckline,CONFIRMED,2026-03-03 2026-03-05 2026-03-08 2026-03-11 2026-03-14,1,15,0.014208,
+holdout314,BIGTIME,2026-08-20,challenge,inverse_head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+holdout314,BLZ,2025-07-17,challenge,resistance_breakout,1,0,1,first clear break,CONFIRMED,2025-06-24 2025-07-11,0,30,0.0364,0.000448
+holdout314,BLZ,2026-02-05,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout314,BOBA,2024-10-08,challenge,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2024-09-21 2024-09-25 2024-09-26 2024-10-03 2024-10-06,0,20,0.2177,
+holdout314,BOBA,2025-10-09,challenge,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-10-03 2025-10-05 2025-10-06 2025-10-07 2025-10-08,0,10,0.085,
+holdout314,BTRST,2024-10-22,challenge,triple_top,1,0,1,"three visits, both extremes cleared",CONFIRMED,2024-09-29 2024-10-03 2024-10-06 2024-10-11 2024-10-18,1,30,0.35,0.007
+holdout314,BTRST,2025-05-06,challenge,triple_top,1,0,1,"three visits, both extremes cleared",CONFIRMED,2025-04-02 2025-04-09 2025-04-11 2025-04-19 2025-04-22,4,45,0.267,0.005
+holdout314,BTRST,2026-05-10,random,double_bottom,0,0,1,first close across neckline,CONFIRMED,2026-04-19 2026-04-26 2026-04-29,2,30,0.06802,
+holdout314,C98,2024-07-23,random,support_breakdown,1,0,0,no intact pair,REJECTED,,,,,
+holdout314,CELR,2025-06-29,challenge,inverse_head_shoulders,0,1,1,first close across neckline,CONFIRMED,2025-06-17 2025-06-18 2025-06-22 2025-06-24 2025-06-26,1,15,0.007317,
+holdout314,CELR,2026-08-08,challenge,resistance_breakout,1,0,0,no intact pair,REJECTED,,,,,
+holdout314,CGLD,2024-12-30,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout314,CRO,2024-07-31,challenge,support_breakdown,1,0,0,no intact pair,REJECTED,,,,,
+holdout314,CTX,2025-07-09,random,support_bounce,1,0,1,held level and closed away,CONFIRMED,2025-06-26 2025-07-09,0,15,1.3303,0.02366
+holdout314,CVX,2024-09-20,random,double_bottom,0,0,1,first close across neckline,CONFIRMED,2024-09-06 2024-09-09 2024-09-16,3,15,2.143,
+holdout314,CVX,2024-09-20,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2024-08-27 2024-08-28 2024-09-06 2024-09-09 2024-09-16,2,30,2.133833,
+holdout314,CVX,2024-09-20,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout314,DEXT,2026-08-22,challenge,bearish_engulfing,1,0,1,opposite body enveloped after impulse,CONFIRMED,2026-08-21 2026-08-22,0,10,,
+holdout314,DIA,2024-07-30,random,bearish_engulfing,0,0,1,opposite body enveloped after impulse,CONFIRMED,2024-07-29 2024-07-30,0,10,,
+holdout314,DIA,2024-10-17,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout314,DIMO,2024-07-21,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout314,DIMO,2024-11-28,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout314,EGLD,2025-09-22,challenge,descending_triangle,0,1,1,converging edges before apex,CONFIRMED,2025-09-06 2025-09-14 2025-09-17 2025-09-19,0,20,13.55,0.14875
+holdout314,EGLD,2025-11-18,random,bullish_engulfing,0,1,1,opposite body enveloped after impulse,CONFIRMED,2025-11-17 2025-11-18,0,10,,
+holdout314,EGLD,2026-02-13,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2026-02-01 2026-02-03 2026-02-05 2026-02-07 2026-02-10,0,15,5.18,
+holdout314,ELA,2026-10-07,random,bullish_retest,0,1,1,first held retest,CONFIRMED,2026-09-21 2026-09-27 2026-10-03,0,15,0.366,0.008298
+holdout314,FARM,2025-04-30,random,bullish_engulfing,0,0,1,opposite body enveloped after impulse,CONFIRMED,2025-04-29 2025-04-30,0,10,,
+holdout314,FLR,2024-10-25,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout314,FLR,2025-09-24,challenge,ascending_triangle,0,1,1,converging edges before apex,CONFIRMED,2025-09-04 2025-09-17 2025-09-20 2025-09-21,0,20,0.0252,0.000289
+holdout314,FOX,2024-12-04,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2024-11-05 2024-11-06 2024-11-15 2024-11-16 2024-11-20,2,30,0.074,0.0019
+holdout314,FOX,2025-09-25,challenge,descending_triangle,0,0,1,converging edges before apex,CONFIRMED,2025-08-22 2025-09-04 2025-09-18 2025-09-22,0,45,0.0249,0.000378
+holdout314,FOX,2026-05-11,challenge,resistance_breakout,1,0,0,intact two-touch boundary,FORMING,2026-04-14 2026-04-22,,30,0.00696,9.8e-05
+holdout314,GFI,2025-08-02,challenge,support_breakdown,1,0,0,no intact pair,REJECTED,,,,,
+holdout314,GHST,2026-01-22,random,double_bottom,0,0,1,first close across neckline,CONFIRMED,2025-12-30 2026-01-05 2026-01-12,0,30,0.188,
+holdout314,GLM,2026-04-16,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2026-04-02 2026-04-04 2026-04-07 2026-04-08 2026-04-13,0,15,0.1316,0.0004
+holdout314,GNO,2025-01-18,challenge,bearish_engulfing,1,0,1,opposite body enveloped after impulse,CONFIRMED,2025-01-17 2025-01-18,0,10,,
+holdout314,GNO,2025-04-13,challenge,bearish_retest,0,1,1,first held retest,CONFIRMED,2025-03-11 2025-04-03 2025-04-06,6,30,112.85,1.346731
+holdout314,GNO,2026-01-20,challenge,double_top,0,0,1,first close across neckline,CONFIRMED,2026-01-06 2026-01-08 2026-01-18,0,15,137.95,
+holdout314,GODS,2024-09-15,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2024-09-01 2024-09-02 2024-09-06 2024-09-09 2024-09-11,3,15,0.180169,
+holdout314,GODS,2024-12-08,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout314,GTC,2024-10-20,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2024-10-10 2024-10-12 2024-10-13 2024-10-15 2024-10-17,0,10,0.72,0.005
+holdout314,GTC,2026-01-01,challenge,bullish_engulfing,0,0,1,opposite body enveloped after impulse,CONFIRMED,2025-12-31 2026-01-01,0,10,,
+holdout314,HFT,2025-06-28,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-06-14 2025-06-16 2025-06-18 2025-06-24 2025-06-26,1,15,0.05585,
+holdout314,HIGH,2025-04-19,challenge,double_bottom,0,1,1,first close across neckline,CONFIRMED,2025-04-08 2025-04-12 2025-04-16,2,15,0.412,
+holdout314,HIGH,2025-06-03,challenge,bearish_retest,0,1,0,break awaiting first retest,FORMING,2025-05-17 2025-05-25 2025-05-30,,15,0.604,0.012543
+holdout314,HIGH,2026-06-28,random,support_bounce,0,1,1,held level and closed away,CONFIRMED,2026-06-25 2026-06-28,0,10,0.032,0.001606
+holdout314,HNT,2024-08-02,challenge,head_shoulders,0,1,1,first close across neckline,CONFIRMED,2024-07-23 2024-07-24 2024-07-27 2024-07-31 2024-08-01,0,10,4.847143,
+holdout314,HNT,2024-12-01,challenge,triple_bottom,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout314,HNT,2025-03-19,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-03-04 2025-03-05 2025-03-10 2025-03-16 2025-03-18,0,15,3.168455,
+holdout314,HNT,2025-07-07,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-06-22 2025-06-23 2025-06-26 2025-06-29 2025-07-04,2,15,2.432,
+holdout314,HNT,2025-11-23,challenge,bearish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+holdout314,HNT,2026-04-18,random,bearish_engulfing,0,1,1,opposite body enveloped after impulse,CONFIRMED,2026-04-17 2026-04-18,0,10,,
+holdout314,HONEY,2026-05-12,random,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout314,HOPR,2024-11-25,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2024-11-01 2024-11-02 2024-11-05 2024-11-08 2024-11-15,7,30,0.0768,0.0021
+holdout314,HOPR,2025-06-05,challenge,descending_triangle,0,0,1,converging edges before apex,CONFIRMED,2025-05-03 2025-05-07 2025-05-28 2025-05-31,2,45,0.0449,0.000619
+holdout314,HOPR,2025-09-12,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout315,INDEX,2026-03-03,challenge,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout315,INV,2026-04-15,challenge,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout315,INV,2026-09-21,challenge,inverse_head_shoulders,0,1,1,first close across neckline,CONFIRMED,2026-09-10 2026-09-11 2026-09-15 2026-09-18 2026-09-19,1,15,8.978571,
+holdout315,JASMY,2026-05-15,challenge,bullish_retest,1,0,0,break awaiting first retest,FORMING,2026-04-18 2026-04-28 2026-05-08,,20,0.006015,5.4e-05
+holdout315,JTO,2025-12-26,challenge,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-12-15 2025-12-16 2025-12-18 2025-12-20 2025-12-25,0,15,0.36195,
+holdout315,JTO,2026-05-27,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2026-05-12 2026-05-14 2026-05-19 2026-05-20 2026-05-22,4,15,0.5422,
+holdout315,JTO,2026-10-29,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout315,KRL,2024-09-26,challenge,ascending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout315,LCX,2026-03-02,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-02-19 2026-02-20 2026-02-24 2026-02-28 2026-03-01,0,15,0.045325,
+holdout315,LDO,2025-08-31,random,bearish_retest,0,1,1,first held retest,CONFIRMED,2025-08-14 2025-08-21 2025-08-29,1,15,1.2675,0.024514
+holdout315,LQTY,2026-05-10,challenge,ascending_triangle,1,0,1,converging edges before apex,CONFIRMED,2026-04-07 2026-04-18 2026-04-19 2026-04-28,6,45,0.33715,0.00355
+holdout315,LQTY,2026-10-14,challenge,support_breakdown,0,1,1,first clear break,CONFIRMED,2026-09-24 2026-10-08,2,20,0.2149,0.00316
+holdout315,MAGIC,2026-01-12,random,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout315,MDT,2024-12-05,challenge,ascending_triangle,0,1,1,converging edges before apex,CONFIRMED,2024-11-17 2024-11-26 2024-11-30 2024-12-02,0,20,0.06162,0.001284
+holdout315,MDT,2025-11-05,random,support_bounce,0,0,1,held level and closed away,CONFIRMED,2025-10-10 2025-11-05,0,30,0.01622,0.000457
+holdout315,METIS,2025-09-18,challenge,triple_bottom,0,0,1,"three visits, both extremes cleared",CONFIRMED,2025-09-01 2025-09-04 2025-09-06 2025-09-13 2025-09-15,0,20,16.73,0.125
+holdout315,METIS,2026-08-01,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout315,MLN,2024-09-29,challenge,support_bounce,0,1,1,held level and closed away,CONFIRMED,2024-09-26 2024-09-29,0,10,16.16,0.22625
+holdout315,MLN,2026-08-21,challenge,resistance_rejection,0,1,1,held level and closed away,CONFIRMED,2026-08-10 2026-08-21,0,15,1.37,0.017644
+holdout315,NKN,2025-10-01,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-09-23 2025-09-24 2025-09-25 2025-09-28 2025-09-30,0,10,0.023775,
+holdout315,ONDO,2025-05-10,challenge,resistance_breakout,1,0,0,no intact pair,REJECTED,,,,,
+holdout315,ONDO,2025-06-29,challenge,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2025-06-14 2025-06-15 2025-06-22 2025-06-24 2025-06-26,2,15,0.779467,
+holdout315,ORCA,2024-09-19,challenge,double_bottom,1,0,1,first close across neckline,CONFIRMED,2024-09-07 2024-09-09 2024-09-16,2,15,1.9209,
+holdout315,ORCA,2025-07-30,challenge,head_shoulders,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+holdout315,ORCA,2026-09-25,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-09-13 2026-09-14 2026-09-15 2026-09-18 2026-09-20,3,15,1.657275,
+holdout315,OSMO,2026-10-02,challenge,head_shoulders,1,0,0,shoulder duration or prominence,REJECTED,,,,,
+holdout315,PERP,2025-07-23,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout315,PLU,2025-08-02,random,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout315,PLU,2025-08-02,random,bullish_engulfing,1,0,0,no body engulfment,REJECTED,,,,,
+holdout315,PNG,2024-11-29,challenge,ascending_triangle,0,1,1,converging edges before apex,CONFIRMED,2024-11-07 2024-11-12 2024-11-20 2024-11-26,0,30,0.295,0.006672
+holdout315,PNG,2025-08-23,challenge,triple_bottom,1,0,1,"three visits, both extremes cleared",CONFIRMED,2025-08-06 2025-08-10 2025-08-12 2025-08-17 2025-08-19,1,20,0.15,0.00106
+holdout315,POLS,2025-11-05,random,bullish_engulfing,1,0,1,opposite body enveloped after impulse,CONFIRMED,2025-11-04 2025-11-05,0,10,,
+holdout315,POND,2024-09-19,challenge,double_bottom,1,0,1,first close across neckline,CONFIRMED,2024-09-07 2024-09-10 2024-09-16,2,15,0.01311,
+holdout315,POND,2024-11-09,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2024-10-23 2024-10-24 2024-10-26 2024-10-30 2024-11-07,1,20,0.01117,
+holdout315,POND,2024-12-27,challenge,triple_bottom,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout315,PRIME,2025-07-10,challenge,ascending_triangle,1,0,1,converging edges before apex,CONFIRMED,2025-06-16 2025-06-28 2025-07-02 2025-07-05,2,30,2.6555,0.055375
+holdout315,PRO,2025-11-09,challenge,bearish_retest,1,0,0,no unspent breakout within seven candles,REJECTED,,,,,
+holdout315,QI,2024-10-25,challenge,triple_top,1,0,1,"three visits, both extremes cleared",CONFIRMED,2024-10-07 2024-10-10 2024-10-14 2024-10-17 2024-10-21,1,20,0.01235,7.3e-05
+holdout315,RAD,2026-10-29,challenge,descending_triangle,1,0,0,no contained converging edges,REJECTED,,,,,
+holdout315,RPL,2026-02-15,random,resistance_rejection,1,0,1,held level and closed away,CONFIRMED,2026-02-03 2026-02-15,0,15,1.85,0.030865
+holdout315,SHPING,2024-10-03,challenge,triple_top,1,0,0,no balanced independent triple,REJECTED,,,,,
+holdout315,SHPING,2026-04-18,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+holdout315,SHPING,2026-11-20,challenge,support_bounce,0,1,1,held level and closed away,CONFIRMED,2026-11-15 2026-11-20,0,10,0.000338,1.1e-05
+holdout315,SPELL,2025-06-25,random,bearish_engulfing,0,0,1,opposite body enveloped after impulse,CONFIRMED,2025-06-24 2025-06-25,0,10,,
+holdout315,STRK,2025-04-17,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+T35,SOL,2022-02-28,historical,double_bottom,1,0,1,first close across neckline,CONFIRMED,2022-02-21 2022-02-25 2022-02-27,0,10,92.74,
+T35,SOL,2022-10-19,historical,double_top,1,0,0,height or endpoint imbalance,REJECTED,,,,,
+T35,SOL,2022-10-25,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2022-10-15 2022-10-17 2022-10-20 2022-10-23 2022-10-24,0,10,28.573333,
+T35,SOL,2023-03-31,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2023-03-22 2023-03-23 2023-03-27 2023-03-29 2023-03-30,0,10,20.736667,
+T35,SOL,2023-04-19,historical,head_shoulders,1,0,0,shoulder duration or prominence,REJECTED,,,,,
+T35,SOL,2023-05-18,historical,double_top,1,0,1,first close across neckline,CONFIRMED,2023-05-15 2023-05-16 2023-05-17,0,10,20.69,
+T35,SOL,2023-06-02,historical,double_bottom,1,0,0,awaiting first neckline close,FORMING,2023-04-08 2023-04-16 2023-05-24,,60,25.3,
+T35,SOL,2023-08-06,historical,double_bottom,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+T35,SOL,2023-08-29,historical,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2023-08-18 2023-08-19 2023-08-22 2023-08-23 2023-08-28,0,15,21.355,
+T35,SOL,2025-01-15,historical,double_bottom,1,0,1,first close across neckline,CONFIRMED,2025-01-09 2025-01-12 2025-01-13,1,10,188.39,
+T35,SOL,2025-03-02,historical,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2025-02-24 2025-02-25 2025-02-26 2025-02-28 2025-03-01,0,10,150.71,
+T35,SOL,2025-03-07,historical,head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+T35,SOL,2025-07-09,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2025-07-05 2025-07-06 2025-07-07,1,10,151.92,
+T35,SOL,2025-11-09,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2025-11-04 2025-11-05 2025-11-06 2025-11-07 2025-11-08,0,10,161.11,
+T35,SOL,2025-12-22,historical,double_top,1,0,0,height or endpoint imbalance,REJECTED,,,,,
+T40,SOL,2026-01-11,historical,double_bottom,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+T40,SOL,2026-02-22,historical,double_top,0,0,1,first close across neckline,CONFIRMED,2026-02-16 2026-02-18 2026-02-21,0,10,81.8,
+T40,SOL,2026-03-01,historical,head_shoulders,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+T40,SOL,2026-03-15,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2026-02-23 2026-03-04 2026-03-08,6,20,90.97,
+T40,SOL,2026-03-21,historical,head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+T40,SOL,2026-03-26,historical,double_top,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+T40,SOL,2026-04-07,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2026-04-02 2026-04-05 2026-04-06,0,10,82.16,
+T40,SOL,2026-04-07,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-03-29 2026-03-31 2026-04-02 2026-04-05 2026-04-06,0,10,81.776,
+T40,SOL,2026-04-12,historical,double_top,0,1,1,first close across neckline,CONFIRMED,2026-04-07 2026-04-08 2026-04-11,0,10,82.56,
+T40,SOL,2026-04-13,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2026-04-06 2026-04-07 2026-04-12,0,10,85.64,
+T40,SOL,2026-04-24,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-04-14 2026-04-16 2026-04-19 2026-04-22 2026-04-23,0,10,86.14,
+T40,SOL,2026-05-26,historical,head_shoulders,1,0,0,head not distinct,REJECTED,,,,,
+T40,SOL,2026-06-23,historical,double_top,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+T40,SOL,2026-06-29,historical,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2026-06-18 2026-06-20 2026-06-25 2026-06-26 2026-06-27,1,15,71.14,
+T40,SOL,2026-07-24,historical,double_top,1,0,1,first close across neckline,CONFIRMED,2026-07-14 2026-07-17 2026-07-21,2,10,75.0,
+T40,SOL,2026-07-28,historical,double_top,0,0,1,first close across neckline,CONFIRMED,2026-07-14 2026-07-24 2026-07-26,1,15,73.9,
+T40,SOL,2026-08-14,historical,double_top,1,0,1,first close across neckline,CONFIRMED,2026-08-09 2026-08-12 2026-08-13,0,10,75.56,
+T40,SOL,2026-09-06,historical,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2026-08-30 2026-08-31 2026-09-01 2026-09-03 2026-09-04,1,10,104.91,
+T40,SOL,2026-09-14,historical,double_bottom,1,0,0,awaiting first neckline close,FORMING,2026-09-01 2026-09-06 2026-09-13,,15,106.52,
+T40,SOL,2026-09-14,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-09-01 2026-09-06 2026-09-10 2026-09-11 2026-09-13,0,15,99.976,
+T40,SOL,2026-09-15,historical,double_top,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+T40,SOL,2026-09-18,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2026-09-10 2026-09-14 2026-09-15,2,10,102.51,
+T40,SOL,2026-11-05,historical,double_top,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+T40,SOL,2026-11-26,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-11-14 2026-11-17 2026-11-20 2026-11-23 2026-11-24,1,15,70.42,
+T40,SOL,2026-11-30,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2026-11-20 2026-11-23 2026-11-24,5,10,71.99,
+T41,SOL,2020-04-29,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-04-17 2020-04-18 2020-04-20 2020-04-22 2020-04-27,1,15,0.698738,
+T41,SOL,2020-05-22,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-04-20 2020-04-29 2020-05-11 2020-05-18 2020-05-20,0,45,0.632916,
+T41,SOL,2020-05-27,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-05-20 2020-05-22 2020-05-24 2020-05-25 2020-05-26,0,10,0.578925,
+T41,SOL,2020-06-03,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-04-27 2020-04-29 2020-05-11 2020-05-18 2020-05-24,1,45,0.576426,
+T41,SOL,2020-06-15,historical,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-05-30 2020-06-02 2020-06-05 2020-06-11 2020-06-13,0,20,0.574746,
+T41,SOL,2020-06-19,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2020-05-24 2020-06-08 2020-06-15,0,30,0.667681,
+T41,SOL,2020-06-22,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-06-11 2020-06-13 2020-06-15 2020-06-19 2020-06-20,1,15,0.724733,
+T41,SOL,2020-07-10,historical,double_bottom,1,0,0,neckline expired or already crossed,REJECTED,,,,,
+T41,SOL,2020-07-12,historical,double_bottom,1,0,0,neckline expired or already crossed,REJECTED,,,,,
+T41,SOL,2020-07-16,historical,double_top,1,0,0,height or endpoint imbalance,REJECTED,,,,,
+T41,SOL,2020-07-22,historical,double_bottom,1,0,1,first close across neckline,CONFIRMED,2020-07-16 2020-07-17 2020-07-20,1,10,0.981824,
+T41,SOL,2020-08-19,historical,double_top,1,0,0,missing incoming decline/rally,REJECTED,,,,,
+T41,SOL,2020-08-26,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-08-17 2020-08-18 2020-08-19 2020-08-24 2020-08-25,0,10,3.343333,
+T41,SOL,2020-09-22,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-09-13 2020-09-14 2020-09-16 2020-09-18 2020-09-21,0,10,2.9,
+T41,SOL,2020-09-28,historical,double_top,1,0,0,awaiting first neckline close,FORMING,2020-09-18 2020-09-21 2020-09-27,,10,2.77,
+T41,SOL,2020-10-02,historical,double_top,1,0,1,first close across neckline,CONFIRMED,2020-09-18 2020-09-21 2020-09-27,4,15,2.77,
+T41,SOL,2020-10-12,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-10-04 2020-10-05 2020-10-06 2020-10-09 2020-10-10,1,10,2.4575,
+T41,SOL,2020-11-07,historical,double_bottom,1,0,0,height or endpoint imbalance,REJECTED,,,,,
+T41,SOL,2020-11-10,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-10-26 2020-10-27 2020-10-29 2020-11-08 2020-11-09,0,15,2.233333,
+T41,SOL,2020-11-12,historical,double_top,1,0,0,height or endpoint imbalance,REJECTED,,,,,
+T41,SOL,2020-11-15,historical,double_bottom,0,1,1,first close across neckline,CONFIRMED,2020-11-12 2020-11-13 2020-11-14,0,10,2.02,
+T41,SOL,2020-11-27,historical,double_top,0,0,1,first close across neckline,CONFIRMED,2020-11-10 2020-11-12 2020-11-21,5,20,1.9,
+T41,SOL,2021-01-04,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2020-11-04 2020-11-21 2020-12-23,4,90,2.38,
+T41,SOL,2021-01-17,historical,double_bottom,1,0,1,first close across neckline,CONFIRMED,2021-01-11 2021-01-12 2021-01-15,1,10,3.59,
+T41,SOL,2021-01-30,historical,inverse_head_shoulders,1,0,1,first close across neckline,CONFIRMED,2020-11-04 2020-11-21 2020-12-23 2021-01-17 2021-01-21,0,90,4.148421,
+T41,SOL,2021-02-02,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2020-12-11 2020-12-16 2020-12-23 2021-01-17 2021-01-21,2,60,4.84,
+T41,SOL,2021-03-14,historical,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-03-09 2021-03-10 2021-03-11 2021-03-12 2021-03-13,0,10,14.97,
+T41,SOL,2021-04-03,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-03-16 2021-03-22 2021-03-25 2021-03-31 2021-04-01,1,20,21.03,
+T41,SOL,2021-04-16,historical,double_top,1,0,1,first close across neckline,CONFIRMED,2021-04-12 2021-04-14 2021-04-15,0,10,26.45,
+T41,SOL,2021-04-16,historical,head_shoulders,0,1,1,first close across neckline,CONFIRMED,2021-04-09 2021-04-10 2021-04-12 2021-04-14 2021-04-15,0,10,26.26,
+T41,SOL,2021-05-08,historical,double_bottom,1,0,1,first close across neckline,CONFIRMED,2021-05-04 2021-05-05 2021-05-07,0,10,44.89,
+T41,SOL,2021-05-13,historical,double_top,1,0,1,first close across neckline,CONFIRMED,2021-05-08 2021-05-10 2021-05-11,1,10,42.96,
+T41,SOL,2021-05-13,historical,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-04-28 2021-04-29 2021-05-01 2021-05-04 2021-05-08,4,15,42.916,
+T41,SOL,2021-05-18,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2021-04-29 2021-05-01 2021-05-13,1,20,49.66,
+T41,SOL,2021-05-18,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-05-07 2021-05-08 2021-05-10 2021-05-16 2021-05-17,0,15,47.5525,
+T41,SOL,2021-05-31,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-05-19 2021-05-20 2021-05-23 2021-05-26 2021-05-29,1,15,28.25,
+T41,SOL,2021-06-02,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-05-25 2021-05-26 2021-05-29 2021-05-31 2021-06-01,0,10,31.464,
+T41,SOL,2021-06-03,historical,double_bottom,1,0,1,first close across neckline,CONFIRMED,2021-05-23 2021-05-26 2021-05-29,4,15,35.65,
+T41,SOL,2021-06-06,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-05-25 2021-05-26 2021-05-29 2021-06-03 2021-06-04,1,15,41.2325,
+T41,SOL,2021-06-09,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-05-19 2021-05-20 2021-05-23 2021-06-06 2021-06-07,0,30,41.859412,
+T41,SOL,2021-06-21,historical,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-06-03 2021-06-04 2021-06-06 2021-06-11 2021-06-15,5,20,33.932857,
+T41,SOL,2021-07-07,historical,double_bottom,1,0,0,awaiting first neckline close,FORMING,2021-05-23 2021-06-06 2021-06-21,,45,42.26,
+T41,SOL,2021-07-29,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-07-16 2021-07-18 2021-07-20 2021-07-24 2021-07-28,0,15,30.006667,
+T41,SOL,2021-08-05,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2021-06-21 2021-07-07 2021-07-20,12,45,36.66,
+T41,SOL,2021-08-13,historical,double_bottom,0,0,1,first close across neckline,CONFIRMED,2021-05-23 2021-06-06 2021-07-20,7,90,42.26,
+T41,SOL,2021-08-15,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-07-16 2021-07-18 2021-07-20 2021-07-31 2021-08-02,12,30,47.05,
+T41,SOL,2021-10-14,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-10-06 2021-10-08 2021-10-11 2021-10-12 2021-10-13,0,10,148.545,
+T41,SOL,2021-10-20,historical,inverse_head_shoulders,1,1,0,missing incoming decline/rally,REJECTED,,,,,
+T41,SOL,2021-11-10,historical,double_top,1,0,0,height or endpoint imbalance,REJECTED,,,,,
+T41,SOL,2021-11-16,historical,head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-11-04 2021-11-05 2021-11-06 2021-11-12 2021-11-13,2,15,224.548571,
+T41,SOL,2021-12-07,historical,double_top,0,0,1,first close across neckline,CONFIRMED,2021-11-21 2021-11-27 2021-12-02,4,20,192.14,
+T41,SOL,2021-12-26,historical,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2021-12-10 2021-12-12 2021-12-13 2021-12-18 2021-12-20,5,20,195.276667,
+SOL-38,SOL,2026-07-04,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-07-04,random,bearish_pin_bar,1,0,0,pin body/wick/close ratios,REJECTED,,,,,
+SOL-38,SOL,2026-07-13,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-07-14,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-07-16,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-08-01,random,bearish_retest,0,1,0,break awaiting first retest,FORMING,2026-07-13 2026-07-24 2026-07-31,,20,73.7,0.552981
+SOL-38,SOL,2026-08-12,random,bearish_engulfing,1,0,1,opposite body enveloped after impulse,CONFIRMED,2026-08-11 2026-08-12,0,10,,
+SOL-38,SOL,2026-08-14,random,double_top,0,0,1,first close across neckline,CONFIRMED,2026-08-09 2026-08-12 2026-08-13,0,10,75.56,
+SOL-38,SOL,2026-08-14,random,support_bounce,0,1,1,held level and closed away,CONFIRMED,2026-08-11 2026-08-14,0,10,74.58,0.508846
+SOL-38,SOL,2026-08-14,random,bearish_engulfing,1,0,0,no body engulfment,REJECTED,,,,,
+SOL-38,SOL,2026-08-18,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-07-24 2026-07-26 2026-08-01 2026-08-11 2026-08-16,0,30,76.014375,
+SOL-38,SOL,2026-09-20,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-09-21,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-09-23,random,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-11-04,chronological,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-11-07,chronological,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-11-19,chronological,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-11-21,chronological,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-11-21,chronological,bullish_pin_bar,1,0,0,pin body/wick/close ratios,REJECTED,,,,,
+SOL-38,SOL,2026-11-22,chronological,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-11-22,chronological,bullish_pin_bar,1,0,0,pin body/wick/close ratios,REJECTED,,,,,
+SOL-38,SOL,2026-11-23,chronological,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-38,SOL,2026-11-24,chronological,bearish_engulfing,1,0,0,no body engulfment,REJECTED,,,,,
+SOL-38,SOL,2026-11-26,chronological,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-11-14 2026-11-17 2026-11-20 2026-11-23 2026-11-24,1,15,70.355,
+SOL-38,SOL,2026-11-29,chronological,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-11-16 2026-11-17 2026-11-24 2026-11-27 2026-11-28,0,15,70.886,
+SOL-38,SOL,2026-11-30,chronological,double_bottom,0,0,1,first close across neckline,CONFIRMED,2026-11-20 2026-11-23 2026-11-24,5,10,71.94,
+SOL-continuous,SOL,2026-07-04,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-07-04,random,bearish_pin_bar,1,0,0,pin body/wick/close ratios,REJECTED,,,,,
+SOL-continuous,SOL,2026-07-13,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-07-14,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-07-16,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-08-01,random,bearish_retest,0,1,0,break awaiting first retest,FORMING,2026-07-13 2026-07-24 2026-07-31,,20,73.7,0.552981
+SOL-continuous,SOL,2026-08-12,random,bearish_engulfing,1,0,1,opposite body enveloped after impulse,CONFIRMED,2026-08-11 2026-08-12,0,10,,
+SOL-continuous,SOL,2026-08-14,random,double_top,0,0,1,first close across neckline,CONFIRMED,2026-08-09 2026-08-12 2026-08-13,0,10,75.56,
+SOL-continuous,SOL,2026-08-14,random,support_bounce,0,1,1,held level and closed away,CONFIRMED,2026-08-11 2026-08-14,0,10,74.58,0.508846
+SOL-continuous,SOL,2026-08-14,random,bearish_engulfing,1,0,0,no body engulfment,REJECTED,,,,,
+SOL-continuous,SOL,2026-08-18,random,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-07-24 2026-07-26 2026-08-01 2026-08-11 2026-08-16,0,30,76.014375,
+SOL-continuous,SOL,2026-09-20,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-09-21,random,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-09-23,random,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-04,chronological,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-07,chronological,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-19,chronological,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-21,chronological,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-21,chronological,bullish_pin_bar,1,0,0,pin body/wick/close ratios,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-22,chronological,support_bounce,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-22,chronological,bullish_pin_bar,1,0,0,pin body/wick/close ratios,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-23,chronological,resistance_rejection,1,0,0,no intact support/resistance retouch,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-24,chronological,bearish_engulfing,1,0,0,no body engulfment,REJECTED,,,,,
+SOL-continuous,SOL,2026-11-26,chronological,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-11-14 2026-11-17 2026-11-20 2026-11-23 2026-11-24,1,15,70.355,
+SOL-continuous,SOL,2026-11-29,chronological,inverse_head_shoulders,0,0,1,first close across neckline,CONFIRMED,2026-11-16 2026-11-17 2026-11-24 2026-11-27 2026-11-28,0,15,70.886,
+SOL-continuous,SOL,2026-11-30,chronological,double_bottom,0,0,1,first close across neckline,CONFIRMED,2026-11-20 2026-11-23 2026-11-24,5,10,71.94,

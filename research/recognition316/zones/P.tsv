@@ -1,0 +1,61 @@
+id	support	sp	s_note	resistance	rp	r_note
+1	N	34	Dasar 34 masih jauh di bawah	N	32,36	Sumbu belum mencapai kedua puncak
+2	N	36	Pantulan berlanjut tanpa menguji dasar 36	N	35	Penutupan justru melewati puncak 35
+3	?	34	Menyentuh badan 34 tetapi sumbunya lebih rendah	N	36	Puncak 36 belum terjangkau
+4	N	32	Dasar 32 jauh di bawah sumbu	N	36,37	Tutup sedikit di atas kedua puncak
+5	N	37	Dasar baru 37 tidak diuji	?	30	Sumbu masuk tepi bawah zona 30
+6	N	34	Sumbu jauh di atas dasar 34	N	37	Sumbu berhenti sebelum puncak 37
+7	N	35	Harga menjauh dari dasar 35	N	36	Tutup di atas puncak 36
+8	N	35	Sumbu belum kembali ke dasar 35	N	30,34	Tutup melampaui kedua puncak terdekat
+9	N	31	Tutup menembus dasar 31	N	36	Sumbu tetap jauh di bawah puncak
+10	N	32	Dasar 32 belum diuji kembali	N	36	Belum menyentuh puncak 36
+11	N	32	Sumbu masih di atas dasar 32	Y	34,35	Sumbu mencapai zona lalu tutup tipis di bawah
+12	Y	33	Menguji area dasar 33 lalu tutup lebih tinggi	N	36	Puncak 36 tidak terjangkau
+13	Y	30	Sumbu melewati dasar 30 lalu tutup tipis di atas	N	32	Harga jauh dari puncak 32
+14	N	35	Dasar 35 tidak tersentuh	N	19,22	Melewati 22 tetapi belum mencapai puncak 19
+15	N	27	Dasar 27 sudah jebol sebelumnya	N	33	Harga terus menjauh dari puncak 33
+16	N	35	Sumbu jauh di atas dasar 35	N	24	Puncak 24 masih terlalu tinggi
+17	N	33	Dasar 33 lebih rendah dari sumbu	?	18,37	Turun dekat puncak baru 37 yang belum terkonfirmasi
+18	Y	30,32	Sumbu menembus dua dasar lalu tutup kembali di atas	N	36	Jauh di bawah puncak 36
+19	N	35	Dasar 35 jauh di bawah harga	N	36	Penutupan melampaui puncak 36
+20	N	25,30	Bar 37 sudah tutup di bawah kedua dasar	N	36	Sumbu belum mendekati puncak 36
+21	N	34	Dasar 34 masih jauh lebih rendah	N	32	Penutupan 37 sudah melampaui puncak 32
+22	?	33	Menyentuh badan 33 tetapi jauh dari dasar sumbu	N	35	Puncak 35 belum diuji
+23	Y	29	Sumbu memasuki area dasar 29 lalu naik	N	32	Puncak 32 jauh dari sumbu
+24	N	31,33	Kedua dasar utama belum tersentuh	Y	26	Sumbu melewati puncak 26 lalu harga turun tajam
+25	N	34	Dasar 34 jauh di bawah sumbu	Y	7,15	Menguji dua puncak lama lalu ditutup lebih rendah
+26	N	33	Jauh di atas dasar 33	N	35,37	Sumbu belum menguji puncak kembar
+27	N	33,36	Sumbu jauh di atas kedua dasar	Y	32,35	Sumbu atas masuk zona puncak kembar
+28	?	31	Sumbu mendekati dasar 31 tanpa mencapainya	N	30	Puncak 30 sudah dilampaui sebelumnya
+29	?	35	Sumbu masuk area 35 tetapi tutup dekat dasar	N	36	Sumbu jauh di bawah puncak 36
+30	N	37	Mencetak dasar baru tanpa pivot bertahan	N	33	Puncak 33 jauh di atas harga
+31	Y	34	Sumbu mendekati dasar 34 lalu tutup lebih tinggi	Y	35	Sumbu tepat menguji puncak 35 lalu turun
+32	Y	14	Sumbu menembus dasar 14 lalu tutup di atas	N	34	Sumbu belum mencapai puncak 34
+33	Y	34,37	Menguji lagi area kedua dasar dan naik	N	33,36	Sumbu jauh di bawah puncak kembar
+34	Y	32	Sumbu melewati dasar 32 dan tutup di atasnya	N	33,36	Sumbu tidak mencapai puncak kembar
+35	N	36	Tidak menguji dasar terendah 36	?	29	Mendekati puncak 29 tetapi hampir tanpa penolakan
+36	N	34	Jauh di atas dasar 34	?	35	Hampir menyentuh puncak 35 tetapi tutup dekat maksimum
+37	N	36	Sumbu tidak mencapai dasar 36	N	32,35	Sumbu belum menyentuh puncak kembar
+38	N	37	Sumbu masih lebih tinggi dari dasar 37	N	33	Puncak 33 jauh di atas sumbu
+39	N	31,33	Dasar bawah rentang belum terjangkau	N	35	Puncak lonjakan 35 belum tersentuh
+40	N	36	Sumbu cukup jauh dari dasar 36	?	37	Puncak 37 dekat tetapi belum terkonfirmasi
+41	Y	35,36	Menembus dasar kembar lalu tutup di atasnya	N	36	Tidak mencapai ujung atas 36
+42	N	34,35	Dasar kembar jauh lebih rendah	N	37	Puncak 37 tidak terjangkau
+43	N	32	Sumbu berhenti sebelum dasar 32	N	34	Belum kembali ke puncak 34
+44	N	36	Sumbu tetap di atas dasar 36	N	29,32	Kedua puncak sudah dilampaui pada 36
+45	N	34	Jauh di atas dasar 34	Y	27,36	Sumbu menguji kedua puncak lalu surut
+46	Y	21,24,35	Sumbu menembus deretan dasar lalu tutup di atas	N	37	Puncak 37 belum tersentuh
+47	N	35	Dasar 35 jauh di bawah harga	N	35	Bar 37 sudah ditutup di atas puncak 35
+48	N	33	Bar terakhir belum mencapai dasar 33	N	35	Sumbu atas masih di bawah puncak 35
+49	N	36	Sumbu bawah belum mencapai dasar 36	Y	34	Sumbu melewati puncak 34 lalu tutup di bawah
+50	?	34,35	Mendekati badan tetapi belum mencapai sumbu bawah	N	35	Penutupan jauh di atas puncak 35
+51	N	34	Dasar 34 jauh dari sumbu bawah	N	37	Sumbu atas belum mencapai puncak 37
+52	N	36	Dasar 36 belum diuji kembali	N	31,35	Sumbu berhenti sebelum zona kedua puncak
+53	N	32	Sumbu jauh di atas dasar 32	N	36	Sumbu belum dekat puncak 36
+54	N	37	Dasar 37 masih terbentuk dalam penurunan	N	32	Harga jauh di bawah puncak 32
+55	?	36	Sumbu menyamai 37 tetapi belum mencapai dasar 36	N	30	Puncak 30 masih jauh di atas
+56	N	34	Sumbu belum menguji kembali dasar 34	N	36	Sumbu jauh di bawah puncak 36
+57	N	33	Dasar 33 belum didekati	Y	35	Melewati puncak kecil 35 lalu tutup lebih rendah
+58	N	32,33	Sumbu belum mencapai dua dasar utama	Y	34,35	Sumbu masuk area puncak lalu tutup di bawah
+59	N	36,37	Dasar kembar masih di bawah sumbu	N	31	Puncak 31 jauh di atas harga
+60	N	35,36	Sumbu berhenti jauh sebelum dasar kembar	N	37	Kenaikan 37 belum membentuk puncak terpisah

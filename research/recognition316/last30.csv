@@ -1,0 +1,31 @@
+day_utc,close_utc,baseline,candidate,forming,invalidated,regime
+2026-11-15,2026-11-16T00:00:00Z,,,,,bearish high_vol
+2026-11-16,2026-11-17T00:00:00Z,,,,,bearish high_vol
+2026-11-17,2026-11-18T00:00:00Z,,,,,bearish high_vol
+2026-11-18,2026-11-19T00:00:00Z,,,,,bearish high_vol
+2026-11-19,2026-11-20T00:00:00Z,,,,,bearish high_vol
+2026-11-20,2026-11-21T00:00:00Z,support_bounce,support_bounce,,,bearish high_vol
+2026-11-21,2026-11-22T00:00:00Z,,,double_bottom,,bearish high_vol
+2026-11-22,2026-11-23T00:00:00Z,,,,,bearish high_vol
+2026-11-23,2026-11-24T00:00:00Z,bearish_pin_bar,bearish_pin_bar,,,bearish high_vol
+2026-11-24,2026-11-25T00:00:00Z,support_bounce,bearish_engulfing,,,bearish high_vol
+2026-11-25,2026-11-26T00:00:00Z,support_bounce bullish_pin_bar,support_bounce bullish_pin_bar,double_bottom inverse_head_shoulders,double_bottom,bearish high_vol
+2026-11-26,2026-11-27T00:00:00Z,,inverse_head_shoulders,,,bearish high_vol
+2026-11-27,2026-11-28T00:00:00Z,,,,,bearish high_vol
+2026-11-28,2026-11-29T00:00:00Z,,,double_top descending_triangle triple_bottom,,bearish high_vol
+2026-11-29,2026-11-30T00:00:00Z,,inverse_head_shoulders,,,bearish high_vol
+2026-11-30,2026-12-01T00:00:00Z,,double_bottom,resistance_breakout descending_triangle,double_top descending_triangle,sideways high_vol
+2026-12-01,2026-12-02T00:00:00Z,resistance_rejection,resistance_rejection,double_bottom double_top descending_triangle,descending_triangle,sideways high_vol
+2026-12-02,2026-12-03T00:00:00Z,resistance_rejection,resistance_rejection,support_breakdown,resistance_breakout,sideways high_vol
+2026-12-03,2026-12-04T00:00:00Z,bullish_pin_bar,double_top bullish_pin_bar,,,sideways high_vol
+2026-12-04,2026-12-05T00:00:00Z,support_breakdown,support_breakdown descending_triangle,,double_bottom descending_triangle triple_bottom,bearish extreme high_vol
+2026-12-05,2026-12-06T00:00:00Z,bullish_pin_bar,bullish_pin_bar,bearish_retest,,bearish high_vol
+2026-12-06,2026-12-07T00:00:00Z,bullish_engulfing,bullish_engulfing,,,sideways high_vol
+2026-12-07,2026-12-08T00:00:00Z,,,,,bearish high_vol
+2026-12-08,2026-12-09T00:00:00Z,,,,,sideways high_vol
+2026-12-09,2026-12-10T00:00:00Z,,,,,sideways high_vol
+2026-12-10,2026-12-11T00:00:00Z,,,,,sideways high_vol
+2026-12-11,2026-12-12T00:00:00Z,,,,,sideways high_vol
+2026-12-12,2026-12-13T00:00:00Z,bearish_pin_bar,bearish_pin_bar,,bearish_retest,sideways high_vol
+2026-12-13,2026-12-14T00:00:00Z,bearish_pin_bar,bearish_pin_bar,double_bottom,,bearish high_vol
+2026-12-14,2026-12-15T00:00:00Z,,,,double_bottom,bearish high_vol

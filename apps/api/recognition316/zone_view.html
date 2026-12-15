@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BackSketch · Validasi zona SOL/USD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#173032;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:20px 26px 30px}header,.bar,.flex,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{border-bottom:1px solid #b6c6bd;padding-bottom:14px}
+header b{font-size:20px;letter-spacing:-.5px}header span{font-size:13px}small,.muted,footer{font-size:13px;color:#546a69}
+nav{align-items:end;margin:20px 0 15px}nav label{display:grid;gap:5px;font-weight:600;font-size:13px}
+select,button{font:14px system-ui;padding:10px 12px;background:white;color:#173032;border:1px solid #afc0b8;border-radius:7px;max-width:100%;cursor:pointer}
+#picker{flex:1;min-width:210px}button{background:#15514e;color:white;font-weight:650}button:disabled{opacity:.45}
+.sheet{background:white;border:1px solid #d5dcd6;border-radius:14px;padding:22px}
+h1{font:600 clamp(25px,3vw,35px)/1.2 Georgia,serif;margin:5px 0 12px}
+#chart{overflow:auto}svg{width:100%;display:block;min-width:680px}svg text{font:13px monospace;fill:#405758}
+.tag{font-weight:650;color:#1c5a46;background:#e1f4e9;padding:5px 11px;border-radius:7px;font-size:14px}
+.warn{background:#fff0dc;color:#884a0b}.bad{color:#8c2d39;background:#ffe6eb}.plain{background:#edf2f1;color:#435d59}
+#panel{font-size:13px;line-height:1.4}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.votes{grid-template-columns:1fr 1fr}#results{grid-template-columns:repeat(auto-fit,minmax(min(212px,100%),1fr))}
+.row>div{border-top:1px solid #d8e2de;margin-top:15px;padding-top:12px;min-width:0}
+.row p{margin:5px 0}#prices{font:13px/1.6 monospace}.blue{color:#284991}.orange{color:#935307}
+#info{margin:4px 0 3px}footer{margin-top:14px}
+@media(max-width:740px){main{padding:14px 10px}.sheet{padding:14px}.row{grid-template-columns:1fr;gap:0}nav{gap:9px;margin:12px 0}label{max-width:100%}#picker{flex:1;min-width:160px}header{gap:3px}#prices{font-size:12px}.tag{font-size:13px}}
+</style>
+<main>
+<header><b>BackSketch <span> / Validasi zona</span></b><span>Coinbase · SOL/USD · 1 hari · UTC</span></header>
+<nav>
+<label>Panel<select id="src"><option value="pilot">60 grafik awal</option><option value="additional">60 grafik tambahan</option><option value="check">60 uji terpisah</option></select></label>
+<label>Metode<select id="rule"><option value="0">Support Bounce</option><option value="1">Resistance Rejection</option></select></label>
+<label>Tampilkan<select id="filter"><option value="all">Semua grafik</option><option value="yes">Positif disepakati</option><option value="doubt">Belum sepakat</option><option value="miss">Terlewat di 3.1.5</option><option value="fp">Alarm palsu di 3.1.5</option><option value="diff">Hasil mesin berbeda</option></select></label>
+<label id="picker">Grafik<select id="pick"></select></label>
+<button id="prev" aria-label="Sebelumnya">←</button><button id="next" aria-label="Berikutnya">→</button>
+</nav>
+<div id="info" class="muted"></div>
+<section class="sheet">
+<div class="bar"><div><small id="date"></small><h1 id="name"></h1></div><span id="status"></span></div>
+<div id="chart"></div>
+<div class="bar" id="panel"><div class="flex"><b class="blue" id="v1"></b><b class="orange" id="v2"></b><span>▧ Candle 38</span></div><span id="prices"></span></div>
+<div class="row votes" id="votes"></div>
+<div class="row" id="results"></div>
+</section>
+<footer>Nomor 1–37 menunjukkan candle acuan. Penanda berwarna menunjukkan tanggal yang dipilih penilai AI. Kolom terakhir adalah hari yang dinilai. Hasil tanpa kesepakatan dua penilai dikeluarkan dari skor. Label awal tidak dipakai untuk memutus perbedaan.</footer>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), fixed=n=>Number(n).toFixed(2)
+const votes={Y:'Valid',N:'Tidak valid','?':'Ragu'}, engines=['315','316','flip','recovery'], titles=['3.1.5','3.1.6-rc','Uji perubahan fungsi','Koreksi sumbu']
+const judges=r=>r.source==='check'?['P','Q']:['M','N']
+let rows=[],i=0
+const current=x=>x.reviews[+el('rule').value]
+function box(parent,name,msg,note,style){
+ const b=document.createElement('div'),h=document.createElement('b'),p=document.createElement('p'),t=document.createElement('span')
+ h.textContent=name+'   ';t.className='tag '+style;t.textContent=msg;p.textContent=note
+ b.append(h,t,p);el(parent).append(b)
+}
+function draw(bars,r){
+ const [a,b]=judges(r)
+ el('v1').textContent='● Penilai '+a;el('v2').textContent='◆ Penilai '+b
+ const high=Math.max(...bars.map(b=>b[2])),lo=Math.min(...bars.map(b=>b[3])),x=i=>i*24+21,y=v=>290-(v-lo)*253/(high-lo||1)
+ let html='<svg viewBox="0 0 1000 332" role="img" aria-label="38 candle harga SOL/USD"><rect x="897" y="3" width="24" height="324" fill="#e6edeb"/>'
+ for(let j=0;j<=5;j++){
+  const v=lo+(high-lo)*j/5
+  html+='<path d="M8 '+y(v)+'H924" stroke="#e2ebe6"/><text x="934" y="'+(y(v)+5)+'">'+fixed(v)+'</text>'
+ }
+ bars.forEach(([d,o,h,l,c],idx)=>{
+  const X=x(idx),color=c>=o?'#087969':'#c44849'
+  html+='<path d="M'+X+' '+y(h)+'V'+y(l)+'" stroke="'+color+'" stroke-width="1.8"/><rect x="'+(X-7)+'" y="'+y(Math.max(o,c))+'" width="14" height="'+Math.max(1.7,Math.abs(y(o)-y(c)))+'" fill="'+color+'"/>'
+  html+='<text x="'+X+'" y="316" text-anchor="middle">'+(idx+1)+'</text>'
+  if(r[a+'_pivots'].split(',').includes(String(idx+1)))html+='<circle cx="'+X+'" cy="9" r="5" fill="#284991"/>'
+  if(r[b+'_pivots'].split(',').includes(String(idx+1)))html+='<path d="M'+X+' 15l6 6 -6 6 -6 -6Z" fill="#ad5903"/>'
+  html+='<rect data-i="'+idx+'" x="'+(X-12)+'" width="24" height="320" fill="transparent"/>'
+ })
+ el('chart').innerHTML=html+'</svg>'
+ function hover(j){
+  const [d,o,h,l,c]=bars[j]
+  el('prices').textContent='#'+(j+1)+'  '+d+'   O '+fixed(o)+'  H '+fixed(h)+'  L '+fixed(l)+'  C '+fixed(c)
+ }
+ el('chart').onpointermove=e=>{if(e.target.dataset.i)hover(+e.target.dataset.i)}
+ el('chart').scrollLeft=el('chart').scrollWidth;hover(37)
+}
+function display(index){
+ i=index;el('pick').selectedIndex=i;el('prev').disabled=i<1;el('next').disabled=i>=rows.length-1
+ document.querySelector('.sheet').hidden=!rows.length
+ el('info').textContent=rows.length?'Grafik '+(i+1)+' dari '+rows.length+' pada pilihan ini':'Tidak ada grafik yang cocok dengan filter.'
+ if(!rows.length)return
+ const r=current(rows[i]),u=r.label==='-1'
+ el('date').textContent='Grafik '+r.chart+'   /   '+r.date+'   /   '+(r.prior===''?'Label baru':'Penilaian awal '+({'1':'valid','0':'tidak valid','-1':'ragu'})[r.prior])
+ el('name').textContent=el('rule').selectedOptions[0].textContent
+ el('status').textContent=u?'Belum sepakat':r.label==='1'?'Keduanya valid':'Keduanya menolak'
+ el('status').className='tag '+(u?'warn':r.label==='0'?'plain':'')
+ draw(rows[i].bars,r);el('votes').replaceChildren();el('results').replaceChildren()
+ for(const k of judges(r)){
+  const piv=r[k+'_pivots']
+  box('votes','Penilai '+k,votes[r[k]],r[k+'_note']+(piv?' · Acuan '+piv:''),r[k]==='?'?'warn':r[k]==='N'?'plain':'')
+ }
+ engines.forEach((k,j)=>{
+  const hit=r[k]==='1',wrong=r[k]!==r.label
+  const result=u?'Tanpa skor':hit?(wrong?'Alarm palsu':'Tepat'):(wrong?'Terlewat':'Negatif tepat')
+  let note=hit?'Terdeteksi · Acuan '+r[k+'_pivot']:'Tidak ada konfirmasi'
+  if(k==='flip'&&r.flip_reason.includes('flip'))note+=' · Level beralih fungsi'
+  if(k==='recovery'&&r.recovery_reason==='wick recovery')note+=' · Sumbu dan pemulihan'
+  box('results',titles[j],result,note,u?'warn':wrong?'bad':hit?'':'plain')
+ })
+}
+function filter(){
+ rows=data.filter(x=>{
+  const r=current(x)
+  return x.panel===el('src').value && ({all:true,yes:r.label==='1',doubt:r.label==='-1',miss:r.label==='1'&&r['315']==='0',fp:r.label==='0'&&r['315']==='1',diff:new Set(engines.map(k=>r[k])).size>1})[el('filter').value]
+ })
+ el('pick').replaceChildren(...rows.map((x,j)=>new Option('#'+x.number+' · '+x.date,j)))
+ display(0)
+}
+for(const k of ['src','filter','rule'])el(k).onchange=filter
+el('pick').onchange=e=>display(+e.target.value)
+el('prev').onclick=()=>display(i-1);el('next').onclick=()=>display(i+1);filter()
+</script>
+</html>

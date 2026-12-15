@@ -1,0 +1,7 @@
+source,rule,total,yes,no,opposite,unsure,coverage,kappa_certain,prior_reversed
+pilot,support_bounce,60,9,37,1,13,0.766667,0.934081,5
+pilot,resistance_rejection,60,5,48,2,5,0.883333,0.813559,1
+pilot,both,120,14,85,3,18,0.825,0.886076,6
+additional,support_bounce,60,9,34,2,15,0.716667,0.871795,
+additional,resistance_rejection,60,12,38,0,10,0.833333,1.0,
+additional,both,120,21,72,2,25,0.775,0.940884,

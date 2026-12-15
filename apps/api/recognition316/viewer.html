@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BackSketch · Audit SOL/USD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#182e35;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1150px;padding:28px 24px;margin:auto}header,nav,.bar,.tags,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}header{border-bottom:1px solid #bcc9c6;padding-bottom:17px}
+small,.muted,footer{color:#4e656b;font-size:13px}strong{font-size:17px}.brand{display:flex;align-items:center;gap:9px;color:#173f42;font-weight:750}
+.brand em{font-style:normal;font-size:19px;letter-spacing:-.7px}.logo{background:#183c3d;color:white;padding:4px 10px;border-radius:7px;font:700 18px system-ui}
+h1{font:600 clamp(26px,3.8vw,40px)/1.2 Georgia,serif;margin:5px 0 9px}h2{font-size:15px;margin:0 0 6px}nav{margin:24px 0 16px;align-items:end}
+label{display:grid;gap:5px;font-size:13px;font-weight:600}select,button{padding:10px 12px;font:15px system-ui;background:white;border:1px solid #a6b7b5;border-radius:7px;color:#182e35;max-width:100%;cursor:pointer}
+button{font-weight:bold;background:#173f42;color:white;border-color:#173f42}button:disabled{opacity:.45}button:hover{background:#286164}
+#pick{flex-grow:1;min-width:0}.sheet{background:#fff;padding:24px;border:1px solid #d2dcd7;border-radius:13px}
+.badge{padding:6px 10px;font-size:14px;font-weight:600;border-radius:6px;background:#ecf1ef}
+.TP{color:#03594d;background:#dcf5eb}.FP{color:#9b2a34;background:#ffe6e7}.FN{color:#874200;background:#fff1d9}
+svg{width:100%;display:block}#chart{overflow:auto;margin:16px 0 8px}svg text{font:13px ui-monospace,monospace;fill:#54686c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:18px;margin-top:15px;border-top:1px solid #e1e8e4}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.gold{color:#834701}.blue{color:#284b9b}
+p{margin:3px 0 8px}footer{margin-top:18px}#values{font:13px/1.7 ui-monospace,monospace}
+@media(max-width:720px){main{padding:16px 10px}nav{gap:8px;margin:16px 0}.sheet{padding:15px}.grid{grid-template-columns:1fr;gap:10px}#pick{flex:1 1 100%}svg{min-width:650px}header{gap:4px}label{max-width:100%}}
+</style>
+<main>
+<header><div class="brand"><span class="logo">B</span><em>BackSketch</em> / Audit pola</div><small>SOL/USD · Coinbase Exchange · 1 hari · UTC</small></header>
+<nav>
+<label>Kelompok<select id="group"><option value="">Semua grafik</option><option value="random">Acak</option><option value="chronological">November</option></select></label>
+<label>Hasil kandidat<select id="result"><option value="">Semua hasil</option><option value="TP">Tepat</option><option value="FN">Terlewat</option><option value="FP">Palsu</option><option value="TN">Negatif tepat</option></select></label>
+<label id="pick">Kasus<select id="case"></select></label>
+<button id="prev" aria-label="Sebelumnya">←</button><button id="next" aria-label="Berikutnya">→</button>
+</nav>
+<section class="sheet">
+<div class="bar"><div><small id="sub"></small><h1 id="name"></h1></div><div class="tags"><span id="old"></span><span id="new"></span></div></div>
+<div id="chart"></div><div class="bar"><div class="legend"><span class="gold">◆ Titik penilai AI</span><span class="blue">○ Titik kandidat</span><span>▧ Hari konfirmasi D</span></div><div id="values"></div></div>
+<div class="grid"><div><h2 id="label"></h2><p id="note"></p></div><div><h2 id="state"></h2><p id="reason"></p><p id="anchors" class="muted"></p></div></div>
+</section>
+<footer><span id="count"></span><span>38 candle hingga D · Tanpa harga masa depan</span></footer>
+<p class="muted">Hanya label tegas dengan pola positif atau sinyal dari salah satu mesin. Titik menandai tanggal pada harga tutup. Penilaian AI tunggal belum disepakati dua manusia. Kasus 6 perlu ditinjau ulang.</p>
+</main>
+<script>
+const all=__PAYLOAD__, el=id=>document.getElementById(id)
+const title=r=>r.rule.replaceAll('_',' ').replace(/\b\w/g,s=>s.toUpperCase())
+const code=(r,v)=>r.label==='1'?(r[v]==='1'?'TP':'FN'):(r[v]==='1'?'FP':'TN')
+const legend={TP:'Tepat',FN:'Terlewat',FP:'Palsu',TN:'Negatif tepat'}
+const qty=v=>Number(v).toFixed(2)
+let cases=[],pos=0
+function draw(r){
+ const bars=r.bars,lo=Math.min(...bars.map(b=>b[3])),hi=Math.max(...bars.map(b=>b[2]))
+ const y=p=>320-275*(p-lo)/(hi-lo||1),x=i=>30+i*24
+ let s='<svg viewBox="0 0 1000 375" xmlns="http://www.w3.org/2000/svg" aria-label="Candle SOL per hari, USD"><rect x="906" width="24" height="340" fill="#eef0f7"/>'
+ for(let j=0;j<=5;j++){
+  let p=lo+(hi-lo)*j/5
+  s+='<path d="M10 '+y(p)+'H933" stroke="#e4eae7"/><text x="942" y="'+(y(p)+5)+'">'+qty(p)+'</text>'
+ }
+ const anchors=r.anchors.split(' ')
+ bars.forEach(([d,o,h,l,c],i)=>{
+  const X=x(i),color=c>=o?'#007965':'#cc5251'
+  s+='<path d="M'+X+' '+y(h)+'V'+y(l)+'" stroke="'+color+'" stroke-width="1.6"/><rect x="'+(X-7)+'" y="'+y(Math.max(o,c))+'" width="14" height="'+Math.max(1.2,Math.abs(y(o)-y(c)))+'" fill="'+color+'"/>'
+  if(i%6===0 && i<35 || i===37)s+='<text x="'+X+'" y="361" text-anchor="middle">'+d.slice(5)+'</text>'
+  if(anchors.includes(d))s+='<circle cx="'+X+'" cy="'+y(c)+'" r="10" stroke="#3456b0" stroke-width="2.5" fill="none"/>'
+  if(r.label_anchors.includes(d))s+='<path d="M'+X+' '+(y(c)-6)+'l6 6 -6 6 -6 -6Z" fill="#b35a05" stroke="white"/>'
+  s+='<rect data-idx="'+i+'" x="'+(X-12)+'" y="0" width="24" height="340" fill="transparent"/>'
+ })
+ el('chart').innerHTML=s+'</svg>'
+ function show(i){const [d,o,h,l,c]=bars[i];el('values').textContent=d+'   O '+qty(o)+'  H '+qty(h)+'  L '+qty(l)+'  C '+qty(c)}
+ el('chart').onpointermove=e=>{if(e.target.dataset.idx)show(+e.target.dataset.idx)}
+ show(37)
+ el('chart').scrollLeft=el('chart').scrollWidth
+}
+function select(i){
+ pos=i
+ const r=cases[i]
+ el('prev').disabled=i<=0
+ el('next').disabled=i>=cases.length-1
+ el('case').selectedIndex=i
+ el('count').textContent=r?'Kasus '+(i+1)+' dari '+cases.length:'Tidak ada kasus yang cocok.'
+ document.querySelector('.sheet').hidden=!r
+ if(!r)return
+ el('name').textContent=title(r)
+ el('sub').textContent='Grafik '+r.number+'   /   '+r.date+'   /   '+(r.group==='random'?'Acak':'Berurutan')
+ for(const [id,key,name] of [['old','baseline','3.1.5'],['new','candidate','Kandidat']]){
+  const tag=code(r,key)
+  el(id).className='badge '+tag
+  el(id).textContent=name+' · '+legend[tag]
+ }
+ el('label').textContent='Penilai AI · '+(r.label==='1'?'Valid':'Tidak valid')
+ el('note').textContent=r.label_note
+ el('state').textContent='Kandidat · '+r.state
+ const why={
+  'no intact support/resistance retouch':'Mesin tidak menemukan level yang masih bertahan, disentuh kembali dan ditinggalkan saat penutupan.',
+  'held level and closed away':'Harga kembali ke zona yang masih bertahan lalu ditutup di luar zona pada sisi semula.',
+  'first close across neckline':'Harga ditutup melewati garis leher untuk pertama kali menurut pivot yang dipilih.',
+  'opposite body enveloped after impulse':'Badan candle menutup seluruh badan sebelumnya dengan arah berlawanan setelah gerak awal.',
+  'pin body/wick/close ratios':'Proporsi badan, sumbu, atau letak penutupan tidak memenuhi batas Pin Bar.',
+  'dominant wick and visible body':'Sumbu utama mencapai 65% rentang dan badan terlihat di ujung candle.',
+  'no body engulfment':'Dua badan candle belum berlawanan arah dan saling mencakup sesuai aturan.',
+  'first clear break':'Penutupan pertama melewati batas dua sentuhan dengan jarak yang cukup.',
+  'break awaiting first retest':'Batas telah ditembus. Uji balik pertama belum terkonfirmasi.'
+ }
+ el('reason').textContent=why[r.reason]||r.reason
+ el('anchors').textContent=r.anchors?'Titik acuan '+r.anchors.split(' ').join(' · '):'Tidak ada rangkaian yang diterima.'
+ draw(r)
+}
+function filter(){
+ const g=el('group').value,t=el('result').value
+ cases=all.filter(r=>(!g||g===r.group)&&(!t||t===code(r,'candidate')))
+ el('case').replaceChildren(...cases.map((r,i)=>new Option(r.date+' · '+title(r),i)))
+ select(0)
+}
+el('group').onchange=el('result').onchange=filter
+el('case').onchange=e=>select(+e.target.value)
+el('next').onclick=()=>select(pos+1)
+el('prev').onclick=()=>select(pos-1)
+filter()
+</script>
+</html>

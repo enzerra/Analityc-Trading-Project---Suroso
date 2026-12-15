@@ -1,0 +1,4 @@
+source,rule,total,yes,no,opposite,unsure,coverage,kappa_certain,prior_reversed
+check,support_bounce,60,10,38,0,12,0.8,1.0,
+check,resistance_rejection,60,8,44,1,7,0.866667,0.929987,
+check,both,120,18,82,1,19,0.833333,0.966918,

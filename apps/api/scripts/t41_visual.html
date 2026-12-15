@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>BackSketch · Audit SOL/USD</title>
+<style>
+:root{font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#12273c;background:#f2f5f7;--line:#dce4eb;--dim:#536577;--ink:#12273c;--blue:#254bb9;--up:#007766;--down:#b23a48}
+*{box-sizing:border-box}
+body,p,h1,h2{margin:0}body{font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white}header div,main{width:min(1240px,94%);margin:auto}
+header div,.flex,nav,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header div{min-height:60px}header strong{font-size:20px;letter-spacing:-.5px}
+header span{color:#c6d6e2;font-size:13px}.right{margin-left:auto}
+h1{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.8px;line-height:1.25}
+h2{font-size:19px;letter-spacing:-.3px}small,footer,.legend,label{font-size:13px;color:var(--dim)}
+.intro{padding:24px 0 20px;gap:8px}
+nav{gap:12px;align-items:end;margin-bottom:16px}
+label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}label:nth-child(3){flex:1}
+select{width:100%;min-width:0;text-overflow:ellipsis}
+select,button{font:inherit;font-size:14px;border:1px solid #bbcbd8;border-radius:7px;background:white;color:var(--ink);cursor:pointer;padding:8px;min-height:42px;max-width:100%}
+button{padding:8px 14px}button:hover,select:hover{background:#f0f5ff}
+button[aria-pressed=true]{color:var(--blue);background:#edf2ff;border-color:#99afea}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+article{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.top{padding:16px 20px;border-bottom:1px solid var(--line)}
+#verdict{padding:4px 10px;border-radius:5px;font-weight:600;font-size:14px}
+.FN{background:#fff1d6;color:#854400}.FP{background:#fce5e9;color:#9c2635}.TP{background:#dff5ed;color:#006451}
+#plot{display:block;width:100%;height:clamp(280px,42vh,430px);touch-action:pan-y}
+#plot text{font:12px "Segoe UI",system-ui,sans-serif;fill:var(--dim)}
+.legend{gap:16px;margin:12px 20px 0}.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:1px;background:var(--down)}
+.legend span:first-child::before{background:white;border:2px solid var(--up);height:7px;width:7px}
+.legend span:nth-child(3)::before,.legend span:nth-child(4)::before{background:none;border-top:2px solid var(--blue);width:16px;height:3px}
+.legend span:nth-child(4)::before{border-top:2px dashed #9a5916}
+#readout{font-size:13px;padding:0 20px 12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+section{padding:16px 20px}section+section{border-left:1px solid var(--line)}section p{margin:8px 0}
+details{margin:12px 0}summary{cursor:pointer;color:var(--blue)}table{width:100%;text-align:right;font-size:13px;border-collapse:collapse}
+th,td{padding:4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+footer{padding-bottom:28px}footer p{margin-top:6px}.scroll{overflow:auto}
+@media(max-width:780px){
+nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+nav label:nth-child(3){grid-column:1/-1}.grid{grid-template-columns:1fr}section+section{border:0;border-top:1px solid var(--line)}
+header span:last-child{display:none}.top,.legend,section{padding:12px}.legend{margin:0;gap:8px}.top .right{margin-left:0}
+#plot text{font-size:11px}.intro{padding:16px 0}#readout{padding:0 12px 8px}
+}
+</style>
+<header><div><strong>BackSketch</strong><span>Audit detektor 3.1.5</span><span class="right">CoinGecko · SOL/USD · 1D · UTC</span></div></header>
+<main>
+<div class="intro"><h1>Jejak deteksi SOL/USD</h1><small>58 kasus berlabel · 14 cocok, 41 terlewat, 3 sinyal palsu · Candle harian hingga tanggal yang dinilai</small></div>
+<nav aria-label="Pilih kasus">
+<label>Panel<select id="panel"><option value="T35">T35 · 2022–2025</option><option value="T40">T40 · 2026</option><option value="T41">T41 · 2020–2021</option><option value="">Semua panel</option></select></label>
+<label>Hasil<select id="status"></select></label>
+<label>Kasus<select id="entry"></select></label>
+<button id="prev" aria-label="Kasus sebelumnya">← Sebelumnya</button>
+<button id="next" aria-label="Kasus berikutnya">Berikutnya →</button>
+</nav>
+<article>
+<div class="top flex"><div aria-live="polite"><h2 id="pattern"></h2><small id="meta"></small></div><b id="verdict"></b>
+<div class="right flex"><button id="main" aria-pressed="true">Jendela penuh</button><button id="swing" aria-pressed="false">Ayunan</button></div></div>
+<div class="legend"><span>Naik</span><span>Turun</span><span>Pivot mesin</span><span id="neck">Proyeksi leher</span><small class="right">Harga USD · D = hari penilaian</small></div>
+<svg id="plot" role="img" aria-label="Candlestick harian SOL/USD"></svg>
+<p id="readout"></p>
+<div class="grid"><section><strong id="primary"></strong><p id="reason"></p><small id="statistics"></small></section>
+<section><strong id="secondary"></strong><p id="alternative"></p><small id="count"></small></section></div>
+</article>
+<details><summary>Data OHLC dan tanggal pivot</summary><div class="scroll"><table><thead><tr><th>UTC</th><th>Buka</th><th>Tinggi</th><th>Rendah</th><th>Tutup</th><th>Pivot</th></tr></thead><tbody></tbody></table></div></details>
+<footer><p>Grafik berakhir di D. Garis biru menghubungkan penutupan pada pivot pilihan mesin, termasuk kandidat yang ditolak. Garis putus-putus hanya menunjukkan geometri yang diuji. Label visual tidak menyimpan koordinat pivot.</p>
+<p>DTW minimum 85. Tren OLS dan perubahan neto pada pola bearish ditampilkan dengan tanda dibalik. Pada T41, penilai melihat 17 penutupan. Semua panel telah dilihat dalam pengembangan. Simpan laporan berisi harga ini secara privat.</p></footer>
+</main>
+<script type="application/json" id="data">__CASES__</script>
+<script>
+const el = id => document.getElementById(id), all = JSON.parse(el("data").textContent);
+const names = {DB:"Double Bottom",DT:"Double Top",HS:"Head & Shoulders",IH:"Inverse Head & Shoulders"};
+const statusNames = {"":"Semua",TP:"Cocok",FN:"Terlewat",FP:"Sinyal palsu"};
+const pretty = x=>new Date(x+"T00:00:00Z").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const num = x=>Number(x).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:5});
+const txt = (id,t)=>{el(id).textContent=t};
+const panel=el("panel"), statusFilter=el("status"), entry=el("entry"), svg=el("plot");
+let filtered, item, swing=false;
+function refilter() {
+  const subset = all.filter(r=>!panel.value || r.panel===panel.value);
+  const before=statusFilter.value;
+  statusFilter.replaceChildren();
+  for(const [key,value] of Object.entries(statusNames)){
+    const n=subset.filter(r=>!key || r.status===key).length;
+    if(n) statusFilter.add(new Option(value+" ("+n+")",key,false,before===key));
+  }
+  filtered=subset.filter(r=>!statusFilter.value || r.status===statusFilter.value);
+  entry.replaceChildren();
+  filtered.forEach((r,i)=>entry.add(new Option((i+1)+". "+pretty(r.date)+" · "+names[r.code]+" · "+r.status,i)));
+  openCase();
+}
+function openCase(){
+  item=filtered[entry.selectedIndex];
+  swing=item.swing_stage==="lolos";
+  el("prev").disabled=entry.selectedIndex===0;
+  el("next").disabled=entry.selectedIndex===filtered.length-1;
+  el("swing").disabled=!item.swing_stage;
+  txt("pattern",names[item.code]+" · "+pretty(item.date));
+  const label=names[item.label] || (item.label==="NONE"?"Tanpa pola":item.label);
+  txt("meta",item.panel+" · Label visual "+label+" · "+(item.status==="FN"?"Tanpa sinyal untuk pola ini":"Sinyal pada D"));
+  txt("verdict",item.status+" · "+statusNames[item.status]); el("verdict").className=item.status;
+  txt("primary","Jendela penuh · "+item.stage);
+  txt("reason",item.detail);
+  txt("statistics",item.width+" candle · DTW "+num(item.score)+" · "+item.above85+"/"+item.windows+" jendela mencapai 85 · Maks. "+num(item.max_score));
+  txt("secondary","Ayunan · "+(item.swing_stage||"tidak diperlukan"));
+  txt("alternative",item.swing_detail||"Jendela penuh sudah memenuhi syarat. Mesin melewati pencarian tambahan.");
+  txt("count",item.swing_stage?item.swing_paths+" urutan diperiksa"+(item.swing_score?" · DTW "+num(item.swing_score):" · Tersaring sebelum DTW"):"");
+  draw();
+}
+function draw() {
+  const bars=item.bars, n=bars.length, w=svg.clientWidth, h=svg.clientHeight, narrow=w<560;
+  if(w<=75 || h<=72) return;
+  el("swing").setAttribute("aria-pressed",String(swing));
+  el("main").setAttribute("aria-pressed",String(!swing));
+  const ids=(swing?item.swing_pivots:item.pivots).split(" ").filter(Boolean);
+  const piv=ids.map(day=>bars.findIndex(b=>b[0]===day));
+  const lo=Math.min(...bars.map(b=>b[3])), hi=Math.max(...bars.map(b=>b[2]));
+  const step=(w-75)/n, x=i=>12+(i+.5)*step, y=p=>28+(hi-p)*(h-72)/(hi-lo);
+  const c=i=>bars[i][4], body=step*.56, fraction=hi<10?3:2;
+  const ns="http://www.w3.org/2000/svg";
+  svg.replaceChildren(); svg.setAttribute("aria-label",names[item.code]+" pada "+pretty(item.date)+". "+statusNames[item.status]+". "+ids.length+" pivot.");
+  function add(type,attrs,content=""){
+    const part=document.createElementNS(ns,type);
+    for(const [key,val] of Object.entries(attrs)) part.setAttribute(key,val);
+    part.textContent=content;svg.append(part);return part;
+  }
+  add("rect",{x:x(n-1)-step/2,y:8,width:step,height:h-36,fill:"#eef3ff"});
+  for(let k=0;k<=5;k++){
+    const value=lo+(hi-lo)*k/5;
+    add("line",{x1:8,x2:w-59,y1:y(value),y2:y(value),stroke:"#dce4eb"});
+    add("text",{x:w-54,y:y(value)+4},value.toFixed(fraction).replace(".",","));
+  }
+  const read=i=>txt("readout",pretty(bars[i][0])+"   ·   Buka "+num(bars[i][1])+"   ·   Tinggi "+num(bars[i][2])+"   ·   Rendah "+num(bars[i][3])+"   ·   Tutup "+num(c(i)));
+  const table=document.querySelector("tbody");table.replaceChildren();
+  bars.forEach(([date,o,high,low,close],i)=>{
+    const color=close>=o?"var(--up)":"var(--down)";
+    add("line",{x1:x(i),x2:x(i),y1:y(high),y2:y(low),stroke:color,"stroke-width":1.5});
+    add("rect",{x:x(i)-body/2,width:body,y:y(Math.max(o,close)),height:Math.max(1,Math.abs(y(close)-y(o))),stroke:color,"stroke-width":1.5,fill:close>=o?"white":color});
+    if(i===n-1 || (i%(narrow?8:4)===0 && i<n-(narrow?6:3))) add("text",{x:x(i),y:h-9,"text-anchor":i===0?"start":"middle"},i===n-1?"D":date.slice(8)+"/"+date.slice(5,7));
+    const row=table.insertRow(); [date,...[o,high,low,close].map(num),ids.includes(date)?"Ya":"—"].forEach(v=>row.insertCell().textContent=v);
+  });
+  const valid=piv.length===(item.code.startsWith("D")?3:5) && (swing?item.swing_stage!=="urutan":item.stage!=="arah");
+  el("neck").hidden=!valid;
+  if(valid){
+    const j=piv[1], slope=piv.length===3?0:(c(piv[3])-c(j))/(piv[3]-j);
+    const ly=i=>y(c(j)+slope*(i-j));
+    add("line",{x1:x(piv[0]),x2:x(n-1),y1:ly(piv[0]),y2:ly(n-1),stroke:"#9a5916","stroke-width":2,"stroke-dasharray":"5 4"});
+  }
+  if(piv.length>1)add("polyline",{points:piv.map(i=>x(i)+","+y(c(i))).join(" "),stroke:"var(--blue)",fill:"none","stroke-width":2.2});
+  piv.forEach(i=>add("circle",{cx:x(i),cy:y(c(i)),r:narrow?3:4,fill:"var(--blue)",stroke:"white","stroke-width":1.5}));
+  const cursor=add("line",{y1:10,y2:h-30,stroke:"#536577","stroke-dasharray":"3 4",visibility:"hidden"});
+  svg.onpointermove=e=>{
+    const i=Math.min(n-1,Math.max(0,Math.floor((e.clientX-svg.getBoundingClientRect().left-12)/step)));
+    cursor.setAttribute("x1",x(i));cursor.setAttribute("x2",x(i));cursor.setAttribute("visibility","visible");read(i);
+  };
+  svg.onpointerleave=()=>{cursor.setAttribute("visibility","hidden");read(n-1)}; read(n-1);
+}
+panel.onchange=statusFilter.onchange=refilter; entry.onchange=openCase;
+el("prev").onclick=()=>{entry.selectedIndex--;openCase()};
+el("next").onclick=()=>{entry.selectedIndex++;openCase()};
+el("main").onclick=()=>{swing=false;draw()};el("swing").onclick=()=>{swing=true;draw()};
+refilter();new ResizeObserver(draw).observe(svg);
+</script>
+</html>

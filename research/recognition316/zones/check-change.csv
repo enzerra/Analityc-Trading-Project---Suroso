@@ -1,0 +1,7 @@
+source,rule,ref,blocks,diff,low,high,usable
+check,support_bounce,315,24,0.0,0.0,0.0,1000
+check,support_bounce,316,24,0.0,0.0,0.0,1000
+check,resistance_rejection,315,23,0.0,0.0,0.0,1000
+check,resistance_rejection,316,23,0.0,0.0,0.0,1000
+check,both,315,24,0.0,0.0,0.0,1000
+check,both,316,24,0.0,0.0,0.0,1000

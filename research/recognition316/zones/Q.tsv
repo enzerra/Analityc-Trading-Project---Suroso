@@ -1,0 +1,61 @@
+id	support	sp	s_note	resistance	rp	r_note
+1	N	-	Harga bertahan di atas lembah 34	N	-	Sumbu atas belum mencapai puncak 36
+2	N	-	Sumbu tidak mencapai dasar 36	N	-	Harga ditutup melewati puncak kecil 35
+3	N	-	Sumbu pendek belum mencapai lembah 34	N	-	Sumbu tetap di bawah puncak 36
+4	N	-	Sumbu bawah belum mencapai lembah 32	N	-	Penutupan sedikit melampaui puncak 36 dan 37
+5	?	24,29	Dekat area dasar yang sempat ditembus 36	?	30	Hampir mencapai puncak 30 tanpa penolakan tegas
+6	N	-	Lembah 34 masih jauh di bawah	N	-	Sumbu tidak mencapai puncak 37
+7	N	-	Belum mencapai lembah 35	N	-	Penutupan melewati puncak 36
+8	N	-	Sumbu tidak mencapai lembah 35	N	-	Penutupan menembus puncak 30 dan 34
+9	N	-	Harga ditutup di bawah dasar 31	N	-	Sumbu atas belum mencapai puncak 36
+10	N	-	Hanya menguji bekas puncak yang sudah terlewati	N	-	Puncak 36 jauh di atas sumbu
+11	?	32,37	Sumbu sedikit di atas deretan dasar	Y	35	Menyentuh zona puncak 35 lalu tutup bawah
+12	Y	33	Sumbu mendekati dasar 33 lalu pulih	N	-	Harga belum mencapai puncak 36
+13	Y	30	Sumbu menyapu dasar 30 lalu kembali naik	N	-	Sumbu atas jauh dari puncak 32
+14	N	-	Lembah 35 jauh di bawah harga	N	-	Penutupan melampaui puncak kecil 22
+15	N	-	Penutupan jatuh melewati seluruh dasar lama	N	-	Sumbu jauh di bawah puncak 33
+16	N	-	Sumbu belum turun ke lembah 35	N	-	Puncak 24 masih jauh di atas
+17	N	-	Sumbu belum mencapai lembah 33	N	-	Sumbu masih di bawah puncak lama 18
+18	Y	22,30,32	Sumbu panjang menyapu tiga dasar lalu pulih	N	-	Puncak 36 jauh di atas harga
+19	N	-	Harga jauh di atas lembah 35	N	-	Penutupan melampaui puncak lokal 36
+20	?	25,30	Kembali naik setelah 37 sedikit menembus dasar	N	-	Belum menjangkau puncak 31
+21	N	-	Sumbu jauh dari lembah 34	?	32	Penutupan 37 sedikit melampaui puncak 32
+22	?	33	Mendekati dasar 33 tetapi hampir tanpa pantulan	N	-	Belum menjangkau puncak 35
+23	Y	29	Ujung bawah kembali dekat dasar pantulan 29	N	-	Puncak 32 jauh di atas sumbu
+24	N	-	Sumbu tidak sampai ke lembah 35	Y	26	Sumbu melampaui puncak 26 lalu turun jauh
+25	N	-	Penurunan jauh dari dasar 34	Y	7,15	Sumbu menguji puncak lama lalu turun tajam
+26	N	-	Lilin kecil jauh dari lembah 33	N	-	Sumbu tertahan di bawah dua puncak
+27	N	-	Sumbu tidak mencapai dasar kembar	Y	32,35	Sumbu menguji zona puncak kembar lalu surut
+28	?	31	Sumbu nyaris masuk zona dasar 31	N	-	Puncak 34 jauh di atas sumbu
+29	?	35	Mendekati dasar 35 tanpa pemulihan jelas	N	-	Sumbu belum mencapai puncak 36
+30	N	-	Penutupan tetap di bawah dasar 27	N	-	Puncak 32 jauh di atas sumbu
+31	Y	34	Kembali dekat dasar 34 lalu tutup atas	Y	35	Sumbu menyamai puncak pantulan 35 lalu turun
+32	Y	14	Sumbu menembus lembah lama lalu tutup atas	N	-	Tak mencapai puncak konsolidasi sebelumnya
+33	Y	34,37	Sumbu mendekati dasar sejajar lalu naik	N	-	Puncak kembar 33 dan 36 masih jauh
+34	Y	32	Menyentuh lagi dasar 32 lalu tutup atas	N	-	Puncak kembar 33 dan 36 belum tercapai
+35	N	-	Sumbu jauh dari dasar 36	?	29	Mencapai zona tetapi penutupan dekat puncak
+36	N	-	Sumbu tak menjangkau dasar 34	?	35	Nyaris menyamai puncak tetapi ditutup dekat maksimum
+37	?	31,36	Hanya mendekati sisi atas kelompok dasar	N	-	Kenaikan masih di bawah puncak kembar
+38	N	-	Dasar lama pecah sebelum lilin terakhir	N	-	Tidak ada puncak bertahan di sekitar sumbu
+39	N	-	Belum kembali ke dasar 33	N	-	Puncak 35 jauh di atas sumbu
+40	N	-	Dasar 36 masih di bawah sumbu	N	-	Belum mencapai puncak kecil 37
+41	Y	35,36	Menembus dasar kembar lalu tutup di atas	N	-	Sumbu belum mencapai puncak 36
+42	N	-	Sumbu belum mencapai dasar 35	N	-	Sumbu masih jauh di bawah puncak 37
+43	N	-	Penurunan belum mencapai dasar 32	N	-	Sumbu jauh dari puncak 34
+44	N	-	Sumbu belum mencapai lembah 36	N	-	Puncak 29 dan 32 sudah dilewati
+45	N	-	Sumbu masih jauh dari dasar 34	Y	27,36	Sumbu menyamai puncak 36 lalu turun
+46	Y	24,35	Menyapu dasar sejajar lalu tutup di atas	N	-	Puncak 37 bersebelahan dan lebih tinggi
+47	N	-	Harga bertahan jauh di atas lembah 35	N	-	Harga ditutup di atas seluruh puncak
+48	N	-	Lembah 33 belum terjangkau sumbu	N	-	Sumbu gagal mencapai puncak 35
+49	N	-	Dasar 36 jauh di bawah sumbu	Y	34	Sumbu melewati puncak 34 lalu tutup bawah
+50	?	35,36	Sumbu dekat deretan dasar kecil yang meninggi	N	-	Penutupan melampaui puncak kecil 35
+51	N	-	Dasar 34 jauh di bawah sumbu	N	-	Puncak 37 lebih tinggi dan bersebelahan
+52	N	-	Sumbu bawah belum mencapai dasar 36	?	31,35	Hampir mencapai deretan puncak konsolidasi
+53	N	-	Sumbu belum mencapai lembah 33	N	-	Sumbu masih di bawah puncak 36
+54	N	-	Dasar 12 pecah, dasar baru bersebelahan	N	-	Tak mencapai puncak 31
+55	?	36	Sumbu mendekati dasar 36 tanpa pemisahan jelas	N	-	Puncak 37 bersebelahan tanpa uji terpisah
+56	?	28,34	Hampir mencapai dasar rentang tanpa pantulan jelas	N	-	Puncak kecil 36 masih jauh
+57	N	-	Dasar 33 jauh di bawah sumbu	N	-	Puncak 31 sudah dilewati sebelum 38
+58	?	33	Sumbu hanya mencapai badan dekat dasar	Y	35	Menguji puncak 35 lalu tutup lebih rendah
+59	N	-	Dasar 11 dan 34 sudah ditembus	N	-	Puncak 37 belum terpisah dari penurunan
+60	N	-	Sumbu jauh di atas dasar 36	N	-	Puncak lama jauh di atas harga

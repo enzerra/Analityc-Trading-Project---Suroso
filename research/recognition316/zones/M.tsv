@@ -1,0 +1,121 @@
+id	support	sp	s_note	resistance	rp	r_note
+1	Y	34,35	Sumbu mencapai dasar kembar lalu naik	N	-	Belum kembali ke puncak 37
+2	N	-	Dasar 35 masih jauh di bawah	Y	29,31	Melewati puncak datar lalu surut
+3	N	-	Mencetak dasar baru dalam tren turun	N	-	Puncak terakhir masih jauh
+4	Y	33,34	Sumbu menguji lantai lalu memantul	N	-	Jauh dari puncak 35
+5	N	-	Belum ada dasar di ketinggian ini	N	-	Sumbu gagal mencapai lonjakan 37
+6	N	-	Belum turun ke dasar 35	N	-	Puncak 36 masih di atas
+7	N	-	Dasar 34 masih lebih rendah	Y	27,36	Sumbu melewati puncak 36 lalu surut
+8	?	18	Hanya mencapai tepi badan lembah	N	-	Tak mencapai puncak 35
+9	N	-	Koreksi masih di atas lembah 30	N	-	Makin menjauh dari puncak 35
+10	N	-	Jauh di atas dasar 33	Y	22,29	Sumbu panjang menguji dua puncak
+11	N	-	Belum mendekati dasar 32	N	-	Jauh di bawah ujung sumbu 37
+12	N	-	Lembah 32 belum tercapai	N	-	Belum menyentuh puncak 36
+13	Y	32	Mengulang dasar 32 lalu tutup lebih tinggi	N	-	Sumbu jauh di bawah puncak 33
+14	N	-	Belum turun ke lembah 36	Y	29,32	Menyapu puncak 32 lalu kembali
+15	N	-	Dasar 32 sudah ditembus sebelumnya	N	-	Kenaikan belum mencapai puncak 34
+16	N	-	Sumbu masih tinggi setelah lonjakan	N	-	Sumbu tertinggal jauh dari puncak 37
+17	N	-	Dasar 36 masih jauh	Y	18,19,27	Mengetes lagi atap kisaran lalu turun
+18	N	-	Turun lagi mencetak dasar baru	N	-	Belum menguji puncak sebelumnya
+19	?	33	Sumbu dekat dasar kecil sebelum lonjakan	N	-	Di bawah puncak 35
+20	N	-	Sumbu masih di atas dasar 36	Y	25,31,37	Melewati deretan puncak lalu turun
+21	N	-	Koreksi belum mencapai lembah sebelumnya	N	-	Sumbu belum mencapai puncak 36
+22	N	-	Masih berkumpul dekat dasar baru 36	N	-	Puncak 32 jauh di atas
+23	Y	31	Menyapu dasar 31 lalu menutup di atas	N	-	Puncak 32 belum tersentuh
+24	N	-	Belum sampai ke dasar 32	N	-	Tertahan di bawah puncak 35
+25	N	-	Harga tetap di atas dasar 34	N	-	Belum kembali ke puncak 30
+26	?	30,31	Sumbu mendekati badan tetapi belum menyentuh dasar	N	-	Di bawah puncak 34
+27	N	-	Menutup di bawah dasar 36	N	-	Masih turun menjauhi puncak 32
+28	N	-	Hanya mengulang titik rendah kemarin	N	-	Puncak 33 tak terjangkau
+29	Y	34,37	Menguji lantai yang sama lalu melonjak	Y	26,32	Menyentuh atap lalu tutup tipis di bawah
+30	Y	35	Menyapu dasar 35 dan pulih tipis	N	-	Belum menguji puncak 33
+31	N	-	Sumbu menuju bekas atap tanpa dasar lokal	N	-	Belum menguji lagi puncak 34
+32	N	-	Lonjakan masih jauh dari dasar 32	N	-	Penutupan menembus puncak 36
+33	Y	33,34	Sumbu menyamai dasar lalu memantul	N	-	Masih di bawah puncak 37
+34	N	-	Tidak mencapai sumbu bawah 33 dan 37	N	-	Jauh dari puncak 35
+35	N	-	Menutup lebih rendah dari dasar terbaru	Y	32,37	Kembali ke kelompok puncak lalu jatuh
+36	Y	33,36	Menyapu beberapa dasar lalu pulih	Y	33	Menguji ujung atas 33 lalu turun
+37	N	-	Menutup sedikit di bawah dasar kembar	N	-	Puncak 34 masih jauh
+38	N	-	Tetap jauh dari lembah 33	Y	23,24,34	Sumbu masuk zona puncak lalu surut
+39	N	-	Belum turun ke dasar 34	N	-	Sumbu di bawah atap 28 hingga 31
+40	?	35,36	Mencapai badan bawah tanpa mencapai sumbu	N	-	Puncak 33 masih di atas
+41	N	-	Dasar 36 jauh di bawah	N	-	Puncak 36 belum terpisah dari dataran
+42	N	-	Masih jauh dari lembah 35	N	-	Deretan puncak datar tanpa pengujian ulang
+43	N	-	Sumbu belum mencapai dasar 33	N	-	Puncak terus menurun sejak 34
+44	N	-	Sumbu tak mencapai dasar 36	Y	23,33	Kembali ke dua puncak lalu surut
+45	?	34	Pembukaan sedikit di bawah lantai 34	N	-	Puncak 34 masih jauh
+46	Y	32,33,34	Menguji kembali deretan sumbu bawah	N	-	Sumbu tak mencapai puncak 35
+47	Y	30,37	Berbalik naik dari dasar berulang	N	-	Sumbu belum sampai atap 31
+48	Y	29,33	Menyapu lantai 29 lalu pulih kuat	Y	32	Menembus ujung 32 lalu menutup kembali
+49	?	32,34	Menguji lantai yang sempat dilampaui 36	N	-	Sumbu jauh di bawah puncak 35
+50	Y	25,26,27	Kembali ke lantai sebelum kenaikan tajam	N	-	Puncak lama telah ditembus 31
+51	N	-	Koreksi belum mencapai dasar 35	N	-	Baru berdampingan dengan puncak 37
+52	N	-	Sumbu belum turun ke dasar 36	N	-	Belum menguji kembali puncak 30
+53	N	-	Tidak ada dasar di area lonjakan	N	-	Kembali mencetak puncak baru
+54	?	19	Dekat badan lembah lama tanpa mencapai sumbu	N	-	Makin jauh dari puncak 36
+55	Y	28,30,37	Berbalik naik dari lantai berulang	N	-	Masih di bawah puncak 33
+56	N	-	Sumbu terlalu tinggi untuk dasar 35	N	-	Arah turun menjauhi puncak 31
+57	N	-	Sumbu di atas semua dasar terkait	N	-	Menutup lebih tinggi dari puncak 26
+58	N	-	Belum mencapai dasar 36	?	24,31	Mendekati tepian bawah atap mendatar
+59	Y	25,26,30	Bertolak dari area dasar berulang	N	-	Kenaikan belum mencapai puncak 33
+60	N	-	Di atas dasar 32 dan 36	N	-	Belum menyentuh deretan puncak 28–30
+61	N	-	Menutup di dasar baru	N	-	Terus menjauh dari puncak 28
+62	N	-	Sumbu terlalu tinggi untuk lembah 37	Y	31,37	Masuk lagi ke zona puncak lalu turun
+63	N	-	Jauh di atas dasar 37	N	-	Hanya berdampingan dengan puncak 37
+64	?	32,35	Pembukaan sedikit di bawah lantai kembar	N	-	Sumbu belum sampai ke puncak 33
+65	N	-	Harga menjauh dari lembah 36	Y	30,31,32	Sumbu menyentuh atap datar lalu surut
+66	Y	26,27	Menguji lembah 27 lalu bertahan tipis	N	-	Bergerak turun menjauhi puncak 30
+67	N	-	Menutup di bawah lantai 33	N	-	Belum mencapai puncak kecil 35
+68	Y	30,31	Sumbu mengulang dasar 30 lalu pulih	N	-	Di bawah puncak 33
+69	N	-	Sudah jauh di atas dasar 32	N	-	Belum ada puncak setempat yang terpisah
+70	Y	22,33,34	Sumbu menyamai 33 dan memantul	N	-	Di bawah atap 35
+71	?	35,36	Hanya mendekati badan lembah 35	N	-	Puncak 32 belum tercapai
+72	Y	19,26,27	Menyapu kumpulan dasar lalu berbalik naik	N	-	Masih jauh di bawah puncak 35
+73	Y	34,36,37	Kembali menyentuh kelompok sumbu bawah	N	-	Di bawah puncak 35
+74	N	-	Masih di atas dasar 28	?	33,34	Hanya menguji badan puncak 33
+75	N	-	Harga belum kembali ke dasar 35	N	-	Puncak 31 masih jauh
+76	N	-	Deretan sumbu bertumpuk tanpa lembah terpisah	N	-	Sumbu belum mencapai puncak 35
+77	Y	36	Menguji sumbu bawah 36 dan bertahan	N	-	Tidak mencapai puncak 36
+78	N	-	Tutup menembus lantai 34 dan 35	N	-	Makin jauh dari puncak 33
+79	Y	32,33	Menyapu kedua dasar lalu tutup di atas	N	-	Belum menyentuh atap 35
+80	Y	26,30,37	Menguji lagi deretan dasar lalu naik	N	-	Tetap di bawah puncak 34
+81	N	-	Lantai kembar 35 dan 36 masih rendah	?	30,36	Mendekati badan tanpa mencapai puncak
+82	N	-	Sumbu masih di atas dasar 36	Y	32,33	Sumbu panjang melewati atap lalu kembali
+83	N	-	Jauh di atas dasar 36	N	-	Sumbu terlalu pendek untuk puncak 32
+84	N	-	Dasar 36 belum tersentuh	Y	28,34,35	Menguji ujung deretan puncak lalu surut
+85	N	-	Dasar 36 telah ditembus 37	N	-	Tak mendekati puncak 36
+86	N	-	Tidak mencapai dasar 35 dan 36	N	-	Belum ada puncak terpisah setelah jatuh
+87	N	-	Pembukaan sudah di bawah dasar kembar	N	-	Belum menguji puncak 36
+88	?	29,30	Menguji 29 tetapi jauh dari minimum 30	N	-	Makin jauh dari puncak 34
+89	Y	35	Sumbu menyamai dasar 35 lalu memantul	N	-	Di bawah puncak 36
+90	?	27,28	Dekat dasar kecil setelah menembus 35	N	-	Tak mencapai puncak 36
+91	N	-	Sumbu masih jauh dari lembah 35	N	-	Belum mendekati lonjakan 33
+92	N	-	Di atas lembah 35 dan 36	N	-	Puncak 29 masih jauh
+93	N	-	Jauh di atas lembah 35	?	36	Puncak sama tetapi jeda sangat dangkal
+94	Y	36	Menguji dasar 36 lalu menutup di atas	N	-	Sumbu belum mencapai puncak 35
+95	N	-	Lembah 34 jauh di bawah	?	36	Mendekati puncak kecil tapi kurang tinggi
+96	N	-	Sumbu belum mencapai lembah 32	N	-	Masih jauh dari puncak 34
+97	Y	28,29,34	Sumbu menyamai 28 lalu menutup lebih tinggi	N	-	Puncak 31 dan 37 masih tinggi
+98	N	-	Di atas dasar 33	Y	30,37	Kembali ke puncak 30 lalu turun
+99	N	-	Belum ada lantai setelah kenaikan	Y	2,3,4,5	Menyapu atap lama lalu menutup kembali
+100	Y	31,32,37	Sumbu menyapu dasar berulang lalu pulih	N	-	Belum menyentuh puncak 34
+101	N	-	Menutup di bawah dasar 35	N	-	Di bawah puncak 35
+102	N	-	Hanya bersebelahan dengan dasar 37	N	-	Belum menguji puncak 31
+103	N	-	Tidak mencapai dasar 36	Y	30,36,37	Sumbu masuk ke zona puncak lalu surut
+104	?	35,37	Dekat tepi atas kelompok sumbu bawah	N	-	Tak mencapai puncak 31
+105	N	-	Sumbu terlalu tinggi untuk dasar 36	N	-	Sumbu belum mencapai puncak 32
+106	N	-	Belum turun ke dasar 34	Y	36,37	Menyamai puncak 36 lalu kembali turun
+107	Y	28,33,34	Menyapu 33 lalu pulih dari zona dasar	N	-	Masih di bawah puncak 36
+108	Y	24,25,36	Naik lagi dari tepi zona dasar	Y	28	Melewati puncak 28 lalu menutup kembali
+109	Y	30,31,36	Menyentuh deretan dasar dan bertahan	N	-	Tidak mencapai puncak 33
+110	N	-	Belum terbentuk dasar terpisah setelah penurunan	N	-	Belum ada pengujian ulang puncak
+111	N	-	Dasar 32 jauh di bawah	Y	21,22,35	Sumbu mencapai zona tiga puncak lalu turun
+112	N	-	Menutup di bawah dasar 35	N	-	Makin jauh dari puncak 34
+113	N	-	Lembah baru tanpa dasar lama	N	-	Jauh di bawah puncak terdahulu
+114	N	-	Harga masih di atas dasar 34	Y	21,31	Melewati dua puncak lalu menutup kembali
+115	N	-	Belum turun ke lembah 35	Y	29,35,36	Sumbu menyentuh kelompok puncak dan surut
+116	Y	8,17	Menyapu dua dasar lama lalu pulih	N	-	Masih jauh dari puncak 34
+117	N	-	Belum turun ke lembah 35	N	-	Puncak lama sudah ditembus 37
+118	?	33	Pembukaan tepat di bawah dasar 33	N	-	Jauh dari puncak 36
+119	Y	31,36	Sumbu menguji dua dasar kemudian naik	N	-	Belum mencapai puncak 34
+120	N	-	Sudah menjauh dari dasar 35	Y	24,25	Sumbu melewati puncak 25 lalu berbalik

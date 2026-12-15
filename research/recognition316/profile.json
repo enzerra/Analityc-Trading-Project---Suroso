@@ -1,0 +1,110 @@
+{
+  "double_bottom": {
+    "window": 120,
+    "volatility": "atr",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "double_top": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "inverse_head_shoulders": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "pivot",
+    "threshold": 85
+  },
+  "head_shoulders": {
+    "window": 120,
+    "volatility": "percent",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "support_bounce": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "resistance_rejection": {
+    "window": 30,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "resistance_breakout": {
+    "window": 30,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "support_breakdown": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "bullish_retest": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "bearish_retest": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "ascending_triangle": {
+    "window": 120,
+    "volatility": "median",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "descending_triangle": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "pivot",
+    "threshold": 85
+  },
+  "triple_bottom": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "pivot",
+    "threshold": 85
+  },
+  "triple_top": {
+    "window": 120,
+    "volatility": "median",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "bullish_engulfing": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "bearish_engulfing": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "geometry",
+    "threshold": 85
+  },
+  "bullish_pin_bar": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "pivot",
+    "threshold": 85
+  },
+  "bearish_pin_bar": {
+    "window": 120,
+    "volatility": "blend",
+    "mode": "pivot",
+    "threshold": 85
+  }
+}

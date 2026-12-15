@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinjauan bentuk · BackSketch</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#173342;font:16px/1.5 system-ui}
+main,header{max-width:1200px;margin:auto;padding:1rem}
+header,footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+h1{font-size:1.25rem;margin:0}
+main{display:grid;gap:1.5rem;grid-template-columns:minmax(0,2.45fr) minmax(280px,1fr)}
+section,form{background:white;padding:1rem;border:1px solid #d2dde3;border-radius:6px;min-width:0}
+label{display:block;margin-bottom:1rem;font-weight:600}
+select,input,textarea,button{font:inherit;padding:.5rem;border:1px solid #869dac;background:white;color:inherit;border-radius:4px}
+select,input,textarea{display:block;width:100%;font-weight:400}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #cc6d00;outline-offset:2px}
+.primary{background:#006356;border-color:#006356;color:white}
+.pair label{flex:1 1 100px}
+.scroll{overflow:auto}
+#plot{position:relative;width:100%;min-width:660px;cursor:crosshair}
+img{display:block;width:100%}
+i{position:absolute;top:0;height:85%;border-left:2px dashed #9a4200;pointer-events:none}
+summary{cursor:pointer;font-weight:600}
+small,p,details{font-size:.92rem}
+#note{color:#8d2609}
+@media(max-width:920px){main{grid-template-columns:1fr}header,main{padding:.75rem}}
+</style>
+<header>
+  <h1>Tinjauan bentuk · Penilai <span id="who"></span></h1>
+  <strong id="progress" role="status"></strong>
+  <button id="download">Unduh jawaban</button>
+</header>
+<main>
+  <section>
+    <div class="scroll">
+      <div id="plot"><img id="image" alt="Harga pembukaan pertama setara 100, candlestick di atas dan garis penutupan di bawah"></div>
+    </div>
+    <p>Klik grafik untuk menandai atau menghapus pivot. Gunakan nomor 1 sampai 38 pada kedua grafik. Badan kosong berarti naik. Nilai konfirmasi pertama saat candle 38 ditutup.</p>
+    <details><summary>Panduan penilaian</summary>
+      <ul>
+        <li>Double dan Head &amp; Shoulders memakai garis penutupan. Sesudah tren yang sesuai, cari dua ekstrem sebanding atau kepala menonjol di antara dua bahu. Penutupan terakhir harus melewati pemisah atau garis leher untuk pertama kali.</li>
+        <li>Untuk Triple, periksa tiga ekstrem sebanding dan penembusan pertama kedua pemisah setelah sentuhan ketiga.</li>
+        <li>Pantulan menguji ulang zona ekstrem lokal dengan sumbu lalu ditutup di sisi asal. Penembusan butuh penutupan pertama yang jelas di luar dua ekstrem terpisah.</li>
+        <li>Retest berarti sentuhan pertama sesudah penembusan dalam tujuh hari terakhir, dengan penutupan di sisi tembus.</li>
+        <li>Segitiga membutuhkan batas datar dari dua ekstrem, sisi lain makin dekat dan penembusan sisi datar sebelum kedua garis bertemu. Abaikan jika sisi miring lebih dulu pecah.</li>
+        <li>Engulfing membutuhkan dua badan nyata berbeda warna setelah gerak berlawanan. Badan terakhir menutup penuh badan sebelumnya.</li>
+        <li>Pin Bar memiliki badan pendek yang terlihat, satu sumbu pendek dan satu sepanjang kira-kira dua pertiga rentang atau lebih. Ekor bawah berarti bullish.</li>
+      </ul>
+    </details>
+    <p id="note" role="alert"></p>
+  </section>
+  <form id="answer">
+    <label>Pola<select id="pattern"></select></label>
+    <label>Penilaian<select id="decision" required>
+      <option value="">Belum dinilai</option>
+      <option value="valid">Valid</option>
+      <option value="invalid">Tidak valid</option>
+      <option value="uncertain">Ragu</option>
+    </select></label>
+    <div class="pair">
+      <label>Awal<input id="start" type="number" min="1" max="38" required></label>
+      <label>Akhir<input value="38" readonly></label>
+    </div>
+    <label>Pivot<input id="marks" placeholder="8 14 21" aria-describedby="help"></label>
+    <small id="help">Pisahkan nomor dengan spasi. Untuk pola satu candle gunakan 38. Untuk bentuk yang tidak ada, biarkan kosong dan gunakan awal 1.</small>
+    <label>Alasan<textarea id="reason" rows="3" required></textarea></label>
+    <footer><button type="button" id="clear">Kosongkan</button>
+    <button class="primary">Simpan penilaian</button></footer>
+    <hr>
+    <button type="button" id="next">Kunci grafik dan lanjut</button>
+  </form>
+</main>
+<script>
+"use strict";
+const packet = /*PACKET*/;
+const el = id => document.getElementById(id);
+const key = "blind316-" + packet.packet_sha256 + packet.reviewer;
+let data = {id:1, answers:[]}, dirty = false;
+function save(){
+  try { localStorage.setItem(key,JSON.stringify(data)); }
+  catch { el("note").textContent = "Penyimpanan lokal gagal. Unduh sebelum menutup halaman."; }
+}
+try { data = JSON.parse(localStorage.getItem(key)) || data; }
+catch { el("note").textContent="Penyimpanan lokal tidak tersedia."; }
+el("who").textContent=packet.reviewer;
+const patterns = el("pattern"), n=packet.patterns.length;
+const current = () => data.answers.filter(row => row.id === data.id);
+const marked = () => el("marks").value.trim().split(/\s+/).filter(Boolean).map(Number);
+function lines(){
+  el("plot").querySelectorAll("i").forEach(i=>i.remove());
+  for(const p of marked()){
+    if(p>=1 && p<=38){
+      const line = document.createElement("i");
+      line.style.left = (p-.5)*100/38+"%";
+      el("plot").append(line);
+    }
+  }
+}
+function render(index){
+  const rows = current();
+  if(data.id > packet.charts.length){
+    el("progress").textContent="Selesai · Unduh jawaban Anda";
+    document.querySelector("main").hidden=true;
+    document.querySelector("main").style.display="none";
+    return;
+  }
+  el("progress").textContent="Grafik "+data.id+" / "+packet.charts.length+" · "+rows.length+" / "+n+" dinilai";
+  el("image").src="data:image/png;base64,"+packet.charts[data.id-1];
+  patterns.replaceChildren();
+  for(const p of packet.patterns){
+    const name=p.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase());
+    patterns.add(new Option((rows.some(r=>r.pattern===p)?"✓ ":"")+name,p));
+  }
+  patterns.selectedIndex=index;
+  const prior=rows.find(r=>r.pattern===patterns.value);
+  el("start").value=prior?.start??1;
+  el("marks").value=prior?.pivots.join(" ")??"";
+  el("reason").value=prior?.reason??"";
+  el("decision").value=prior?.status??"";
+  dirty=false;
+  lines();
+}
+const unsaved=()=>dirty && !confirm("Buang perubahan yang belum disimpan?");
+let selected=0;
+patterns.onchange=()=>{
+  if(unsaved()) patterns.selectedIndex=selected;
+  else render(selected=patterns.selectedIndex);
+};
+el("answer").oninput=e=>{if(e.target!==patterns) dirty=true;};
+el("marks").oninput=lines;
+el("plot").onclick=e=>{
+  const box=el("plot").getBoundingClientRect();
+  const i=Math.floor(38*(e.clientX-box.left)/box.width)+1;
+  const pivots=new Set(marked());
+  if(!pivots.delete(i)) pivots.add(i);
+  el("marks").value=[...pivots].sort((a,b)=>a-b).join(" ");
+  dirty=true;
+  lines();
+};
+function remove(){
+  data.answers=data.answers.filter(r=>r.id!==data.id || r.pattern!==patterns.value);
+}
+el("answer").onsubmit=e=>{
+  e.preventDefault();
+  const row={id:data.id,pattern:patterns.value,status:el("decision").value,
+    pivots:marked(),start:+el("start").value,reason:el("reason").value.trim()};
+  if(!row.reason || (row.status==="valid" && !row.pivots.length) ||
+     row.pivots.some((p,i,a)=>!Number.isInteger(p)||p<row.start||p>38||p<=a[i-1])){
+    el("note").textContent="Isi alasan dan urutkan pivot dalam rentang penilaian. Pola valid memerlukan pivot.";
+    return;
+  }
+  el("note").textContent="";
+  remove();
+  data.answers.push(row);
+  save();
+  render(selected=(selected+1)%n);
+  el("decision").focus();
+};
+el("clear").onclick=()=>{remove();save();render(selected);};
+el("next").onclick=()=>{
+  if(unsaved() || !confirm("Kunci grafik ini? "+(n-current().length)+" pola akan tetap tanpa label.")) return;
+  data.id++;
+  save();
+  render(selected=0);
+};
+el("download").onclick=()=>{
+  if(dirty){el("note").textContent="Simpan penilaian terakhir sebelum mengunduh.";return;}
+  const output={reviewer:packet.reviewer,source:"human",packet_sha256:packet.packet_sha256,answers:data.answers};
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:"application/json"}));
+  link.download="jawaban-"+packet.reviewer+".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render(0);
+</script>
+</html>

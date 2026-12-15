@@ -1,0 +1,155 @@
+panel,version,code,date,status,windows,above85,structural,max_score,width,score,stage,detail,pivots,swing_paths,swing_stage,swing_detail,swing_score,swing_pivots,reasons,swing_reasons
+T35,3.1.5,DB,2022-02-28,FN,13,5,0,88.22034,9,88.22034,ekstrem,Pivot pertama kurang 28.51% tinggi dari ekstrem 5 hari.,2022-02-23 2022-02-25 2022-02-27,6,ekstrem,Pivot pertama kurang 28.51% tinggi dari ekstrem 5 hari.,,2022-02-23 2022-02-25 2022-02-27,DTW=8 ekstrem=3 simetri=2,ekstrem=1 rusak=1 simetri=4
+T35,3.1.5,DB,2023-06-02,FN,13,2,0,89.71615,6,89.71615,tren,"OLS +2.275%/hari, neto +8.381% (keduanya harus <0), impuls lokal gagal.",2023-05-29 2023-05-30 2023-06-01,4,simetri,Selisih 41.67% >25% tinggi.,,2023-05-22 2023-05-23 2023-05-24,DTW=11 tren=2,simetri=3 tren=1
+T35,3.1.5,DB,2023-08-06,FN,13,3,0,93.7978,5,93.7978,tinggi,Tinggi 22.78% median rentang <40%.,2023-08-03 2023-08-04 2023-08-05,11,tinggi,Tinggi 22.78% median rentang <40%.,98.59853,2023-08-03 2023-08-04 2023-08-05,DTW=10 pivot=1 simetri=1 tinggi=1,rusak=1 simetri=6 tinggi=1 tren=3
+T35,3.1.5,DB,2025-01-15,FN,11,4,0,92.98855,8,92.98855,simetri,Selisih 35.98% rentang pivot >25.00%.,2025-01-09 2025-01-12 2025-01-13,1,simetri,Selisih 35.98% >25% tinggi.,,2025-01-09 2025-01-12 2025-01-13,DTW=7 pivot=2 simetri=2,simetri=1
+T35,3.1.5,DT,2022-10-01,TP,13,7,11,94.88556,7,94.88556,lolos,"Selisih 7.69%, tembus 26.50% tinggi.",2022-09-26 2022-09-27 2022-09-29,0,,,,,DTW=6 lolos=7,
+T35,3.1.5,DT,2022-10-19,FN,13,1,0,88.13241,9,88.13241,tren,"OLS +1.485%/hari, neto +6.470% (keduanya harus <0), impuls lokal gagal.",2022-10-12 2022-10-15 2022-10-17,6,simetri,Selisih 79.74% >25% tinggi.,,2022-10-04 2022-10-08 2022-10-09,DTW=12 tren=1,simetri=3 tren=3
+T35,3.1.5,DT,2023-05-18,FN,13,3,0,91.27651,6,91.27651,tren,"OLS -0.272%/hari, neto +0.191% (keduanya harus <0), impuls lokal gagal.",2023-05-15 2023-05-16 2023-05-17,12,tren,"OLS +1.004%/hari, neto +5.478% (keduanya harus <0), impuls lokal gagal.",,2023-05-05 2023-05-06 2023-05-07,DTW=10 tren=3,tren=12
+T35,3.1.5,DT,2025-12-22,FN,13,0,0,81.47769,17,81.47769,DTW,Semua skor <85. Uji struktur terpisah. Urutan pivot dimulai dari sisi sebaliknya.,2025-12-07 2025-12-09 2025-12-18,7,tren,"OLS +0.934%/hari, neto +4.108% (keduanya harus <0), impuls lokal gagal.",,2025-12-09 2025-12-12 2025-12-13,DTW=13,tren=7
+T35,3.1.5,HS,2023-04-19,FN,7,2,0,89.9373,7,89.9373,garis bahu,Pivot 2023-04-18 berjarak +0.00% tinggi dari proyeksi leher (harus <0).,2023-04-14 2023-04-15 2023-04-16 2023-04-17 2023-04-18,3,garis bahu,Pivot 2023-04-18 berjarak +0.00% tinggi dari proyeksi leher (harus <0).,,2023-04-14 2023-04-15 2023-04-16 2023-04-17 2023-04-18,DTW=5 garis bahu=2,garis bahu=1 tren=2
+T35,3.1.5,HS,2025-03-07,FN,7,4,0,92.60654,10,92.60654,tren,"OLS +4.014%/hari, neto +18.133% (keduanya harus <0), impuls lokal gagal.",2025-02-28 2025-03-01 2025-03-02 2025-03-03 2025-03-05,14,tren,"OLS +3.569%/hari, neto +12.946% (keduanya harus <0), impuls lokal gagal.",,2025-02-20 2025-02-21 2025-02-22 2025-02-24 2025-02-25,DTW=3 tren=4,tren=14
+T35,3.1.5,IH,2023-08-29,FN,7,4,0,87.93364,10,86.94933,garis,Jarak D +101.79% tinggi. Sudah tembus pada 2023-08-28.,2023-08-22 2023-08-23 2023-08-26 2023-08-27 2023-08-28,5,kepala,Tonjolan kepala 20.00% <25% tinggi.,,2023-08-22 2023-08-23 2023-08-26 2023-08-27 2023-08-28,DTW=3 garis=2 pivot=2,kepala=1 simetri=1 tren=3
+T35,3.1.5,IH,2025-03-02,FN,7,4,0,88.09183,10,88.09183,simetri,Selisih 16.51% rentang pivot >12.50%.,2025-02-24 2025-02-25 2025-02-26 2025-02-28 2025-03-01,14,bahu,Kedalaman bahu 23.61% <25% tinggi.,97.14976,2025-02-24 2025-02-25 2025-02-26 2025-02-28 2025-03-01,DTW=3 pivot=1 simetri=3,bahu=1 simetri=13
+T40,3.1.5,DB,2026-01-11,FN,7,2,0,94.30331,6,94.30331,tren,"OLS +1.659%/hari, neto +6.555% (keduanya harus <0), impuls lokal gagal.",2026-01-07 2026-01-08 2026-01-09,1,tren,"OLS +1.659%/hari, neto +6.555% (keduanya harus <0), impuls lokal gagal.",,2026-01-07 2026-01-08 2026-01-09,DTW=5 tren=2,tren=1
+T40,3.1.5,DB,2026-02-14,TP,13,5,7,94.43228,12,94.43228,lolos,"Selisih 0.33%, tembus 7.56% tinggi.",2026-02-05 2026-02-07 2026-02-12,0,,,,,DTW=8 lolos=5,
+T40,3.1.5,DB,2026-07-21,TP,13,7,8,92.78666,15,92.78666,lolos,"Selisih 2.79%, tembus 10.10% tinggi.",2026-07-13 2026-07-14 2026-07-17,0,,,,,DTW=6 lolos=7,
+T40,3.1.5,DB,2026-09-14,FN,13,6,0,93.55767,7,93.55767,margin,Penembusan 2.11% <5% tinggi.,2026-09-10 2026-09-11 2026-09-13,5,margin,Penembusan 2.11% <5% tinggi.,96.80386,2026-09-10 2026-09-11 2026-09-13,DTW=7 margin=6,garis=1 margin=1 simetri=1 tren=2
+T40,3.1.5,DT,2026-03-26,FN,13,3,0,89.6696,5,89.6696,tren,"OLS +0.956%/hari, neto +4.005% (keduanya harus <0), impuls lokal gagal.",2026-03-23 2026-03-24 2026-03-25,6,simetri,Selisih 88.71% >25% tinggi.,,2026-03-16 2026-03-19 2026-03-20,DTW=10 simetri=2 tren=1,simetri=3 tren=3
+T40,3.1.5,DT,2026-04-12,FP,13,5,11,95.56134,7,95.56134,lolos,"Selisih 24.35%, tembus 35.71% tinggi.",2026-04-07 2026-04-08 2026-04-11,0,,,,,DTW=8 lolos=4 pivot=1,
+T40,3.1.5,DT,2026-06-23,FN,13,6,0,95.86718,12,95.86718,margin,Penembusan 0.47% <5% tinggi.,2026-06-15 2026-06-18 2026-06-20,4,margin,Penembusan 0.47% <5% tinggi.,93.70975,2026-06-15 2026-06-18 2026-06-20,DTW=7 margin=5 pivot=1,margin=1 simetri=1 tren=2
+T40,3.1.5,DT,2026-07-24,FN,13,4,0,90.99926,13,90.99926,tren,"OLS +0.944%/hari, neto +3.949% (keduanya harus <0), impuls lokal gagal.",2026-07-14 2026-07-17 2026-07-21,4,tren,"OLS +1.361%/hari, neto +4.283% (keduanya harus <0), impuls lokal gagal.",,2026-07-10 2026-07-11 2026-07-12,DTW=9 tren=4,tren=4
+T40,3.1.5,DT,2026-08-14,FN,13,4,0,91.93754,5,91.93754,tinggi,Tinggi 38.95% median rentang <40%.,2026-08-11 2026-08-12 2026-08-13,9,tinggi,Tinggi 38.95% median rentang <40%.,98.9071,2026-08-11 2026-08-12 2026-08-13,DTW=9 tinggi=4,garis=1 simetri=2 tinggi=1 tren=5
+T40,3.1.5,DT,2026-09-15,FN,13,7,0,96.5979,6,96.5979,tren,"OLS +1.686%/hari, neto +7.407% (keduanya harus <0), impuls lokal gagal.",2026-09-11 2026-09-13 2026-09-14,5,simetri,Selisih 51.84% >25% tinggi.,,2026-09-06 2026-09-10 2026-09-11,DTW=6 pivot=1 tren=6,simetri=1 tren=4
+T40,3.1.5,DT,2026-11-05,FN,13,0,0,84.60523,8,83.38749,DTW,"Semua skor <85. Uji struktur terpisah. OLS +0.988%/hari, neto +5.699% (keduanya harus <0), impuls lokal gagal.",2026-10-30 2026-11-02 2026-11-04,6,simetri,Selisih 74.71% >25% tinggi.,,2026-10-21 2026-10-26 2026-10-28,DTW=13,simetri=3 tren=3
+T40,3.1.5,HS,2026-03-01,FN,7,2,0,89.75086,7,89.75086,pivot,Hanya 3/5 pivot.,2026-02-25 2026-02-27 2026-02-28,7,kepala,Tonjolan kepala -15.95% <25% tinggi.,,2026-02-14 2026-02-15 2026-02-16 2026-02-23 2026-02-25,DTW=5 pivot=2,kepala=4 simetri=2 tren=1
+T40,3.1.5,HS,2026-03-21,FN,7,6,0,92.82934,12,92.82934,pivot,Hanya 3/5 pivot.,2026-03-16 2026-03-19 2026-03-20,1,bahu,"Jarak minimum bahu/kepala 5.50% ≤12,5% tinggi.",,2026-03-04 2026-03-08 2026-03-16 2026-03-19 2026-03-20,DTW=1 pivot=6,bahu=1
+T40,3.1.5,HS,2026-05-26,FN,7,4,0,92.08236,10,92.08236,tren,"OLS +1.902%/hari, neto +6.446% (keduanya harus <0), impuls lokal gagal.",2026-05-18 2026-05-19 2026-05-21 2026-05-22 2026-05-23,7,simetri,Selisih 99.18% >25% tinggi.,,2026-05-11 2026-05-13 2026-05-14 2026-05-17 2026-05-18,DTW=3 pivot=1 tren=3,simetri=4 tren=3
+T40,3.1.5,IH,2026-06-29,FN,7,6,0,95.52203,13,91.34632,simetri,Selisih 13.60% rentang pivot >12.50%.,2026-06-18 2026-06-20 2026-06-25 2026-06-26 2026-06-27,2,tren,"OLS -0.425%/hari, neto +0.602% (keduanya harus <0), impuls lokal gagal.",,2026-06-12 2026-06-15 2026-06-18 2026-06-20 2026-06-25,DTW=1 pivot=5 simetri=1,tren=2
+T40,3.1.5,IH,2026-09-06,FN,7,6,0,91.56589,10,91.56589,tren,"OLS +2.088%/hari, neto +9.361% (keduanya harus <0), impuls lokal gagal.",2026-08-30 2026-08-31 2026-09-01 2026-09-03 2026-09-04,7,tren,"OLS +2.759%/hari, neto +12.812% (keduanya harus <0), impuls lokal gagal.",,2026-08-25 2026-08-27 2026-08-28 2026-08-29 2026-08-30,DTW=1 pivot=1 tren=5,tren=7
+T41,1.0.0,DB,2020-04-29,FN,5,4,0,92.42152,8,92.42152,simetri,Selisih 30.88% rentang jendela >5.00%.,2020-04-23 2020-04-25 2020-04-27,0,,,,,DTW=1 pivot=1 simetri=3,
+T41,1.0.0,DB,2020-06-18,FN,5,3,0,94.34913,10,94.34913,simetri,Selisih 13.54% rentang jendela >5.00%.,2020-06-15 2020-06-16 2020-06-17,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,DB,2020-07-10,FN,5,2,0,87.59651,11,87.59651,simetri,Selisih 34.00% rentang jendela >5.00%.,2020-07-03 2020-07-04 2020-07-05,0,,,,,DTW=3 pivot=1 simetri=1,
+T41,1.0.0,DB,2020-07-12,FN,5,0,0,82.94123,11,81.89308,DTW,Semua skor <85. Uji struktur terpisah. Selisih 23.11% rentang jendela >5.00%.,2020-07-03 2020-07-04 2020-07-05,0,,,,,DTW=5,
+T41,1.0.0,DB,2020-07-22,TP,5,3,4,89.34876,8,89.34876,lolos,"Selisih 3.67%, tembus 55.95% tinggi.",2020-07-16 2020-07-17 2020-07-20,0,,,,,DTW=2 lolos=3,
+T41,1.0.0,DB,2020-09-09,FN,5,4,0,92.17093,7,92.17093,simetri,Selisih 11.21% rentang jendela >5.00%.,2020-09-05 2020-09-06 2020-09-08,0,,,,,DTW=1 simetri=4,
+T41,1.0.0,DB,2020-11-06,FN,5,2,0,93.06043,11,93.06043,simetri,Selisih 7.41% rentang jendela >5.00%.,2020-10-29 2020-11-01 2020-11-04,0,,,,,DTW=3 simetri=2,
+T41,1.0.0,DB,2020-11-07,FN,5,1,0,85.17052,11,85.17052,simetri,Selisih 6.25% rentang jendela >5.00%.,2020-10-29 2020-11-01 2020-11-04,0,,,,,DTW=4 simetri=1,
+T41,1.0.0,DB,2021-01-17,FN,5,3,0,91.77682,9,91.77682,simetri,Selisih 21.13% rentang jendela >5.00%.,2021-01-11 2021-01-12 2021-01-15,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,DB,2021-03-11,FN,5,3,0,88.0258,11,88.0258,simetri,Selisih 17.61% rentang jendela >5.00%.,2021-03-08 2021-03-09 2021-03-10,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,DB,2021-05-08,FN,5,2,0,95.5961,7,95.5961,simetri,Selisih 8.75% rentang jendela >5.00%.,2021-05-04 2021-05-05 2021-05-07,0,,,,,DTW=3 simetri=2,
+T41,1.0.0,DB,2021-06-03,FN,5,3,0,90.40811,8,90.40811,simetri,Selisih 28.23% rentang jendela >5.00%.,2021-05-29 2021-05-31 2021-06-01,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,DB,2021-07-07,FN,5,3,0,93.40974,8,93.40974,simetri,Selisih 12.43% rentang jendela >5.00%.,2021-07-01 2021-07-03 2021-07-05,0,,,,,DTW=2 pivot=1 simetri=2,
+T41,1.0.0,DT,2020-05-24,FN,5,4,0,95.94952,10,95.94952,simetri,Selisih 16.30% rentang jendela >5.00%.,2020-05-18 2020-05-20 2020-05-22,0,,,,,DTW=1 simetri=4,
+T41,1.0.0,DT,2020-06-11,FN,5,4,0,95.21387,9,95.21387,simetri,Selisih 8.68% rentang jendela >5.00%.,2020-06-05 2020-06-07 2020-06-08,0,,,,,DTW=1 simetri=4,
+T41,1.0.0,DT,2020-07-16,FN,5,1,0,85.08088,7,85.08088,simetri,Selisih 26.12% rentang jendela >5.00%.,2020-07-13 2020-07-14 2020-07-15,0,,,,,DTW=4 simetri=1,
+T41,1.0.0,DT,2020-08-19,FN,5,3,0,92.15519,11,92.15519,simetri,Selisih 5.56% rentang jendela >5.00%.,2020-08-16 2020-08-17 2020-08-18,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,DT,2020-09-28,FN,5,0,4,83.80909,8,83.50404,DTW,"Semua skor <85. Uji struktur terpisah. Selisih 40.00%, tembus 360.00% tinggi.",2020-09-25 2020-09-26 2020-09-27,0,,,,,DTW=5,
+T41,1.0.0,DT,2020-10-02,FN,5,2,0,88.24407,10,88.24407,garis,Jarak D +1020.00% tinggi. Sudah tembus pada 2020-09-28.,2020-09-25 2020-09-26 2020-09-27,0,,,,,DTW=3 garis=2,
+T41,1.0.0,DT,2020-11-12,FN,5,3,0,93.42981,7,93.42981,simetri,Selisih 25.71% rentang jendela >5.00%.,2020-11-08 2020-11-09 2020-11-10,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,DT,2021-04-16,FN,5,3,0,90.68865,11,90.68865,simetri,Selisih 19.55% rentang jendela >5.00%.,2021-04-12 2021-04-14 2021-04-15,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,DT,2021-05-13,FN,5,4,0,93.36474,7,93.36474,simetri,Selisih 21.18% rentang jendela >5.00%.,2021-05-08 2021-05-10 2021-05-11,0,,,,,DTW=1 simetri=4,
+T41,1.0.0,DT,2021-06-11,TP,5,5,5,95.47316,8,95.47316,lolos,"Selisih 4.42%, tembus 51.60% tinggi.",2021-06-06 2021-06-07 2021-06-09,0,,,,,lolos=5,
+T41,1.0.0,DT,2021-07-10,FN,5,3,0,89.13228,10,89.13228,simetri,Selisih 66.31% rentang jendela >5.00%.,2021-07-07 2021-07-08 2021-07-09,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,DT,2021-11-10,FN,5,3,0,90.365,10,90.365,simetri,Selisih 18.37% rentang jendela >5.00%.,2021-11-04 2021-11-05 2021-11-06,0,,,,,DTW=2 simetri=3,
+T41,1.0.0,HS,2020-11-26,FN,4,0,0,84.77717,9,84.77717,DTW,Semua skor <85. Uji struktur terpisah. Hanya 4/5 pivot.,2020-11-19 2020-11-21 2020-11-22 2020-11-23,0,,,,,DTW=4,
+T41,1.0.0,HS,2021-04-16,FP,4,2,1,87.9495,9,87.9495,lolos,"Selisih 2.42%, tembus 47.34% tinggi.",2021-04-09 2021-04-10 2021-04-12 2021-04-14 2021-04-15,0,,,,,DTW=2 lolos=1 pivot=1,
+T41,1.0.0,IH,2021-01-30,FN,4,0,0,84.30214,6,84.30214,DTW,Semua skor <85. Uji struktur terpisah. Hanya 2/5 pivot.,2021-01-26 2021-01-27,0,,,,,DTW=4,
+T41,1.0.0,IH,2021-10-20,FN,4,0,0,80.43222,9,72.54015,DTW,Semua skor <85. Uji struktur terpisah. Selisih 29.40% rentang jendela >5.00%.,2021-10-13 2021-10-15 2021-10-16 2021-10-17 2021-10-19,0,,,,,DTW=4,
+T41,2.0.0,DB,2020-04-29,FN,13,8,0,92.76541,14,92.76541,simetri,Selisih 67.77% rentang pivot >12.50%.,2020-04-23 2020-04-25 2020-04-27,0,,,,,DTW=5 simetri=8,
+T41,2.0.0,DB,2020-06-18,FN,13,6,0,94.34913,10,94.34913,simetri,Selisih 77.99% rentang pivot >12.50%.,2020-06-15 2020-06-16 2020-06-17,0,,,,,DTW=7 simetri=6,
+T41,2.0.0,DB,2020-07-10,FN,13,3,0,87.69105,12,87.69105,simetri,Selisih 84.59% rentang pivot >12.50%.,2020-07-03 2020-07-04 2020-07-05,0,,,,,DTW=10 simetri=3,
+T41,2.0.0,DB,2020-07-12,FN,13,0,0,83.48514,12,83.48514,DTW,Semua skor <85. Uji struktur terpisah. Selisih 84.59% rentang pivot >12.50%.,2020-07-03 2020-07-04 2020-07-05,0,,,,,DTW=13,
+T41,2.0.0,DB,2020-07-22,TP,13,3,10,89.34876,8,89.34876,lolos,"Selisih 3.67%, tembus 55.95% tinggi.",2020-07-16 2020-07-17 2020-07-20,0,,,,,DTW=10 lolos=3,
+T41,2.0.0,DB,2020-09-09,FN,13,5,0,95.69121,6,95.69121,simetri,Selisih 20.97% rentang pivot >12.50%.,2020-09-05 2020-09-06 2020-09-08,0,,,,,DTW=8 simetri=5,
+T41,2.0.0,DB,2020-11-06,FN,13,8,0,95.43634,11,95.43634,simetri,Selisih 19.05% rentang pivot >12.50%.,2020-10-29 2020-11-01 2020-11-04,0,,,,,DTW=5 pivot=2 simetri=6,
+T41,2.0.0,DB,2020-11-07,FN,13,7,0,91.38293,14,91.38293,simetri,Selisih 19.05% rentang pivot >12.50%.,2020-10-29 2020-11-01 2020-11-04,0,,,,,DTW=6 simetri=7,
+T41,2.0.0,DB,2021-01-17,FN,13,3,0,90.75466,9,90.75466,simetri,Selisih 31.25% rentang pivot >12.50%.,2021-01-11 2021-01-12 2021-01-15,0,,,,,DTW=10 simetri=3,
+T41,2.0.0,DB,2021-03-11,FN,13,7,0,91.65107,17,91.65107,simetri,Selisih 47.97% rentang pivot >12.50%.,2021-03-08 2021-03-09 2021-03-10,0,,,,,DTW=6 simetri=7,
+T41,2.0.0,DB,2021-05-08,FN,13,7,0,96.96879,6,96.96879,simetri,Selisih 16.89% rentang pivot >12.50%.,2021-05-04 2021-05-05 2021-05-07,0,,,,,DTW=6 simetri=7,
+T41,2.0.0,DB,2021-06-03,FN,13,6,0,96.66556,15,96.66556,simetri,Selisih 67.25% rentang pivot >12.50%.,2021-05-29 2021-05-31 2021-06-01,0,,,,,DTW=7 simetri=6,
+T41,2.0.0,DB,2021-07-07,FN,13,2,0,94.4716,8,94.4716,simetri,Selisih 32.59% rentang pivot >12.50%.,2021-07-01 2021-07-03 2021-07-05,0,,,,,DTW=11 simetri=2,
+T41,2.0.0,DT,2020-05-24,FN,13,4,0,95.94952,10,95.94952,simetri,Selisih 23.68% rentang pivot >12.50%.,2020-05-18 2020-05-20 2020-05-22,0,,,,,DTW=9 simetri=4,
+T41,2.0.0,DT,2020-06-11,FN,13,5,0,95.21387,9,95.21387,simetri,Selisih 17.20% rentang pivot >12.50%.,2020-06-05 2020-06-07 2020-06-08,0,,,,,DTW=8 pivot=1 simetri=4,
+T41,2.0.0,DT,2020-07-16,FN,13,3,0,92.32911,5,92.32911,simetri,Selisih 78.57% rentang pivot >12.50%.,2020-07-13 2020-07-14 2020-07-15,0,,,,,DTW=10 simetri=3,
+T41,2.0.0,DT,2020-08-19,FN,13,6,0,93.90091,5,93.90091,simetri,Selisih 20.69% rentang pivot >12.50%.,2020-08-16 2020-08-17 2020-08-18,0,,,,,DTW=7 simetri=6,
+T41,2.0.0,DT,2020-09-28,FN,13,5,0,95.11842,5,95.11842,simetri,Selisih 40.00% rentang pivot >12.50%.,2020-09-25 2020-09-26 2020-09-27,0,,,,,DTW=8 simetri=5,
+T41,2.0.0,DT,2020-10-02,FN,13,3,0,90.22364,17,90.22364,simetri,Selisih 40.00% rentang pivot >12.50%.,2020-09-25 2020-09-26 2020-09-27,0,,,,,DTW=10 simetri=3,
+T41,2.0.0,DT,2020-11-12,FN,13,4,0,93.42981,7,93.42981,simetri,Selisih 40.91% rentang pivot >12.50%.,2020-11-08 2020-11-09 2020-11-10,0,,,,,DTW=9 simetri=4,
+T41,2.0.0,DT,2021-04-16,FN,13,7,0,90.80042,12,90.80042,simetri,Selisih 33.33% rentang pivot >12.50%.,2021-04-12 2021-04-14 2021-04-15,0,,,,,DTW=6 simetri=7,
+T41,2.0.0,DT,2021-05-13,FN,13,5,0,92.38734,7,92.38734,simetri,Selisih 35.53% rentang pivot >12.50%.,2021-05-08 2021-05-10 2021-05-11,0,,,,,DTW=8 simetri=5,
+T41,2.0.0,DT,2021-06-11,TP,13,8,11,95.4766,8,95.4766,lolos,"Selisih 4.42%, tembus 51.60% tinggi.",2021-06-06 2021-06-07 2021-06-09,0,,,,,DTW=5 lolos=7 pivot=1,
+T41,2.0.0,DT,2021-07-10,FN,13,7,0,94.46425,14,94.46425,simetri,Selisih 99.37% rentang pivot >12.50%.,2021-07-07 2021-07-08 2021-07-09,0,,,,,DTW=6 simetri=7,
+T41,2.0.0,DT,2021-11-10,FN,13,5,0,90.365,10,90.365,simetri,Selisih 47.68% rentang pivot >12.50%.,2021-11-04 2021-11-05 2021-11-06,0,,,,,DTW=8 pivot=1 simetri=4,
+T41,2.0.0,HS,2020-11-26,TP,7,6,2,91.27061,12,91.27061,lolos,"Selisih 3.23%, tembus 115.05% tinggi.",2020-11-16 2020-11-19 2020-11-21 2020-11-22 2020-11-23,0,,,,,DTW=1 lolos=2 pivot=4,
+T41,2.0.0,HS,2021-04-16,FP,7,6,5,93.952,10,93.952,lolos,"Selisih 2.42%, tembus 47.34% tinggi.",2021-04-09 2021-04-10 2021-04-12 2021-04-14 2021-04-15,0,,,,,DTW=1 lolos=4 pivot=2,
+T41,2.0.0,HS,2021-05-13,FP,7,5,4,94.18086,10,94.18086,lolos,"Selisih 6.23%, tembus 63.74% tinggi.",2021-05-05 2021-05-07 2021-05-08 2021-05-10 2021-05-11,0,,,,,DTW=2 lolos=3 pivot=2,
+T41,2.0.0,IH,2020-05-27,FP,7,3,5,87.55288,9,87.55288,lolos,"Selisih 5.41%, tembus 13.09% tinggi.",2020-05-20 2020-05-22 2020-05-24 2020-05-25 2020-05-26,0,,,,,DTW=4 lolos=1 pivot=2,
+T41,2.0.0,IH,2021-01-30,FN,7,1,0,86.44295,13,86.44295,garis,Jarak D +0.00% tinggi. Belum tembus.,2021-01-19 2021-01-20 2021-01-21 2021-01-26 2021-01-27,0,,,,,DTW=6 garis=1,
+T41,2.0.0,IH,2021-06-02,FP,7,6,4,93.95853,10,89.05949,lolos,"Selisih 12.11%, tembus 33.70% tinggi.",2021-05-25 2021-05-26 2021-05-29 2021-05-31 2021-06-01,0,,,,,DTW=1 lolos=3 pivot=3,
+T41,2.0.0,IH,2021-10-20,FN,7,1,0,87.41312,13,87.41312,simetri,Selisih 54.83% rentang pivot >12.50%.,2021-10-13 2021-10-15 2021-10-16 2021-10-17 2021-10-19,0,,,,,DTW=6 simetri=1,
+T41,3.0.0,DB,2020-04-29,TP,13,8,1,92.76541,17,87.52379,lolos,"Selisih 22.34%, tembus 37.51% tinggi.",2020-04-20 2020-04-22 2020-04-27,0,,,,,DTW=5 lolos=1 simetri=7,
+T41,3.0.0,DB,2020-06-18,TP,13,6,9,94.34913,10,94.34913,lolos,"Selisih 4.33%, tembus 29.08% tinggi.",2020-06-11 2020-06-13 2020-06-15,0,,,,,DTW=7 lolos=4 pivot=1 simetri=1,
+T41,3.0.0,DB,2020-06-26,FP,13,1,7,93.16629,5,93.16629,lolos,"Selisih 20.18%, tembus 15.17% tinggi.",2020-06-23 2020-06-24 2020-06-25,0,,,,,DTW=12 lolos=1,
+T41,3.0.0,DB,2020-07-10,FN,13,3,3,87.69105,12,87.69105,pivot,Hanya 2/3 pivot.,2020-06-30 2020-07-05,0,,,,,DTW=10 pivot=3,
+T41,3.0.0,DB,2020-07-12,FN,13,0,0,83.48514,17,80.30001,DTW,Semua skor <85. Uji struktur terpisah. Jarak D +94.97% tinggi. Sudah tembus pada 2020-07-10.,2020-06-27 2020-06-30 2020-07-05,0,,,,,DTW=13,
+T41,3.0.0,DB,2020-07-22,TP,13,3,10,89.34876,8,89.34876,lolos,"Selisih 3.67%, tembus 55.95% tinggi.",2020-07-16 2020-07-17 2020-07-20,0,,,,,DTW=10 lolos=3,
+T41,3.0.0,DB,2020-09-09,TP,13,5,12,95.69121,6,95.69121,lolos,"Selisih 20.97%, tembus 87.10% tinggi.",2020-09-05 2020-09-06 2020-09-08,0,,,,,DTW=8 lolos=5,
+T41,3.0.0,DB,2020-11-06,TP,13,8,8,95.43634,11,95.43634,lolos,"Selisih 19.05%, tembus 157.14% tinggi.",2020-10-29 2020-11-01 2020-11-04,0,,,,,DTW=5 lolos=6 pivot=2,
+T41,3.0.0,DB,2020-11-07,FN,13,7,0,91.38293,14,91.38293,garis,Jarak D +204.76% tinggi. Sudah tembus pada 2020-11-06.,2020-10-29 2020-11-01 2020-11-04,0,,,,,DTW=6 garis=7,
+T41,3.0.0,DB,2020-11-15,FP,13,2,6,94.06644,5,94.06644,lolos,"Selisih 16.67%, tembus 16.67% tinggi.",2020-11-12 2020-11-13 2020-11-14,0,,,,,DTW=11 lolos=2,
+T41,3.0.0,DB,2021-01-17,FN,13,3,0,90.75466,9,90.75466,simetri,Selisih 31.25% rentang pivot >25.00%.,2021-01-11 2021-01-12 2021-01-15,0,,,,,DTW=10 simetri=3,
+T41,3.0.0,DB,2021-03-11,FN,13,7,0,91.65107,17,91.65107,simetri,Selisih 71.43% rentang pivot >25.00%.,2021-03-05 2021-03-09 2021-03-10,0,,,,,DTW=6 simetri=7,
+T41,3.0.0,DB,2021-05-08,TP,13,7,12,96.96879,6,96.96879,lolos,"Selisih 16.89%, tembus 36.53% tinggi.",2021-05-04 2021-05-05 2021-05-07,0,,,,,DTW=6 lolos=7,
+T41,3.0.0,DB,2021-06-03,FN,13,6,0,96.66556,15,96.66556,simetri,Selisih 25.64% rentang pivot >25.00%.,2021-05-23 2021-05-26 2021-05-29,0,,,,,DTW=7 simetri=6,
+T41,3.0.0,DB,2021-07-07,FN,13,2,0,94.4716,8,94.4716,simetri,Selisih 32.59% rentang pivot >25.00%.,2021-07-01 2021-07-03 2021-07-05,0,,,,,DTW=11 simetri=2,
+T41,3.0.0,DT,2020-05-24,TP,13,4,10,95.94952,10,95.94952,lolos,"Selisih 23.68%, tembus 45.32% tinggi.",2020-05-18 2020-05-20 2020-05-22,0,,,,,DTW=9 lolos=4,
+T41,3.0.0,DT,2020-06-11,TP,13,5,10,95.21387,9,95.21387,lolos,"Selisih 17.20%, tembus 98.08% tinggi.",2020-06-05 2020-06-07 2020-06-08,0,,,,,DTW=8 lolos=4 pivot=1,
+T41,3.0.0,DT,2020-07-16,FN,13,3,0,92.32911,5,92.32911,pivot,Hanya 1/3 pivot.,2020-07-15,0,,,,,DTW=10 pivot=3,
+T41,3.0.0,DT,2020-08-19,TP,13,6,10,93.90091,5,93.90091,lolos,"Selisih 20.69%, tembus 68.97% tinggi.",2020-08-16 2020-08-17 2020-08-18,0,,,,,DTW=7 lolos=6,
+T41,3.0.0,DT,2020-09-28,FN,13,5,0,95.11842,5,95.11842,simetri,Selisih 40.00% rentang pivot >25.00%.,2020-09-25 2020-09-26 2020-09-27,0,,,,,DTW=8 pivot=1 simetri=4,
+T41,3.0.0,DT,2020-10-02,FN,13,3,0,90.22364,17,90.22364,simetri,Selisih 71.43% rentang pivot >25.00%.,2020-09-22 2020-09-23 2020-09-25,0,,,,,DTW=10 pivot=1 simetri=2,
+T41,3.0.0,DT,2020-11-12,FN,13,4,0,93.42981,7,93.42981,simetri,Selisih 40.91% rentang pivot >25.00%.,2020-11-08 2020-11-09 2020-11-10,0,,,,,DTW=9 simetri=4,
+T41,3.0.0,DT,2021-04-16,FN,13,7,0,90.80042,12,90.80042,simetri,Selisih 33.33% rentang pivot >25.00%.,2021-04-12 2021-04-14 2021-04-15,0,,,,,DTW=6 simetri=7,
+T41,3.0.0,DT,2021-05-13,FN,13,5,0,92.38734,7,92.38734,simetri,Selisih 35.53% rentang pivot >25.00%.,2021-05-08 2021-05-10 2021-05-11,0,,,,,DTW=8 simetri=5,
+T41,3.0.0,DT,2021-06-11,TP,13,8,11,95.4766,8,95.4766,lolos,"Selisih 4.42%, tembus 51.60% tinggi.",2021-06-06 2021-06-07 2021-06-09,0,,,,,DTW=5 lolos=7 pivot=1,
+T41,3.0.0,DT,2021-07-10,TP,13,7,3,94.46425,15,94.19888,lolos,"Selisih 23.45%, tembus 33.33% tinggi.",2021-06-30 2021-07-05 2021-07-07,0,,,,,DTW=6 lolos=3 simetri=4,
+T41,3.0.0,DT,2021-11-10,FN,13,5,0,90.365,10,90.365,simetri,Selisih 47.68% rentang pivot >25.00%.,2021-11-04 2021-11-05 2021-11-06,0,,,,,DTW=8 pivot=1 simetri=4,
+T41,3.0.0,DT,2021-11-26,FP,13,4,3,89.69502,16,88.05323,lolos,"Selisih 19.22%, tembus 6.34% tinggi.",2021-11-13 2021-11-18 2021-11-21,0,,,,,DTW=9 lolos=3 simetri=1,
+T41,3.0.0,HS,2020-11-26,TP,7,6,2,91.27061,12,91.27061,lolos,"Selisih 3.23%, tembus 115.05% tinggi.",2020-11-16 2020-11-19 2020-11-21 2020-11-22 2020-11-23,0,,,,,DTW=1 lolos=2 pivot=4,
+T41,3.0.0,HS,2021-04-16,FP,7,6,5,93.952,10,93.952,lolos,"Selisih 2.42%, tembus 47.34% tinggi.",2021-04-09 2021-04-10 2021-04-12 2021-04-14 2021-04-15,0,,,,,DTW=1 lolos=4 pivot=2,
+T41,3.0.0,HS,2021-05-13,FP,7,5,4,94.18086,10,94.18086,lolos,"Selisih 6.23%, tembus 63.74% tinggi.",2021-05-05 2021-05-07 2021-05-08 2021-05-10 2021-05-11,0,,,,,DTW=2 lolos=3 pivot=2,
+T41,3.0.0,IH,2020-05-27,FP,7,3,5,87.55288,9,87.55288,lolos,"Selisih 5.41%, tembus 13.09% tinggi.",2020-05-20 2020-05-22 2020-05-24 2020-05-25 2020-05-26,0,,,,,DTW=4 lolos=1 pivot=2,
+T41,3.0.0,IH,2021-01-30,FN,7,1,0,86.44295,13,86.44295,garis,Jarak D +0.00% tinggi. Belum tembus.,2021-01-19 2021-01-20 2021-01-21 2021-01-26 2021-01-27,0,,,,,DTW=6 garis=1,
+T41,3.0.0,IH,2021-06-02,FP,7,6,4,93.95853,10,89.05949,lolos,"Selisih 12.11%, tembus 33.70% tinggi.",2021-05-25 2021-05-26 2021-05-29 2021-05-31 2021-06-01,0,,,,,DTW=1 lolos=3 pivot=3,
+T41,3.0.0,IH,2021-10-20,FN,7,1,0,87.41312,13,87.41312,simetri,Selisih 54.83% rentang pivot >12.50%.,2021-10-13 2021-10-15 2021-10-16 2021-10-17 2021-10-19,0,,,,,DTW=6 simetri=1,
+T41,3.1.5,DB,2020-04-29,TP,13,8,1,92.76541,17,87.52379,lolos,"Selisih 22.34%, tembus 37.51% tinggi.",2020-04-20 2020-04-22 2020-04-27,0,,,,,DTW=5 lolos=1 simetri=7,
+T41,3.1.5,DB,2020-06-18,TP,13,6,9,94.34913,10,94.34913,lolos,"Selisih 4.33%, tembus 29.08% tinggi.",2020-06-11 2020-06-13 2020-06-15,0,,,,,DTW=7 lolos=4 pivot=1 simetri=1,
+T41,3.1.5,DB,2020-07-10,FN,13,3,0,87.69105,12,87.69105,pivot,Hanya 2/3 pivot.,2020-06-30 2020-07-05,6,simetri,Selisih 84.59% >25% tinggi.,,2020-07-03 2020-07-04 2020-07-05,DTW=10 pivot=3,simetri=1 tren=5
+T41,3.1.5,DB,2020-07-12,FN,13,0,0,83.48514,17,80.30001,DTW,Semua skor <85. Uji struktur terpisah. Jarak D +94.97% tinggi. Sudah tembus pada 2020-07-10.,2020-06-27 2020-06-30 2020-07-05,3,simetri,Selisih 84.59% >25% tinggi.,,2020-07-03 2020-07-04 2020-07-05,DTW=13,simetri=1 tren=2
+T41,3.1.5,DB,2020-07-22,FN,13,3,0,89.34876,8,89.34876,tren,"OLS +9.429%/hari, neto +39.984% (keduanya harus <0), impuls lokal gagal.",2020-07-16 2020-07-17 2020-07-20,2,tren,"OLS +8.976%/hari, neto +38.746% (keduanya harus <0), impuls lokal gagal.",,2020-07-14 2020-07-15 2020-07-16,DTW=10 tren=3,tren=2
+T41,3.1.5,DB,2020-09-09,TP,13,5,12,95.69121,6,95.69121,lolos,"Selisih 20.97%, tembus 87.10% tinggi.",2020-09-05 2020-09-06 2020-09-08,0,,,,,DTW=8 lolos=5,
+T41,3.1.5,DB,2020-11-06,TP,13,8,8,95.43634,11,95.43634,lolos,"Selisih 19.05%, tembus 157.14% tinggi.",2020-10-29 2020-11-01 2020-11-04,0,,,,,DTW=5 lolos=6 pivot=2,
+T41,3.1.5,DB,2020-11-07,FN,13,7,0,91.38293,14,91.38293,garis,Jarak D +204.76% tinggi. Sudah tembus pada 2020-11-06.,2020-10-29 2020-11-01 2020-11-04,2,garis,Jarak D +204.76% tinggi. Sudah tembus sebelumnya.,,2020-10-29 2020-11-01 2020-11-04,DTW=6 garis=7,garis=1 simetri=1
+T41,3.1.5,DB,2020-11-15,FP,13,2,6,94.06644,5,94.06644,lolos,"Selisih 16.67%, tembus 16.67% tinggi.",2020-11-12 2020-11-13 2020-11-14,0,,,,,DTW=11 lolos=2,
+T41,3.1.5,DB,2021-01-17,FN,13,3,0,90.75466,9,90.75466,simetri,Selisih 31.25% rentang pivot >25.00%.,2021-01-11 2021-01-12 2021-01-15,6,tren,"OLS +3.158%/hari, neto +21.053% (keduanya harus <0), impuls lokal gagal.",,2021-01-02 2021-01-04 2021-01-06,DTW=10 simetri=3,tren=6
+T41,3.1.5,DB,2021-03-11,TP,13,7,0,91.65107,17,91.65107,simetri,Selisih 71.43% rentang pivot >25.00%.,2021-03-05 2021-03-09 2021-03-10,6,lolos,"Selisih 16.67%, tembus 39.58% tinggi.",97.32517,2021-02-28 2021-03-01 2021-03-05,DTW=6 simetri=7,lolos=1 simetri=4 tren=1
+T41,3.1.5,DB,2021-05-08,FN,13,7,0,96.96879,6,96.96879,tren,"OLS +2.572%/hari, neto +8.243% (keduanya harus <0), impuls lokal gagal.",2021-05-04 2021-05-05 2021-05-07,6,tren,"OLS +4.255%/hari, neto +20.382% (keduanya harus <0), impuls lokal gagal.",,2021-04-23 2021-04-25 2021-04-27,DTW=6 tren=7,tren=6
+T41,3.1.5,DB,2021-06-03,FN,13,6,0,96.66556,15,96.66556,simetri,Selisih 25.64% rentang pivot >25.00%.,2021-05-23 2021-05-26 2021-05-29,5,simetri,Selisih 84.24% >25% tinggi.,,2021-05-23 2021-05-24 2021-05-25,DTW=7 simetri=6,simetri=4 tren=1
+T41,3.1.5,DB,2021-07-07,FN,13,2,0,94.4716,8,94.4716,simetri,Selisih 32.59% rentang pivot >25.00%.,2021-07-01 2021-07-03 2021-07-05,3,simetri,Selisih 65.55% >25% tinggi.,,2021-06-25 2021-06-30 2021-07-01,DTW=11 simetri=2,simetri=2 tren=1
+T41,3.1.5,DT,2020-05-24,TP,13,4,10,95.94952,10,95.94952,lolos,"Selisih 23.68%, tembus 45.32% tinggi.",2020-05-18 2020-05-20 2020-05-22,0,,,,,DTW=9 lolos=4,
+T41,3.1.5,DT,2020-06-11,TP,13,5,10,95.21387,9,95.21387,lolos,"Selisih 17.20%, tembus 98.08% tinggi.",2020-06-05 2020-06-07 2020-06-08,0,,,,,DTW=8 lolos=4 pivot=1,
+T41,3.1.5,DT,2020-07-16,FN,13,3,0,92.32911,5,92.32911,pivot,Hanya 1/3 pivot.,2020-07-15,3,simetri,Selisih 78.57% >25% tinggi.,,2020-07-13 2020-07-14 2020-07-15,DTW=10 pivot=3,simetri=1 tren=2
+T41,3.1.5,DT,2020-08-19,FN,13,6,0,93.90091,5,93.90091,tren,"OLS +1.595%/hari, neto +2.761% (keduanya harus <0), impuls lokal gagal.",2020-08-16 2020-08-17 2020-08-18,6,simetri,Selisih 68.18% >25% tinggi.,,2020-08-04 2020-08-05 2020-08-06,DTW=7 tren=6,simetri=5 tren=1
+T41,3.1.5,DT,2020-09-28,FN,13,5,0,95.11842,5,95.11842,simetri,Selisih 40.00% rentang pivot >25.00%.,2020-09-25 2020-09-26 2020-09-27,6,simetri,Selisih 40.00% >25% tinggi.,,2020-09-25 2020-09-26 2020-09-27,DTW=8 pivot=1 simetri=4,simetri=1 tren=5
+T41,3.1.5,DT,2020-10-02,FN,13,3,0,90.22364,17,90.22364,simetri,Selisih 71.43% rentang pivot >25.00%.,2020-09-22 2020-09-23 2020-09-25,4,simetri,Selisih 40.00% >25% tinggi.,,2020-09-25 2020-09-26 2020-09-27,DTW=10 pivot=1 simetri=2,simetri=1 tren=3
+T41,3.1.5,DT,2020-11-12,FN,13,4,0,93.42981,7,93.42981,simetri,Selisih 40.91% rentang pivot >25.00%.,2020-11-08 2020-11-09 2020-11-10,3,simetri,Selisih 40.91% >25% tinggi.,,2020-11-08 2020-11-09 2020-11-10,DTW=9 simetri=4,simetri=1 tren=2
+T41,3.1.5,DT,2021-04-16,FN,13,7,0,90.80042,12,90.80042,simetri,Selisih 33.33% rentang pivot >25.00%.,2021-04-12 2021-04-14 2021-04-15,4,simetri,Selisih 77.69% >25% tinggi.,,2021-04-04 2021-04-05 2021-04-09,DTW=6 simetri=7,simetri=4
+T41,3.1.5,DT,2021-05-13,FN,13,5,0,92.38734,7,92.38734,simetri,Selisih 35.53% rentang pivot >25.00%.,2021-05-08 2021-05-10 2021-05-11,4,simetri,Selisih 65.25% >25% tinggi.,,2021-04-28 2021-04-29 2021-05-01,DTW=8 simetri=5,simetri=2 tren=2
+T41,3.1.5,DT,2021-06-11,TP,13,8,11,95.4766,8,95.4766,lolos,"Selisih 4.42%, tembus 51.60% tinggi.",2021-06-06 2021-06-07 2021-06-09,0,,,,,DTW=5 lolos=7 pivot=1,
+T41,3.1.5,DT,2021-07-10,TP,13,7,3,94.46425,15,94.19888,lolos,"Selisih 23.45%, tembus 33.33% tinggi.",2021-06-30 2021-07-05 2021-07-07,0,,,,,DTW=6 lolos=3 simetri=4,
+T41,3.1.5,DT,2021-11-10,FN,13,5,0,90.365,10,90.365,simetri,Selisih 47.68% rentang pivot >25.00%.,2021-11-04 2021-11-05 2021-11-06,3,simetri,Selisih 47.68% >25% tinggi.,,2021-11-04 2021-11-05 2021-11-06,DTW=8 pivot=1 simetri=4,simetri=1 tren=2
+T41,3.1.5,HS,2020-11-26,TP,7,6,2,91.27061,12,91.27061,lolos,"Selisih 3.23%, tembus 115.05% tinggi.",2020-11-16 2020-11-19 2020-11-21 2020-11-22 2020-11-23,0,,,,,DTW=1 lolos=2 pivot=4,
+T41,3.1.5,HS,2021-04-16,FP,7,6,5,93.952,10,93.952,lolos,"Selisih 2.42%, tembus 47.34% tinggi.",2021-04-09 2021-04-10 2021-04-12 2021-04-14 2021-04-15,0,,,,,DTW=1 lolos=4 pivot=2,
+T41,3.1.5,IH,2021-01-30,FN,7,1,0,86.44295,13,86.44295,garis,Jarak D +0.00% tinggi. Belum tembus.,2021-01-19 2021-01-20 2021-01-21 2021-01-26 2021-01-27,3,tren,"OLS +0.086%/hari, neto -5.476% (keduanya harus <0), impuls lokal gagal.",,2021-01-15 2021-01-17 2021-01-19 2021-01-20 2021-01-21,DTW=6 garis=1,tren=3
+T41,3.1.5,IH,2021-10-20,TP,7,1,0,87.41312,13,87.41312,simetri,Selisih 54.83% rentang pivot >12.50%.,2021-10-13 2021-10-15 2021-10-16 2021-10-17 2021-10-19,7,lolos,"Selisih 12.69%, tembus 53.60% tinggi.",94.68891,2021-10-06 2021-10-08 2021-10-11 2021-10-15 2021-10-19,DTW=6 simetri=1,lolos=1 rusak=1 simetri=5
