@@ -1,0 +1,22 @@
+{
+  "sample": "3f7c57d29bf657c3b64b496ef3096aa316e04dbfa4a0d6647898bb67d4c2454f",
+  "files": {
+    "apps/api/focus3/pinbar.py": "a1704d89c7a87d3e86c4b2c9164589112ea58d98ce8b369854d37d4158d44844",
+    "apps/api/focus3/pin_review.py": "40e987f4bf06eca6577e3e26f171b1b2f2c133396e54cdf94d0d33db4299c86e",
+    "apps/api/focus3/pin_panel.py": "ed250c190b79dbb1094a60d6d5551096151d3707ef18be8983b4284e953932e4",
+    "apps/api/focus3/shape_metrics.py": "643dac45c53a38bffc6c679fd15db7ba24901a447b6279700ea18f2eca56c610",
+    "apps/api/focus3/study.py": "0c4b02c07173c80157a57ade28446f4f9dc5bd0fb6fc34567ac0587bb892b4e8",
+    "apps/api/app/engine/presets.py": "caa1c863db514739b5bd26c6b70afd16b0e77c0f9aeaa69e756947d8e9244094",
+    "apps/api/app/market.py": "bf7ff63041a477ea32911e33f7df2548d9e969060890eb79f6b78a0d72283d86",
+    "apps/api/recognition316/metrics.py": "15be03244cb4a10140ba2ef23df52d2f8f5101200e59b69ce368d3278350a3ba",
+    "apps/api/focus3/retest_report.py": "c9ac0fa93bb2a3e1fc6d2be7bc73139ede4ee0b88d831e479b66dac6a2a1c78f",
+    "apps/api/scripts/retest_live.py": "135b24e301e45cb87a0d1980b999ff714a3f7fcc4fb27e6940bacfa8f243b4cc",
+    "apps/api/scripts/pinbar.py": "3b641dcfee78942f718646b0a914d7b527315ab3ae197add8141c85e43737591",
+    "apps/api/scripts/blind316.py": "980fdb449d6e5552b9febc9b6b47670f55bc1196f5f51514d3ac3d92848ffc20",
+    "apps/api/stage1/ballots.py": "fe395dfa1dab2629f97b33cb0c68d8ef292b3a22a3d128a608b4ceea3bb95eae",
+    "research/pinbar/PROTOCOL.md": "e9aa16b8f15f5c1fa2d3c55bf542984c9c8e121ca38a30080c4f72f288a07626",
+    "research/pinbar/review.html": "d8c28d6ce046e3dcbc72eba665b26c850196bee7f571ceafd7f826440bb7418f",
+    "research/pinbar/dev-pilot.json": "32b174ee1479ef40086473853889e5a42fff235615f9394d00b6de3a471005cb",
+    "research/recognition316/blind/ai.json": "131822f2b15b7c6a707ea86b4fd9db792dfc6dff71fd289645fd83410932fcf2"
+  }
+}

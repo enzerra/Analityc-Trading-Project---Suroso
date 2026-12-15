@@ -1,0 +1,17 @@
+panel,version,pattern,tp,fp,fn,tn,unknown,excluded_hits,precision,recall,f1,precision_low,precision_high,recall_low,recall_high,thresholds,missing_or_below,source,reviewed,eligible,independent_result
+dev,3.1.5,bullish_pin_bar,27,3,3,580,18,2,0.9,0.9,0.9,0.743789,0.9654,0.743789,0.9654,meets,,ai,631,631,diagnostic
+dev,pin-wick-v1,bullish_pin_bar,29,3,1,580,18,2,0.90625,0.966667,0.935484,0.757818,0.967598,0.833296,0.994091,meets,,ai,631,631,diagnostic
+dev,3.1.5,bearish_pin_bar,29,1,4,578,19,2,0.966667,0.878788,0.920635,0.833296,0.994091,0.726745,0.951838,meets,,ai,631,631,diagnostic
+dev,pin-wick-v1,bearish_pin_bar,31,1,2,578,19,3,0.96875,0.939394,0.953846,0.842557,0.994462,0.803938,0.983219,meets,,ai,631,631,diagnostic
+test,3.1.5,bullish_pin_bar,12,0,8,321,7,0,1.0,0.6,0.75,0.757506,1,0.386582,0.781193,below,recall|f1,ai,348,348,diagnostic
+test,pin-wick-v1,bullish_pin_bar,16,0,4,321,7,0,1.0,0.8,0.888889,0.806392,1,0.583983,0.919342,meets,,ai,348,348,diagnostic
+test,3.1.5,bearish_pin_bar,9,0,7,321,11,0,1.0,0.5625,0.72,0.700855,1,0.331786,0.769013,below,recall|f1,ai,348,348,diagnostic
+test,pin-wick-v1,bearish_pin_bar,9,0,7,321,11,0,1.0,0.5625,0.72,0.700855,1,0.331786,0.769013,below,recall|f1,ai,348,348,diagnostic
+test_minus_old_dates,3.1.5,bullish_pin_bar,11,0,6,266,5,0,1.0,0.647059,0.785714,0.741167,1,0.413004,0.826903,below,recall|f1,ai,288,288,diagnostic
+test_minus_old_dates,pin-wick-v1,bullish_pin_bar,15,0,2,266,5,0,1.0,0.882353,0.9375,0.796117,1,0.656636,0.96712,meets,,ai,288,288,diagnostic
+test_minus_old_dates,3.1.5,bearish_pin_bar,7,0,5,267,9,0,1.0,0.583333,0.736842,0.64567,1.0,0.319511,0.80674,below,recall|f1,ai,288,288,diagnostic
+test_minus_old_dates,pin-wick-v1,bearish_pin_bar,7,0,5,267,9,0,1.0,0.583333,0.736842,0.64567,1.0,0.319511,0.80674,below,recall|f1,ai,288,288,diagnostic
+test,3.1.5,bullish_pin_bar,0,0,0,0,0,0,,,,,,,,no_positives,precision|recall|f1,human,0,348,pending
+test,pin-wick-v1,bullish_pin_bar,0,0,0,0,0,0,,,,,,,,no_positives,precision|recall|f1,human,0,348,pending
+test,3.1.5,bearish_pin_bar,0,0,0,0,0,0,,,,,,,,no_positives,precision|recall|f1,human,0,348,pending
+test,pin-wick-v1,bearish_pin_bar,0,0,0,0,0,0,,,,,,,,no_positives,precision|recall|f1,human,0,348,pending

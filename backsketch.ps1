@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("setup", "start", "stop", "check", "status", "demo", "demo-methods", "start-methods", "stop-methods", "demo-draw")]
+    [ValidateSet("setup", "start", "stop", "check", "status", "demo", "demo-methods", "start-methods", "stop-methods", "demo-draw", "retest-live", "retest-check", "retest-shape", "retest-benchmark", "retest-blind", "pinbar")]
     [string]$Action = "start",
     [string]$StartDate = "2022-01-01",
     [string]$EndDate = "2025-12-31",
@@ -7,7 +7,8 @@ param(
     [ValidateSet("both", "bullish", "bearish")][string]$Direction = "both",
     [string[]]$Methods,
     [double]$Minimum = 0,
-    [string]$OutputFolder
+    [string]$OutputFolder,
+    [switch]$Watch
 )
 
 # Windows development only. Keep the cluster, PID and logs outside version control.
@@ -94,6 +95,30 @@ $oldUtf8 = $env:PYTHONUTF8
 $oldPath = $env:PYTHONPATH
 try {
     $env:PYTHONUTF8 = "1"
+    if ($Watch -and $Action -ne "retest-live") { throw "Gunakan -Watch dengan retest-live." }
+    if ($Action -eq "pinbar") {
+        Invoke-Checked $python @("-m", "scripts.pinbar_v2")
+        return
+    }
+    if ($Action -eq "retest-shape") {
+        Invoke-Checked $python @("-m", "scripts.retest_tight")
+        return
+    }
+    if ($Action -eq "retest-benchmark") {
+        Invoke-Checked $python @("-m", "scripts.retest_benchmark")
+        return
+    }
+    if ($Action -eq "retest-blind") {
+        Invoke-Checked $python @("-m", "scripts.retest_blind")
+        return
+    }
+    if ($Action -in @("retest-live", "retest-check")) {
+        $params = @("-m", "scripts.retest_live")
+        if ($Watch) { $params += "--watch" }
+        elseif ($Action -eq "retest-live") { $params += "--live" }
+        Invoke-Checked $python $params
+        return
+    }
     if ($Action -eq "demo-draw") {
         $params = @("-m", "scripts.draw_demo")
         if ($OutputFolder) {

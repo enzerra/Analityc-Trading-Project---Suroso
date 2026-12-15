@@ -1,0 +1,3 @@
+panel,version,pattern,tp,fp,fn,tn,unknown,excluded_hits,precision,recall,f1,precision_low,precision_high,recall_low,recall_high,thresholds,missing_or_below,charts_all,hits_all,duplicate_breakouts,close_inside_or_below
+coingecko_replay,retest-eve,bullish_retest,0,0,0,327,17,6,,,,,,,,no_positives,precision|recall|f1,2365,28,2,2
+coingecko_replay,retest-first-v1,bullish_retest,0,0,0,327,17,4,,,,,,,,no_positives,precision|recall|f1,2365,25,0,0

@@ -1,0 +1,9 @@
+# Evaluasi kedua Pin Bar
+
+Versi pertama tetap terkunci. Pada pilot AI CoinGecko 2026, bullish memenuhi tiga angka minimum dan bearish hanya menemukan 9 dari 16 positif. Panel 2026 kini ikut mengarahkan revisi berikutnya. Semua hasil V2 di CoinGecko adalah diagnostik, termasuk bila skor meningkat.
+
+**Uji utama V2** memakai seluruh 1.096 hari kalender SOL/USD Bitstamp dari 1 Januari 2023 sampai 31 Desember 2025 UTC. Setiap bentuk hanya memakai candle D. Tidak ada tanggal yang sama dengan pengembangan CoinGecko 2020–2021 atau pilot 2026. Data harga lama telah dipakai untuk riset Retest dan sebagian tanggal pernah diamati di bursa lain. Tidak ada label lama yang dipindahkan ke Bitstamp. Jangan memilih hari berdasarkan hasil pola. Tidak boleh ada candle kosong, ganda, tanpa volume atau di luar kalender. Pola dianggap tersedia tepat sesudah penutupan UTC.
+
+Pakai panduan, satu penilaian per candle, ambang, pelaporan ketidakpastian dan pemisahan uji arah sesuai [protokol pertama](PROTOCOL.md). V2 menambahkan kelonggaran simetris, dengan batas panjang sumbu 5/8 dan sumbu lawan maksimal 1/5. Badan antara 4% dan 1/3. Badan 3% hingga kurang dari 4% hanya dapat diterima bila sumbu utama sedikitnya 80% dari rentang. Versi lama tetap sebagai pembanding. Kunci algoritma, data, prediksi dan pengukuran sebelum menilai gambar secara acak. Jangan menyetel ulang pada data ini.
+
+Pilot AI menilai setiap gambar tanpa melihat keputusan mesin. AI yang sama mengembangkan metode sehingga bias tetap mungkin. Baca hasil data uji dan hasil konsensus manusia secara terpisah. Formulir A dan B memakai urutan berbeda dari pilot dan dari satu sama lain. Kelulusan independen pada berkas hasil khusus manusia memerlukan dua lembar lengkap, konsensus pada contoh yang dinilai, dan tiga angka minimum per pola pada panel yang sama. Jangan memakai hasil arah untuk menyatakan kelulusan bentuk.

@@ -1,0 +1,17 @@
+panel,version,pattern,tp,fp,fn,tn,unknown,excluded_hits,precision,recall,f1,precision_low,precision_high,recall_low,recall_high,thresholds,missing_or_below,reviewed,windows,signals,duplicate_breakouts,independent_result
+coingecko,3.1.5,bullish_retest,0,0,0,327,17,2,,,,,,,,no_positives,precision|recall|f1,344,,,,diagnostic
+coingecko,retest-eve,bullish_retest,0,0,0,327,17,6,,,,,,,,no_positives,precision|recall|f1,344,2365,28,2,diagnostic
+coingecko,retest-first-v1,bullish_retest,0,0,0,327,17,4,,,,,,,,no_positives,precision|recall|f1,344,2365,25,0,diagnostic
+coingecko,retest-tight-v2,bullish_retest,0,0,0,327,17,3,,,,,,,,no_positives,precision|recall|f1,344,2365,25,0,diagnostic
+bitfinex,3.1.5,bullish_retest,2,1,1,159,22,3,0.666667,0.666667,0.666667,0.20766,0.938508,0.20766,0.938508,below,precision|recall|f1,185,,,,diagnostic
+bitfinex,retest-eve,bullish_retest,3,0,0,160,22,4,1.0,1.0,1.0,0.438503,1,0.438503,1,meets,,185,1371,10,0,diagnostic
+bitfinex,retest-first-v1,bullish_retest,2,0,1,160,22,3,1.0,0.666667,0.8,0.34238,1,0.20766,0.938508,below,recall|f1,185,1371,8,0,diagnostic
+bitfinex,retest-tight-v2,bullish_retest,3,0,0,160,22,3,1.0,1.0,1.0,0.438503,1,0.438503,1,meets,,185,1371,9,0,diagnostic
+bitstamp,3.1.5,bullish_retest,1,0,0,126,16,1,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,meets,,143,,,,diagnostic
+bitstamp,retest-eve,bullish_retest,1,0,0,126,16,0,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,meets,,143,1499,18,0,diagnostic
+bitstamp,retest-first-v1,bullish_retest,1,0,0,126,16,0,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,meets,,143,1499,14,0,diagnostic
+bitstamp,retest-tight-v2,bullish_retest,1,0,0,126,16,1,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,meets,,143,1499,15,0,diagnostic
+gemini,3.1.5,bullish_retest,0,1,0,8,0,0,0.0,,0.0,0,0.793451,,,no_positives,precision|recall|f1,9,,,,diagnostic
+gemini,retest-eve,bullish_retest,0,0,0,9,0,0,,,,,,,,no_positives,precision|recall|f1,9,1402,19,1,diagnostic
+gemini,retest-first-v1,bullish_retest,0,0,0,9,0,0,,,,,,,,no_positives,precision|recall|f1,9,1402,16,0,diagnostic
+gemini,retest-tight-v2,bullish_retest,0,0,0,9,0,0,,,,,,,,no_positives,precision|recall|f1,9,1402,16,0,diagnostic

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penilaian Pin Bar · BackSketch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#173146;font:16px/1.5 system-ui}
+main{max-width:900px;margin:auto;padding:20px}h1{font-size:22px;margin:0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+section{display:grid;grid-template-columns:1fr 2fr;gap:20px;background:white;padding:22px;border-radius:16px;margin:14px 0}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #a7b5c2;border-radius:8px;padding:9px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],#save:not(:disabled){background:#076357;color:white}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+svg{width:100%;height:224px;display:block}progress{width:100%;accent-color:#076357}
+small{display:block;margin:10px 0;color:#435a6d}
+@media(max-width:550px){section{grid-template-columns:1fr;padding:14px}svg{height:170px}}
+</style>
+<main>
+<header><h1>Pin Bar · Penilai <span id="person"></span></h1><span role="status" id="status"></span></header>
+<progress id="progress"></progress>
+<p>Nilai bentuk satu candle. Cari badan pendek yang terlihat, satu sumbu kira-kira dua pertiga rentang atau lebih dan sumbu lain pendek. Sumbu bawah panjang berarti bullish, sumbu atas panjang berarti bearish.</p>
+<nav><button id="prev">Sebelumnya</button><select aria-label="Pilih grafik" id="index"></select><button id="next">Berikutnya</button></nav>
+<section>
+<svg viewBox="0 0 140 220" role="img" aria-label="Candle tanpa warna arah harga">
+<path d="M70 10V210" stroke="#173146" stroke-width="2"/><rect id="bar" x="52" width="36" fill="#173146"/>
+</svg>
+<div><div id="answers"></div>
+<small>Pilihan langsung tersimpan dan membuka grafik berikutnya. Jika hanya satu arah meragukan, arah lainnya dinilai tidak valid.</small></div>
+</section>
+<footer><button id="remaining">Cari yang belum dinilai</button><button id="save" disabled>Unduh jawaban lengkap</button></footer>
+<small id="warning">Draf disimpan di peramban pada perangkat ini. Bekerjalah sendiri tanpa melihat jawaban orang lain.</small>
+</main>
+<script>
+"use strict";
+const data=/*PACKET*/;
+const el=id=>document.getElementById(id);
+const cards=data.cards, key="pin-"+data.packet;
+const choices={B:"Bullish",S:"Bearish","-":"Tidak keduanya","?":"Ragu keduanya",b:"Ragu bullish",s:"Ragu bearish"};
+let answers={},at=0;
+function warn(){el("warning").textContent="Penyimpanan lokal gagal. Selesaikan dan unduh sebelum menutup halaman."}
+try{answers=JSON.parse(localStorage.getItem(key))||{}}catch{warn()}
+const valid=c=>Object.hasOwn(choices,answers[c.id]);
+const missing=()=>cards.findIndex(c=>!valid(c));
+function render(i){
+ at=Math.max(0,Math.min(cards.length-1,i));
+ const c=cards[at], [body,wick]=c.shape, done=cards.filter(valid).length;
+ el("index").selectedIndex=at;
+ el("bar").setAttribute("y",10+wick*200);
+ el("bar").setAttribute("height",Math.max(1,body*200));
+ el("status").textContent=done+" / "+cards.length+" dinilai";
+ el("progress").value=done;
+ el("prev").disabled=at===0;
+ el("next").disabled=at===cards.length-1;
+ el("save").disabled=done!==cards.length;
+ el("remaining").disabled=done===cards.length;
+ for(const button of el("answers").children) button.setAttribute("aria-pressed",answers[c.id]===button.value);
+}
+el("person").textContent=data.reviewer;
+el("progress").max=cards.length;
+cards.forEach((_,i)=>el("index").add(new Option("Grafik "+(i+1))));
+for(const [code,name] of Object.entries(choices)){
+ const b=document.createElement("button");b.textContent=name;b.value=code;
+ b.onclick=()=>{
+  answers[cards[at].id]=code;
+  try{localStorage.setItem(key,JSON.stringify(answers))}catch{warn()}
+  render(at+1<cards.length?at+1:missing()<0?at:missing());
+ };
+ el("answers").append(b);
+}
+el("prev").onclick=()=>render(at-1);
+el("next").onclick=()=>render(at+1);
+el("index").onchange=e=>render(e.target.selectedIndex);
+el("remaining").onclick=()=>render(missing());
+el("save").onclick=()=>{
+ if(missing()>=0)return;
+ const a=document.createElement("a");
+ const ballot={source:"human",reviewer:data.reviewer,packet:data.packet,answers};
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(ballot)],{type:"application/json"}));
+ a.download="pin-"+data.reviewer+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render(missing());
+</script>
+</html>

@@ -1,0 +1,12 @@
+{
+  "sample": "2caad34f167c6688cc72251b6cd2355d4b19e5d5639c36a3a0cd2039749f2ed4",
+  "files": {
+    "apps/api/focus3/pinbar_v2.py": "1ebef29557c5ecba875c59919b1cec8eec2bbedd6ac8b8ef3f7d0b095492a082",
+    "apps/api/scripts/pinbar_v2.py": "9285a0e2c764e71ab6dcf42b7807a7dac858bff1b871892a4307955c800fcf69",
+    "apps/api/scripts/retest_benchmark.py": "ae0e19c0a4f586ca13d1cf74f0df09e06ada68d33fb158d8ba89bf5cc8d40df6",
+    "apps/api/recognition316/inputs.py": "7b84739379faa3cf96c0b0f99722f1073742fb2110c8c152e361fa97d48dcb4f",
+    "research/pinbar/lock.json": "852ac0031da799ce2b1219d16b9a587dc7d468911c99241a20774356647a0a10",
+    "research/pinbar/test-pilot-lock.json": "7e914086afe044ff8c7b80b5dace5a0330380188ea9d529b72d60ed3d14672f8",
+    "research/pinbar/PROTOCOL-V2.md": "4cb40528480938513520f318d87561ee7293b092d71512e9e0a94fa429d089dd"
+  }
+}

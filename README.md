@@ -1,5 +1,13 @@
 # BackSketch · API Solana
 
+**[Bullish dan Bearish Pin Bar SOL/USD](research/pinbar/README.md)** · Jalankan `.\backsketch.ps1 pinbar` dengan cache CoinGecko dan Bitstamp. Kandidat V2 mencapai ambang presisi, recall dan F1 pada pilot AI. Penilaian independen masih menunggu dua formulir lengkap. Backtest arah harga tersedia terpisah.
+
+**[Bullish Retest SOL/USD v2](research/focus3/RETEST-TIGHT.md)** · Versi eksperimen dapat dipantau lewat `retest-check` dan `retest-live`. Dengan cache empat sumber, jalankan `.\backsketch.ps1 retest-benchmark` untuk uji ulang dan `.\backsketch.ps1 retest-blind` untuk meninjau grafik anonim. Uji independen lewat `retest-shape` masih menunggu data dan penilaian baru.
+
+**[Uji deteksi bentuk untuk 18 pola](research/focus3/RETEST-SHAPE.md)** · Setelah memperbarui cache SOL/USD, jalankan `.\backsketch.ps1 retest-shape`. Evaluasi memisahkan presisi, recall dan F1 tiap pola dari backtest arah. Kandidat Bullish Retest baru menunggu penilaian independen.
+
+**[Pantau Bullish Retest SOL/USD](research/focus3/RETEST-DIRECTION-RESULTS.md)** · Setelah setup, jalankan `.\backsketch.ps1 retest-live` untuk memeriksa harga spot serta sinyal harian, atau tambahkan `-Watch` untuk memantau. Gunakan `.\backsketch.ps1 retest-check` untuk menguji ulang cache tanpa jaringan. Kedua kandidat riset dibandingkan dengan 3.1.5 secara terpisah dari API demo.
+
 **[Gambar pola sendiri dan bandingkan dengan metode bawaan](docs/draw-pattern.md)** · Demo lokal SOL/USD 1D. Setelah membuat laporan `demo-methods`, jalankan `.\backsketch.ps1 demo-draw` dan buka [127.0.0.1:8102](http://127.0.0.1:8102). Pilih arah, gambar pola lalu klik **Cari pola**. Demo membaca snapshot laporan yang sama dan tidak menyimpan sketsa.
 
 **Baru melanjutkan proyek ini? Mulai dari [panduan serah terima tim](docs/HANDOFF.md).** Panduan mencakup alur produk, langkah dari clone baru, peta kode, hasil uji, keterbatasan data, dan pekerjaan berikutnya. Untuk sembilan metode gunakan demo port **8101**.
