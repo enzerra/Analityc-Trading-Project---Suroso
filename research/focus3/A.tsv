@@ -1,0 +1,483 @@
+id	s	r	t	note
+1	N	N	N	D konsolidasi di bawah puncak bar 33
+2	N	N	N	Sumbu atas belum mencapai puncak bar 30
+3	?:33	N	N	D berbalik kecil dalam rentang sumbu 33
+4	N	N	N	D turun tipis dari rekor bar 37
+5	N	?:33	N	Puncak 33 sudah dilampaui penutupan sebelumnya tipis
+6	Y:9	N	N	Ekor D menyamai dasar 9 lalu pulih
+7	N	N	N	Penutupan D masih dekat dasar bar 32
+8	Y:35	N	N	Sumbu bawah menguji dasar 35 dan kembali naik
+9	N	N	N	D melanjutkan lonjakan jauh dari puncak lama
+10	N	N	N	Pantulan D masih jauh di atas lembah 22
+11	?:34	N	N	D masih turun dalam bayangan bawah 34
+12	N	N	N	D mencetak puncak baru setelah kenaikan tajam
+13	Y:29	?:32	N	Dasar 29 diuji namun puncak 32 hanya didekati
+14	N	N	N	D tetap lemah sesudah jatuh bar 37
+15	N	N	N	D mendatar tanpa menyentuh puncak 36
+16	N	N	N	D turun mendekati lembah 33 tanpa berbalik
+17	N	N	N	Dasar D belum mencapai lembah 34
+18	N	N	N	D justru menembus kedua puncak terdekat
+19	N	N	N	Penurunan tajam D tanpa ekor pemulihan berarti
+20	N	N	N	Penutupan D turun melewati dasar 14
+21	N	N	N	Gerakan D terlalu datar untuk konfirmasi pantulan
+22	?:27	N	N	D mendekati dasar 27 tetapi tutup lemah
+23	N	N	N	D terkoreksi jauh di atas area tembus
+24	N	N	N	D memperpanjang penurunan menuju dasar baru
+25	?:35	N	N	D mendekati lembah 35 dengan pemulihan kecil
+26	N	N	N	Harga beranjak menjauh dari lembah bar 36
+27	N	N	N	D pulih setelah dasar 33 sudah ditembus
+28	?:33	N	N	Mendekati dasar 33 tetapi badan D merah pendek
+29	N	?:21	N	D mencapai sekitar puncak 21 meski sudah terlampaui
+30	?:31	N	N	Ekor D melewati dasar 31 dan tutup sejajar
+31	N	N	N	D belum menguji lembah sekitar 31
+32	?:31	N	N	Dasar 31 didekati tanpa pemulihan tegas
+33	N	N	N	D berkisar di antara ekstrem 33 dan 37
+34	N	N	N	D melandai seusai turun dari lonjakan 27
+35	N	N	N	D mendatar jauh dari ekor bawah 36
+36	N	N	N	Penurunan D belum mencapai lembah 29
+37	?:35	N	N	D melonjak dari titik rendah minor 35
+38	N	N	N	D turun sedikit dalam kisaran bar 26
+39	N	N	N	D terkoreksi tanpa menyentuh dasar terdahulu
+40	N	N	N	D pulih dari dasar baru sesudah penurunan
+41	N	N	N	D menutup tepat dekat dasar 30 tanpa pemulihan
+42	?:35	N	N	D pulih namun ekor 35 masih lebih rendah
+43	Y:7	N	N	Ekor menyapu dasar 7 lalu penutupan pulih
+44	?:13	N	N	Dasar 13 tersapu dengan penutupan sedikit lebih tinggi
+45	N	N	N	Pantulan kecil masih jauh di atas puncak 30
+46	N	N	N	D berakhir dekat dasar 31 tanpa ekor panjang
+47	N	N	N	D naik tegak melewati puncak 29
+48	?:29	N	N	Pantulan D dekat badan 29 tetapi ekor jauh
+49	?:35	N	N	D menyapu dasar minor 35 dalam tren turun
+50	N	N	N	D terkoreksi tanpa menguji puncak 31
+51	N	N	N	D melemah perlahan di bawah puncak 31
+52	?:4	N	N	Pemulihan D masih cukup jauh dari ekor 4
+53	Y:27	N	N	D kembali naik dari kisaran dasar 27
+54	N	N	N	Bar 28 telah dilewati tanpa pantulan berarti
+55	N	N	N	D di tengah rentang usai dasar 34
+56	N	N	N	D mematahkan dasar 36 dan terus turun
+57	?:29	N	N	D menjangkau dasar 29 namun hanya sedikit pulih
+58	N	N	N	Kenaikan D belum mengulang uji area bawah
+59	Y:31,34	N	N	Ekor menembus dasar 31 dan 34 lalu pulih
+60	N	N	N	D naik menjauh dari dasar 31
+61	?:31	N	N	D mendekati dasar 31 tanpa konfirmasi kuat
+62	N	N	N	D melemah di atas dasar bar 27
+63	N	N	N	D belum mencapai dasar lokal 35
+64	?:20	N	N	Ekor 20 lebih rendah dari pantulan D
+65	N	N	N	Harga terus merosot melewati lembah 27
+66	N	?:34	N	Puncak 34 hampir terjangkau sebelum D turun
+67	N	N	N	D mendatar sedikit di atas dasar 34
+68	N	N	N	D bertahan di antara puncak dan lembah
+69	N	N	N	D tutup sejajar dasar 27 tanpa pemulihan
+70	N	N	N	D mencetak rekor baru lalu terkoreksi
+71	N	N	N	Kenaikan D menjauh dari dasar bar 36
+72	N	N	N	D tutup melewati dasar lokal 23
+73	N	N	N	D berada di bawah seluruh dasar sebelumnya
+74	?:30,35	N	N	D dekat dua dasar tetapi pemulihan tipis
+75	N	N	N	D masih jauh di atas dasar 32
+76	N	N	N	Penutupan D di bawah dasar 26
+77	N	?:33	N	Sumbu atas belum sepenuhnya mencapai ekstrem 33
+78	N	N	N	D berkonsolidasi di bawah lembah 33
+79	N	N	N	D terus menurun tanpa menguji ekor 11
+80	N	N	N	D mendekati puncak 34 sambil tetap menguat
+81	N	N	N	Kisaran sempit D jauh dari puncak 32
+82	N	N	N	D turun dalam rentang bar 37
+83	N	?:35	N	Puncak 35 hampir disentuh namun jarak penutupan kecil
+84	N	N	N	D bertahan tinggi setelah puncak 31 terlampaui
+85	N	N	N	D berakhir sebelum mencapai dasar 33
+86	N	?:32	N	D mendekati puncak 32 dengan penolakan kecil
+87	N	N	N	D masih tinggi dekat rekor bar 37
+88	N	N	N	D melemah di atas lembah 35
+89	N	N	N	D naik kembali ke area puncak 34
+90	?:35	N	N	Mendekati ekor 35 namun penutupan tetap lemah
+91	N	N	N	D belum mencapai puncak lokal 32
+92	N	N	N	D melonjak melampaui rekor sebelumnya dengan tegas
+93	N	N	N	D masih jauh di atas area tembus 32
+94	?:35	Y:34	N	Sumbu mencapai puncak 34 dan hampir menyentuh dasar 35
+95	?:36	N	N	D menyapu dasar minor 36 lalu sedikit pulih
+96	N	N	N	Dasar 34 terlewati sebelum D terus turun
+97	?:28	N	N	D bertahan dekat dasar 28 dengan tubuh kecil
+98	N	N	N	D berakhir lemah dekat puncak lama 26
+99	N	N	N	D menjauh dari dasar 36 menuju puncak
+100	N	N	N	Penutupan D lemah di atas lembah 32
+101	Y:30	N	N	D memantul tipis tepat di sekitar dasar 30
+102	N	?:29	N	D menyentuh puncak 29 tetapi penutupan terlalu dekat
+103	N	?:36	N	Puncak minor 36 hampir tersentuh lalu D melemah
+104	N	N	N	D jatuh tajam mencetak dasar baru
+105	N	N	N	D mencetak puncak tanpa acuan setara terdahulu
+106	N	N	N	D di tengah rentang pantulan dari 36
+107	N	N	N	D memecah konsolidasi sesudah lembah 34
+108	N	N	N	D berada di tengah pemulihan dari 33
+109	N	Y:30	N	Sumbu melampaui puncak 30 lalu ditutup lebih rendah
+110	N	N	N	D anjlok tanpa pemulihan dari dasar 29
+111	N	N	N	D terus turun dalam ekor besar 34
+112	?:34	N	N	D menguji dasar 34 tetapi hanya sedikit pulih
+113	N	N	N	D masih naik selepas pantulan bar 37
+114	N	N	N	D melanjutkan tren naik melampaui puncak 34
+115	N	N	N	D belum kembali ke lembah 33
+116	N	N	N	D berkisar di atas dasar 35
+117	N	N	N	D turun mendekati dasar 34 tanpa berbalik
+118	N	N	N	D ditutup rendah di atas ekor 28
+119	Y:34	N	N	D menguji ulang lembah 34 dan ditutup naik
+120	N	?:32	N	Puncak 32 terlewati namun penutupan nyaris sejajar
+121	N	N	N	D berbalik sebelum mendekati dasar 28
+122	N	N	N	Kenaikan D mendekati puncak 24 tanpa penolakan
+123	N	N	N	D masih di atas lembah minor 35
+124	N	N	N	D turun tanpa menguji dasar 7
+125	N	N	N	D beranjak naik di atas dasar 36
+126	?:27,30	N	N	D mendekati dasar 27 dan 30 tanpa pemulihan tegas
+127	?:11,35	N	N	Mendekati dua dasar namun badan merah menutup rendah
+128	N	N	N	Koreksi D jauh di atas puncak konsolidasi
+129	N	N	N	D tertahan di sekitar dasar 34 tanpa pantulan
+130	N	N	N	Harga masih di antara ekstrem 33 dan 36
+131	N	Y:36	N	Ekor D melewati puncak kecil 36 lalu turun
+132	N	?:29	N	D menyentuh puncak 29 dengan penutupan agak rendah
+133	?:33	?:34	N	D mencakup dua ekstrem minor dengan penutupan rendah
+134	?:35	N	N	Uji dasar 35 diikuti sedikit pemulihan harga
+135	N	Y:32	N	Puncak 32 tersapu lalu D turun jelas
+136	N	N	N	D kecil jauh dari kedua ekstrem 33 dan 36
+137	N	N	N	Kembali ke dasar 34 tanpa penutupan meyakinkan
+138	N	?:30	N	D melampaui puncak 30 tetapi tutup hampir sejajar
+139	N	N	N	Sumbu atas belum menjangkau puncak 34
+140	N	?:35	N	D mendekati puncak 35 lalu ditutup turun
+141	N	N	N	D terkoreksi jauh di atas area tembus
+142	N	N	N	D terlalu kecil untuk menguji lembah 33
+143	N	?:32	N	D menembus puncak 32 namun kembali dekat levelnya
+144	N	N	N	D bergerak kecil di bawah puncak 33
+145	?:33	N	N	D memulih sedikit sebelum mencapai dasar 33
+146	N	N	N	D berhenti dekat dasar 36 tanpa berbalik
+147	N	N	N	D membentuk ekstrem baru seusai reli 37
+148	N	N	N	D tetap berada di dalam rentang 37
+149	N	?:1	N	D menguji puncak awal namun tutup masih tinggi
+150	?:25	N	N	Ekor mencapai dasar 25 dengan kenaikan terbatas
+151	N	N	N	D melanjutkan kenaikan jauh di atas puncak 26
+152	N	N	N	D turun namun belum menyentuh area tembus
+153	N	N	N	D tetap mendatar di atas ekor 34
+154	N	N	N	D terlalu tinggi untuk menguji dasar 23
+155	N	N	N	D masih jauh dari ujung ekor 35
+156	N	?:31	N	D menjangkau puncak 31 namun jarak penutupan sempit
+157	N	N	N	D terus melonjak tanpa mendekati area tembus
+158	N	N	N	D masih jauh di atas puncak 31
+159	N	N	N	Bar 37 sudah menguji area tembus sebelumnya
+160	Y:31	N	N	D menyapu lembah 31 dan pulih nyata
+161	N	N	N	D naik mendekati puncak 32 tanpa penolakan
+162	N	N	N	D tetap di bawah dasar 23 dan 27
+163	?:10	N	N	Pantulan setara badan 10 tetapi jauh dari ekor
+164	N	N	N	D masih di bawah lembah 35
+165	N	N	N	D mendaki setelah satu bar koreksi ringan
+166	N	N	N	D berakhir di atas ujung ekor 35
+167	N	N	N	Koreksi D belum menjangkau puncak 29
+168	N	N	N	D ditutup dekat rekor setelah konsolidasi
+169	?:36	N	N	D kembali mendekati dasar 36 namun pemulihan minim
+170	?:34	N	N	D bersinggungan dengan dasar 34 tanpa kenaikan kuat
+171	N	N	N	D jatuh di atas kelompok lembah awal
+172	?:35	N	N	Ekor bawah hampir mencapai titik rendah 35
+173	N	N	N	D berbalik sedikit di atas dasar 32
+174	?:3	N	N	Ekor menyapu dasar 3 dengan penutupan nyaris sejajar
+175	N	N	N	Koreksi D masih jauh di atas konsolidasi
+176	N	N	N	D tetap di bawah puncak baru 37
+177	N	N	N	D melemah sedikit dalam konsolidasi sangat sempit
+178	?:31	N	N	D pulih tipis di dekat dasar 31
+179	Y:22,32	N	N	D naik kembali dari area lembah 22 dan 32
+180	?:31	N	N	D berangkat dekat dasar 31 tanpa penolakan atas
+181	?:28,35	N	N	D mendekati kelompok dasar dengan tubuh nyaris datar
+182	?:28	N	N	Ekor D sejajar dasar 28 namun pantulan terbatas
+183	N	N	N	D mendatar di bawah dua puncak awal
+184	N	N	N	D turun masih jauh dari dasar 32
+185	N	N	N	D mendatar dalam area sempit setelah anjlok
+186	N	N	N	D turun tanpa menguji lagi dasar 32
+187	N	N	N	D terkoreksi masih di atas puncak 27
+188	N	N	N	D tetap tinggi setelah menembus kelompok puncak
+189	?:32	N	N	D mendekati dasar 32 dan sedikit pulih
+190	N	N	N	Ekor atas D belum mencapai puncak 35
+191	N	N	N	D tutup rendah sebelum mencapai ekor 9
+192	Y:25,28	N	N	D menyamai dua dasar dan memulih di atasnya
+193	N	N	N	D tetap datar di atas dasar 25
+194	N	N	N	D bertahan di atas area penembusan lama
+195	N	N	N	D terkoreksi dari puncak 36 tanpa uji ulang
+196	N	N	N	Penurunan D belum mencapai puncak 22
+197	N	N	N	D hampir datar sesudah konsolidasi panjang
+198	?:35	?:36	N	D berkisar dekat dua ekstrem lokal minor
+199	Y:4	N	N	D mendekati ekor 4 lalu pulih ke atas
+200	N	N	N	D mengukir rekor baru tanpa koreksi mendalam
+201	?:21	N	N	D berbalik di sekitar lembah minor 21
+202	N	N	N	D bergerak turun mencetak dasar baru
+203	N	N	N	D bergerak dalam rentang ekor 37
+204	N	N	N	D naik menjauh dari kelompok dasar terbaru
+205	?:16	N	N	Ekor panjang menyapu dasar 16 namun tutup dekat
+206	N	N	N	D memperpanjang penurunan tanpa acuan dasar lama
+207	N	N	N	D turun sebelum mencapai dasar 34
+208	?:24	N	N	Ekor menyapu dasar 24 dengan penutupan agak dekat
+209	N	N	N	D naik sebelum kembali mencapai dasar 32
+210	N	N	N	D menutup dekat puncak 31 setelah menguat
+211	N	N	N	Pantulan berlangsung sesudah lembah 22 ditembus
+212	?:30	N	N	D menyapu ekor 30 tetapi penutupan belum tinggi
+213	Y:15	N	N	Ekor bawah menguji lembah 15 dengan pemulihan terlihat
+214	N	?:33	N	D melewati puncak 33 namun tutup tepat sejajar
+215	N	N	N	D terkoreksi sebelum mencapai puncak 26
+216	N	N	N	D turun setelah mencetak rekor pada 37
+217	N	N	N	D pulih setelah dasar 31 sudah ditembus
+218	N	N	N	Ekor atas baru tanpa puncak pembanding
+219	N	N	N	D menetap di area dasar 29 tanpa berbalik
+220	N	N	N	D berhenti sesaat setelah kenaikan besar 37
+221	N	N	N	D masih berada jauh di atas lembah 32
+222	N	N	N	D berada di tengah kisaran bar 37
+223	N	N	N	D mendatar sesudah pemulihan dari dasar 35
+224	N	?:23	N	D mendekati puncak 23 tetapi selisih masih terlihat
+225	?:36	N	N	D pulih sedikit di atas dasar minor 36
+226	?:30	N	N	Ekor D belum sepenuhnya mencapai dasar 30
+227	N	N	N	D masih di bawah lembah kecil 33
+228	N	N	N	D rebound dari penurunan 37 tanpa acuan jauh
+229	N	N	N	D terkoreksi di atas kelompok dasar tengah
+230	N	N	N	D berkisar di bawah puncak lokal 31
+231	N	N	N	D di dalam rentang antara ekstrem 32 dan 34
+232	N	N	N	D jatuh tetapi belum mencapai dasar 14
+233	Y:29,32	N	N	Dasar 29 dan 32 diuji lalu D naik
+234	Y:28	N	N	D kembali naik dekat ekor bawah 28
+235	?:29	N	N	D mendekati dasar 29 tetapi penutupan lemah
+236	N	N	N	D turun di atas ekor panjang 27
+237	?:24,27	N	N	D menyamai dua dasar tetapi pemulihan kurang jelas
+238	N	N	N	Sumbu atas D belum mencapai puncak 30
+239	N	N	N	Penutupan D lemah sebelum menyentuh dasar 27
+240	Y:33	N	N	Ekor D menguji lembah 33 lalu pulih
+241	N	N	N	D berakselerasi melewati puncak bar 34
+242	N	N	N	D turun tetapi belum mencapai dasar 31
+243	N	N	N	Ekor atas kurang tinggi untuk mencapai puncak 34
+244	Y:9	N	N	D berbalik naik sejajar lembah terdahulu 9
+245	N	N	N	Penurunan D berhenti di atas lembah 30
+246	N	N	N	D mendatar di atas kelompok dasar 30 dan 34
+247	N	Y:26	N	Sumbu panjang menyentuh puncak 26 dan kembali turun
+248	N	?:34	N	Sumbu atas hampir menjangkau puncak 34
+249	N	N	N	D bertahan di antara dua ekstrem terakhir
+250	Y:35	N	N	Ekor bawah mendekati dasar 35 dan pulih
+251	N	N	N	Harga kembali naik menjauh dari dasar 35
+252	N	N	N	D bergerak tipis di atas dasar 32
+253	?:4	N	N	Pantulan D melewati lembah awal setelah sapuan 37
+254	N	N	N	D masih di atas dasar lokal 35
+255	N	N	N	D memulih tetapi jauh dari ekstrem 35
+256	N	N	N	D menguat hingga dekat puncak 13
+257	N	N	N	D turun tetapi belum mencapai dasar 36
+258	N	?:35	N	Harga mendekati puncak 35 namun tetap naik
+259	?:11	Y:36	N	Puncak minor 36 diuji dekat lembah 11
+260	N	N	N	D turun tetapi belum mencapai dasar 31
+261	N	N	N	D tertahan di atas lembah 35
+262	N	?:30	N	Ekor mendekati puncak 30 namun masih berjarak
+263	N	N	N	D memulih jauh dari ekstrem 33 dan 35
+264	N	Y:35	N	Sumbu panjang melewati puncak 35 lalu turun
+265	N	N	N	D tetap kuat dekat rekor 37
+266	?:36	N	N	Menguat dekat titik rendah minor bar 36
+267	N	N	N	D turun jauh di atas puncak 3
+268	N	N	N	D menutup kuat melampaui puncak 33
+269	N	?:26	N	D mendekati puncak 26 tanpa koreksi nyata
+270	?:33	N	N	D naik dari area ekor panjang 33
+271	N	Y:33	N	Puncak lokal 33 diuji lalu D surut
+272	N	N	N	Penutupan D dekat dasar 30 tanpa pemulihan
+273	?:34	N	N	D naik sebelum mencapai lembah minor 34
+274	?:32	N	N	Uji dasar minor 32 dengan pemulihan kecil
+275	?:28	N	N	D kembali dekat lembah 28 tetapi lemah
+276	?:32	N	N	D pulih tipis sebelum dasar 32 tercapai
+277	N	?:28	N	D mendekati puncak 28 dengan penolakan minim
+278	N	N	N	D belum kembali ke dasar konsolidasi 29
+279	N	Y:34	N	Sumbu mendekati puncak 34 lalu berbalik turun
+280	N	N	N	D terkoreksi tinggi di atas area tembus
+281	N	N	N	D meningkatkan pantulan jauh dari dasar 36
+282	N	N	N	D terus melemah setelah lewat dasar 28
+283	N	N	N	D menguat perlahan jauh dari puncak 28
+284	Y:31	N	N	Ekor D menguji dasar 31 dan ditutup tinggi
+285	N	?:32	N	Sumbu menyamai puncak 32 namun badan tetap kuat
+286	N	N	N	D melanjutkan reli jauh di atas puncak 31
+287	?:34,36	N	N	D hampir menyamai dua dasar namun tutup rendah
+288	?:31	?:34	N	D naik dari dekat dasar menuju puncak 34
+289	?:33	N	N	D sejajar dasar 33 dengan pemulihan tipis
+290	?:19	N	N	D pulih mendekati area lembah minor 19
+291	N	N	N	D masih jauh di atas puncak 19
+292	N	N	N	D melesat melampaui puncak 32 dan 33
+293	?:29	N	N	Ekor menguji ujung 29 dengan pemulihan tipis
+294	N	N	N	D turun melewati dasar 27 dan 34
+295	N	N	N	D belum kembali ke lembah 25
+296	N	N	N	Penutupan D lemah dekat dasar 29
+297	N	N	N	D jauh di atas area tembus 31
+298	N	?:35	N	Puncak 35 nyaris diuji namun ekor 37 lebih tinggi
+299	N	?:35	N	Sumbu atas mendekati puncak 35 sebelum penurunan
+300	N	N	N	D naik dari rentang pemulihan setelah 35
+301	N	N	N	D terkoreksi tanpa mencapai dasar 33
+302	?:26	N	N	D sejajar dasar 26 tetapi pantulan lemah
+303	?:31	N	N	D mendekati dasar 31 tanpa pemulihan besar
+304	?:17,20	N	N	Sumbu D hampir menjangkau dua dasar lama
+305	?:32	N	N	D menyamai dasar minor 32 dengan pemulihan tipis
+306	?:35	N	N	Harga mendekati dasar minor 35 tanpa pemulihan kuat
+307	?:33	N	N	D menguat sedikit di atas lembah 33
+308	?:29	N	N	D mencapai dasar 29 tetapi tutup dekat
+309	N	N	N	D turun mendekati dasar 30 tanpa berbalik
+310	?:29	N	N	D dekat dasar 29 dengan penutupan rendah
+311	N	N	N	Dasar 27 sudah ditembus sebelum pemulihan singkat
+312	N	N	N	D bergerak kecil di dalam rentang sebelumnya
+313	N	N	N	D menguat tanpa kembali ke dasar 34
+314	?:31	N	N	Ekor D menyapu dasar 31 namun tutup dekat
+315	N	N	N	D tutup di dasar 31 tanpa pantulan
+316	N	N	N	D turun tetapi belum menguji lembah 34
+317	N	N	N	D mendatar jauh dari ujung ekor 35
+318	N	N	N	D turun melewati puncak konsolidasi tanpa pemulihan
+319	N	N	N	D terkoreksi masih di atas dasar 32
+320	N	N	N	D naik tipis di bawah ekstrem 31
+321	?:8	?:34	N	D menguji dua level dengan jarak penutupan terbatas
+322	N	N	N	D tetap jauh di atas area tembus
+323	N	N	N	Penurunan D mencapai dasar 16 tanpa pemulihan berarti
+324	?:35	N	N	D mendekati dasar 35 namun penutupan rendah
+325	N	N	N	D memulih jauh di atas lembah 33
+326	N	N	N	D turun dan tutup dekat titik terendah
+327	N	?:35	N	Ekor atas belum mencapai puncak 35 sepenuhnya
+328	N	Y:35	N	D melampaui puncak 35 lalu tutup jelas lebih rendah
+329	N	N	N	D masih di bawah area dasar 28
+330	Y:33	N	N	Ekor bawah menyamai dasar 33 lalu memulih
+331	N	Y:27,32	N	D menyentuh puncak 32 lalu turun tegas
+332	N	N	N	D masih rendah sesudah penembusan dasar 32
+333	?:8	N	N	D pulih dari badan 8 jauh dari ekor
+334	N	N	N	D turun perlahan sebelum mencapai dasar 26
+335	N	N	N	D mendatar di atas dasar 35
+336	N	N	N	D melanjutkan kenaikan setelah tembus puncak 25
+337	Y:34	N	N	Ekor D mendekati dasar 34 lalu kembali kuat
+338	N	?:30	N	D berbalik dekat puncak 30 namun sedikit kurang
+339	N	N	N	D menguat sebelum menyentuh puncak 35
+340	N	Y:33	N	D melewati puncak minor 33 kemudian ditutup turun
+341	Y:17,33	N	N	Ekor panjang kembali dari area dasar 17 dan 33
+342	Y:28	N	N	Uji ujung sumbu 28 diikuti pemulihan tegas
+343	N	N	N	D turun di atas lembah 33
+344	N	N	N	Harga menutup sejajar puncak 31 dan 34
+345	N	N	N	D melewati lembah 15 tanpa pemulihan jelas
+346	N	N	N	D jauh di bawah ekor atas 34
+347	N	N	N	D mendekati puncak 28 dengan penutupan kuat
+348	N	N	?:28,31,34	D naik sedikit sebelum menyentuh dua puncak lama
+349	N	N	N	D tetap di bawah puncak terbaru 33
+350	N	?:28	N	D hampir menguji puncak 28 namun tutup tinggi
+351	?:26	N	N	D pulih dekat dasar 26 yang pernah dilampaui
+352	N	N	N	D memulih tanpa mencapai puncak 32
+353	N	N	N	D masih di atas dasar baru 36
+354	N	N	N	D meneruskan reli jauh di atas puncak 9
+355	N	N	N	D turun menuju dasar 35 tanpa pemulihan
+356	N	N	N	D mendatar di bawah puncak 34
+357	?:30	N	N	D cukup dekat dasar 30 tetapi pemulihan minim
+358	N	?:33	N	D mendekati puncak 33 lalu melemah
+359	N	N	N	D masih di bawah puncak lokal 35
+360	N	?:12	N	Sumbu menembus puncak 12 tetapi tutup hampir sejajar
+361	N	?:33	N	D mendekati puncak 33 dan berbalik sedikit
+362	N	Y:32,36	N	Sumbu atas melewati dua puncak dan kembali turun
+363	N	N	N	D masih jauh dari ujung dasar 35
+364	?:30	N	N	D menyamai dasar 30 setelah sebelumnya tersapu
+365	?:19	N	N	Pantulan D agak jauh dari ekor 19
+366	N	N	N	D datar di antara kedua ekstrem terdekat
+367	N	N	N	D masih konsolidasi setelah kenaikan besar 34
+368	N	N	N	D ditutup di bawah lembah 28
+369	N	N	N	Harga belum menyentuh dasar bar 33
+370	N	N	N	D tertahan di bawah puncak 37
+371	N	N	N	D mencetak rekor tanpa acuan atas lama
+372	N	N	N	D pulih setelah dasar 27 sudah ditembus
+373	N	?:33	N	D mendekati puncak 33 dengan penolakan terbatas
+374	N	Y:31	N	Puncak 31 diuji lagi sebelum penurunan D
+375	N	N	N	D masih berada jauh di atas dasar 33
+376	N	N	N	D justru melampaui puncak 24 dan 29
+377	N	N	N	D melanjutkan kenaikan jauh di atas puncak 25
+378	?:7	N	N	Sumbu panjang melewati dasar 7 dengan pemulihan sebagian
+379	Y:30	N	N	D menguji kembali dasar 30 lalu menutup lebih tinggi
+380	Y:15	N	N	Uji area dasar 15 diikuti penutupan lebih tinggi
+381	N	N	N	D memantul dari titik rendah baru
+382	N	N	N	D bertahan dalam kisaran lonjakan 37
+383	N	N	N	Ekor atas masih di bawah puncak baru 37
+384	?:17	N	N	D mendekati ekstrem 17 namun pemulihan relatif kecil
+385	N	N	N	D kecil sesudah penurunan dari puncak 36
+386	N	N	N	D jatuh melewati lembah 30 dan 23
+387	N	N	N	D pulih di atas dasar baru 36
+388	?:5	N	N	Pantulan dekat kelompok bawah tetapi ekor 5 lebih rendah
+389	N	N	N	D turun di atas puncak lama 19
+390	N	N	N	Harga melonjak jauh di atas kelompok puncak
+391	N	Y:30	N	D melampaui sumbu tinggi 30 kemudian kembali turun
+392	?:35	N	N	D menyentuh dasar minor 35 dengan penutupan moderat
+393	N	N	N	D membentuk ekstrem atas baru dalam reli
+394	N	Y:33	N	D menjangkau puncak 33 kemudian ditutup lebih rendah
+395	N	N	N	D masih turun di bawah dasar 32
+396	N	N	N	D turun tanpa mencapai dasar 34
+397	N	N	N	D turun di atas lembah 31
+398	N	N	N	D tetap tinggi dekat rekor 37
+399	N	N	N	D tetap di atas dasar 29
+400	N	?:34	N	Ekor melebihi puncak 34 namun tutup sedikit lebih rendah
+401	?:4,18	N	N	D mencapai area dua dasar tetapi penutupan rendah
+402	N	N	N	D jatuh melewati dasar 13 dan 31
+403	N	N	N	D memulih tanpa mendekati ekor panjang 35
+404	N	N	N	D naik namun belum mencapai puncak 27
+405	N	N	N	D berkisar di dalam pemulihan bar 37
+406	N	N	N	D nyaris datar di atas dasar 32
+407	N	N	N	D menutup lebih tinggi dari puncak 33
+408	N	N	N	D menguat sebelum menyentuh puncak 32
+409	N	?:21	N	Sumbu atas mendekati puncak 21 namun belum penuh
+410	N	N	N	D mengukir rekor setelah ekor bawah panjang 37
+411	N	N	N	D masih di atas area tembus bar 37
+412	N	N	N	D memulih dari kisaran setelah lembah 36
+413	N	N	N	Ekor bawah panjang membentuk ekstrem baru tanpa acuan
+414	?:30,32	N	N	D pulih sedikit di atas kelompok dasar
+415	N	N	?:24,29,37	D belum sepenuhnya menguji area dua puncak
+416	N	N	N	D melemah menuju dasar 32 tanpa pemulihan
+417	Y:6	N	N	Ekor menguji dasar awal 6 lalu pulih
+418	N	?:31	N	Sumbu atas D masih berjarak dari puncak 31
+419	N	N	N	D naik kuat tanpa menyentuh puncak 30
+420	?:34	N	N	D menguji dasar 34 dengan pantulan terbatas
+421	N	N	N	D masih berada dalam rentang pemulihan 37
+422	N	N	N	D turun sebelum mencapai dasar 32
+423	N	N	N	D bergerak sempit di bawah puncak 33
+424	N	Y:31,32	N	Sumbu atas menyentuh area 31 kemudian ditutup turun
+425	N	N	N	D turun tanpa menjangkau lembah terakhir 35
+426	Y:17,26	N	N	D memantul dari kelompok dasar 17 dan 26
+427	N	N	N	D amat datar tanpa penolakan tegas
+428	N	N	?:5,18,32	D nyaris menguji puncak lama tetapi tutup dekat
+429	?:36	N	N	Ekor menguji dasar minor 36 tanpa pemulihan kuat
+430	N	N	N	D bergerak sedikit di atas lembah 35
+431	N	N	N	D melanjutkan kenaikan menjauh dari puncak 20
+432	N	Y:30	N	D menyamai puncak 30 kemudian turun tegas
+433	N	N	N	D menurun belum mencapai ekor bawah 35
+434	?:33	N	N	D mendekati dasar 33 tetapi tubuh mendatar
+435	N	Y:36	N	Puncak kecil 36 disentuh lalu D turun
+436	N	N	N	D pulih sebelum kembali ke dasar 31
+437	N	N	N	D membentuk rekor setelah area tembus sudah diuji
+438	N	N	N	Ekor atas masih kurang tinggi dari puncak 32
+439	N	N	?:28,31,37	D menguat sedikit sebelum mencapai dua puncak
+440	Y:12	N	N	Dasar 12 kembali diuji dan harga pulih
+441	N	N	N	D melesat dari atas lembah 35
+442	N	N	N	D melanjutkan pemulihan setelah dasar baru 37
+443	N	N	N	D turun di atas lembah bar 32
+444	N	N	N	D menutup kuat tanpa mencapai puncak 36
+445	?:22,24	N	N	D memulih dekat area dasar yang sudah tersapu
+446	?:35	N	N	D pulih dekat dasar minor 35 yang lemah
+447	N	N	N	D mencetak puncak baru jauh dari konsolidasi
+448	N	N	N	D menutup lebih tinggi dari puncak 35
+449	N	N	N	D melemah tanpa menguji dasar 32
+450	Y:33	N	N	Ekor menguji ulang dasar 33 lalu pulih
+451	N	N	N	D mendatar di atas titik rendah 36
+452	N	N	N	D tetap berada dalam rentang koreksi 36
+453	?:32	N	N	D menyapu lembah minor 32 tetapi tutup sejajar
+454	N	Y:31	N	D menyentuh puncak 31 dan turun dengan jelas
+455	N	N	N	D tetap di atas puncak 29 dan 32
+456	N	?:34	N	Ekor atas mendekati puncak 34 tanpa menyentuh tepat
+457	N	N	N	D menutup sejajar puncak 34 tanpa penolakan jelas
+458	?:29	N	N	Uji ekor 29 dengan penutupan masih dekat
+459	N	Y:35	N	Ekor D menguji puncak kecil 35 lalu turun
+460	N	N	N	D berbalik di atas dasar 32
+461	N	N	N	D mendatar setelah pemulihan dari dasar 36
+462	?:13	N	N	D memulih sedikit di atas ekor 13
+463	N	N	?:31,33,37	D menyentuh puncak berdekatan tetapi hampir tutup sejajar
+464	N	N	N	Puncak 33 sudah ditembus sebelum D turun
+465	N	N	N	D turun menuju dasar 33 tanpa pemulihan
+466	Y:34	N	N	D naik dari area lembah minor 34
+467	?:22	N	N	D naik sedikit di atas kelompok dasar lama
+468	N	N	N	D kembali naik jauh di atas puncak 26
+469	?:32	N	N	D memulih dekat dasar 32 setelah sebelumnya tersapu
+470	?:31	N	N	D sedikit pulih sebelum mencapai dasar 31
+471	N	N	N	D turun menembus dasar 35 tanpa pemulihan
+472	Y:23	N	N	D kembali menguat di sekitar dasar 23
+473	N	N	N	D bergerak mendatar di atas lembah 35
+474	N	?:35	N	D menguji puncak 35 dengan penutupan cukup tinggi
+475	Y:10	N	N	Ekor D menyentuh zona dasar 10 dan berbalik
+476	N	N	N	D naik tipis di atas dasar 33
+477	N	N	N	D masih di atas area dasar 25
+478	N	N	N	D berakhir dekat dasar 33 tanpa pemulihan
+479	?:32	N	N	Ekor bawah menyapu dasar 32 namun tutup sejajar
+480	N	N	N	D mendatar dalam pemulihan dari dasar 36
+481	N	?:28	N	D menyentuh puncak 28 tetapi tutup masih tinggi
+482	N	?:29	N	Puncak 29 sudah terlewati tipis sebelum penurunan D

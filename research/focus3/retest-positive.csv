@@ -1,0 +1,17 @@
+venue_day,venue,day,fold,stratum,id,reviewers,label,a,b,a_marks,b_marks,a_note,b_note
+coinbase_2026-07-02,coinbase,2026-07-02,test,return,84,XY,1,1,1,"21,27,37","21,35,37","Setelah 37 ditutup melewati zona dua puncak, low menyentuh tepi atasnya lalu harga menguat.",D menyentuh tepi puncak datar 21 dan 35 setelah 37 lalu naik kuat.
+coinbase_2025-07-12,coinbase,2025-07-12,test,return,104,XY,1,1,1,"12,29,36","26,29,35",Ekor kembali ke batas atas puncak 12 dan 29 untuk pertama kali setelah 36 lalu naik dari low.,D menguji kembali dua pucuk sejajar seusai tembus 35 dan ditutup di atasnya.
+coinbase_2024-02-12,coinbase,2024-02-12,validation,random,174,XZ,1,1,1,"6,25,35","6,25,36",Sumbu bawah mencapai area puncak 6 dan 25 untuk pertama kali sesudah 35 lalu melesat ke high baru.,Low D masuk kembali zona puncak 6 dan 25 setelah tembus 36 lalu tutup di rekor.
+coinbase_2023-10-20,coinbase,2023-10-20,validation,return,305,YZ,1,1,1,"20,22,37","20,34,37",Penutupan 37 melampaui dua high sama tinggi dan low D kembali tepat di garis itu.,Setelah 37 menembus plafon 20 dan 34 D menyentuh kembali lalu naik kuat.
+coinbase_2026-01-14,coinbase,2026-01-14,challenge,proximity,156,VW,1,1,1,"2,30,37","2,30,37","Tutup 37 melewati high 2 dan 30, low D menguji kembali zona lalu pulih.","Setelah penutupan 37 di atas puncak 2 dan 30, low D kembali ke sana lalu pulih."
+coinbase_2023-06-30,coinbase,2023-06-30,retune,proximity,167,VW,1,1,1,"30,33,37","30,32,37","Setelah tutup 37 menembus dua pucuk, low D masuk zona lalu pulih kuat.","Bar 37 menembus dua puncak kecil 30 dan 32, D menguji lagi lalu melanjutkan naik."
+bitfinex_2025-07-11,bitfinex,2025-07-11,bitfinex,return,32,PQ,1,1,1,"13,27,37","13,27,37",Ekor kembali ke dua puncak sejajar,Menguji zona dua puncak dengan ekor
+bitfinex_2021-04-19,bitfinex,2021-04-19,bitfinex,return,49,PQ,1,1,1,"28,31,37","18,31,37",Uji puncak 31 setelah lonjakan,Ujung ekor menahan puncak sejajar
+bitfinex_2025-04-20,bitfinex,2025-04-20,bitfinex,return,106,PQ,1,1,1,"18,32,37","6,32,37",Menguji kembali deretan high sejajar,Ekor kembali ke dua puncak sejajar
+bitfinex_2026-04-17,bitfinex,2026-04-17,bitfinex,return,113,PQ,1,1,1,"28,35,37","28,35,37",Ekor masuk batas dua high lokal,Ekor menahan zona 28 dan 35
+bitfinex_2021-08-07,bitfinex,2021-08-07,bitfinex,return,125,PQ,1,1,1,"7,31,37","7,31,37",Ekor kembali antara high 7 dan 31,Ekor kembali ke zona dua puncak
+bitfinex_2024-10-21,bitfinex,2024-10-21,bitfinex,return,141,PQ,1,1,1,"14,32,37","16,32,37",Uji area dua high lama dengan ekor,Ekor menyentuh batas atas zona
+bitfinex_2026-07-08,bitfinex,2026-07-08,bitfinex,return,153,PQ,1,1,1,"15,29,31","15,22,31",Ekor menguji dua high sebelum reli,Koreksi pertama ke dua puncak lama
+bitfinex_2026-08-11,bitfinex,2026-08-11,bitfinex,return,154,PQ,1,1,1,"26,32,35","26,32,35",Ekor kembali ke puncak rentang bawah,Ekor ke puncak 26 dan 32 lalu naik
+bitfinex_2026-03-17,bitfinex,2026-03-17,bitfinex,return,162,PQ,1,1,1,"25,34,37","25,34,37",Turun ke zona dua puncak lalu bertahan,Ekor menahan zona puncak 25 dan 34
+bitstamp_2023-12-11,bitstamp,2023-12-11,bitstamp,return,124,UZ2,1,1,1,"13,29,35","13,29,35",Ekor masuk zona puncak lama ditutup di atas,Ekor menyentuh zona puncak 13 dan 29

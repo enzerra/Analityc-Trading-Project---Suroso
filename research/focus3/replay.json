@@ -1,0 +1,31 @@
+{
+  "start": "2021-06-18",
+  "end": "2026-12-14",
+  "candles": 2003,
+  "missing": 3,
+  "future_bars_changed": 32,
+  "prefix_mismatches": 0,
+  "profile": "09c610a4882f6112eda745929068126d26ee32b49c267dd1579f93f0b29612ea",
+  "support_bounce": {
+    "stage1": 332,
+    "focus3": 197,
+    "retained": 153
+  },
+  "resistance_rejection": {
+    "stage1": 242,
+    "focus3": 173,
+    "retained": 156
+  },
+  "bullish_retest": {
+    "stage1": 30,
+    "focus3": 11,
+    "retained": 7
+  },
+  "compared": 1620,
+  "stream_mismatches": 0,
+  "labels": {
+    "0": 1268,
+    "-1": 263,
+    "1": 89
+  }
+}

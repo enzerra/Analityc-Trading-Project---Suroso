@@ -1,0 +1,97 @@
+id	t	note
+001	N	Late range never breaks the earlier swing highs.
+002	N	Leg down persists with no late close through resistance.
+003	N	Late advance clears the midrange highs, but the intervening pullback reaches the prospective zone before D.
+004	N	The previous main ceiling is first cleared by D.
+005	N	Late rally leaves D well above the pre-rally range.
+006	N	D supplies the first strong close through the local ceiling.
+007	N	Break at 33 holds well above the prebreak range through D.
+008	N	Late candles remain below the previous swing highs.
+009	N	Late recovery never clears the main high at 21.
+010	N	Sideways finish remains below the descending swing highs.
+011	N	After the close above resistance at 31, bar 32 immediately revisits and closes below the zone.
+012	N	D's low stays above both peak wicks after the break at 37.
+013	N	Late closes stay below the repeated upper wicks.
+014	?	Bar 37 clears peak 32 and D revisits it, but the close remains below the nearby peak at 27.
+015	N	Recovery stalls below the earlier paired highs.
+016	N	Bar 37 revisits the local breakout zone before D.
+017	N	The decline extends without a close above resistance.
+018	N	Late bounce fails to reach the recent high near 29.
+019	N	The close at 36 clears local highs, but D holds well above that zone.
+020	N	Bar 37 sells off through the candidate zone before D.
+021	N	Late prices remain below the repeated highs near 30 and 31.
+022	N	Earlier post-break bars reach the old high before D.
+023	Y:26,33,37	Bar 37 closes over the paired local highs and D first reaches their band with a higher close.
+024	N	D declines while the main swing high remains unbroken.
+025	N	Late consolidation stays below the prior highs.
+026	N	Bar 35 wicks above the local highs without closing through them.
+027	N	D sells off and closes back below the paired highs.
+028	N	D's low stays above the earlier swing-high band.
+029	N	The late range forms beneath a fresh breakdown.
+030	N	Late candles consolidate below the previous falling highs.
+031	N	Late candles break the range downward.
+032	N	D extends the selloff from the upper range.
+033	N	D only rebounds within the ongoing decline.
+034	N	Several bars revisit the breakout area before D.
+035	N	Late rebound leaves the major high near 32 intact.
+036	N	Late candles extend the decline without a bullish break.
+037	N	Bar 37 already reaches the local range high after the break.
+038	N	The pullback reaches the earlier breakout area before D.
+039	N	D's low stays above the prebreak swing highs.
+040	N	Bar 37 wicks above the old high and closes back beneath it.
+041	N	D stays far above the base after the breakout at 34.
+042	N	The late bounce remains beneath the two upper swings.
+043	N	D makes the breakout close through the earlier high.
+044	N	D remains well below the high near bar 30.
+045	N	Bar 36 exceeds earlier highs only with a wick.
+046	N	The first pullback reaches the prior ceiling at 36, followed by a close below it.
+047	N	Late bounce remains below both earlier upper clusters.
+048	N	D holds well above resistance during the ongoing advance.
+049	N	Bars 33 and 34 already revisit the breakout area, and D stays above it.
+050	N	Late bounce remains below the earlier peaks.
+051	N	D extends the decline with no preceding upward break.
+052	?	Bar 37 clears the highs at 32 and 35, and D reverses 0.17 above the highest wick.
+053	N	The late bounce remains below the earlier major highs.
+054	N	Bar 35 reaches the old range cap before D.
+055	N	D continues the decline from the top and closes below nearby support.
+056	N	Late candles keep making lower highs.
+057	N	D stays above the small late ceiling and beneath the earlier major top.
+058	N	The earlier breakout area is revisited before D, whose close sits beneath it.
+059	N	Late recovery has one distinct local high before the last push.
+060	N	The rally leaves D far above the prebreak range.
+061	N	Upper range highs remain unbroken on a closing basis.
+062	N	Late candles remain below the range after its breakdown.
+063	N	The upper wicks in the late range remain unbroken on a closing basis.
+064	N	The late downtrend yields no bullish break.
+065	N	Late closes stay beneath the mid-chart swing highs.
+066	N	Bar 37 recovers but still closes below the two major highs.
+067	N	Bar 35 loses the zone after the breakout, and D closes lower.
+068	N	The late range remains under the main earlier ceiling.
+069	N	D closes below the prospective retest band.
+070	N	Late rebound stays below the larger earlier highs.
+071	N	Bar 37 clears the lower local high but remains below the paired high at 28.
+072	N	D is the first close through the repeated local upper wicks.
+073	N	Late recovery stays below the central top and the prior lower rebound wick.
+074	N	Closing prices never clear the opening high on the late recovery.
+075	N	The old upper range is revisited before D, and D closes back into it.
+076	N	After the break at 37, D's low remains far above the old highs.
+077	N	The late recovery leaves the earlier swing highs intact.
+078	N	Late closes stay below the repeated highs at the top of the range.
+079	N	Late prices continue consolidating under the upper range.
+080	Y:17,24,36	Bar 36 clears both near-equal highs, bar 37 stays above the pair, and D wicks into it then closes higher.
+081	N	Bar 37 already reaches the paired prebreak highs.
+082	N	Late rally remains beneath the two early peaks.
+083	N	D makes the breakout close through the repeated highs.
+084	N	Bar 37 fails to clear the upper resistance wick and D closes lower.
+085	N	D stays well above the former range after the late advance.
+086	N	Late prices fail to close above the established highs.
+087	N	D closes below the local breakout band.
+088	N	D wicks upward but the late range still has no close above resistance.
+089	N	D closes below the mid-chart resistance wicks after the rebound.
+090	N	Late consolidation stays below its highest wick.
+091	N	The late downtrend continues without a bullish break.
+092	N	D extends the decline below the upper range.
+093	N	Late bounce never reaches the earlier ceiling.
+094	N	Late candles break the range downward.
+095	N	Late bounce stays below the broken range.
+096	N	Late candles stay below resistance and fall again into D.

@@ -1,0 +1,5 @@
+# Pemeriksaan tambahan terhadap sapuan sumbu
+
+Pertahankan hasil uji terkunci pada 80 grafik Crypto.com dan Binance.US. Setelah hasilnya dibuka, gunakan grafik itu untuk menganalisis pola terlewat. Beberapa candle memiliki sumbu yang melampaui ekstrem yang jelas, lalu menutup kembali di sisi asal. Jalur tambahan menuntut sumbu minimum, level yang sebelumnya bertahan, dan penutupan kembali di dalam zona. Titik balik beradius satu hanya boleh menjadi acuan resistance bila sangat baru. Bullish Retest tidak ikut perubahan.
+
+Ambil seluruh 24 tanggal CoinGecko yang belum dinilai untuk kedua pola dan tidak masuk 80 tanggal sebelumnya. Pakai jendela harian 38 candle dengan volume positif. Kunci implementasi sebelum membuka dua suara. Bandingkan dengan versi 3.1.5 dan dengan revisi pertama, lalu laporkan konsensus, alarm palsu, temuan dan pola terlewat. Tanggal untuk Bullish Retest dapat beririsan. Jendela harga dapat beririsan dan sumber agregat CoinGecko merupakan uji transfer, bukan bursa tunggal. Simpan seluruh sinyal di lokal.

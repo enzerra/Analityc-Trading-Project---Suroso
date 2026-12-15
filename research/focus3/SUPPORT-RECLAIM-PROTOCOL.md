@@ -1,0 +1,7 @@
+# Uji internal Support Bounce pada Gemini dan Kraken
+
+Gunakan uji historis yang sudah dibuka untuk mengembangkan pemeriksaan lantai harga setelah sapuan sumbu. Revisi mempertahankan deteksi yang sudah kuat. Pantulan yang sebelumnya ditolak dapat diterima bila candle menyentuh kembali dasar yang bertahan dan menutup kuat, didukung pengujian berulang atau reaksi pada dasar yang jelas. Penutupan yang lemah sesudah sapuan tidak cukup.
+
+Bandingkan versi 3.1.5, kandidat sapuan lama, dan kandidat pemulihan pada grafik identik. Tiap grafik memuat 38 candle spot SOL/USD harian UTC. Ambil 36 tanggal acak dan 60 dekat lembah pada Gemini, serta 24 acak dan 48 dekat lembah pada Kraken. Seleksi hanya memakai OHLC. Tanggal akhir kedua panel berbeda satu sama lain dan dari 222 tanggal panel internal sebelumnya. Sebagian tanggal dan jendela sudah pernah dipakai pada bursa lain. Hasil adalah uji transfer historis, dengan kelompok acak dan dekat lembah dilaporkan terpisah.
+
+Dua penilai AI masing-masing menilai candle terakhir pada semua gambar anonim. Mereka membaca tanpa tanggal, sinyal mesin, dan jawaban pihak lain. Laporkan skor dari label tegas yang disepakati, bersama jumlah label yang tidak disepakati dan interval. Keberhasilan memerlukan recall ≥80% dan presisi minimal setara kandidat sebelumnya pada panel yang sama. Acuan lama 85% presisi dan 82% F1 tetap ditampilkan. Kunci kandidat sebelum membuka penilaian. Tidak ada sinyal individual di aplikasi. Resistance Rejection dan Bullish Retest menggunakan jadwal mereka sendiri.

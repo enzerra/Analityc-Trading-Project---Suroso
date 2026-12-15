@@ -1,0 +1,5 @@
+# Uji tambahan pada Bitstamp
+
+Setelah uji Kraken terbuka, tambahkan pemeriksaan pemulihan dasar yang sempat ditembus. Revisi hanya menerima sapuan baru dengan penutupan yang meyakinkan, retest yang sangat dekat dengan dasar yang sudah direbut kembali, atau konfirmasi dari dua lembah yang berdekatan. Tolak kondisi harga sudah menjauh dari dasar dan peningkatan recall yang bergantung pada banyak alarm baru.
+
+Kunci kandidat sebelum membaca dua suara Bitstamp. Panel berisi 72 grafik harian SOL/USD dari Bitstamp, 24 tanggal acak dan 48 dekat dasar berdasarkan harga. Keluarkan seluruh tanggal akhir Gemini, Kraken, dan tiga panel internal awal. Tanggal historis dapat beririsan dengan pekerjaan lain. Laporkan metrik revisi akhir dibanding kandidat sapuan lama pada semua grafik dan subkelompok. Uji ulang Kraken adalah hasil pengembangan. Keputusan per grafik tetap lokal. Ambang recall 80% harus dinilai bersama presisi yang minimal setara kandidat lama dan dibandingkan juga dengan target proyek 85% presisi serta 82% F1.

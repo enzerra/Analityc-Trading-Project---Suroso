@@ -1,0 +1,7 @@
+fold,subset,rule,engine,total,unknown,excluded_detections,n,positive,detected,tp,fp,fn,tn,precision,recall,f1,precision_low,precision_high,recall_low,recall_high,f1_low,f1_high,delay_bars,fp_per30,duplicates,duplicate_rate,pivot_both,target,paired_low,paired_high
+retest-unseen-replay,all,bullish_retest,wider,118,0,0,118,1,0,0,0,1,117,,0.0,0.0,,,0,0.793451,0.0,0.0,,,0,,0,0,,
+retest-unseen-replay,all,bullish_retest,eve,118,0,0,118,1,1,1,0,0,117,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,1.0,1.0,0,,0,0.0,1,1,1.0,1.0
+retest-unseen-replay,bitfinex,bullish_retest,wider,65,0,0,65,0,0,0,0,0,65,,,,,,,,,,,,0,,0,0,,
+retest-unseen-replay,bitfinex,bullish_retest,eve,65,0,0,65,0,0,0,0,0,65,,,,,,,,,,,,0,,0,0,,
+retest-unseen-replay,kraken,bullish_retest,wider,53,0,0,53,1,0,0,0,1,52,,0.0,0.0,,,0,0.793451,0.0,0.0,,,0,,0,0,,
+retest-unseen-replay,kraken,bullish_retest,eve,53,0,0,53,1,1,1,0,0,52,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,1.0,1.0,0,,0,0.0,1,1,1.0,1.0

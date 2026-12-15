@@ -1,0 +1,5 @@
+# Uji lanjutan Resistance Rejection pada Kraken
+
+Uji Gemini tetap disimpan pada versi pertama. Pakai kasus Gemini yang sudah dibuka untuk menguji dua perubahan. Penyaringan menolak kenaikan yang masih kuat saat penutupan atau pergerakan dangkal yang masih di bawah high sebelumnya. Aturan tambahan mengenali candle merah yang ditutup menjauh dari puncak rebound baru setelah menyentuh zonanya. Pivot kecil dalam dua hari terakhir memerlukan sumbu lebih jelas.
+
+Uji kandidat terkunci pada 72 grafik spot Kraken SOL/USD. Ambil 24 tanggal acak dan 48 tanggal dekat puncak berdasarkan OHLC. Keluarkan tanggal uji Gemini dan tiga panel internal sebelumnya. Sebagian konteks harga masih beririsan dengan histori pengembangan. Penilai AI terpisah membaca setiap grafik anonim dan menilai D. Skor memakai kesepakatan tegas dan membandingkan 3.1.5, revisi konteks dan revisi rebound pada grafik yang sama. Target adalah presisi 85%, recall 80%, F1 82%. Simpan detail individual lokal. Support Bounce dan Bullish Retest tidak diubah.

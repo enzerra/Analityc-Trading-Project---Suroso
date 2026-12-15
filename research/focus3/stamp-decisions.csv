@@ -1,0 +1,289 @@
+day,id,fold,stratum,reviewers,rule,label,a,b,a_marks,b_marks,a_note,b_note,old,old_outcome,old_marks,old_aligned,old_reason,new,new_outcome,new_marks,new_aligned,new_reason,state,reason
+2024-08-23,1,bitstamp,random,UZ2,support_bounce,0,0,0,,,Naik dari tengah rentang kecil,Baru menembus rentang pendek,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-08-23,1,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Naik dari tengah rentang kecil,Baru menembus rentang pendek,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-03-24,2,bitstamp,random,UZ2,support_bounce,0,0,0,,,Merah belum mencapai dasar 29,Merah di atas dasar 29,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2023-03-24,2,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Merah belum mencapai dasar 29,Merah di atas dasar 29,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-08-12,3,bitstamp,random,UZ2,support_bounce,0,0,0,,,Ekor 37 lebih dahulu ke area 31,Area 25 tersentuh 37,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-08-12,3,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Ekor 37 lebih dahulu ke area 31,Area 25 tersentuh 37,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2026-07-12,4,bitstamp,random,UZ2,support_bounce,-1,-1,-1,,,Uji dangkal low 34 dengan doji,Ekor dekat dasar pendek 34,1,?,34,,intact pivot recovery,1,?,34,,intact pivot recovery,CONFIRMED,intact pivot recovery
+2026-07-12,4,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Uji dangkal low 34 dengan doji,Ekor dekat dasar pendek 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-12-23,5,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Menyamai 35 tapi ayunan belum jelas,Hijau dari dasar 35 yang belum mapan,1,?,35,,intact pivot recovery,1,?,35,,intact pivot recovery,CONFIRMED,intact pivot recovery
+2024-12-23,5,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Menyamai 35 tapi ayunan belum jelas,Hijau dari dasar 35 yang belum mapan,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-05-11,6,bitstamp,return,UZ2,support_bounce,0,0,0,,,Terus naik di atas high lama,Masih jauh di atas 14,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-05-11,6,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Terus naik di atas high lama,Masih jauh di atas 14,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2026-09-19,7,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor dekat 15 tapi puncak kedua lebih rendah,Ekor dekat 15 namun 25 lebih rendah,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-09-19,7,bitstamp,return,UZ2,bullish_retest,-1,-1,-1,,,Ekor dekat 15 tapi puncak kedua lebih rendah,Ekor dekat 15 namun 25 lebih rendah,0,?,"18,25,37",,pair broken,0,?,"18,25,37",,pair broken,FORMING,pair broken
+2023-06-30,8,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor masuk 30–33 dengan lembah tipis,Puncak 30 dan 33 dangkal,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-06-30,8,bitstamp,return,UZ2,bullish_retest,-1,-1,-1,,,Ekor masuk 30–33 dengan lembah tipis,Puncak 30 dan 33 dangkal,0,?,,,no recent breakout,0,?,,,no recent breakout,REJECTED,no recent breakout
+2026-09-23,9,bitstamp,return,UZ2,support_bounce,0,0,0,,,High 33 tunggal di atas rentang,Puncak 11 diuji 34,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-09-23,9,bitstamp,return,UZ2,bullish_retest,0,0,0,,,High 33 tunggal di atas rentang,Puncak 11 diuji 34,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2026-01-16,10,bitstamp,random,UZ2,support_bounce,0,0,0,,,Ekor 37 telah turun ke high 28,Ekor 37 sudah menyentuh 28,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-01-16,10,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Ekor 37 telah turun ke high 28,Ekor 37 sudah menyentuh 28,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2022-11-20,11,bitstamp,support,UZ2,support_bounce,0,0,0,,,Merah dekat dasar 32 tanpa pulih,Menutup di bawah dasar 27,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2022-11-20,11,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Merah dekat dasar 32 tanpa pulih,Menutup di bawah dasar 27,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-10-31,12,bitstamp,support,UZ2,support_bounce,0,0,0,,,Datar setelah low baru 37,Datar setelah penurunan 36,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-10-31,12,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Datar setelah low baru 37,Datar setelah penurunan 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-01-27,13,bitstamp,random,UZ2,support_bounce,0,0,0,,,Naik dari low 34,Naik dari dasar 34,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-01-27,13,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Naik dari low 34,Naik dari dasar 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-01-18,14,bitstamp,random,UZ2,support_bounce,0,0,0,,,Turun di bawah high 26,Merah jatuh tanpa pemulihan,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2026-01-18,14,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Turun di bawah high 26,Merah jatuh tanpa pemulihan,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2024-03-03,15,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor mendekati 20 tetapi pasangan kurang rata,Ekor masih di atas puncak 20,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-03-03,15,bitstamp,return,UZ2,bullish_retest,-1,-1,0,,,Ekor mendekati 20 tetapi pasangan kurang rata,Ekor masih di atas puncak 20,0,?,,,no recent breakout,0,?,,,no recent breakout,REJECTED,no recent breakout
+2025-07-19,16,bitstamp,return,UZ2,support_bounce,0,0,0,,,Doji di puncak reli,Tetap di atas puncak 30,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-07-19,16,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Doji di puncak reli,Tetap di atas puncak 30,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2023-08-26,17,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Di antara low 29 dan 34 pantulan tipis,Ekor di antara 29 dan 34,0,?,,,small or displaced response,0,?,,,small or displaced response,REJECTED,small or displaced response
+2023-08-26,17,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Di antara low 29 dan 34 pantulan tipis,Ekor di antara 29 dan 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2022-12-14,18,bitstamp,random,UZ2,support_bounce,0,0,0,,,Datar tanpa uji low 36,Datar di atas ekor 36,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2022-12-14,18,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Datar tanpa uji low 36,Datar di atas ekor 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2022-11-28,19,bitstamp,support,UZ2,support_bounce,1,1,1,32,32,Ekor sejajar 32 pulih,Ekor tepat menguji dasar 32,1,TP,32,1,intact pivot recovery,1,TP,32,1,intact pivot recovery,CONFIRMED,intact pivot recovery
+2022-11-28,19,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor sejajar 32 pulih,Ekor tepat menguji dasar 32,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-09-29,20,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor 37 sama rendah ke area 33,Ekor 36 sudah mencapai 33,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-09-29,20,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Ekor 37 sama rendah ke area 33,Ekor 36 sudah mencapai 33,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2025-11-16,21,bitstamp,support,UZ2,support_bounce,0,0,0,,,Low baru tanpa pemulihan,Dasar baru belum mapan,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2025-11-16,21,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Low baru tanpa pemulihan,Dasar baru belum mapan,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-05-25,22,bitstamp,support,UZ2,support_bounce,-1,0,-1,,,Doji setelah dasar baru 37,Pulih tipis di bawah 35,0,?,,,breached,0,?,,,breached,REJECTED,breached
+2023-05-25,22,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Doji setelah dasar baru 37,Pulih tipis di bawah 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-05-21,23,bitstamp,support,UZ2,support_bounce,0,0,0,,,Menembus dasar 29,Turun menembus 29,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2023-05-21,23,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Menembus dasar 29,Turun menembus 29,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-08-03,24,bitstamp,support,UZ2,support_bounce,-1,0,-1,,,Ekor tidak mencapai 36,Ekor ke dasar 33 setelah jebol,0,?,,,small or displaced response,0,?,,,small or displaced response,REJECTED,small or displaced response
+2026-08-03,24,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor tidak mencapai 36,Ekor ke dasar 33 setelah jebol,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-12-21,25,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor sedikit di atas puncak 32,Ekor di atas zona 26 dan 32,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-12-21,25,bitstamp,return,UZ2,bullish_retest,-1,-1,0,,,Ekor sedikit di atas puncak 32,Ekor di atas zona 26 dan 32,0,?,"26,32,37",,pair broken,0,?,"26,32,37",,pair broken,FORMING,pair broken
+2023-09-07,26,bitstamp,support,UZ2,support_bounce,-1,1,-1,"32,36",,Uji lantai 32 dan 36 lalu hijau,Pantul kecil di sekitar dasar 32,1,?,32,,intact pivot recovery,1,?,32,,intact pivot recovery,CONFIRMED,intact pivot recovery
+2023-09-07,26,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Uji lantai 32 dan 36 lalu hijau,Pantul kecil di sekitar dasar 32,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-09-15,27,bitstamp,random,UZ2,support_bounce,0,0,0,,,Masih naik dari dasar 34,Naik bertahap dari 34,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-09-15,27,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Masih naik dari dasar 34,Naik bertahap dari 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-03-09,28,bitstamp,support,UZ2,support_bounce,0,0,0,,,Merah tutup di low 29,Tidak pulih di 29,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2025-03-09,28,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Merah tutup di low 29,Tidak pulih di 29,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-07-15,29,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor kembali ke area puncak 33,Baru melampaui puncak 25,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-07-15,29,bitstamp,return,UZ2,bullish_retest,-1,1,0,"29,33,37",,Ekor kembali ke area puncak 33,Baru melampaui puncak 25,0,?,,,secondary highs,0,?,,,secondary highs,REJECTED,secondary highs
+2024-04-16,30,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Ekor mendekati 35 tanpa pemulihan kuat,Ekor belum sampai dasar 35,0,?,,,small or displaced response,0,?,,,small or displaced response,REJECTED,small or displaced response
+2024-04-16,30,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor mendekati 35 tanpa pemulihan kuat,Ekor belum sampai dasar 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-10-27,31,bitstamp,return,UZ2,support_bounce,0,0,0,,,Dekat 32 tanpa pasangan meyakinkan,Merah kecil dekat puncak 24,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-10-27,31,bitstamp,return,UZ2,bullish_retest,-1,-1,0,,,Dekat 32 tanpa pasangan meyakinkan,Merah kecil dekat puncak 24,0,?,,,secondary highs,0,?,,,secondary highs,REJECTED,secondary highs
+2026-04-07,32,bitstamp,support,UZ2,support_bounce,-1,-1,1,,29,Hijau panjang dekat area 29 di atas 33,Kembali kuat dari dasar 29,1,?,36,,intact pivot recovery,1,?,36,,intact pivot recovery,CONFIRMED,intact pivot recovery
+2026-04-07,32,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Hijau panjang dekat area 29 di atas 33,Kembali kuat dari dasar 29,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-05-17,33,bitstamp,return,UZ2,support_bounce,0,0,0,,,High 28 belum ditembus sebelum 38,Baru melewati zona 14 dan 28,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-05-17,33,bitstamp,return,UZ2,bullish_retest,0,0,0,,,High 28 belum ditembus sebelum 38,Baru melewati zona 14 dan 28,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-07-11,34,bitstamp,random,UZ2,support_bounce,0,0,0,,,Ekor 37 lebih dekat ke 29,Jauh di atas puncak 29,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-07-11,34,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Ekor 37 lebih dekat ke 29,Jauh di atas puncak 29,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-01-09,35,bitstamp,random,UZ2,support_bounce,0,0,0,,,Koreksi di atas ekor 37,Zona 10 sudah tersentuh 36,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-01-09,35,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Koreksi di atas ekor 37,Zona 10 sudah tersentuh 36,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2025-01-03,36,bitstamp,random,UZ2,support_bounce,0,0,0,,,Masih jauh di atas high 29,Tidak kembali ke puncak 29,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-01-03,36,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Masih jauh di atas high 29,Tidak kembali ke puncak 29,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2026-04-03,37,bitstamp,support,UZ2,support_bounce,-1,-1,1,,33,Mengulang area 33 sesudah sapuan 37,Hijau dari dasar 33 setelah sapuan,0,?,,,small or displaced response,0,?,,,small or displaced response,REJECTED,small or displaced response
+2026-04-03,37,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Mengulang area 33 sesudah sapuan 37,Hijau dari dasar 33 setelah sapuan,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-05-03,38,bitstamp,random,UZ2,support_bounce,0,0,0,,,Koreksi jauh dari low 34,Tidak mencapai dasar 34,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-05-03,38,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Koreksi jauh dari low 34,Tidak mencapai dasar 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-01-24,39,bitstamp,random,UZ2,support_bounce,0,0,0,,,Doji di atas low 34,Jauh di atas puncak 20,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-01-24,39,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Doji di atas low 34,Jauh di atas puncak 20,0,TN,"17,20,32",,pair broken,0,TN,"17,20,32",,pair broken,FORMING,pair broken
+2025-08-10,40,bitstamp,random,UZ2,support_bounce,0,0,0,,,Naik jauh dari 33,Pemulihan masih di bawah 25,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-08-10,40,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Naik jauh dari 33,Pemulihan masih di bawah 25,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-06-19,41,bitstamp,support,UZ2,support_bounce,1,1,1,"24,32","24,33",Ekor kembali ke lantai ganda,Ekor menahan lantai 24 dan 33,1,TP,32,1,intact pivot recovery,1,TP,32,1,intact pivot recovery,CONFIRMED,intact pivot recovery
+2025-06-19,41,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor kembali ke lantai ganda,Ekor menahan lantai 24 dan 33,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-04-23,42,bitstamp,return,UZ2,support_bounce,0,0,0,,,Dekat high 9 tapi pasangan lemah,Hanya puncak 9 yang tinggi,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-04-23,42,bitstamp,return,UZ2,bullish_retest,-1,-1,0,,,Dekat high 9 tapi pasangan lemah,Hanya puncak 9 yang tinggi,0,?,,,earlier contact,0,?,,,earlier contact,REJECTED,earlier contact
+2024-12-01,43,bitstamp,random,UZ2,support_bounce,0,0,0,,,Masih di atas low 33,Datar di atas dasar 33,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-12-01,43,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Masih di atas low 33,Datar di atas dasar 33,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-08-13,44,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor 36 sudah mendekati 30,Belum jelas menyentuh 24 dan 30,0,TN,,,breached,0,TN,,,breached,REJECTED,breached
+2026-08-13,44,bitstamp,return,UZ2,bullish_retest,-1,0,-1,,,Ekor 36 sudah mendekati 30,Belum jelas menyentuh 24 dan 30,0,?,,,secondary highs,0,?,,,secondary highs,REJECTED,secondary highs
+2023-02-19,45,bitstamp,random,UZ2,support_bounce,0,0,0,,,Naik tanpa menguji dasar 35,Naik menuju puncak lama,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-02-19,45,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Naik tanpa menguji dasar 35,Naik menuju puncak lama,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-07-17,46,bitstamp,random,UZ2,support_bounce,-1,1,-1,34,,Sapu low 34 dan pulih,Ekor melewati dasar 34,1,?,34,,intact pivot recovery,1,?,34,,intact pivot recovery,CONFIRMED,intact pivot recovery
+2026-07-17,46,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Sapu low 34 dan pulih,Ekor melewati dasar 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2022-11-23,47,bitstamp,support,UZ2,support_bounce,-1,0,-1,,,Baru bangkit dari low 37,Pulih dari konsolidasi di dasar 24,0,?,,,breached,0,?,,,breached,REJECTED,breached
+2022-11-23,47,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Baru bangkit dari low 37,Pulih dari konsolidasi di dasar 24,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-12-12,48,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor 37 sudah ke high 12,Puncak lama sudah diuji 37,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2023-12-12,48,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Ekor 37 sudah ke high 12,Puncak lama sudah diuji 37,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-07-18,49,bitstamp,random,UZ2,support_bounce,-1,-1,-1,,,Ekor dekat 33 setelah 37 lebih rendah,Dekat 33 setelah disapu kemarin,0,?,,,small or displaced response,0,?,,,small or displaced response,REJECTED,small or displaced response
+2026-07-18,49,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Ekor dekat 33 setelah 37 lebih rendah,Dekat 33 setelah disapu kemarin,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-06-23,50,bitstamp,support,UZ2,support_bounce,0,0,0,,,Baru memantul dari low 37,Pembalikan dari dasar baru 37,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-06-23,50,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Baru memantul dari low 37,Pembalikan dari dasar baru 37,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2022-10-31,51,bitstamp,random,UZ2,support_bounce,0,0,0,,,Low 36 sudah mendekati 24,Masih jauh di atas 34,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2022-10-31,51,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Low 36 sudah mendekati 24,Masih jauh di atas 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-01-05,52,bitstamp,return,UZ2,support_bounce,0,0,0,,,Tidak kembali ke high 27,Koreksi belum mencapai 27,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-01-05,52,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Tidak kembali ke high 27,Koreksi belum mencapai 27,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2024-04-19,53,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Ekor sejajar 35–37 tanpa ayunan kuat,Ekor ke lantai sempit 35,1,?,35,,intact pivot recovery,1,?,35,,intact pivot recovery,CONFIRMED,intact pivot recovery
+2024-04-19,53,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor sejajar 35–37 tanpa ayunan kuat,Ekor ke lantai sempit 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-07-18,54,bitstamp,return,UZ2,support_bounce,0,0,0,,,High 34 sudah diuji 37,Puncak 31 tersentuh 37,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-07-18,54,bitstamp,return,UZ2,bullish_retest,0,0,0,,,High 34 sudah diuji 37,Puncak 31 tersentuh 37,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2022-09-30,55,bitstamp,random,UZ2,support_bounce,0,0,0,,,Di tengah rentang setelah ekor 36,Belum sampai dasar 36,0,TN,,,breached,0,TN,,,breached,REJECTED,breached
+2022-09-30,55,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Di tengah rentang setelah ekor 36,Belum sampai dasar 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2022-10-14,56,bitstamp,random,UZ2,support_bounce,0,0,0,,,Tutup di bawah dasar 15,Menutup di bawah dasar 15,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2022-10-14,56,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Tutup di bawah dasar 15,Menutup di bawah dasar 15,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-03-14,57,bitstamp,return,UZ2,support_bounce,0,0,0,,,Lanjut naik di atas 32,Terus menjauh dari 32,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-03-14,57,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Lanjut naik di atas 32,Terus menjauh dari 32,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-06-16,58,bitstamp,return,UZ2,support_bounce,0,0,0,,,Datar di atas high 30,Datar di atas puncak 34,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-06-16,58,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Datar di atas high 30,Datar di atas puncak 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-09-24,59,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor 36 lebih dekat ke 27,Ekor 36 lebih dahulu turun,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2024-09-24,59,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Ekor 36 lebih dekat ke 27,Ekor 36 lebih dahulu turun,0,TN,"24,27,33",,pair broken,0,TN,"24,27,33",,pair broken,FORMING,pair broken
+2024-09-21,60,bitstamp,return,UZ2,support_bounce,0,0,0,,,Low 37 lebih dekat ke 30,Naik dari zona 30,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-09-21,60,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Low 37 lebih dekat ke 30,Naik dari zona 30,0,TN,"27,30,36",,pair broken,0,TN,"27,30,36",,pair broken,FORMING,pair broken
+2026-09-22,61,bitstamp,return,UZ2,support_bounce,0,0,0,,,Doji di atas high 34,Puncak 12 sudah tersentuh 35,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-09-22,61,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Doji di atas high 34,Puncak 12 sudah tersentuh 35,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2026-11-16,62,bitstamp,support,UZ2,support_bounce,0,0,0,,,Datar di atas dasar baru 37,Sedikit turun setelah 37,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-11-16,62,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Datar di atas dasar baru 37,Sedikit turun setelah 37,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-12-22,63,bitstamp,support,UZ2,support_bounce,0,0,0,,,Low 36 belum jadi ayunan jelas,Datar dekat dasar baru 36,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2024-12-22,63,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Low 36 belum jadi ayunan jelas,Datar dekat dasar baru 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-08-28,64,bitstamp,support,UZ2,support_bounce,1,1,1,27,27,Ekor kembali ke 27 lalu pulih,Ekor menahan kembali area 27,1,TP,27,1,held closing floor,1,TP,27,1,held closing floor,CONFIRMED,held closing floor
+2023-08-28,64,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor kembali ke 27 lalu pulih,Ekor menahan kembali area 27,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-08-02,65,bitstamp,support,UZ2,support_bounce,-1,0,-1,,,Lantai 34 sudah ditembus 37,Hijau setelah 37 melewati 34,0,?,,,small or displaced response,0,?,,,small or displaced response,REJECTED,small or displaced response
+2026-08-02,65,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Lantai 34 sudah ditembus 37,Hijau setelah 37 melewati 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-05-24,66,bitstamp,support,UZ2,support_bounce,0,0,0,,,Turun ke low baru,Membuat titik rendah baru,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2023-05-24,66,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Turun ke low baru,Membuat titik rendah baru,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-08-25,67,bitstamp,random,UZ2,support_bounce,0,0,0,,,Penolakan besar di area 27,Merah panjang dari puncak 37,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-08-25,67,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Penolakan besar di area 27,Merah panjang dari puncak 37,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-04-30,68,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Dekat low 21 tutup merah lemah,Mencapai 21 namun badan turun besar,0,?,,,weak close,0,?,,,weak close,REJECTED,weak close
+2024-04-30,68,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Dekat low 21 tutup merah lemah,Mencapai 21 namun badan turun besar,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-02-27,69,bitstamp,support,UZ2,support_bounce,-1,0,-1,,,Ekor belum mencapai dasar 24,Ekor menyapu dasar baru 36,0,?,,,no nearby pivot,0,?,,,no nearby pivot,REJECTED,no nearby pivot
+2023-02-27,69,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor belum mencapai dasar 24,Ekor menyapu dasar baru 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-06-23,70,bitstamp,support,UZ2,support_bounce,0,0,0,,,Tutup tepat di bawah rentang 36,Tidak pulih dari dasar 33,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2024-06-23,70,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Tutup tepat di bawah rentang 36,Tidak pulih dari dasar 33,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-09-16,71,bitstamp,return,UZ2,support_bounce,0,0,0,,,Jauh di atas high 20,Jauh di atas puncak 20,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2025-09-16,71,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Jauh di atas high 20,Jauh di atas puncak 20,0,TN,"16,20,32",,pair broken,0,TN,"16,20,32",,pair broken,FORMING,pair broken
+2025-02-20,72,bitstamp,random,UZ2,support_bounce,0,0,0,,,Naik dari dasar baru 36,Dasar 36 terlalu baru,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-02-20,72,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Naik dari dasar baru 36,Dasar 36 terlalu baru,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-11-21,73,bitstamp,support,UZ2,support_bounce,0,0,0,,,Low baru tutup sejajar 34,Tutup di bawah 34,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2025-11-21,73,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Low baru tutup sejajar 34,Tutup di bawah 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-01-29,74,bitstamp,support,UZ2,support_bounce,0,0,0,,,Belum ke ekstrem 34,Jatuh ke bawah 34,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2026-01-29,74,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Belum ke ekstrem 34,Jatuh ke bawah 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-07-01,75,bitstamp,random,UZ2,support_bounce,0,0,0,,,Merah di atas low 34,Koreksi masih di atas 33,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-07-01,75,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Merah di atas low 34,Koreksi masih di atas 33,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2022-12-22,76,bitstamp,random,UZ2,support_bounce,0,0,0,,,Tutup dekat dasar 35 tanpa ekor,Tutup dekat minimum 35,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2022-12-22,76,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Tutup dekat dasar 35 tanpa ekor,Tutup dekat minimum 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-07-25,77,bitstamp,random,UZ2,support_bounce,0,0,0,,,Dekat 30 tapi zona pendamping kurang jelas,Di atas puncak 30,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2024-07-25,77,bitstamp,random,UZ2,bullish_retest,-1,-1,0,,,Dekat 30 tapi zona pendamping kurang jelas,Di atas puncak 30,0,?,,,no recent breakout,0,?,,,no recent breakout,REJECTED,no recent breakout
+2024-10-05,78,bitstamp,random,UZ2,support_bounce,0,0,0,,,Doji setelah pulih dari 36,Datar jauh dari dasar 36,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-10-05,78,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Doji setelah pulih dari 36,Datar jauh dari dasar 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-12-03,79,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor menyentuh dua puncak sejajar,Ekor menyentuh 24 namun 30 lebih rendah,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-12-03,79,bitstamp,return,UZ2,bullish_retest,-1,1,-1,"24,34,37",,Ekor menyentuh dua puncak sejajar,Ekor menyentuh 24 namun 30 lebih rendah,0,?,,,secondary highs,0,?,,,secondary highs,REJECTED,secondary highs
+2025-11-20,80,bitstamp,support,UZ2,support_bounce,-1,-1,0,,,Mendekati 35 tanpa pemulihan jelas,Tertekan di dasar baru 35,0,?,,,breached,0,?,,,breached,REJECTED,breached
+2025-11-20,80,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Mendekati 35 tanpa pemulihan jelas,Tertekan di dasar baru 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-02-03,81,bitstamp,support,UZ2,support_bounce,0,0,0,,,Tutup di dasar rentang baru,Hampir tanpa ekor dekat 35,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2026-02-03,81,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Tutup di dasar rentang baru,Hampir tanpa ekor dekat 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-04-22,82,bitstamp,return,UZ2,support_bounce,0,0,0,,,High 33 sudah diuji 36,Zona 28 sudah diuji 36,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2025-04-22,82,bitstamp,return,UZ2,bullish_retest,0,0,0,,,High 33 sudah diuji 36,Zona 28 sudah diuji 36,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2022-10-20,83,bitstamp,support,UZ2,support_bounce,0,0,0,,,Menyamai 31 tanpa pemulihan,Tutup dekat minimum 31,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2022-10-20,83,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Menyamai 31 tanpa pemulihan,Tutup dekat minimum 31,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2022-11-12,84,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Mendekati low 35 pantulan lemah,Dekat 35 dengan pemulihan kecil,0,?,,,no nearby pivot,0,?,,,no nearby pivot,REJECTED,no nearby pivot
+2022-11-12,84,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Mendekati low 35 pantulan lemah,Dekat 35 dengan pemulihan kecil,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-10-19,85,bitstamp,random,UZ2,support_bounce,0,0,0,,,Naik menuju puncak 18,Baru mendekati puncak 18,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-10-19,85,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Naik menuju puncak 18,Baru mendekati puncak 18,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-11-01,86,bitstamp,support,UZ2,support_bounce,0,0,0,,,Merah dekat low baru 36,Turun dekat dasar baru 36,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2026-11-01,86,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Merah dekat low baru 36,Turun dekat dasar baru 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-06-24,87,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Sapu 32 dalam tren turun berlanjut,Sapu dasar sempit 32 dan 35,1,?,32,,sweep reclaimed,1,?,32,,sweep reclaimed,CONFIRMED,sweep reclaimed
+2024-06-24,87,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Sapu 32 dalam tren turun berlanjut,Sapu dasar sempit 32 dan 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-09-17,88,bitstamp,return,UZ2,support_bounce,0,0,0,,,Naik di atas ekor 36,Dasar 36 belum mapan,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2025-09-17,88,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Naik di atas ekor 36,Dasar 36 belum mapan,0,TN,"15,19,31",,pair broken,0,TN,"15,19,31",,pair broken,FORMING,pair broken
+2026-01-30,89,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Sapu jauh 33 dan pulih tipis,Sapu dalam 33 tanpa pulih kuat,0,?,,,no nearby pivot,0,?,,,no nearby pivot,REJECTED,no nearby pivot
+2026-01-30,89,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Sapu jauh 33 dan pulih tipis,Sapu dalam 33 tanpa pulih kuat,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-05-09,90,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor belum mencapai 24,Di atas puncak 24 dan 30,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-05-09,90,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Ekor belum mencapai 24,Di atas puncak 24 dan 30,0,TN,"27,30,37",,pair broken,0,TN,"27,30,37",,pair broken,FORMING,pair broken
+2023-04-13,91,bitstamp,return,UZ2,support_bounce,0,0,0,,,Dekat 14 tapi high 11 jauh lebih tinggi,Ekor menyentuh dua puncak berdekatan,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-04-13,91,bitstamp,return,UZ2,bullish_retest,-1,-1,1,,"11,14,37",Dekat 14 tapi high 11 jauh lebih tinggi,Ekor menyentuh dua puncak berdekatan,0,?,"24,30,36",,pair broken,0,?,"24,30,36",,pair broken,FORMING,pair broken
+2026-07-10,92,bitstamp,random,UZ2,support_bounce,0,0,0,,,High 27 sudah diuji 36,Zona 13 diuji sebelumnya,0,TN,,,breached,0,TN,,,breached,REJECTED,breached
+2026-07-10,92,bitstamp,random,UZ2,bullish_retest,0,0,0,,,High 27 sudah diuji 36,Zona 13 diuji sebelumnya,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-08-16,93,bitstamp,random,UZ2,support_bounce,0,0,0,,,Low 37 sudah menguji 32,Pantulan di atas dasar 33,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-08-16,93,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Low 37 sudah menguji 32,Pantulan di atas dasar 33,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-06-08,94,bitstamp,random,UZ2,support_bounce,-1,0,-1,,,Dasar 23 telah ditembus 37,Sapu dalam 23 setelah 37 turun,0,?,,,no nearby pivot,0,?,,,no nearby pivot,REJECTED,no nearby pivot
+2023-06-08,94,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Dasar 23 telah ditembus 37,Sapu dalam 23 setelah 37 turun,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2025-04-24,95,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor kembali di antara puncak 8 dan 35,Ekor ke 8 namun 33 lebih rendah,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-04-24,95,bitstamp,return,UZ2,bullish_retest,-1,1,-1,"8,35,36",,Ekor kembali di antara puncak 8 dan 35,Ekor ke 8 namun 33 lebih rendah,0,?,,,earlier contact,0,?,,,earlier contact,REJECTED,earlier contact
+2024-08-24,96,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor dekat high rentang 26–28,Naik menuju puncak 22,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-08-24,96,bitstamp,return,UZ2,bullish_retest,-1,1,0,"26,28,37",,Ekor dekat high rentang 26–28,Naik menuju puncak 22,0,?,,,secondary highs,0,?,,,secondary highs,REJECTED,secondary highs
+2026-11-12,97,bitstamp,support,UZ2,support_bounce,0,0,0,,,Low baru tren turun,Turun ke titik terendah baru,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2026-11-12,97,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Low baru tren turun,Turun ke titik terendah baru,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-05-13,98,bitstamp,support,UZ2,support_bounce,1,1,1,3,"3,20",Ekor pulih sejajar dasar awal,Ekor panjang dekat lantai lama,1,TP,20,0,intact pivot recovery,1,TP,20,0,intact pivot recovery,CONFIRMED,intact pivot recovery
+2023-05-13,98,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor pulih sejajar dasar awal,Ekor panjang dekat lantai lama,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2022-10-12,99,bitstamp,support,UZ2,support_bounce,1,1,1,17,"3,17",Sapu low 17 lalu hijau,Sapu dasar berulang lalu pulih,1,TP,17,1,intact pivot recovery,1,TP,17,1,intact pivot recovery,CONFIRMED,intact pivot recovery
+2022-10-12,99,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Sapu low 17 lalu hijau,Sapu dasar berulang lalu pulih,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-07-29,100,bitstamp,random,UZ2,support_bounce,0,0,0,,,Penolakan atas di puncak,Datar di puncak rentang,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-07-29,100,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Penolakan atas di puncak,Datar di puncak rentang,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-05-23,101,bitstamp,support,UZ2,support_bounce,-1,0,-1,,,Baru pulih setelah tembus 27,Pulih setelah dasar 27 jebol,0,?,,,breached,0,?,,,breached,REJECTED,breached
+2023-05-23,101,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Baru pulih setelah tembus 27,Pulih setelah dasar 27 jebol,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-10-23,102,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Sedikit di atas 33 dengan ekor pendek,Belum sepenuhnya mencapai 33,0,?,,,weak close,0,?,,,weak close,REJECTED,weak close
+2026-10-23,102,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Sedikit di atas 33 dengan ekor pendek,Belum sepenuhnya mencapai 33,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-04-06,103,bitstamp,random,UZ2,support_bounce,0,0,0,,,Menembus dasar 12 dan 35,Jebol dasar 12 dan 35,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2025-04-06,103,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Menembus dasar 12 dan 35,Jebol dasar 12 dan 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-07-06,104,bitstamp,support,UZ2,support_bounce,1,1,1,26,26,Hijau panjang setelah uji ulang 26,Ekor panjang menahan dasar 26,1,TP,26,1,intact pivot recovery,1,TP,26,1,intact pivot recovery,CONFIRMED,intact pivot recovery
+2024-07-06,104,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Hijau panjang setelah uji ulang 26,Ekor panjang menahan dasar 26,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2026-10-26,105,bitstamp,random,UZ2,support_bounce,-1,-1,0,,,Dekat 30 setelah sapuan 36,Lemah setelah uji 36,0,?,,,weak recovery,0,?,,,weak recovery,REJECTED,weak recovery
+2026-10-26,105,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Dekat 30 setelah sapuan 36,Lemah setelah uji 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-11-20,106,bitstamp,return,UZ2,support_bounce,0,0,0,,,Low belum mencapai 30,Masih di atas puncak 30,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-11-20,106,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Low belum mencapai 30,Masih di atas puncak 30,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-07-13,107,bitstamp,return,UZ2,support_bounce,0,0,0,,,Area 25 telah disentuh 36,Ekor 36 sudah menyentuh 25,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-07-13,107,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Area 25 telah disentuh 36,Ekor 36 sudah menyentuh 25,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2026-11-22,108,bitstamp,support,UZ2,support_bounce,-1,0,-1,,,Doji di atas low 37,Ekor di atas dasar 32,0,?,,,small or displaced response,0,?,,,small or displaced response,REJECTED,small or displaced response
+2026-11-22,108,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Doji di atas low 37,Ekor di atas dasar 32,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-06-26,109,bitstamp,random,UZ2,support_bounce,0,0,0,,,Doji jauh dari ekstrem 36,Datar di atas dasar 36,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-06-26,109,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Doji jauh dari ekstrem 36,Datar di atas dasar 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-07-15,110,bitstamp,return,UZ2,support_bounce,-1,-1,-1,,,Ekor dekat 35 tetapi lembah pendek,Ekor dekat dasar kecil 35,1,?,35,,intact pivot recovery,1,?,35,,intact pivot recovery,CONFIRMED,intact pivot recovery
+2025-07-15,110,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Ekor dekat 35 tetapi lembah pendek,Ekor dekat dasar kecil 35,0,TN,,,earlier contact,0,TN,,,earlier contact,REJECTED,earlier contact
+2023-02-21,111,bitstamp,return,UZ2,support_bounce,0,0,0,,,Tutup di bawah high 19,Puncak 16 belum dilampaui,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-02-21,111,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Tutup di bawah high 19,Puncak 16 belum dilampaui,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2024-08-10,112,bitstamp,random,UZ2,support_bounce,0,0,0,,,Di atas dasar 33 tanpa uji,Koreksi dangkal dari 36,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-08-10,112,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Di atas dasar 33 tanpa uji,Koreksi dangkal dari 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-07-01,113,bitstamp,return,UZ2,support_bounce,0,0,0,,,Low 37 sudah ke high 31,Puncak 29 tersentuh 37,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-07-01,113,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Low 37 sudah ke high 31,Puncak 29 tersentuh 37,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-01-25,114,bitstamp,random,UZ2,support_bounce,0,0,0,,,Koreksi di atas low 36,Dasar 21 sudah ditembus,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-01-25,114,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Koreksi di atas low 36,Dasar 21 sudah ditembus,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-09-18,115,bitstamp,random,UZ2,support_bounce,0,0,0,,,Baru menembus high 16,Baru menembus puncak 16,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-09-18,115,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Baru menembus high 16,Baru menembus puncak 16,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-04-24,116,bitstamp,random,UZ2,support_bounce,0,0,0,,,Tutup kembali di bawah high 34,Koreksi di atas dasar 33,0,TN,,,no nearby pivot,0,TN,,,no nearby pivot,REJECTED,no nearby pivot
+2024-04-24,116,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Tutup kembali di bawah high 34,Koreksi di atas dasar 33,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-09-15,117,bitstamp,return,UZ2,support_bounce,0,0,0,,,Koreksi belum mencapai 21,Masih di atas puncak 21,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-09-15,117,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Koreksi belum mencapai 21,Masih di atas puncak 21,0,TN,"17,21,33",,pair broken,0,TN,"17,21,33",,pair broken,FORMING,pair broken
+2024-08-07,118,bitstamp,random,UZ2,support_bounce,0,0,0,,,Datar jauh di atas ekor 36,Pantulan dimulai 36,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-08-07,118,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Datar jauh di atas ekor 36,Pantulan dimulai 36,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-06-18,119,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Ekor sedikit di atas low 33,Ekor belum mencapai 33,0,?,,,weak recovery,0,?,,,weak recovery,REJECTED,weak recovery
+2025-06-18,119,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor sedikit di atas low 33,Ekor belum mencapai 33,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-05-08,120,bitstamp,return,UZ2,support_bounce,0,0,0,,,Baru menembus puncak 17,Belum melewati 17 sebelum 38,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-05-08,120,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Baru menembus puncak 17,Belum melewati 17 sebelum 38,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2026-07-05,121,bitstamp,return,UZ2,support_bounce,0,0,0,,,Di atas area high 32,Belum kembali ke zona 18,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-07-05,121,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Di atas area high 32,Belum kembali ke zona 18,0,TN,"18,32,34",,pair broken,0,TN,"18,32,34",,pair broken,FORMING,pair broken
+2025-01-18,122,bitstamp,return,UZ2,support_bounce,0,0,0,,,Baru tembus high 26,Baru menembus zona 26,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-01-18,122,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Baru tembus high 26,Baru menembus zona 26,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-12-11,123,bitstamp,support,UZ2,support_bounce,-1,1,-1,34,,Ekor dekat dasar 34 pulih,Ekor hampir mencapai dasar 34,1,?,34,,intact pivot recovery,1,?,34,,intact pivot recovery,CONFIRMED,intact pivot recovery
+2025-12-11,123,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor dekat dasar 34 pulih,Ekor hampir mencapai dasar 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-12-11,124,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor masuk zona puncak lama ditutup di atas,Ekor menyentuh zona puncak 13 dan 29,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-12-11,124,bitstamp,return,UZ2,bullish_retest,1,1,1,"13,29,35","13,29,35",Ekor masuk zona puncak lama ditutup di atas,Ekor menyentuh zona puncak 13 dan 29,0,FN,,,no recent breakout,0,FN,,,no recent breakout,REJECTED,no recent breakout
+2024-04-01,125,bitstamp,random,UZ2,support_bounce,0,0,0,,,Belum melampaui high 24,Tidak melampaui 24,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-04-01,125,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Belum melampaui high 24,Tidak melampaui 24,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2025-04-28,126,bitstamp,return,UZ2,support_bounce,0,0,0,,,High 4 telah diuji 34,Puncak 4 sudah disentuh 34,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2025-04-28,126,bitstamp,return,UZ2,bullish_retest,0,0,0,,,High 4 telah diuji 34,Puncak 4 sudah disentuh 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-08-30,127,bitstamp,random,UZ2,support_bounce,0,0,0,,,Kembali di bawah puncak 33,Turun kembali di bawah puncak 22,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-08-30,127,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Kembali di bawah puncak 33,Turun kembali di bawah puncak 22,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-01-05,128,bitstamp,return,UZ2,support_bounce,0,0,0,,,High 31 sudah diuji 36,Zona 31 sudah disentuh 36,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-01-05,128,bitstamp,return,UZ2,bullish_retest,0,0,0,,,High 31 sudah diuji 36,Zona 31 sudah disentuh 36,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2023-07-05,129,bitstamp,return,UZ2,support_bounce,-1,-1,0,,,Sedikit di atas low 34,Jauh di atas dasar 31,0,?,,,small or displaced response,0,?,,,small or displaced response,REJECTED,small or displaced response
+2023-07-05,129,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Sedikit di atas low 34,Jauh di atas dasar 31,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-04-05,130,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Ekor dekat 31 tetapi 35 lebih rendah,Ekor belum mencapai 35,1,?,31,,held closing floor,1,?,31,,held closing floor,CONFIRMED,held closing floor
+2026-04-05,130,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor dekat 31 tetapi 35 lebih rendah,Ekor belum mencapai 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-11-07,131,bitstamp,support,UZ2,support_bounce,-1,-1,-1,,,Dekat low 35 ayunan pendek,Ekor mendekati dasar baru 35,0,?,,,no nearby pivot,0,?,,,no nearby pivot,REJECTED,no nearby pivot
+2025-11-07,131,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Dekat low 35 ayunan pendek,Ekor mendekati dasar baru 35,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-05-17,132,bitstamp,random,UZ2,support_bounce,0,0,0,,,Datar jauh di atas rentang 28,Menutup di bawah dasar 34,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2025-05-17,132,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Datar jauh di atas rentang 28,Menutup di bawah dasar 34,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2024-10-20,133,bitstamp,return,UZ2,support_bounce,0,0,0,,,Baru menembus puncak 17,Baru melampaui puncak 17,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-10-20,133,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Baru menembus puncak 17,Baru melampaui puncak 17,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-09-25,134,bitstamp,random,UZ2,support_bounce,-1,0,-1,,,Datar di atas dasar 30,Doji dekat 14 yang pernah jebol,0,?,,,weak close,0,?,,,weak close,REJECTED,weak close
+2023-09-25,134,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Datar di atas dasar 30,Doji dekat 14 yang pernah jebol,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-05-07,135,bitstamp,return,UZ2,support_bounce,0,0,0,,,Dekat 28 tapi puncak 23 lebih tinggi,Ekor ke 28 namun puncak 23 lebih tinggi,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-05-07,135,bitstamp,return,UZ2,bullish_retest,-1,-1,-1,,,Dekat 28 tapi puncak 23 lebih tinggi,Ekor ke 28 namun puncak 23 lebih tinggi,0,?,,,secondary highs,0,?,,,secondary highs,REJECTED,secondary highs
+2023-04-25,136,bitstamp,support,UZ2,support_bounce,1,1,1,"16,21","16,21",Ekor sejajar dua dasar lalu hijau,Ekor panjang pulih dari lantai lama,1,TP,21,1,intact pivot recovery,1,TP,21,1,intact pivot recovery,CONFIRMED,intact pivot recovery
+2023-04-25,136,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Ekor sejajar dua dasar lalu hijau,Ekor panjang pulih dari lantai lama,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2026-08-09,137,bitstamp,return,UZ2,support_bounce,0,0,0,,,Masih sedikit di atas high 29 dan 34,Baru menguji puncak 24,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2026-08-09,137,bitstamp,return,UZ2,bullish_retest,-1,-1,0,,,Masih sedikit di atas high 29 dan 34,Baru menguji puncak 24,0,?,,,secondary highs,0,?,,,secondary highs,REJECTED,secondary highs
+2023-09-22,138,bitstamp,random,UZ2,support_bounce,0,0,0,,,Belum ke dasar 33,Belum turun ke dasar 33,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-09-22,138,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Belum ke dasar 33,Belum turun ke dasar 33,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2025-05-13,139,bitstamp,return,UZ2,support_bounce,0,0,0,,,Hijau jauh di atas high 26,Konsolidasi tinggi setelah 33,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2025-05-13,139,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Hijau jauh di atas high 26,Konsolidasi tinggi setelah 33,0,TN,"23,26,33",,pair broken,0,TN,"23,26,33",,pair broken,FORMING,pair broken
+2024-09-06,140,bitstamp,random,UZ2,support_bounce,0,0,0,,,Turun di bawah dasar kecil 36,Masih di atas ekor 6,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2024-09-06,140,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Turun di bawah dasar kecil 36,Masih di atas ekor 6,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout
+2023-12-22,141,bitstamp,random,UZ2,support_bounce,0,0,0,,,Reli di atas puncak 31,Jauh di atas puncak 31,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2023-12-22,141,bitstamp,random,UZ2,bullish_retest,0,0,0,,,Reli di atas puncak 31,Jauh di atas puncak 31,0,TN,"25,31,36",,pair broken,0,TN,"25,31,36",,pair broken,FORMING,pair broken
+2024-07-19,142,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor 35 sudah ke high 21,Ekor 35 sudah mencapai 21,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-07-19,142,bitstamp,return,UZ2,bullish_retest,0,0,0,,,Ekor 35 sudah ke high 21,Ekor 35 sudah mencapai 21,0,TN,,,secondary highs,0,TN,,,secondary highs,REJECTED,secondary highs
+2024-03-08,143,bitstamp,return,UZ2,support_bounce,0,0,0,,,Ekor tepat di 35 namun puncak lain lebih rendah,Datar di atas puncak 35,0,TN,,,small or displaced response,0,TN,,,small or displaced response,REJECTED,small or displaced response
+2024-03-08,143,bitstamp,return,UZ2,bullish_retest,-1,-1,0,,,Ekor tepat di 35 namun puncak lain lebih rendah,Datar di atas puncak 35,0,?,,,no recent breakout,0,?,,,no recent breakout,REJECTED,no recent breakout
+2025-02-17,144,bitstamp,support,UZ2,support_bounce,0,0,0,,,Merah dekat ekor 24 tanpa pulih,Merah menutup dekat dasar 24,0,TN,,,weak close,0,TN,,,weak close,REJECTED,weak close
+2025-02-17,144,bitstamp,support,UZ2,bullish_retest,0,0,0,,,Merah dekat ekor 24 tanpa pulih,Merah menutup dekat dasar 24,0,TN,,,no recent breakout,0,TN,,,no recent breakout,REJECTED,no recent breakout

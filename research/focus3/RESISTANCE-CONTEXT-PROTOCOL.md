@@ -1,0 +1,7 @@
+# Uji transfer Resistance Rejection pada Gemini
+
+Pertahankan hasil panel sebelumnya. Ulangi audit 16 alarm palsu dari jalur sapuan sumbu dan pelajari pola yang terlewat pada uji Crypto.com, Binance.US dan CoinGecko. Uji jalur tambahan yang menuntut puncak berulang, perlawanan dalam struktur harga yang jelas, atau sapuan tipis yang langsung ditolak pada pivot lokal baru. Puncak tunggal lama membutuhkan sentuhan atau reaksi yang lebih tegas. Bandingkan dengan sapuan sumbu dan 3.1.5 pada grafik yang sama.
+
+Paket tertutup [96 grafik](resistance-gemini.json) memakai candle Gemini spot SOL/USD 1 hari UTC. Ambil 32 tanggal acak dahulu dan 64 tanggal yang high-nya mendekati pivot dengan sumbu atas. Pemilihan memakai hanya OHLC. Keluarkan tanggal akhir dari tiga panel uji internal baru dan tanggal di sekitar positif atau alarm palsu panel tersebut. Grafik Gemini belum dinilai untuk Resistance Rejection. Panel transfer ini masih memakai periode historis yang dapat beririsan dengan penelitian di bursa lain. Laporkan sampel acak dan sampel dekat puncak terpisah dari hasil keseluruhan.
+
+Dua penilai AI bekerja terpisah pada grafik anonim dan hanya menilai Resistance Rejection di D=38. Kunci algoritma dan manifest sebelum membaca dua suara. Skor hanya Y/Y dan N/N. Laporkan sinyal yang belum mendapat kesepakatan, presisi, recall, F1, kesesuaian acuan dan interval. Target tetap 85%, 80%, 82%. Pengujian internal ini tidak menampilkan sinyal individual. Support Bounce dan Bullish Retest tidak ikut perubahan.

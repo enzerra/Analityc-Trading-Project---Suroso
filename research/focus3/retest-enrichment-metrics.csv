@@ -1,0 +1,7 @@
+fold,subset,rule,engine,total,unknown,excluded_detections,n,positive,detected,tp,fp,fn,tn,precision,recall,f1,precision_low,precision_high,recall_low,recall_high,f1_low,f1_high,delay_bars,fp_per30,duplicates,duplicate_rate,pivot_both,target,paired_low,paired_high
+retest-enrichment,all,bullish_retest,wider,96,3,2,93,1,1,1,0,0,92,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,1.0,1.0,0,,0,0.0,1,1,,
+retest-enrichment,all,bullish_retest,eve,96,3,2,93,1,1,1,0,0,92,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,1.0,1.0,0,,0,0.0,1,1,0.0,0.0
+retest-enrichment,gemini,bullish_retest,wider,9,0,0,9,0,0,0,0,0,9,,,,,,,,,,,,0,,0,0,,
+retest-enrichment,gemini,bullish_retest,eve,9,0,0,9,0,0,0,0,0,9,,,,,,,,,,,,0,,0,0,,
+retest-enrichment,kraken,bullish_retest,wider,87,3,2,84,1,1,1,0,0,83,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,1.0,1.0,0,,0,0.0,1,1,,
+retest-enrichment,kraken,bullish_retest,eve,87,3,2,84,1,1,1,0,0,83,1.0,1.0,1.0,0.206549,1.0,0.206549,1.0,1.0,1.0,0,,0,0.0,1,1,0.0,0.0
