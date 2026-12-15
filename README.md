@@ -16,7 +16,7 @@ Xemem lets traders test that idea against historical prices, compare methods and
 
 ### What we built from December 1, 2026
 
-For the [Long Tail hackathon](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/), we built the [SOL/USD backtesting API](https://github.com/enzerra/Analityc-Trading-Project---Suroso/commit/cde9b9b), added custom sketches and a chart for comparing strategies, then [integrated Solana pool history and AI Live](https://github.com/enzerra/Analityc-Trading-Project---Suroso/commit/a51fc3c). The on-chain backtest lets traders inspect the pool activity available **before** each signal and compare outcomes across volume groups.
+For the [Long Tail hackathon](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/), we built the [SOL/USD backtesting API](https://github.com/enzerra/Xemem/commit/cde9b9b), added custom sketches and a chart for comparing strategies, then [integrated Solana pool history and AI Live](https://github.com/enzerra/Xemem/commit/a51fc3c). The on-chain backtest lets traders inspect the pool activity available **before** each signal and compare outcomes across volume groups.
 
 ## Try it in three minutes
 
@@ -136,8 +136,8 @@ See the [ranking implementation](apps/api/app/aggregator_engine.py) and [API exa
 Use **Python 3.12**, **uv**, Git and PostgreSQL 17. The Docker option below runs only the database. The Windows helper can install a private local cluster instead. Use one option at a time because both use port 55432. The web assets are already included.
 
 ```bash
-git clone https://github.com/enzerra/Analityc-Trading-Project---Suroso.git
-cd Analityc-Trading-Project---Suroso
+git clone https://github.com/enzerra/Xemem.git
+cd Xemem
 ```
 
 ### Option A · Windows PowerShell
