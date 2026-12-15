@@ -89,7 +89,8 @@ function confirmationBand(x,step,top,bottom){
 }
 function candleHeading(row,previous){
  const color=candleColor(row);
- const change=previous?(row.price-previous.price)*100/previous.price:null;
+ const prev=row.previousClose??previous?.price;
+ const change=prev?(row.price-prev)*100/prev:null;
  const delta=change===null?'':`<span class="priceDelta ${cls(change)}" title="Change since previous close">${signed(change)}</span>`;
  return `<span class="sub">${fmt(row.date)}</span><span class="ohlc" style="color:${color}">${[['O',row.open],['H',row.high],['L',row.low],['C',row.price]].map(([l,p])=>`<span><i>${l}</i>${num(p)}</span>`).join('')}</span>${delta}`
 }
@@ -146,6 +147,13 @@ class Chart {
  }
  pos(e){const b=this.svg.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
  get data(){return this.work?rows:dataset}
+ refreshSpot(){
+  if(selected||this.last!==rows.length-1||this.drag||this.svg.matches(':active'))return;
+  if(this.m?.preview===spot.bars&&this.m?.delayed===spot.delayed)return;
+  const cursor=this.pointer;
+  this.draw();
+  if(cursor&&this.svg.matches(':hover'))this.hover(cursor);
+ }
  windowSize(){
   const w=this.svg.clientWidth||Math.max(320,innerWidth-600);
   return w<480?40:w<800?64:84;
@@ -182,7 +190,11 @@ class Chart {
   this.set(start,start+newSize);
  }
  hideTip(){
-  if(this.work&&this.m?.bars&&!this.m.relative&&this.data[this.last])$('plotName').innerHTML=candleHeading(this.data[this.last],this.data[this.last-1]);
+  this.pointer=null;
+  if(this.work&&this.m?.bars&&!this.m.relative){
+   const {data,last}=this.m;
+   $('plotName').innerHTML=candleHeading(data[last],data[last-1]);
+  }
   this.tip.hidden=true;const v=this.svg.querySelector('.cursor');if(v)v.replaceChildren()
  }
  down(e){
@@ -193,6 +205,7 @@ class Chart {
   const idx=index(a);
   if(custom()&&!selected&&tool!=='pan'){
    if(a<0||a>this.m.right||b<0||b>this.m.bottom)return;
+   if(idx>=rows.length)return toast('Place pattern points on closed backtest candles.');
    const draft=activeDraft();
    if(tool==='predict'){prediction(idx,price(b));return}
    const k=draft.points.findIndex(([i,p])=>Math.hypot(x(i)-a,y(p)-b)<11);
@@ -211,7 +224,7 @@ class Chart {
   if(!this.m)return;
   if(this.drawings?.move(e))return;
   const [a,b]=this.pos(e),{x,y,index,price,bottom,right}=this.m;
-  const i=index(a),r=this.data[i];if(!r)return;
+  const i=index(a),r=this.m.data[i];if(!r)return;
   if(this.drag){
    const g=this.drag;
    if(g.type==='pan'){
@@ -220,6 +233,7 @@ class Chart {
    return
   }
   if(b<0||b>bottom||a>right){this.hideTip();return}
+  this.pointer=e;
   const xx=x(i),yy=y(r.price),cursorY=this.work?b:yy;
   const pointer=this.svg.querySelector('.cursor');
   const dash='stroke-dasharray="4 4"';
@@ -227,7 +241,7 @@ class Chart {
   const sketching=this.work&&custom()&&!selected&&tool!=='pan';
   if(sketching){
    const {points}=activeDraft(),last=points.at(-1),aim=tool==='predict';
-   const valid=(!last||i>last[0])&&(!aim||points.length>=3&&(side==='up'?price(b)>last[1]:price(b)<last[1]));
+   const valid=i<rows.length&&(!last||i>last[0])&&(!aim||points.length>=3&&(side==='up'?price(b)>last[1]:price(b)<last[1]));
    const color=aim?(side==='up'?green:red):'#18181b';
    const line=last&&valid?poly([[x(last[0]),y(last[1])],[xx,b]],color,1.8,dash):'';
    const mark=valid?circle(xx,b,5,'white','stroke="'+color+'" stroke-width="2"'):'';
@@ -235,7 +249,7 @@ class Chart {
   }
   const dateX=clamp(xx,53,right-52);
   const {relative,bars,map}=this.m;
-  if(bars&&!relative)$('plotName').innerHTML=candleHeading(r,this.data[i-1]);
+  if(bars&&!relative)$('plotName').innerHTML=candleHeading(r,this.m.data[i-1]);
   const axisText=relative?num(clamp((price(b)-map.min)/map.span,0,1),3):num(this.work?price(b):r.price);
   const labelY=clamp(cursorY,11,bottom-10);
   pointer.insertAdjacentHTML('beforeend',
@@ -251,8 +265,11 @@ class Chart {
   const w=this.svg.clientWidth,h=this.svg.clientHeight;
   if(w<100||h<65||this.last<=this.first||!this.data[this.last])return;
   this.tip.hidden=true;
-  const {work}=this,data=this.data,relative=!!(work&&selected&&compareShape);
-  const first=relative?selected.start:this.first,last=relative?selected.end:this.last;
+  const {work}=this,relative=!!(work&&selected&&compareShape);
+  // Keep navigation, match indices and the heatmap on closed bars only.
+  const preview=work&&!selected&&this.last===rows.length-1&&spot?.bars;
+  const data=preview?rows.concat(preview):this.data;
+  const first=relative?selected.start:this.first,last=relative?selected.end:preview?data.length-1:this.last;
   const segment=data.slice(first,last+1);
   const prices=segment.map(v=>v.price),candles=this.style==='candles'&&segment[0].open!==undefined;
   const extras=work&&!relative?studies.filter(([name])=>this.studies.has(name)).map(([name,len,ema,c])=>[average(data,len,ema).slice(first,last+1),c]):[];
@@ -272,7 +289,7 @@ class Chart {
   const y=p=>bottom-(p-map.min)/map.span*(bottom-top);
   const index=x=>clamp(Math.round(first+(x-center)/stepX),first,last);
   const price=b=>Math.max(.001,map.min+map.span*(bottom-b)/(bottom-top));
-  this.m={x,y,index,price,map,right,bottom,relative,bars:candles};this.markers=[];
+  this.m={x,y,index,price,map,right,bottom,relative,bars:candles,data,last,preview,delayed:spot?.delayed};this.markers=[];
   const id=this.box.id;
   let s='<defs><linearGradient id="fade'+id+'" x2="0" y2="1"><stop stop-color="#171719" stop-opacity=".21"/><stop offset="1" stop-color="#232325" stop-opacity=".012"/></linearGradient><clipPath id="mask'+id+'">'+rect(0,0,right+4,bottom+5,'white')+'</clipPath></defs>';
   const step=map.span/(h>320?5:4),magnitude=10**Math.floor(Math.log10(step)),tick=magnitude*[1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*magnitude>=step*.84);
@@ -363,16 +380,17 @@ class Chart {
    }
   }
   s+='</g>';
-  if(!relative){
   const lineColor=candles?candleColor(segment.at(-1)):chartInk;
+  if(!relative){
   s+=poly([[left,lastY],[right,lastY]],lineColor,.9,'stroke-dasharray="2 4" opacity=".6"');
-  if(!candles)s+=circle(right,lastY,4,lineColor,'stroke="white" stroke-width="1.5"');
+  if(preview)s+=circle(x(last),lastY,4,lineColor,'class="spotMarker" stroke="white" stroke-width="1.5"');
+  else if(!candles)s+=circle(right,lastY,4,lineColor,'stroke="white" stroke-width="1.5"');
   s+=rect(right+5,lastY-11,60,22,lineColor,'rx="5"')+txt(right+35,lastY+4,num(prices.at(-1)),'middle','white');
   }
   if(work&&!relative)s+='<g id="drawingLayer" clip-path="url(#maskworkPlot)"></g>';
   this.svg.innerHTML=s+'<g class="cursor" pointer-events="none"></g>';
   if(work){
-   this.svg.setAttribute('aria-label',relative?'Normalized SOL/USD from D minus '+(last-first)+' to confirmation day D':'Daily SOL/USD in USD, '+fmt(data[first].date)+' through '+fmt(data[last].date));
+   this.svg.setAttribute('aria-label',relative?'Normalized SOL/USD from D minus '+(last-first)+' to confirmation day D':'Daily SOL/USD in USD, '+fmt(data[first].date)+' through '+fmt(data[last].date)+(preview?' · provisional Coinbase candle':''));
    this.box.closest('.station').classList.toggle('normalized',relative);
    $('showTemplate').hidden=!relative;
    $('showTemplate').setAttribute('aria-pressed',String(this.overlay));
@@ -382,7 +400,7 @@ class Chart {
    const recent=candles&&segment.length===data.length&&segment.length>this.windowSize()&&!selected;
    $('fit').textContent=recent?'Recent':'Fit';
    $('fit').title=recent?'Focus on the latest daily candles':'Fit the entire test period (F)';
-   chartNavigator(data,first,last,!relative&&segment.length<data.length&&!selected);
+   chartNavigator(this.data,first,this.last,!relative&&segment.length<data.length&&!selected);
    $('plotName').innerHTML=relative?'<b>Normalized</b> <span class="sub">0–1 · '+segment.length+' days</span>':candles?candleHeading(segment.at(-1),data[last-1]):'<b>$'+num(prices.at(-1))+'</b> &nbsp; <span class="sub">'+fmt(segment.at(-1).date)+'</span>';
    const entries=current&&!selected?current.patterns.filter(p=>!['up','down'].includes(value('filter'))||p.dir===value('filter')).map(p=>p.dir==='up'?['Bullish',green]:['Bearish',red]):[['SOL/USD',chartInk]];
    if(relative){
@@ -392,12 +410,13 @@ class Chart {
    }else{
     if(selected)entries.splice(0,entries.length,['Pattern','#969699'],[directionName(selected.dir)+' call',selected.dir==='up'?green:red],...(selected.correct===null?[]:[['Day '+current.horizon,'#161821']]));
     if(data[0].open===undefined)entries.push(['Price only · no OHLC','#98989c']);
+    if(preview)entries.push([spot.delayed?'Coinbase · delayed':'Coinbase · provisional',spot.delayed?muted:lineColor]);
     for(const [name,,,c] of studies)if(this.studies.has(name))entries.push([name,c]);
    }
    $('legend').innerHTML=entries.map(([name,c])=>'<span><i style="background:'+c+'"></i>'+name+'</span>').join('');
    this.svg.style.cursor=!relative&&(tool==='pan'||selected)?'grab':'crosshair';
    this.svg.style.touchAction=tool==='pan'||selected?'pan-y':'none';
-   this.heatmap?.paint({first,last,x,y,left,right,top,bottom,stepX,relative});
+   this.heatmap?.paint({first,last:this.last,x,y,left,right,top,bottom,stepX,relative});
    this.drawings?.render(relative)
   }
  }

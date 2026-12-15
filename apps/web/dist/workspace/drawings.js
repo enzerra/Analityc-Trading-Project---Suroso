@@ -271,7 +271,7 @@ function setupDrawings(view){
   if(d.hidden){change(d,{hidden:false});d=pick}
   pick=d;
   const start=Math.round(d.points[0][0]-origin());
-  if(start<0||start>=rows.length)toast('Anchor outside this test period. Choose a wider date range.');
+  if(start<0||start>=rows.length+(spot?.bars?.length||0))toast('Anchor outside this test period. Choose a wider date range.');
   else if(start<view.first||start>view.last){
    const span=view.last-view.first;
    view.set(start-Math.floor(span/2),start+Math.ceil(span/2))
@@ -378,13 +378,13 @@ function setupDrawings(view){
  function position(e,free=false){
   const {x,y,index,price,right,bottom}=view.m;
   let [a,b]=view.pos(e);a=clamp(a,0,right);b=clamp(b,0,bottom);
-  const i=index(a),row=view.data[i];
+  const i=index(a),row=view.m.data[i];
   let p=price(b);
   if(snap&&!free){
    const candidates=[row.price,row.open,row.high,row.low].filter(Number.isFinite);
    p=candidates.reduce((best,v)=>Math.abs(y(v)-b)<Math.abs(y(best)-b)?v:best)
   }
-  return [origin()+(free?clamp((a-x(0))/(x(1)-x(0)),view.first,view.last):i),p]
+  return [origin()+(free?clamp((a-x(0))/(x(1)-x(0)),view.first,view.m.last):i),p]
  }
  const make=(kind,points)=>({kind,points,...style,locked:false,hidden:false});
  function finish(d){

@@ -18,6 +18,8 @@ Xemem lets traders test that idea against historical prices, compare methods and
 
 For the [Long Tail hackathon](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/), we built the [SOL/USD backtesting API](https://github.com/enzerra/Xemem/commit/cde9b9b), added custom sketches and a chart for comparing strategies, then [integrated Solana pool history and AI Live](https://github.com/enzerra/Xemem/commit/a51fc3c). The on-chain backtest lets traders inspect the pool activity available **before** each signal and compare outcomes across volume groups.
 
+The [Long Tail submission snapshot](https://github.com/enzerra/Xemem/tree/d43fe0bd8795e1911b9b5663de6b1ace857a5291) preserves the original code and setup instructions. We added the live price preview in Backtest after submission.
+
 ## Try it in three minutes
 
 | Time | Action | What to look for |
@@ -46,7 +48,11 @@ FastAPI requests data from `https://pro-api.coingecko.com/api/v3` using a server
 | `GET /onchain/networks/solana/pools/{pool}` | Orca pool liquidity, 24-hour volume and one-hour buy and sell counts in On-chain and AI Live. | [Pool snapshot](apps/api/app/onchain.py) |
 | `GET /onchain/networks/solana/pools/{pool}/ohlcv/day` | Completed daily USD volume for grouping historical signals by prior activity. | [Historical volume](apps/api/app/onchain.py) |
 
-Powered by [CoinGecko API](https://www.coingecko.com/en/api). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com/). The provisional AI Live candle comes from Coinbase. The liquidation heatmap uses Binance SOL/USDT futures data. CSV imports and simulations carry their own source labels.
+**Reading the right edge of the chart.** On preset ranges (1Y through 4Y and All), Backtest and AI Live share the Coinbase SOL/USD feed. The active tab checks roughly every five seconds for changes to the current daily candle. The quote shows the last trade time in UTC and the change from the previous Coinbase close. If updates stop, **Delayed** marks the last available quote. Choose **Dates** to inspect closed history alone.
+
+The **Closed only** date range shows which CoinGecko candles the engine can use. Live prices never change a completed test, its sample size or its results.
+
+Powered by [CoinGecko API](https://www.coingecko.com/en/api). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com/). The liquidation heatmap uses Binance SOL/USDT futures data. CSV imports and simulations carry their own source labels.
 
 ## How Solana is Used
 

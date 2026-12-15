@@ -121,8 +121,22 @@ function toggle(id,val){
 function segmented(id,change){
  $(id).onclick=e=>{const b=e.target.closest('[data-val]');if(b)change(b.dataset.val)}
 }
+let spot=null,stopSpot=null;
+function syncSpot(){
+ const enabled=ready&&rangeValid&&workspaceMode==='backtest'&&meta?.source==='coingecko'&&period!=='custom';
+ if(!enabled){
+  stopSpot?.();stopSpot=spot=null;
+ }else if(!stopSpot){
+  stopSpot=liveWorkspace.watchBacktest(rows.at(-1).date,next=>{
+   spot=next;
+   refreshQuote();
+   chart.refreshSpot();
+  });
+ }
+ if(ready&&rows.length)refreshQuote();
+}
 function refreshQuote(){
- const last=rows.at(-1),prev=rows.at(-2),change=last.price-prev.price;
+ const last=spot?.bars?.at(-1)||rows.at(-1),prev=last.previousClose??rows.at(-2).price,change=last.price-prev;
  const official=meta?.source==='coingecko';
  $('priceCredit').hidden=!official;
  const other=$('localSource');
@@ -131,9 +145,14 @@ function refreshQuote(){
  other.title='Manage daily prices';
  other.classList.toggle('csv',!!meta);
  $('lastPrice').textContent='$'+num(last.price);
- $('delta').textContent=(change>0?'+':'')+num(change)+' ('+signed(change/prev.price*100)+')';
+ $('delta').textContent=(change>0?'+':'')+num(change)+' ('+signed(change/prev*100)+')';
  $('delta').className=cls(change);
- $('stamp').textContent=fmt(last.date)+' · UTC';
+ const stamp=$('stamp');
+ stamp.dataset.state=spot?.delayed?'delayed':spot?'live':'closed';
+ stamp.textContent=spot?.bars?(spot.delayed?'Delayed':'Live')+' · Coinbase · '+spot.time:
+  (spot?'Live unavailable · ':'')+fmt(last.date)+' · UTC';
+ stamp.title=spot?.bars?'Provisional Coinbase price. Change since the previous Coinbase close.':'';
+ $('priceCredit').textContent=spot?.bars?'Historical prices by CoinGecko':'Price data by CoinGecko';
 }
 function setBounds(){
  for(const id of ['from','to']){
@@ -163,7 +182,7 @@ function setPeriod(p){
  const valid=slice.length>=6&&a>=dataset[0].date&&z<=dataset.at(-1).date;
  rangeValid=valid;updateRun();$('rangeLabel').classList.toggle('invalid',!valid);
  if(!valid){
-  invalidate();$('rangeLabel').textContent='Select at least six consecutive days within '+fmt(dataset[0].date)+' – '+fmt(dataset.at(-1).date)+'. Chart unchanged.';return
+  syncSpot();invalidate();$('rangeLabel').textContent='Select at least six consecutive days within '+fmt(dataset[0].date)+' – '+fmt(dataset.at(-1).date)+'. Chart unchanged.';return
  }
  if(origin!==slice[0].date){
   // Preserve absolute dates when the selected window changes.
@@ -191,8 +210,8 @@ function setPeriod(p){
    }
   }
  }
- refreshQuote();
- $('rangeLabel').textContent=fmt(a)+' – '+fmt(z);
+ syncSpot();
+ $('rangeLabel').textContent=fmt(a)+' – '+fmt(z)+(meta?.source==='coingecko'?' · Closed only':'');
  invalidate();fit()
 }
 function fit(full=true){
@@ -863,6 +882,7 @@ function showMode(mode){
  $('historicalQuote').hidden=liveMode;
  $('manageData').disabled=loading;
  $('liveChart').hidden=$('liveSide').hidden=$('liveQuote').hidden=!liveMode;
+ syncSpot();
  updateSidebar();renderDock();
  if(liveMode)liveWorkspace.start();
  else{

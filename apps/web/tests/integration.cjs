@@ -7,6 +7,15 @@ async function test(){
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  const errors=[],requests=[];
  page.setDefaultTimeout(40000);
+ // Keep the isolated PostgreSQL test independent of the public Coinbase feed.
+ await page.route('**/api/v1/aggregator/chart',route=>{
+  const now=new Date(),today=now.toISOString().slice(0,10);
+  const yesterday=new Date(now-86400000).toISOString().slice(0,10);
+  return route.fulfill({json:{product:'SOL-USD',source:'Coinbase Exchange',status:'live',
+   as_of:today,utc_today:today,provisional_date:today,updated_at:now.toISOString(),candles:[
+    {date:yesterday,open:97,high:101,low:95,close:100},
+    {date:today,open:100,high:104,low:99,close:103}]}})
+ });
  page.on('pageerror',error=>errors.push(error.message));
  page.on('response',r=>{
   if(r.status()>=400)errors.push(r.status()+' '+r.url());
@@ -18,7 +27,10 @@ async function test(){
   await page.waitForSelector('#backtestChart:visible');
   assert.ok(await page.isHidden('#dockBody'));
   const prices=page.locator('#historicalQuote a:visible');
-  assert.equal(await prices.innerText(),'Price data by CoinGecko');
+  await page.waitForSelector('#stamp[data-state="live"]');
+  assert.equal(await prices.innerText(),'Historical prices by CoinGecko');
+  assert.equal(await page.innerText('#lastPrice'),'$103.00');
+  assert.ok(await page.isVisible('#workPlot .spotMarker'));
   assert.equal(await prices.getAttribute('href'),'https://www.coingecko.com/');
   await page.click('#manageData');
   await page.waitForSelector('#modal a[href="https://www.coingecko.com/"]');
@@ -31,6 +43,7 @@ async function test(){
   const report=()=>requests.filter(r=>r.url().endsWith('/backtests')).at(-1).json();
   const initial=await report();
   assert.equal(initial.status,'completed');
+  assert.equal(initial.config.end_date,new Date(Date.now()-86400000).toISOString().slice(0,10));
   assert.equal(initial.directions.length,2);
   assert.equal(initial.engine_version,'3.1.5');
   assert.equal(await page.locator('#pattern option[data-rule]').count(),7);

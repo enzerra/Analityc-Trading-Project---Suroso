@@ -12,7 +12,7 @@ const fixture=Array.from({length:100},(_,i)=>({
 const metadata={coin_id:'solana',currency:'usd',resolution:'1d',source:'Synthetic QA',
  price_kind:'ohlc_close',dataset_hash:'a'.repeat(64),coverage:{actual_start:fixture[0].date,
  actual_end:fixture.at(-1).date},fetched_at:'2025-01-01T00:00:00Z'};
-async function setup(browser,remote=false,hasTouch=false){
+async function setup(browser,remote=false,hasTouch=false,source=metadata.source){
  const page=await browser.newPage({hasTouch,viewport:{width:1366,height:768},reducedMotion:'reduce'});
  page.setDefaultTimeout(40000);
  page.on('pageerror',e=>errors.push(e.message));
@@ -48,7 +48,7 @@ async function setup(browser,remote=false,hasTouch=false){
      {id:'head-id',type:'builtin',patterns:{bullish:{...template,rule_type:'inverse_head_shoulders'},bearish:{...template,rule_type:'head_shoulders'}}}]});
    if(key.endsWith('/market/solana')){
     if(failMarket){failMarket=false;return reply({error:{message:'Synthetic outage'}},503)}
-    return reply({...metadata,bars:fixture.map(r=>({...r,open:r.price,high:r.price+1,low:r.price-1,close:r.price}))})
+    return reply({...metadata,source,bars:fixture.map(r=>({...r,open:r.price,high:r.price+1,low:r.price-1,close:r.price}))})
    }
    if(key.includes('/patterns/'))return reply({version:1,strategy_id:'mine',direction:'bullish'});
    if(key.endsWith('/backtests')){
@@ -559,6 +559,83 @@ async function mock(browser){
  await p.close();
 }
 
+async function backtestLive(browser){
+ const {page:p,calls}=await setup(browser,true,false,'coingecko');
+ await p.clock.install({time:new Date('2024-04-10T12:00:00Z')});
+ await p.clock.pauseAt(new Date('2024-04-10T12:01:00Z'));
+ let price=205,day='2024-04-10',offline=false,requests=0,lag=0;
+ const previous={date:'2024-04-09',open:197,high:202,low:195,close:200};
+ const next=()=>({date:day,open:201,low:198,high:210,close:price});
+ const closed=[previous];
+ await p.route('**/api/v1/aggregator/chart',async route=>{
+  requests++;
+  if(offline)return route.fulfill({status:503,json:{}});
+  const updated_at=await p.evaluate(lag=>new Date(Date.now()-lag).toISOString(),lag);
+  return route.fulfill({json:{product:'SOL-USD',source:'Coinbase Exchange',status:'live',as_of:day,
+   provisional_date:day,utc_today:day,updated_at,candles:[...closed,next()]}});
+ });
+ await p.goto(work+'#workspace');
+ await p.click('#reconnect');
+ await p.waitForSelector('#retry');
+ await p.click('#retry');
+ await p.waitForSelector('#summary .scoreValue');
+ const tick=async()=>{await p.clock.fastForward(5000)};
+ const quote=text=>p.waitForSelector('#lastPrice:text-is("'+text+'")',{timeout:2500});
+ await quote('$205.00');
+ assert.match(await p.innerText('#stamp'),/Live.*Coinbase/);
+ assert.match(await p.innerText('#delta'),/2\.50%/);
+ assert.match(await p.innerText('#plotName'),/Apr 10, 2024.*205\.00/s);
+ assert.equal(await p.locator('#workPlot .candle').count(),101);
+ assert.match(await p.innerText('#rangeLabel'),/Apr 9, 2024/);
+ assert.equal(calls.filter(c=>c.key.endsWith('/backtests')).at(-1).json.end_date,previous.date);
+ const title=()=>p.getAttribute('#workPlot > svg','aria-label');
+ await p.click('#more');
+ await p.locator('#chartWindow').press('End');
+ const range=await title(),summary=await p.innerText('#summary');
+ assert.match(range,/Apr 10, 2024/);
+ price=202;
+ await tick();await quote('$202.00');
+ assert.equal(await title(),range);
+ assert.match(await p.innerText('#plotName'),/202\.00/);
+ assert.equal(await p.innerText('#summary'),summary);
+ assert.equal(calls.filter(c=>c.key.endsWith('/backtests')).length,2);
+ assert.ok(!calls.some(c=>c.key.includes('/recommendations')));
+ await p.selectOption('#type','line');
+ price=203;lag=120000;
+ await tick();await p.waitForSelector('#stamp:text("Delayed")',{timeout:2500});
+ assert.match(await p.innerText('#legend'),/delayed/);
+ assert.equal(await p.innerText('#lastPrice'),'$202.00');
+ lag=0;await tick();await quote('$203.00');
+ assert.match(await p.innerText('#plotName'),/203\.00/);
+ await p.selectOption('#type','candles');
+ offline=true;
+ await tick();await p.waitForSelector('#stamp:text("Delayed")',{timeout:2500});
+ assert.equal(await p.innerText('#lastPrice'),'$203.00');
+ offline=false;
+ closed.push(next());day='2024-04-11';price=208;
+ await p.clock.setSystemTime(new Date(day+'T00:00:02Z'));
+ await tick();await quote('$208.00');
+ assert.match(await title(),/Apr 11, 2024/);
+ assert.match(await p.innerText('#rangeLabel'),/Apr 9, 2024/);
+ await p.click('#fit');
+ assert.equal(await p.locator('#workPlot .candle').count(),102);
+ await p.click('#run');await p.waitForSelector('#summary .scoreValue');
+ assert.equal(calls.filter(c=>c.key.endsWith('/backtests')).at(-1).json.end_date,previous.date);
+ await p.locator('[data-match] button').first().click();
+ const matchRange=await title();
+ assert.equal(await p.locator('#workPlot .spotMarker').count(),0);
+ price=209;await tick();await quote('$209.00');
+ assert.equal(await title(),matchRange);
+ await p.click('#fit');
+ assert.ok(await p.isVisible('#workPlot .spotMarker'));
+ await p.click('#customDates');
+ await quote('$199.00');
+ assert.doesNotMatch(await title(),/Apr 11, 2024/);
+ const stopped=requests;await tick();
+ assert.equal(requests,stopped);
+ await p.close();
+ console.log('OK · Coinbase preview, live prices, zoom, delayed feed, UTC rollover and closed test data');
+}
 async function liveWorkspace(browser){
  const {page:p}=await setup(browser);
  const candles=fixture.slice(-38).map(row=>({date:row.date,open:row.price-1,high:row.price+2,low:row.price-2,close:row.price}));
@@ -702,7 +779,7 @@ async function liveWorkspace(browser){
  const browser=await chromium.launch(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{});
  try{
   if(!process.argv.includes('--drawings-only')){
-   await strategyLabels(browser);await chartHeatmap(browser);await periodChart(browser);await local(browser);await demo(browser);await charts(browser);await mock(browser);await liveWorkspace(browser);
+   await backtestLive(browser);await strategyLabels(browser);await chartHeatmap(browser);await periodChart(browser);await local(browser);await demo(browser);await charts(browser);await mock(browser);await liveWorkspace(browser);
   }
   await require('./drawings.cjs')(browser,setup,work);assert.deepEqual(errors,[]);
  }finally{await browser.close()}

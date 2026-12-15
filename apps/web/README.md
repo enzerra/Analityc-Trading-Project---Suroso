@@ -25,7 +25,11 @@ The wallet fixtures use disposable signing keys. A reported Phantom extension er
 
 Backtest uses closed daily SOL/USD observations. The date and period controls change the range. A result row highlights the source candles. Compare draws cumulative directional accuracy at evaluation time. Shared dates restrict the comparison to common observations. Local CSV and simulated sessions have their own source labels.
 
-AI Live uses provisional Coinbase candles. Do not mix these candles with CoinGecko backtests. A candidate can move or disappear as the last trade changes. The on-chain split uses prior-day volume from a single Orca SOL/USDC pool. Missing observations stay missing.
+On preset CoinGecko ranges, Backtest polls `GET /api/v1/aggregator/chart` roughly every five seconds while visible. The chart appends provisional Coinbase prices at the right edge for display only. The **Live** timestamp and daily change use Coinbase trades and the previous Coinbase close. **Delayed** keeps the last same-day quote on screen during outages. Custom dates, CSV imports and simulations stay historical.
+
+At midnight UTC the preview rolls forward. The test window stays fixed until you choose **Manage data → Reload data** to load the latest available CoinGecko history. This clears the tab's test history. Selecting an occurrence or panning into the past keeps the chart focused on that interval.
+
+AI Live uses the same Coinbase feed. A candidate can move or disappear as the last trade changes. The on-chain split uses prior-day volume from a single Orca SOL/USDC pool. Missing observations stay missing.
 
 ## Testing
 

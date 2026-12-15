@@ -37,6 +37,61 @@ function setupLiveWorkspace(apiBase, revealResults) {
   return payload;
  }
 
+ function barsChanged(before, after) {
+  return !before || before.length !== after.length || after.some((bar,i) =>
+   ['date','open','high','low','close'].some(key => before[i][key] !== bar[key]));
+ }
+
+ // Only the chart feed is shared. Backtest never requests rankings or Gemini.
+ function watchBacktest(after, update) {
+  const controller = new AbortController();
+  const {signal} = controller;
+  let pending = false, latest = 0, cached;
+  async function poll() {
+   if (pending || document.hidden || signal.aborted) return;
+   pending = true;
+   let quote = null;
+   try {
+    const feed = await request('/chart', signal);
+    if (signal.aborted) return;
+    const now = Date.now(), stamp = Date.parse(feed.updated_at);
+    const today = dateStr(now);
+    if (feed.product !== 'SOL-USD' || feed.source !== 'Coinbase Exchange' || feed.utc_today !== today ||
+        feed.status !== 'live' || feed.as_of !== today || feed.provisional_date !== today ||
+        !Number.isFinite(stamp) || dateStr(stamp) !== today || stamp < latest ||
+        Math.abs(now - stamp) > 60000) throw Error('Delayed feed');
+    // A tab can stay open across midnight. Bridge only consecutive Coinbase
+    // bars after the frozen CoinGecko cutoff and keep them display-only.
+    const bars = feed.candles.filter(bar => bar.date > after);
+    const previous = feed.candles.at(-2);
+    if (bars.at(-1)?.date !== today || previous?.date !== dateStr(now - day) ||
+        !Number.isFinite(previous.close) || previous.close <= 0 ||
+        bars.some(({date,open,high,low,close},i) =>
+         date !== dateStr(Date.parse(after) + (i+1)*day) ||
+         ![open,high,low,close].every(v => Number.isFinite(v) && v > 0) ||
+         high < Math.max(open,close) || low > Math.min(open,close))) throw Error('Invalid candles');
+    latest = stamp;
+    let preview = cached?.bars;
+    if (barsChanged(preview,bars) || previous.close !== preview.at(-1).previousClose) {
+     preview = bars.map(bar => ({...bar,price:bar.close}));
+     preview.at(-1).previousClose = previous.close;
+    }
+    cached = {bars:preview,time:utc(stamp)};
+    quote = cached;
+   } catch {
+    if (cached?.bars.at(-1).date !== dateStr(Date.now())) cached = null;
+    quote = {...cached, delayed:true};
+   } finally {
+    pending = false;
+   }
+   if (!signal.aborted) update(quote);
+  }
+  void poll();
+  const timer = setInterval(poll,interval);
+  document.addEventListener('visibilitychange',poll,{signal});
+  return () => { controller.abort(); clearInterval(timer); };
+ }
+
  // Anchor the list near the last candle when the wicks leave enough room.
  // On crowded charts reserve space outside the price scale instead.
  function positionPicks(width, height, candles, start, min, max) {
@@ -306,8 +361,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
  function candlesChanged(next) {
   const previous = ranking?.chart;
   return !previous || previous.status !== next.status || previous.as_of !== next.as_of ||
-   previous.candles.length !== next.candles.length || next.candles.some((bar,i) =>
-    ['date','open','high','low','close'].some(key => previous.candles[i][key] !== bar[key]));
+   barsChanged(previous.candles,next.candles);
  }
 
  async function refresh(force = false) {
@@ -437,6 +491,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
  new ResizeObserver(draw).observe($('livePlot'));
 
  return {
+  watchBacktest,
   start() {
    if (scope) return;
    scope = new AbortController();
