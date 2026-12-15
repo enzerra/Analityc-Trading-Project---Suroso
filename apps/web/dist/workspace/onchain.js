@@ -1,5 +1,6 @@
 // Solana pool activity stays separate from the price series and the pattern score.
 function setupOnchain(base) {
+ const credit='<a class="credit" href="https://www.geckoterminal.com/" target="_blank" rel="noopener noreferrer">GeckoTerminal</a>';
  const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2});
  const integer=new Intl.NumberFormat('en-US');
  const money=v=>usd.format(v);
@@ -9,6 +10,10 @@ function setupOnchain(base) {
  const count=s=>s.correct+' / '+s.evaluated;
  const dateTime=value=>fmt(value,'short')+' · '+new Date(value).toISOString().slice(11,16)+' UTC';
  let target,pool,poll,request,running,active;
+ function poolStatus(message) {
+  target.innerHTML=`<span></span><small>On-chain data provided by ${credit}</small>`;
+  target.querySelector('span').textContent=message;
+ }
  async function get(path,signal) {
   const response=await fetch(base+path,{credentials:'same-origin',cache:'no-store',
    signal:AbortSignal.any([signal,AbortSignal.timeout(25000)])});
@@ -20,7 +25,7 @@ function setupOnchain(base) {
   const p=pool,total=p.buys_1h+p.sells_1h;
   const buys=total?100*p.buys_1h/total:null;
   const age=Date.now()-Date.parse(p.fetched_at);
-  if(age>900000){pool=null;target.textContent='Pool data unavailable. Retrying automatically.';return}
+  if(age>900000){pool=null;poolStatus('Pool data unavailable. Retrying automatically.');return}
   const source='https://www.geckoterminal.com/solana/pools/'+encodeURIComponent(p.pool);
   target.innerHTML=`<div class="poolSource"><a href="${source}" target="_blank" rel="noopener noreferrer" title="Open pool on GeckoTerminal · ${esc(p.pool)}"><i class="sol" aria-hidden="true">${document.querySelector(".symbol .sol").innerHTML}</i>Orca · SOL/USDC ↗</a>
    <span>${p.stale||age>=120000?'Last update · ':''}${dateTime(p.fetched_at)}</span></div>
@@ -30,7 +35,7 @@ function setupOnchain(base) {
     <div class="poolFlow"><span>Swaps · 1h</span><strong>${integer.format(p.buys_1h)} buys <span> / </span> ${integer.format(p.sells_1h)} sells</strong>
      ${total?`<div class="poolMeter" title="${num(buys,1)}% buys by swap count"><i style="width:${buys}%"></i></div>`:''}</div>
    </div>
-   <small>Solana · <a href="https://www.coingecko.com/en/coins/solana" target="_blank" rel="noopener noreferrer">CoinGecko Onchain</a></small>`;
+   <small>On-chain data provided by ${credit}</small>`;
  }
  async function loadPool() {
   if(!target||document.hidden||running)return;
@@ -43,7 +48,7 @@ function setupOnchain(base) {
   } catch {
    if(controller.signal.aborted||!target)return;
    if(pool){pool.stale=true;renderPool()}
-   else target.textContent='Orca pool unavailable. Retrying automatically.';
+   else poolStatus('Orca pool unavailable. Retrying automatically.');
   } finally {if(running===controller)running=null}
  }
  function sync(live,open,run) {
@@ -52,7 +57,7 @@ function setupOnchain(base) {
    clearInterval(poll);running?.abort();running=null;
    target=next;
    if(target){
-    target.textContent='Loading Solana pool…';
+    poolStatus('Loading Solana pool…');
     renderPool();
     if(!pool||Date.now()-Date.parse(pool.fetched_at)>120000)void loadPool();
     poll=setInterval(loadPool,120000);
@@ -74,7 +79,7 @@ function setupOnchain(base) {
       <i><b style="width:${t.accuracy_pct??0}%"></b></i></button>`;
     }).join('')}
    </div>
-   <div class="chainFoot">${data.days} pool days · ${fmt(data.first_day)} – ${fmt(data.last_day)} UTC · ${data.missing} without coverage · ${data.unresolved} unresolved · ${data.in_sample} in sample</div>
+   <div class="chainFoot">${live?'Powered by '+credit+' · ':''}${data.days} pool days · ${fmt(data.first_day)} – ${fmt(data.last_day)} UTC · ${data.missing} without coverage · ${data.unresolved} unresolved · ${data.in_sample} in sample</div>
    <details class="chainMethod"><summary>How this is measured</summary>
     <p>Orca SOL/USDC on Solana · CoinGecko Onchain · daily USD volume. We compare the day before each confirmation with the median of the 30 preceding UTC days. Every day is required. ${c?`On ${fmt(c.day)}, volume was ${money(c.volume_usd)} vs ${money(c.median_usd)}.`:''}</p>
     <p>All covered uses the same eligible outcomes as the two groups combined. In-sample, unresolved and missing observations are excluded. Accuracy measures direction at the chosen horizon. Fewer than 10 outcomes show counts only. Under 30 is a small sample. Overlapping patterns can share price moves.</p>

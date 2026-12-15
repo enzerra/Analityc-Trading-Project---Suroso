@@ -136,7 +136,9 @@ function setupHeatmap(chart){
    data=archive.days;stepUSD=.1;
   }
   $('heatStyle').querySelector('[value=line]').textContent=daily?'Daily line':'Hourly line';
-  $('heatOrigin').textContent=daily?sourceName(run):'Saved snapshot';
+  const fromGecko=!daily||run.meta?.source==='coingecko';
+  $('heatCredit').hidden=!fromGecko;
+  $('heatOrigin').textContent=daily?(fromGecko?'Test period':sourceName(run)):'Saved snapshot';
   $('heatSourceTag').textContent=daily?'SOL/USD · '+sourceName(run):'CoinGecko · '+fmt(archive.stamp);
   if(+value('heatSide')>data.length)$('heatSide').value=data.length>=14?'14':'3';
   for(const opt of $('heatSide').options)opt.disabled=+opt.value>data.length;
@@ -151,7 +153,8 @@ function setupHeatmap(chart){
   $('levelSource').classList.toggle('fresh',!!feed&&!feed.stale);
   $('levelSource').textContent=feed?(feed.stale?'Last known · ':'Depth · ')+stampLabel(feed.stamp):
    record?'Saved depth · '+stampLabel(record.stamp):'Depth unavailable';
-  $('depthMode').textContent=feed&&!feed.stale?'CoinGecko · Checks every 2 min':feed?'Refresh failed · Last known values':record?'Saved snapshot · Not live':'No recent SOL/USD quotes';
+  $('depthCredit').hidden=!record;
+  $('depthMode').textContent=feed&&!feed.stale?'Checks every 2 min':feed?'Refresh failed · Last known values':record?'Saved snapshot · Not live':'No recent SOL/USD quotes';
   if(record)renderDepth();
   else{
    $('levelList').innerHTML=blank('Depth unavailable','Try refreshing later.');

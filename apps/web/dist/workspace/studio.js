@@ -5,6 +5,9 @@ const runSide=r=>r.patterns.length===2?'Both directions':directionName(r.pattern
 const patternName=(run,side)=>run.kind==='custom'?run.name:methods[run.kind][side==='up'?0:1];
 const runName=r=>r.patterns.length===1?patternName(r,r.patterns[0].dir):r.name;
 const sourceName=r=>r.meta?(r.meta.source==='coingecko'?'CoinGecko':String(r.meta.source))+' · API':r.source;
+const sourceCredit=r=>r.meta?.source==='coingecko'
+ ?'<a class="credit" href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">Price data by CoinGecko</a>'
+ :esc(sourceName(r));
 const displayTime=t=>t?new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
 
 // The art is an illustration of the template, never market OHLC.
@@ -289,7 +292,7 @@ function renderReport(){
  const list=r.matches.filter(m=>reportSide==='all'||m.dir===reportSide);
  const first=r.rows[0].date,last=r.rows.at(-1).date;
  $('report').innerHTML=`<div class="reportHead">
-  <div><div class="microLabel">${r===runs[0]?'Latest run':'Selected run'} · ${esc(sourceName(r))}</div>
+  <div><div class="microLabel">${r===runs[0]?'Latest run':'Selected run'} · ${sourceCredit(r)}</div>
    <h2>${esc(runName(r))}</h2><p>${fmt(first)} – ${fmt(last)} · ${r.rule?"OHLC rule":r.threshold+"% similarity"} · ${r.horizon}d horizon · ${r.move}% minimum move</p>
   </div>
   ${both?`<div class="seg" id="reportSide" role="group" aria-label="Report direction">
@@ -405,7 +408,7 @@ function replay(run,match){
  const confirm=end-start,last=series.length-1,candles=series[0].open!==undefined;
  let frame=0,timer=null;
  const dialog=$('modal');
- modal('Pattern replay',`<div class="replayIntro"><div class="microLabel">SOL/USD · 1D · ${esc(sourceName(run))}</div><h3>${esc(patternName(run,dir))} · ${directionName(dir)}</h3></div>
+ modal('Pattern replay',`<div class="replayIntro"><div class="microLabel">SOL/USD · 1D · ${sourceCredit(run)}</div><h3>${esc(patternName(run,dir))} · ${directionName(dir)}</h3></div>
  <div class="replayTop"><strong id="replayPrice"></strong><span id="replayDate"></span><b id="replayState"></b></div>
  <svg id="replayChart" role="img" aria-label="Price path up to the selected replay date"></svg>
  <label class="scrubber"><input id="replayPosition" aria-label="Replay day" type="range" min="0" max="${last}" step="1" value="0"></label>

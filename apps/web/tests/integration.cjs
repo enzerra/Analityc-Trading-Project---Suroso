@@ -17,6 +17,12 @@ async function test(){
   await page.locator('a.primary[href="workspace/index.html"]').first().click();
   await page.waitForSelector('#backtestChart:visible');
   assert.ok(await page.isHidden('#dockBody'));
+  const prices=page.locator('#historicalQuote a:visible');
+  assert.equal(await prices.innerText(),'Price data by CoinGecko');
+  assert.equal(await prices.getAttribute('href'),'https://www.coingecko.com/');
+  await page.click('#manageData');
+  await page.waitForSelector('#modal a[href="https://www.coingecko.com/"]');
+  await page.click('#close');
   assert.ok((await page.context().cookies()).some(c=>c.name==='bs_session'&&c.httpOnly));
   await page.click('#showResults');
   await page.waitForSelector('#summary .scoreValue');
@@ -35,6 +41,7 @@ async function test(){
   await page.click('#showChain');
   await page.waitForSelector('#dockChain [data-group="covered"]');
   assert.match(await page.innerText('#dockChain'),/Orca/);
+  await page.waitForSelector('#chainPool a[href="https://www.geckoterminal.com/"]');
   assert.equal(await page.locator('#chainEvents [data-event]').count(),initial.summary.overall.evaluated);
   await page.setViewportSize({width:320,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
@@ -46,6 +53,7 @@ async function test(){
   await page.waitForSelector('#futuresCanvas:visible');
   await page.click('#showActivity');
   await page.waitForSelector('#heatmap [data-market]');
+  assert.ok(await page.isVisible('#depthPanel a[href="https://www.coingecko.com/en/api"]'));
   await page.click('#depthHistory summary');
   await page.waitForSelector('#depthTimeline tbody td');
   await page.selectOption('#historySide','up');

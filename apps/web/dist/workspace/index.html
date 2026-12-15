@@ -54,7 +54,7 @@
  <section id="connection" class="wrap" hidden aria-live="polite"></section>
  <div class="workGrid">
    <div class="row symbol"><i class="sol"></i><b>SOL/USD</b><span>1D</span>
-    <div id="historicalQuote" class="workspaceQuote"><strong id="lastPrice">—</strong><b id="delta"></b><small id="stamp"></small><button data-do="import" class="dataLink"></button></div>
+    <div id="historicalQuote" class="workspaceQuote"><strong id="lastPrice">—</strong><b id="delta"></b><small id="stamp"></small><a id="priceCredit" class="dataLink credit" href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer" hidden>Price data by CoinGecko</a><button id="localSource" data-do="import" class="dataLink"></button></div>
     <div id="liveQuote" class="workspaceQuote" hidden><strong id="livePrice">—</strong><b id="liveChange"></b><span class="sourceChip">Coinbase</span><small id="liveTime"></small></div>
    </div>
   <section id="compareOutput" aria-label="Method comparison chart" hidden></section>
@@ -207,7 +207,7 @@
  <div class="between heatHeading">
   <div>
    <div class="row"><h2>Price activity</h2><button class="icon" id="heatInfo" data-i="info" aria-label="How to read the heatmap" title="How to read the heatmap"></button></div>
-   <div class="row heatSymbol"><i class="sol"></i><b>SOL/USD</b><span id="heatOrigin">UTC</span><a href="https://www.coingecko.com/en/coins/solana" rel="noopener noreferrer" target="_blank">Data by CoinGecko ↗</a></div>
+   <div class="row heatSymbol"><i class="sol"></i><b>SOL/USD</b><span id="heatOrigin">UTC</span><a id="heatCredit" class="credit" href="https://www.coingecko.com/" rel="noopener noreferrer" target="_blank" hidden>Price data by CoinGecko</a></div>
   </div>
   <div class="row heatActions">
    <span class="sub" id="levelSource" role="status">Loading depth…</span>
@@ -251,7 +251,7 @@
  </div>
  <p id="heatNote"></p></div>
  <section id="depthPanel" tabindex="-1">
-  <div class="between levelHead"><div><h2>Market depth <span>±2%</span></h2><p id="depthMode">Estimated cost to move SOL/USD.</p></div>
+  <div class="between levelHead"><div><h2>Market depth <span>±2%</span></h2><p><span id="depthMode">Estimated cost to move SOL/USD.</span><span id="depthCredit" hidden> · Powered by <a class="credit" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko API</a></span></p></div>
    <div class="row"><span id="levelHint" class="sub"></span><select id="sortDepth" aria-label="Sort exchanges"><option value="total">Total depth</option><option value="down">−2% depth</option><option value="up">+2% depth</option><option value="name">Exchange A–Z</option></select></div>
   </div>
   <div id="levelList"></div>

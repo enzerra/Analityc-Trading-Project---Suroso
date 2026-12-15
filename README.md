@@ -2,30 +2,65 @@
 
 **Draw a pattern on a Solana chart. Find when it happened before. See what followed.**
 
-[Open Xemem](https://xemem.vercel.app/) · [Try simulated candles](https://xemem.vercel.app/workspace/?demo=1) · [Inspect Solana pool activity](https://xemem.vercel.app/workspace/#onchain) · [Run locally](#run-locally) · [API](docs/api.md)
+[Open Xemem](https://xemem.vercel.app/) · [Three-minute demo](#try-it-in-three-minutes) · [CoinGecko API](#how-coingecko-api-is-used) · [Solana](#how-solana-is-used) · [Run locally](#run-locally) · [API guide](docs/api.md)
 
-A trader sees SOL bouncing off a price level. How often did similar bounces finish higher a week later? Did the answer change when trading activity on Solana was unusually high? Xemem lets you ask both questions in one chart, inspect the individual dates and see exactly which observations contributed to the answer.
+**Long Tail 2026 · Trading & Financial Markets**
 
-The workspace combines daily SOL/USD prices from CoinGecko, on-chain activity from a Solana liquidity pool, live market data from Coinbase and a reproducible backtest engine. You can use a built-in method, sketch your own idea or start with a live candidate.
+A trader spots SOL rejecting a resistance level. How often did SOL close lower a week after similar setups? Did the answer change when the previous day's trading volume on Solana was high?
 
-![Xemem comparing three methods over four years. The chart shows running directional accuracy and the table shows the observations behind it.](docs/images/compare.png)
+Xemem lets traders test that idea against historical prices, compare methods and inspect each decision on the chart. Start with a built-in rule, draw your own pattern or open a candidate from AI Live.
 
-*An example from the deployed workspace. In this 14-day run, Pin Bar had 53 correct calls out of 98 evaluated signals. Head & Shoulders had only two observations. Read the sample size alongside the percentage.*
+![A bearish SOL/USD signal on December 2, 2026, linked to its seven-day evaluation on December 9. The results table shows 93 correct calls across 203 events.](docs/images/backtest.png)
+
+*The selected resistance rejection was correct. SOL closed at $70.48 on December 2 and $62.38 seven days later. Across both directions, the strategy was correct on **93 of 203** events (45.8%). Price data by [CoinGecko](https://www.coingecko.com/).*
+
+### What we built from December 1, 2026
+
+For the [Long Tail hackathon](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/), we built the [SOL/USD backtesting API](https://github.com/enzerra/Analityc-Trading-Project---Suroso/commit/cde9b9b), added custom sketches and a chart for comparing strategies, then [integrated Solana pool history and AI Live](https://github.com/enzerra/Analityc-Trading-Project---Suroso/commit/a51fc3c). The on-chain backtest lets traders inspect the pool activity available **before** each signal and compare outcomes across volume groups.
 
 ## Try it in three minutes
 
 | Time | Action | What to look for |
 | --- | --- | --- |
 | 0:00 | Click **Open workspace**. Choose Privy email, Phantom, MetaMask or **Use judge code**. | Enter the six-character code supplied privately if you are judging the demo. A wallet signs a login message. No payment or transaction is required. |
-| 0:20 | Select **Support / resistance**, **Bullish**, **4Y** and **7 days**. Run the backtest. | The chart and test period change together. Check the data source and last closed UTC day. |
+| 0:20 | Select **Support / resistance**, **Both**, **4Y** and **7 days**. Run the backtest. | The chart and test period change together. Check the data source and last closed UTC day. |
 | 0:50 | Open **Results** and select an occurrence. | Locate the confirmation candle, then compare its close with the close seven calendar days later. Try an incorrect call too. |
 | 1:15 | Open **On-chain** and select a covered event. | Compare prior-day SOL/USDC pool volume with its trailing median. Count the dates with missing volume. |
-| 1:45 | Choose **Compare**, add Pin Bar and a third method, then click **Run comparison**. | Highlight a line, change the range or use **Shared dates**. Return to Results to restore the candles. |
+| 1:45 | In **Compare**, select Support / resistance, Pin bar and Breakout / breakdown. Click **Run comparison**. | Highlight a line, change the range or use **Shared dates**. Return to Results to restore the candles. |
 | 2:20 | Switch to **AI Live**, inspect a candidate and open its backtest. | Compare the shape score, reference score, rule status and evaluated outcomes. The card and event list share one snapshot. |
+
+All four screenshots in this guide come from a running local Xemem workspace with real provider data. To reproduce the historical views, choose **Dates** and set December 15, 2022 through December 14, 2026 UTC, both directions, a seven-day horizon and a 0% minimum move. The **4Y** shortcut rolls forward. Live prices and pool metrics change over time.
 
 > **Known login issue.** Some Phantom users see error `-32000` after approving a message. Use MetaMask, email or the judge code if that happens. Never send anyone a recovery phrase or a signed message.
 
 Prefer to draw? Open [the sketch tool](https://xemem.vercel.app/workspace/?mode=draw), mark the turning points in chronological order, save a version and run it over historical data. The [drawing guide](docs/draw-pattern.md) explains how to avoid testing a sketch against its own source interval.
+
+## How CoinGecko API is Used
+
+FastAPI requests data from `https://pro-api.coingecko.com/api/v3` using a server-side `COINGECKO_API_KEY`. See the [environment template](.env.example). PostgreSQL caches market history and pool observations. Each historical run records a dataset hash so the app can detect changes in the price series.
+
+| Request | What the trader sees | Code |
+| --- | --- | --- |
+| `GET /coins/solana/ohlc/range` | Closed daily SOL/USD candles for pattern detection, confirmation prices and 7-, 14- or 30-day outcomes. | [Market history](apps/api/app/market.py) |
+| `GET /coins/solana/tickers?depth=true` | Estimated USD needed to move SOL/USD by 2% in either direction on each exchange. Current depth stays outside historical tests. | [Market depth](apps/api/app/depth.py) |
+| `GET /onchain/networks/solana/pools/{pool}` | Orca pool liquidity, 24-hour volume and one-hour buy and sell counts in On-chain and AI Live. | [Pool snapshot](apps/api/app/onchain.py) |
+| `GET /onchain/networks/solana/pools/{pool}/ohlcv/day` | Completed daily USD volume for grouping historical signals by prior activity. | [Historical volume](apps/api/app/onchain.py) |
+
+Powered by [CoinGecko API](https://www.coingecko.com/en/api). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com/). The provisional AI Live candle comes from Coinbase. The liquidation heatmap uses Binance SOL/USDT futures data. CSV imports and simulations carry their own source labels.
+
+## How Solana is Used
+
+[Open the on-chain demo](https://xemem.vercel.app/workspace/#onchain) and select a row to inspect the corresponding SOL/USD candle. Xemem reads the [Orca SOL/USDC pool on Solana](https://www.geckoterminal.com/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE). The backend checks the pool address, Orca exchange ID and wrapped SOL and USDC token addresses before accepting pool data.
+
+**Did higher pool volume change the result?** For a pattern confirmed on day D, Xemem compares the completed USD volume on D−1 with the median volume from D−31 through D−2. A ratio above 1 puts the observation in the above-median group. Missing days or a nonpositive median exclude it from this comparison. Today's liquidity and swaps cannot influence a historical classification.
+
+![Xemem on-chain view with the Orca pool, 31 covered signals, 172 missing observations and seven-day results split by prior volume.](docs/images/onchain.png)
+
+*Price data by [CoinGecko](https://www.coingecko.com/). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com/).*
+
+In this run, **31 of 203** signals had the required pool history. The remaining 172 lacked coverage. Accuracy was **7/12 (58.33%)** above the median and **11/19 (57.89%)** at or below it. A difference of 0.44 percentage points in two small groups gives little evidence of an advantage. One pool covers only part of Solana trading activity.
+
+The [nine-family validation](docs/solana-onchain-check.md) explains how to recompute the groups from raw pool candles and match them to backtest event IDs. AI Live attaches the same volume context after ranking the candidates. A Solana wallet can also sign a one-time login message. Xemem places no trades and moves no funds.
 
 ## How to read a result
 
@@ -42,7 +77,13 @@ For example, 18 correct calls, 6 incorrect calls and 3 unresolved events produce
 
 For [all 18 historical results](docs/historical-outcomes.md), compare the hit rate with the baseline on all eligible days for the same method and horizon.
 
-The chart in Compare tracks cumulative accuracy by **evaluation date**. Signals enter the line only when the target close is known. Changing the display range restarts the count for that range. A method with no signals during part of the range has no new outcome to add.
+### Compare methods on the same period
+
+![Xemem comparing Support and Resistance, Pin Bar and Breakout and Breakdown on daily SOL/USD. Each line shows cumulative directional accuracy.](docs/images/compare.png)
+
+*Pin Bar finished at 53/100, Breakout / breakdown at 25/51, and Support / resistance at 93/203. Two Pin Bar outcomes were unresolved. Price data by [CoinGecko](https://www.coingecko.com/).*
+
+Each method can trigger on different dates. Turn on **Shared dates** to compare their overlap. The chart tracks cumulative accuracy by **evaluation date**. Signals enter the line only when the target close is known. Changing the display range restarts the count for that range.
 
 > **Scope.** Xemem measures historical direction. It does not execute orders, estimate trading profit or assign a probability to the next move. Overlapping windows, small samples, parameter selection and changes in market conditions all affect interpretation. Fees, slippage and position sizing are outside this calculation.
 
@@ -76,15 +117,11 @@ The nine automated families cover 18 directional configurations. **Beta** and **
 
 **Draw my own** adds a custom similarity search. Elliott Wave is a visual reference. The web app uses engine **3.1.5** by default. Check the recorded engine version when comparing API runs or research branches.
 
-### What Solana adds
+## How AI Live selects candidates
 
-CoinGecko supplies two separate datasets. The [SOL/USD OHLC endpoint](https://docs.coingecko.com/reference/coins-id-ohlc-range) supplies prices for historical tests. The [pool OHLCV endpoint](https://docs.coingecko.com/reference/pool-ohlcv-contract-address) supplies activity from [Orca SOL/USDC on Solana](https://www.geckoterminal.com/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE).
+![AI Live with a provisional Coinbase daily candle, three developing candidates, Gemini analysis controls and Orca liquidity and swap counts.](docs/images/ai-live.png)
 
-For a confirmation on D, Xemem uses the completed volume on **D−1** and divides it by the median of **D−31 through D−2**. A ratio above 1 places the event in the high-activity group. All 31 prior observations must exist and the median must be positive. The report separates missing coverage, unresolved outcomes and in-sample observations.
-
-In the [recorded nine-family check](docs/solana-onchain-check.md), 70 of 508 events had both a usable outcome and sufficient pool history. Another 436 lacked coverage and two were unresolved. This is why the interface shows group sizes. One pool represents only part of trading on Solana.
-
-### How AI Live selects candidates
+*Coinbase SOL/USD at 21:59:17 UTC on December 15, 2026. Support Breakdown scored 6.72 points above its reference. Opening the card returned the same 2 correct outcomes in 9 evaluated matches. Xemem withholds the percentage below 10. On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com/).*
 
 1. Read the latest 38 daily candles and build a historical catalog from up to four years of earlier observations. All evaluated target closes must precede the first day of the query window.
 2. Check seven methods covering both sides of support and resistance, breakout and breakdown, bullish retest, and both pin bars.
@@ -134,7 +171,7 @@ From `apps/api`, run the following command in a private terminal. Choose your ow
 uv run --locked python -c "import re,getpass; from app.access import hash_code; code=getpass.getpass('Local judge code ').strip().upper(); assert re.fullmatch('[A-Z0-9]{6}',code); print(hash_code(code))"
 ```
 
-Go to [local simulated data](http://127.0.0.1:8100/workspace/?demo=1), choose **Use judge code** and run a test. No market API subscription is needed for this path.
+For real prices, set `COINGECKO_API_KEY` on the server, restart it and open [the local on-chain view](http://127.0.0.1:8100/workspace/#onchain). For a walkthrough without provider credentials, go to [local simulated data](http://127.0.0.1:8100/workspace/?demo=1), choose **Use judge code** and run a test.
 
 | Root environment variable | Purpose |
 | --- | --- |

@@ -123,7 +123,13 @@ function segmented(id,change){
 }
 function refreshQuote(){
  const last=rows.at(-1),prev=rows.at(-2),change=last.price-prev.price;
- all('.dataLink').forEach(b=>{b.textContent=source;b.title='Manage daily prices';b.classList.toggle('csv',!!meta)});
+ const official=meta?.source==='coingecko';
+ $('priceCredit').hidden=!official;
+ const other=$('localSource');
+ other.hidden=official;
+ other.textContent=source;
+ other.title='Manage daily prices';
+ other.classList.toggle('csv',!!meta);
  $('lastPrice').textContent='$'+num(last.price);
  $('delta').textContent=(change>0?'+':'')+num(change)+' ('+signed(change/prev.price*100)+')';
  $('delta').className=cls(change);
@@ -666,7 +672,7 @@ function importer(){
 
  if(!ready||loading||saving)return;
  if(remote()){
-  modal('Market data','<p>'+esc(meta.source)+' · SOL/USD · 1D · UTC</p><p>'+fmt(meta.actual_start)+' – '+fmt(meta.actual_end)+'<br>'+esc(meta.price_kind.toUpperCase())+' · '+num(dataset.length,0)+' daily prices</p><p>Reloading or changing data mode clears this tab’s test history. Saved strategies stay with their original data mode.</p><div class="row"><button id="refreshAPI" class="outline">Reload data</button><button id="useDemo" class="outline">Use simulation</button></div>');
+  modal('Market data','<p>'+sourceCredit({meta})+' · SOL/USD · 1D · UTC</p><p>'+fmt(meta.actual_start)+' – '+fmt(meta.actual_end)+'<br>'+esc(meta.price_kind.toUpperCase())+' · '+num(dataset.length,0)+' daily prices</p><p>Reloading or changing data mode clears this tab’s test history. Saved strategies stay with their original data mode.</p><div class="row"><button id="refreshAPI" class="outline">Reload data</button><button id="useDemo" class="outline">Use simulation</button></div>');
   $('refreshAPI').onclick=()=>{$('modal').close();protectDraft(loadServer)};
   $('useDemo').onclick=()=>{$('modal').close();protectDraft(()=>boot())};
   return;

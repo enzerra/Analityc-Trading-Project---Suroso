@@ -236,7 +236,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
    const pick = node(node(ranks,'li'),'button');
    pick.type = 'button';
    pick.dataset.method = method.method_id;
-   pick.title = 'Buka backtest · ' + method.name;
+   pick.title = 'Open backtest · ' + method.name;
    pick.setAttribute('aria-label',pick.title + ', ' + direction + ', ' + score + ' vs baseline');
    node(pick,'span','pickIndex',index + 1);
    node(pick,'span',bullish ? 'up' : 'down').innerHTML = icon('predict');
@@ -271,7 +271,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
     ? raw + ' · baseline ' + decimal.format(comparison.baseline) + '/100 · ' + comparison.reference_windows + ' reference charts'
     : raw + ' · limited reference history');
    evidence(node(facts,'ul'),method.evidence);
-   const button = node(card,'button','outline','Buka backtest');
+   const button = node(card,'button','outline','Open backtest');
    button.type = 'button';
    button.onclick = open;
    if (focus === method.method_id) button.focus({preventScroll:true});

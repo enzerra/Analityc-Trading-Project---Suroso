@@ -607,11 +607,17 @@ async function liveWorkspace(browser){
  await p.click('#sketch');
  await enterPoints(p);
  await p.fill('#strategyName','Keep this live switch draft');
+ assert.ok(await p.isHidden('#historicalQuote a'));
+ assert.match(await p.innerText('#historicalQuote'),/Simulated/);
  await p.click('#modeLive');
  await p.waitForSelector('.liveCard:visible');
  assert.match(await p.innerText('#liveQuote'),/Coinbase/);
+ assert.equal(await p.locator('#liveQuote a[href*="coingecko"]').count(),0);
+ assert.ok(await p.isHidden('#historicalQuote a'));
+ assert.ok(await p.isVisible('#liveSide a[href="https://www.geckoterminal.com/"]'));
  assert.match(await p.innerText('#liveChain'),/unavailable/);
  assert.match(await p.innerText('.chainSignal'),/1\.40/);
+ assert.equal(await p.locator('.liveCard button').first().innerText(),'Open backtest');
  const picks=p.locator('#livePlot #livePicks button');
  assert.equal(await picks.count(),1);
  assert.match(await picks.first().innerText(),/Support Bounce/);
