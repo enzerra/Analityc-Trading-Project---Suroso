@@ -14,6 +14,7 @@ from starlette.exceptions import HTTPException
 
 from app import comparisons, market, results, runs, strategy
 from app.config import ROOT, Settings
+from app.depth import DepthFeed, workspace_depth
 from app.errors import ApiError, Failure, forbidden, invalid, missing
 
 logger = logging.getLogger("uvicorn.error")
@@ -113,6 +114,8 @@ def create_app(settings=None, db=None):
     # Keep the session cookie first-party. Never expose tests or the project root.
     web = ROOT / "apps" / "web" / "dist"
     if web.is_dir():
+        api.state.depth = DepthFeed(key)
+        api.get("/workspace/depth.json", include_in_schema=False)(workspace_depth)
         api.mount("/workspace", StaticFiles(directory=web / "workspace", html=True))
         api.mount("/assets", StaticFiles(directory=web / "assets"))
 
@@ -181,4 +184,15 @@ def create_app(settings=None, db=None):
     return api
 
 
-app = create_app()
+def workspace_settings():
+    settings = Settings()
+    # Keep explicit deployments and the API factory's research defaults intact.
+    if (
+        "matching_engine_version" not in settings.model_fields_set
+        and (ROOT / "apps/web/dist").is_dir()
+    ):
+        settings.matching_engine_version = "3.1.5"
+    return settings
+
+
+app = create_app(workspace_settings())

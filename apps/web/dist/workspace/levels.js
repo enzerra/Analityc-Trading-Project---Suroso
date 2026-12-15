@@ -44,9 +44,9 @@ function parseGecko(raw){
 if(typeof module!=='undefined')module.exports={parseGecko,priceActivity};
 
 // Rolling counts of hourly observations by USD price band. No inferred orders or leverage.
-function priceActivity(days,lookback){
+function priceActivity(days,lookback,step=.1){
  const counts=new Map();
- const step=.10;
+
  function add(d,diff){
   for(const price of d.samples){
    const bin=Math.floor(price/step+1e-9),n=(counts.get(bin)||0)+diff;

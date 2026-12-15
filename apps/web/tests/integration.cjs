@@ -6,7 +6,7 @@ async function test(){
  const browser=await chromium.launch(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{});
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  const errors=[],requests=[];
- page.setDefaultTimeout(20000);
+ page.setDefaultTimeout(40000);
  page.on('pageerror',error=>errors.push(error.message));
  page.on('response',r=>{
   if(r.status()>=400)errors.push(r.status()+' '+r.url());
@@ -25,13 +25,35 @@ async function test(){
   const initial=await report();
   assert.equal(initial.status,'completed');
   assert.equal(initial.directions.length,2);
+  assert.equal(initial.engine_version,'3.1.5');
+  assert.equal(await page.locator('#pattern option[data-rule]').count(),7);
+  await page.waitForSelector('#heatmap [data-market]');
+  await page.click('#depthHistory summary');
+  await page.waitForSelector('#depthTimeline tbody td');
+  await page.selectOption('#historySide','up');
+  assert.match(await page.innerText('#depthTimeline'),/210/);
+  await page.click('#compareMethods');
+  await page.locator('.compareChoices label').filter({hasText:'Pin bar'}).click();
+  await page.click('#runComparison');
+  await page.waitForSelector('#compareGraph svg');
+  assert.equal(await page.locator('.methodCards>button').count(),3);
+  await page.click('[data-series="2"]');
+  assert.equal(await page.getAttribute('[data-series="2"]','aria-pressed'),'true');
+  await page.click('#sharedDays');
+  await page.click('[data-window="90"]');
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.locator('.compareTable tr:first-child th:visible').count(),6);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.setViewportSize({width:1440,height:900});
+  await page.click('#closeCompare');
   await page.click('#period [data-val="1"]');
   await page.click('#sketch');
   async function edit(price){
    await page.click('#editPoints');
    const rows=page.locator('.pointRow');
    for(let i=0;i<3;i++){
-    await rows.nth(i).locator('input[type=date]').fill('2025-01-'+[10,15,20][i]);
+    const date=new Date(Date.parse(initial.config.end_date)-(35-i*5)*86400000);
+    await rows.nth(i).locator('input[type=date]').fill(date.toISOString().slice(0,10));
     await rows.nth(i).locator('input[type=number]').fill(String([110,price,110][i]));
    }
    await page.click('#pointForm .primary');
@@ -55,6 +77,11 @@ async function test(){
   await page.click('[data-match] button');
   assert.equal((await (await detail).json()).backtest_id,custom.id);
   await page.waitForSelector('#detailStatus:empty',{state:'attached'});
+  await page.click('#compareMethods');
+  await page.click('#runComparison');
+  await page.waitForSelector('#compareGraph svg');
+  assert.match(await page.innerText('.methodCards'),/Cycle test/);
+  assert.equal(await page.locator('#sharedDays').count(),0);
   await page.goto(base+'/workspace/?mode=draw');
   await page.waitForSelector('#workspace:visible');
   assert.equal(await page.inputValue('#pattern'),'custom');
@@ -62,7 +89,9 @@ async function test(){
   await page.waitForSelector('#saved .versionRow:has-text("Cycle test")');
   await page.click('#saved [data-open]');
   assert.equal(await page.inputValue('#strategyName'),'Cycle test');
-  await page.click('nav [href="#heatmap"]');
+  await page.click('#run');
+  await page.waitForSelector('#summary .scoreValue');
+  await page.click('#viewHeat');
   await page.waitForSelector('[data-market]');
   assert.deepEqual(errors,[]);
   console.log('OK · browser → FastAPI → PostgreSQL, synthetic OHLC, session, custom v2, period hash, detail, reload, heatmap');

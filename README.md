@@ -4,7 +4,7 @@
 
 Jalankan `.\backsketch.ps1 setup` sekali dari root di Windows, lalu `.\backsketch.ps1 start` untuk sesi berikutnya. Lihat [persiapan Windows](#windows-dengan-powershell) atau [panduan frontend dan tes integrasi](apps/web/README.md). FastAPI menyajikan landing page, workspace dan API pada port yang sama. Tidak perlu build frontend.
 
-Workspace menggunakan API utama untuk strategi custom, Double Bottom / Top dan Head & Shoulders / Inverse. Pengambilan OHLC baru membutuhkan CoinGecko Pro di server. Jika cache kosong dan key belum tersedia, pilih **Use simulated data** untuk mencoba antarmuka. Simulasi dan CSV diproses di browser. Heatmap memakai snapshot terpisah. Demo riset sembilan metode tetap tersedia secara terpisah.
+Workspace menampilkan sembilan keluarga metode dan sketsa custom dengan mesin 3.1.5. Pilih **Compare methods** setelah backtest untuk menguji 2–9 metode. Heatmap menampilkan aktivitas harga selama periode uji dan kedalaman pasar saat ini. Pengambilan OHLC dan depth baru membutuhkan CoinGecko Pro di server. Jika cache kosong dan key belum tersedia, pilih **Use simulated data**. Simulasi dan CSV diproses di browser. Lihat [cara membaca perbandingan dan heatmap](apps/web/README.md).
 
 **[Gambar pola sendiri dan bandingkan dengan metode bawaan](docs/draw-pattern.md)** · Demo lokal SOL/USD 1D. Setelah membuat laporan `demo-methods`, jalankan `.\backsketch.ps1 demo-draw` dan buka [127.0.0.1:8102](http://127.0.0.1:8102). Pilih arah, gambar pola lalu klik **Cari pola**. Demo membaca snapshot laporan yang sama dan tidak menyimpan sketsa.
 

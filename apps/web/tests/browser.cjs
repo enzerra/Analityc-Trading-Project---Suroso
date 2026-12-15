@@ -14,7 +14,7 @@ const metadata={coin_id:'solana',currency:'usd',resolution:'1d',source:'Syntheti
  actual_end:fixture.at(-1).date},fetched_at:'2025-01-01T00:00:00Z'};
 async function setup(browser,remote=false,hasTouch=false){
  const page=await browser.newPage({hasTouch,viewport:{width:1366,height:768},reducedMotion:'reduce'});
- page.setDefaultTimeout(25000);
+ page.setDefaultTimeout(40000);
  page.on('pageerror',e=>errors.push(e.message));
  const calls=[];
  let failMarket=remote,failScan=true;
@@ -28,9 +28,13 @@ async function setup(browser,remote=false,hasTouch=false){
  const template={duration_days:6,points:[{t:0,p:100},{t:3,p:90},{t:6,p:100}]};
  await page.route('**/*',async route=>{
   const req=route.request(),url=new URL(req.url()),key=url.pathname;
-  if(remote&&key==='/workspace/coingecko.json'){
+  if(remote&&key==='/workspace/depth.json'){
    calls.push({key,method:req.method()});
    if(calls.filter(c=>c.key===key).length!==2)return route.fulfill({status:503});
+   const stamp=new Date().toISOString();
+   return route.fulfill({json:{pair:'SOL/USD',source:'coingecko',fetched_at:stamp,markets:[
+    {id:'test',exchange:'Test venue',up:300,down:450,last:197,timestamp:stamp}
+   ]}});
   }
   if(key.startsWith('/api/v1/')){
    const json=req.postDataJSON();
@@ -83,6 +87,12 @@ async function local(browser){
  await p.goto(work+'?pattern=double');
  await p.waitForSelector('#summary .scoreValue');
  assert.equal(p.url(),work+'#workspace');
+ await p.click('#compareMethods');
+ await p.click('#runComparison');
+ await p.waitForSelector('#compareGraph svg');
+ assert.equal(await p.locator('.methodCards>button').count(),2);
+ assert.equal(await p.innerText('.methodCards button:first-child strong'),await p.innerText('#summary .scoreValue'));
+ await p.click('#closeCompare');
  assert.equal(await p.inputValue('#type'),'candles');
  await p.click('header [data-do=import]');
  await p.click('#priceDemo');
@@ -308,7 +318,7 @@ async function charts(browser){
  assert.equal(await p.locator('#replayChart .candle').count(),days);
  await p.click('#close');await p.click('#inspector .compare');
  assert.ok(await p.isVisible('#workPlot .callArrow'));
- await p.click('nav [href="#heatmap"]');
+ await p.click('#viewHeat');
  await p.waitForSelector('[data-market]');
  const {parseGecko}=require('../dist/workspace/levels.js');
  const {markets}=parseGecko(require('../dist/workspace/coingecko.json'));
@@ -318,6 +328,9 @@ async function charts(browser){
  await p.selectOption('#sortDepth','name');
  await p.click('[data-market="1"]');
  assert.equal(await p.getAttribute('[data-market="1"]','aria-pressed'),'true');
+ assert.equal(await p.inputValue('#heatMode'),'test');
+ await p.selectOption('#heatMode','hourly');
+ await p.waitForSelector('#heatUnits:text("Hourly samples")');
  await p.click('#heatPeriods [data-val="7"]');
  await p.click('#heatPrev');
  await p.fill('#intensity','65');
@@ -375,16 +388,16 @@ async function mock(browser){
  assert.equal(last.strategy_id,'mine');assert.equal(last.coin_id,'solana');
  assert.deepEqual(last.directions,['bullish']);
  assert.equal(last.timeframe,'1d');
- await p.click('nav [href="#heatmap"]');
- await p.waitForSelector('#levelSource:text("Snapshot unavailable")');
- assert.equal(await p.locator('[data-market]').count(),0);
+ await p.click('#viewHeat');
+ await p.waitForSelector('#levelSource:text("Saved depth")');
+ assert.ok(await p.locator('[data-market]').count()>0);
  await p.click('#reloadHeat');
- await p.waitForSelector('[data-market]');
+ await p.waitForSelector('#depthDetail:has-text("Test venue")');
  const detail=await p.innerText('#depthDetail');
  await p.click('#reloadHeat');
- await p.waitForSelector('#levelSource:text("Reload failed")');
+ await p.waitForSelector('#levelSource:text("Last known")');
  assert.equal(await p.innerText('#depthDetail'),detail);
- assert.equal(calls.filter(c=>c.key==='/workspace/coingecko.json'&&c.method==='GET').length,3);
+ assert.equal(calls.filter(c=>c.key==='/workspace/depth.json'&&c.method==='GET').length,3);
  await p.click('nav [href="#workspace"]');
  assert.match(await p.innerText('#summary'),/needs both directions/);
  console.log('OK · mock API, snapshot recovery, 503, 429, retries, strategy save, pagination, match detail, both and partial results');

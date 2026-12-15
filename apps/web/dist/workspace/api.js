@@ -1,5 +1,10 @@
 // BackSketch v1, served by the same FastAPI origin. No credentials or provider keys in client config.
 const BackSketchAPI = (() => {
+ const rulePairs={
+  support_bounce:'resistance_rejection',resistance_breakout:'support_breakdown',
+  bullish_retest:'bearish_retest',ascending_triangle:'descending_triangle',triple_bottom:'triple_top',
+  bullish_engulfing:'bearish_engulfing',bullish_pin_bar:'bearish_pin_bar'
+ };
  const sideName = {up:'bullish',down:'bearish'};
  const localSide = {bullish:'up',bearish:'down'};
  const id = value => {
@@ -67,8 +72,9 @@ const BackSketchAPI = (() => {
  function decodeMatch(m,run,index){
   const dir=localSide[m.direction],start=index.get(m.start_date),end=index.get(m.confirmation_date);
   const at=run.rows[end+run.horizon], unresolved=m.outcome==='unresolved';
-  requireData(run.patterns.some(p=>p.dir===dir) && start>=0 && end>start &&
-   Number.isFinite(m.score)&&m.score>=run.threshold-1e-8&&m.score<=100 &&
+  requireData(run.patterns.some(p=>p.dir===dir) && start>=0 && end>=start &&
+   (run.rule ? m.score===null && m.evidence?.rule===run.rule[dir] :
+    end>start && Number.isFinite(m.score)&&m.score>=run.threshold-1e-8&&m.score<=100) &&
    m.confirmation_price===run.rows[end].price &&
    (unresolved ? !at&&m.evaluation_price==null&&m.return_pct==null :
     at&&m.evaluation_date===at.date&&m.evaluation_price===at.price&&Number.isFinite(m.return_pct)
@@ -174,11 +180,15 @@ const BackSketchAPI = (() => {
     if(coins.unconfigured)return {unconfigured:true};
     const asset=coins.items.find(c=>c.coin_id==='solana'&&c.currency==='usd'&&c.resolution==='1d');
     requireData(asset,'SOL/USD coverage is unavailable.');
-    const end=asset.coverage?.actual_end||'2025-12-31';
-    const first=new Date(Date.parse(end)+day);
-    first.setUTCFullYear(first.getUTCFullYear()-4);
-    const start=[asset.coverage?.actual_start||'2022-01-01',dateStr(first)].sort().at(-1);
-    const [response,entries]=await Promise.all([market(start,end,signal),pages('/strategies',signal)]);
+    // An empty cache uses the server's latest four completed UTC years.
+    let prices;
+    if(asset.coverage?.actual_end){
+     const end=asset.coverage.actual_end,first=new Date(Date.parse(end)+day);
+     first.setUTCFullYear(first.getUTCFullYear()-4);
+     const start=[asset.coverage.actual_start,dateStr(first)].sort().at(-1);
+     prices=market(start,end,signal);
+    }else prices=request('/market/solana',signal);
+    const [response,entries]=await Promise.all([prices,pages('/strategies',signal)]);
     const builtins={},versions=[];
     function preset(entry){
      const preset={id:id(entry.id)};
@@ -193,6 +203,11 @@ const BackSketchAPI = (() => {
     }
     for(const entry of entries){
      const {bullish,bearish}=entry.patterns;
+     if(entry.type==='builtin'&&bullish?.match_mode==='rule'&&bearish?.match_mode==='rule'&&
+        rulePairs[bullish.rule_type]===bearish.rule_type){
+      builtins[bullish.rule_type]={id:id(entry.id),rule:{up:bullish.rule_type,down:bearish.rule_type}};
+      continue;
+     }
      if(entry.type==='custom'){
       if(bullish||bearish)versions.push(decodeStrategy(entry));
       continue;
@@ -234,6 +249,15 @@ const BackSketchAPI = (() => {
     const result=decodeReport(report,items,{...run,meta});
     op.finish();
     return result;
+   },
+   async shared(reports,signal){
+    const query=new URLSearchParams();
+    for(const r of reports)query.append('run_id',id(r.id));
+    const result=await request('/comparisons?'+query,signal);
+    requireData(result.dataset_hash===reports[0].hash&&result.engine_version===reports[0].engine&&
+     Array.isArray(result.common_dates)&&result.items.length===reports.length&&
+     reports.every((r,i)=>r.id===result.items[i].run_id),'Mismatched comparison results.');
+    return result.common_dates;
    },
    async detail(run,match,signal){
     const data=await request('/backtests/'+id(run.id)+'/matches/'+id(match.id),signal);

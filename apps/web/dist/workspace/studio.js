@@ -4,11 +4,15 @@ let sortMatches={key:'end',direction:-1};
 const runSide=r=>r.patterns.length===2?'Both directions':directionName(r.patterns[0].dir);
 const patternName=(run,side)=>run.kind==='custom'?run.name:methods[run.kind][side==='up'?0:1];
 const runName=r=>r.patterns.length===1?patternName(r,r.patterns[0].dir):r.name;
-const sourceName=r=>r.meta?String(r.meta.source)+' · API':r.source;
+const sourceName=r=>r.meta?(r.meta.source==='coingecko'?'CoinGecko':String(r.meta.source))+' · API':r.source;
 const displayTime=t=>t?new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
 
 // The art is an illustration of the template, never market OHLC.
 function templateArt(kind,side,points=null){
+ if(ruleMethods[kind]){
+  const values=ruleMethods[kind].at(-1);
+  points=values.map((p,i)=>[i,side==='up'?p:1-p]);
+ }
  points??=builtins[kind]?.[side];
  const up=side==='up',color=up?'#00876e':'#d34450';
  if(points&&points.length<2)return '';
@@ -71,7 +75,7 @@ function tile(kind,side,more){
   <span class="desc">
    <span class="disposition ${side}">${side==='up'?'↗':'↘'} ${directionName(side)}</span>
    <strong>${info[i]}</strong>
-   ${more?`<span class="explain">${info[i+2]}</span><span class="tileFoot">${templatePoints(kind,side).at(-1)[0]}d template <b>Test pattern ${icon('arrow')}</b></span>`:icon('arrow')}
+   ${more?`<span class="explain">${info[i+2]}</span><span class="tileFoot">${builtins[kind]?.rule?'OHLC rule':templatePoints(kind,side).at(-1)[0]+'d template'} <b>Test pattern ${icon('arrow')}</b></span>`:icon('arrow')}
   </span></button>`;
 }
 function activity(){
@@ -181,9 +185,26 @@ function outcomeList(t,interactive=false){
 function scoreBlock(r){
  const {total:t,patterns}=r;
  const title=patterns.length===2?'Combined':directionName(patterns[0].dir);
- return `<div class="scoreBlock"><span>${title} accuracy</span><div class="scoreValue">${pct(t.accuracy,1)}</div>
-  <div class="scoreSub">${t.correct} correct · ${t.evaluated} evaluated</div>
-  ${stacked(t)}</div>${outcomeList(t,true)}<div class="breakdown">${directionBars(r)}</div>`;
+ const rate=t.accuracy??0;
+ return `<div class="scoreBlock">
+  <div class="rateDial" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100" stroke-dasharray="${rate} 100"/></svg><b>${t.correct}<small>/${t.evaluated}</small></b></div>
+  <div><span>${title} accuracy</span><div class="scoreValue">${pct(t.accuracy,1)}</div>
+  <div class="scoreSub">${t.correct} correct · ${t.evaluated} evaluated</div></div>
+  </div><div class="outcomes">${stacked(t)}${outcomeList(t,true)}</div><div class="breakdown">${directionBars(r)}</div>`;
+}
+function summaryNotes(r){
+ const t=r.total,notes=new Set();
+ if(!t.found)notes.add(r.rule?'No matches. Try a longer period.':'No matches. Try lowering similarity.');
+ else if(!t.evaluated)notes.add('No matches with enough future data.');
+ else if(t.evaluated<30)notes.add('Small sample · '+t.evaluated+' evaluated');
+ else if(r.warnings?.includes('LOW_SAMPLE_SIZE'))notes.add('Small sample in one direction');
+ if(r.kind==='custom')notes.add('May include in-sample matches.');
+ if(r.patterns.length===1)notes.add('Combined accuracy needs both directions.');
+ if(r.warnings?.includes('DIRECTION_CONFLICT'))notes.add('Some dates have opposing signals.');
+ const experimental=r.warnings?.includes('EXPERIMENTAL_ENGINE');
+ return `<div class="testNotes">${[...notes].map(note=>'<p>'+note+'</p>').join('')}
+  <div>${r.engine?'Engine '+esc(r.engine)+(experimental?' · Experimental':''):esc(r.source)} · ${r.horizon}d</div>
+  ${t.found?'<button class="blue jumpResults" id="inspectFirst">Inspect matches '+icon('chart')+'</button>':''}</div>`;
 }
 
 // Reports are always derived from one immutable run and one direction selection.
@@ -244,7 +265,7 @@ function enableReportMatches(run,list){
      const date=fmt(run.rows[m.end].date);
      return '<tr>'+td([
       `<button data-inspect="${i}" aria-label="Inspect ${date} in workspace">${date}</button>`,
-      esc(patternName(run,m.dir)),`<span class="${m.dir}">${directionName(m.dir)}</span>`,pct(m.score,1),
+      esc(patternName(run,m.dir)),`<span class="${m.dir}">${directionName(m.dir)}</span>`,run.rule?'Rule':pct(m.score,1),
       `<span class="${cls(m.change)}">${signed(m.change)}</span>`,
       `<span class="badge ${status}">${outcome(m)}</span>`,
       `<button class="icon" data-play="${i}" aria-label="Replay ${date}" title="Replay pattern">${icon('play')}</button>`
@@ -278,7 +299,7 @@ function renderReport(){
  const first=r.rows[0].date,last=r.rows.at(-1).date;
  $('report').innerHTML=`<div class="reportHead">
   <div><div class="microLabel">${r===runs[0]?'Latest run':'Selected run'} · ${esc(sourceName(r))}</div>
-   <h2>${esc(runName(r))}</h2><p>${fmt(first)} – ${fmt(last)} · ${r.threshold}% similarity · ${r.horizon}d horizon · ${r.move}% minimum move</p>
+   <h2>${esc(runName(r))}</h2><p>${fmt(first)} – ${fmt(last)} · ${r.rule?"OHLC rule":r.threshold+"% similarity"} · ${r.horizon}d horizon · ${r.move}% minimum move</p>
   </div>
   ${both?`<div class="seg" id="reportSide" role="group" aria-label="Report direction">
    <button data-val="all">Both</button><button data-val="up">Bullish</button><button data-val="down">Bearish</button>
@@ -310,7 +331,7 @@ function historyRows(){
  list.map(({r,i})=>`<tr data-history="${i}" class="${activeReport===r?'selected':''}">`+td([
   `<button>${esc(runName(r))}</button><div class="sub">${runSide(r)}${r.kind==='custom'&&r.editingVersion?' · v'+r.editingVersion:''}</div>`,
   pct(r.total.accuracy),`<button class="outline" data-report="${i}">Review</button>`,
-  r.total.evaluated,esc(sourceName(r)),fmt(r.rows[0].date)+' – '+fmt(r.rows.at(-1).date),r.threshold+'%',r.horizon+'d',r.move+'%',r.total.found
+  r.total.evaluated,esc(sourceName(r)),fmt(r.rows[0].date)+' – '+fmt(r.rows.at(-1).date),r.rule?'Rule':r.threshold+'%',r.horizon+'d',r.move+'%',r.total.found
  ])+'</tr>').join('')+'</tbody></table>';
 }
 function historyView(){

@@ -420,10 +420,10 @@ body:has(.expanded){overflow:hidden}
  #inspector .between>.row:first-child .sub{margin-left:auto}
  #inspector .pager{width:100%;justify-content:space-between;border-bottom:1px solid var(--line);padding-block:4px}
  .pager .icon{width:34px;height:32px}
- .matches:has([data-panel=matches].on) :is(th,td):is(:nth-child(2),:nth-child(4),:nth-child(5)){display:none}
- .matches:has([data-panel=matches].on) :is(th,td){padding:12px 3vw}
- .matches:has([data-panel=matches].on) :is(th,td):last-child{text-align:right}
- .matches:has([data-panel=matches].on) td:nth-child(3){white-space:normal}
+ .matches:has([data-panel=matches].on) #table :is(th,td):is(:nth-child(2),:nth-child(4),:nth-child(5)){display:none}
+ .matches:has([data-panel=matches].on) #table :is(th,td){padding:12px 3vw}
+ .matches:has([data-panel=matches].on) #table :is(th,td):last-child{text-align:right}
+ .matches:has([data-panel=matches].on) #table td:nth-child(3){white-space:normal}
  #history :is(th,td):nth-child(n+4){display:none}
  #history :is(th,td){padding:10px 2vw;font-size:var(--caption)}
  #history td:first-child button{font-size:var(--small)}

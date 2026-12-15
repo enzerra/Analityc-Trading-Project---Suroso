@@ -45,3 +45,19 @@ assert.throws(()=>api.decodeReport({...report,dataset_hash:'old'},[first,last],r
 assert.throws(()=>api.decodeReport(report,[first],run));
 assert.throws(()=>api.decodeReport(report,[first,first],run));
 console.log('OK · SOL/USD, OHLC, CSV identity, template round trip, snapshot, outcome and totals');
+
+// The two signals on day 2 become known together on day 9. A missing
+// target stays unresolved even if the comparison window changes.
+const series=Function(script('scan.js')+'\n'+script('compare.js')+'\nreturn accuracySeries')();
+const testReport={rows:data,horizon:7,matches:[
+ {end:18,change:null,correct:null},{end:3,change:1,correct:true},
+ {end:2,change:1,correct:false},{end:2,change:1,correct:true}
+]};
+const full=series(testReport,0);
+assert.deepEqual(full.points,[[9,50,2],[10,200/3,3]]);
+assert.equal(full.stats.unresolved,1);
+assert.deepEqual(series(testReport,10).points,[[10,100,1]]);
+assert.deepEqual(series(testReport,0,new Set([data[2].date])).points,[[9,50,2]]);
+assert.equal(series(testReport,11).stats.accuracy,null);
+assert.equal(series(testReport,0,new Set()).stats.found,0);
+console.log('OK · evaluation dates, simultaneous signals, shared calendar and empty periods');

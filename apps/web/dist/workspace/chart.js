@@ -12,7 +12,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const esc=v=>String(v).replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const formatDates=Object.fromEntries(Object.entries({
  full:{day:'numeric',month:'short',year:'numeric'},short:{month:'short',day:'numeric'},
- month:{month:'short'},year:{month:'short',year:'2-digit'}
+ month:{month:'short'},year:{month:'short',year:'numeric'}
 }).map(([type,options])=>[type,new Intl.DateTimeFormat('en-US',{timeZone:'UTC',...options})]));
 const fmt=(date,type='full')=>formatDates[type].format(new Date(date));
 function poly(pts,c,width=2,extra=''){

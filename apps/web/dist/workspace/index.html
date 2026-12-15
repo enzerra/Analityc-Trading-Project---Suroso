@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="heatmap.css">
 <link rel="stylesheet" href="drawings.css">
+<link rel="stylesheet" href="insights.css">
 <script defer src="scan.js"></script>
 <script defer src="chart.js"></script>
 <script defer src="api.js"></script>
@@ -18,12 +19,13 @@
 <script defer src="levels.js"></script>
 <script defer src="heatmap.js"></script>
 <script defer src="drawings.js"></script>
+<script defer src="compare.js"></script>
 <script defer src="lab.js"></script>
 </head>
 <body>
 <header><div class="headbar">
 <a class="brand" href="../index.html" aria-label="BackSketch home"><img src="../assets/mark.svg" width="34" height="34" alt="">BackSketch</a>
-<nav><a href="#overview">Overview</a><a href="#workspace">Workspace</a><a href="#heatmap">Heatmap</a><a href="#strategies">Strategies</a><a href="#results">Results</a></nav>
+<nav><a href="#overview">Overview</a><a href="#workspace">Workspace</a><a href="#strategies">Strategies</a><a href="#results">Results</a></nav>
 <div class="tools"><button class="icon" data-do="help" title="BackSketch guide" aria-label="BackSketch guide" data-i="help"></button><button data-do="import" class="outline" data-i="database">Manage data</button></div>
 </div></header>
 <main>
@@ -144,34 +146,31 @@
   <aside class="analysis">
    <div class="between"><h2 data-i="bars"><span id="analysisTitle">Test summary</span></h2><button class="icon" data-do="help" data-i="info" aria-label="How accuracy works" title="How accuracy works"></button></div>
    <div id="summary" aria-live="polite"></div>
+   <div id="resultActions" hidden><button id="compareMethods" class="btn primary" aria-expanded="false" aria-controls="comparison">Compare methods</button>
+   <button id="viewHeat" class="blue" data-i="heat">Liquidity heatmap</button></div>
   </aside>
   <section id="draftSheet" hidden></section>
   <section class="matches">
-   <div class="between resultsTop"><div class="row tabBar" role="group" aria-label="Result view"><button data-panel="matches" class="on">Matches <span id="count"></span></button><button data-panel="metrics">Statistics</button></div>
-    <div class="row"><select id="filter" aria-label="Filter matches"><option value="all">All matches</option><option value="up">Bullish</option><option value="down">Bearish</option><option value="right">Correct</option><option value="wrong">Incorrect</option><option value="unknown">Unresolved</option></select>
-    <button id="export" title="Export matches CSV" aria-label="Export matches CSV" class="icon" data-i="download"></button></div>
-   </div>
-   <div id="table" class="table"></div>
-  </section>
- </div>
-</section>
-<section id="heatmap" class="page" hidden>
+   <section id="comparison" hidden aria-label="Compare methods"></section>
+<section id="heatmap" aria-label="Liquidity heatmap" hidden>
  <div class="between heatHeading">
   <div>
-   <div class="row"><h1>Liquidity heatmap</h1><button class="icon" id="heatInfo" data-i="info" aria-label="How to read the heatmap" title="How to read the heatmap"></button></div>
-   <div class="row heatSymbol"><i class="sol"></i><b>SOL/USD</b><span>UTC</span><a href="https://www.coingecko.com/en/coins/solana" rel="noopener noreferrer" target="_blank">Data by CoinGecko ↗</a></div>
+   <div class="row"><h2>Liquidity heatmap</h2><button class="icon" id="heatInfo" data-i="info" aria-label="How to read the heatmap" title="How to read the heatmap"></button></div>
+   <div class="row heatSymbol"><i class="sol"></i><b>SOL/USD</b><span id="heatOrigin">UTC</span><a href="https://www.coingecko.com/en/coins/solana" rel="noopener noreferrer" target="_blank">Data by CoinGecko ↗</a></div>
   </div>
   <div class="row heatActions">
-   <span class="sub" id="levelSource" role="status">Loading snapshot…</span>
-   <button class="icon" id="reloadHeat" data-i="reset" title="Reload saved snapshot" aria-label="Reload saved snapshot"></button>
-   <button class="outline" id="jumpDepth" data-i="heat">±2% depth</button>
+   <span class="sub" id="levelSource" role="status">Loading depth…</span>
+   <button class="icon" id="reloadHeat" data-i="reset" title="Refresh market depth" aria-label="Refresh market depth"></button>
+   <button class="outline" id="jumpDepth">±2% depth</button>
+   <button class="icon" id="foldHeat" aria-expanded="true" title="Collapse heatmap" aria-label="Collapse heatmap">⌃</button>
   </div>
  </div>
- <div id="heatPanel">
+ <div id="heatBody">
+ <div class="heatLeft"><div id="heatPanel">
   <div class="between heatTools">
    <div class="row heatFilters">
-    <h2>Price activity</h2>
-    <select id="heatSide" aria-label="Rolling activity window" title="Activity lookback"><option value="3">3-day roll</option><option value="7">7-day roll</option><option value="14" selected>14-day roll</option><option value="30">30-day roll</option></select>
+    <select id="heatMode" aria-label="Heatmap source"><option value="test">Test period</option><option value="hourly">Hourly snapshot</option></select>
+    <select id="heatSide" aria-label="Rolling activity window" title="Activity lookback"><option value="3">3-day roll</option><option value="7">7-day roll</option><option value="14" selected>14-day roll</option><option value="30">30-day roll</option><option value="90">90-day roll</option><option value="180">180-day roll</option></select>
     <label class="palette"><i></i><select id="palette" aria-label="Heatmap color scale"><option value="ocean">Ocean</option><option value="iris">Iris</option><option value="ember">Ember</option></select></label>
     <label class="intensity">Intensity <input type="range" aria-label="Minimum intensity percentage" id="intensity" min="0" max="100" value="0"><output for="intensity" id="heatPercent"></output></label>
    </div>
@@ -199,14 +198,28 @@
    </div>
   </div>
  </div>
- <p id="heatNote"></p>
+ <p id="heatNote"></p></div>
  <section id="depthPanel" tabindex="-1">
-  <div class="between levelHead"><div><h2>Market depth <span>±2%</span></h2><p>Reported cost in USD to move SOL/USD by 2% on each exchange.</p></div>
+  <div class="between levelHead"><div><h2>Market depth <span>±2%</span></h2><p id="depthMode">Estimated cost to move SOL/USD.</p></div>
    <div class="row"><span id="levelHint" class="sub"></span><select id="sortDepth" aria-label="Sort exchanges"><option value="total">Total depth</option><option value="down">−2% depth</option><option value="up">+2% depth</option><option value="name">Exchange A–Z</option></select></div>
   </div>
   <div id="levelList"></div>
   <div id="depthDetail" role="status"></div>
  </section>
+ <details id="depthHistory" hidden>
+  <summary>Depth history</summary>
+  <div class="between"><span class="sub" id="historyLabel"></span>
+   <select id="historySide" aria-label="Depth history side"><option value="down">−2% depth</option><option value="up">+2% depth</option></select></div>
+  <div class="table" id="depthTimeline" tabindex="0" role="region" aria-label="Recent depth by exchange"></div>
+ </details></div>
+</section>
+   <div class="between resultsTop"><div class="row tabBar" role="group" aria-label="Result view"><button data-panel="matches" class="on">Matches <span id="count"></span></button><button data-panel="metrics">Statistics</button></div>
+    <div class="row"><select id="filter" aria-label="Filter matches"><option value="all">All matches</option><option value="up">Bullish</option><option value="down">Bearish</option><option value="right">Correct</option><option value="wrong">Incorrect</option><option value="unknown">Unresolved</option></select>
+    <button id="export" title="Export matches CSV" aria-label="Export matches CSV" class="icon" data-i="download"></button></div>
+   </div>
+   <div id="table" class="table"></div>
+  </section>
+ </div>
 </section>
 <section id="strategies" class="page wrap collection" hidden>
  <div class="between"><h1>Strategies</h1><button class="btn primary" data-i="plus" data-do="draw">New strategy</button></div>

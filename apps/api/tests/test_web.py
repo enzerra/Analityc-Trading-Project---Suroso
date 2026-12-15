@@ -57,8 +57,17 @@ def fixture_prices(start, end, deadline):
 
 @pytest.mark.skipif(os.getenv("BACKSKETCH_BROWSER") != "1", reason="Requires Playwright")
 def test_browser(db):
-    api = create_app(Settings(coingecko_api_key=None), db)
+    api = create_app(Settings(coingecko_api_key=None, matching_engine_version="3.1.5"), db)
     api.state.fetch = fixture_prices
+    stamp = datetime.now(UTC)
+    api.state.depth.read = lambda: {
+        "pair": "SOL/USD",
+        "source": "coingecko",
+        "fetched_at": stamp,
+        "markets": [
+            {"id": "qa", "exchange": "QA", "up": 210, "down": 300, "last": 99, "timestamp": stamp}
+        ],
+    }
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         url = f"http://127.0.0.1:{sock.getsockname()[1]}"

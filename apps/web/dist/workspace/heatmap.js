@@ -25,41 +25,150 @@ function setupHeatmap(){
  let data,record,first=0,last=0,frame,raf=0,drag=null,pin=null,hover=null;
  let cached,loading=false,activeVenue;
  const stampLabel=stamp=>fmt(stamp)+' · '+new Date(stamp).toISOString().slice(11,16)+' UTC';
- const endpoint='coingecko.json';
- function open(){
-  if(!data)loadSnapshot();
-  else requestDraw()
+ let run=null,archive=null,live=null,timer,controller,stepUSD=.1,nextCheck=0;
+ const samples=[];
+ function rememberDepth(feed){
+  const t=Math.max(...feed.markets.map(m=>Date.parse(m.timestamp)));
+  if(feed.stale||t<=(samples.at(-1)?.t??0))return;
+  samples.push({t,markets:feed.markets});
+  if(samples.length>30)samples.shift();
  }
- async function loadSnapshot(){
-  if(loading)return;
-  loading=true;
-  $('reloadHeat').disabled=true;
-  $('levelSource').textContent='Loading CoinGecko snapshot…';
-  if(!data){
-   notice.hidden=false;notice.textContent='Loading price activity…';
-   $('heatPanel').inert=true;$('depthPanel').hidden=true;$('jumpDepth').disabled=true;
+ function renderHistory(){
+  const root=$('depthHistory');
+  root.hidden=!run?.meta||!live||!samples.length;
+  if(root.hidden)return;
+  const key=value('historySide'),recent=samples.slice().reverse();
+  const peak=Math.max(...recent.flatMap(s=>s.markets.map(m=>m[key])));
+  const venues=[...new Map(recent.flatMap(s=>s.markets.map(m=>[m.id,m.exchange])))];
+  const time=t=>new Date(t).toISOString().slice(11,16);
+  const cells=venues.map(([id,name])=>'<tr><th scope="row">'+esc(name)+'</th>'+recent.map(({markets})=>{
+   const m=markets.find(m=>m.id===id);
+   if(!m)return '<td>—</td>';
+   const ratio=Math.sqrt(m[key]/peak);
+   return '<td style="background:'+colors.ocean[Math.round(100*ratio)]+';color:'+(ratio>.59?'white':'#132538')+'" title="'+esc(name)+' · '+stampLabel(Date.parse(m.timestamp))+' · $'+num(m[key])+'">'+money(m[key])+'</td>';
+  }).join('')+'</tr>').join('');
+  $('depthTimeline').innerHTML='<table><thead><tr><th>Exchange</th>'+recent.map(s=>'<th title="'+stampLabel(s.t)+'">'+time(s.t)+' UTC</th>').join('')+'</tr></thead><tbody>'+cells+'</tbody></table>';
+  $('historyLabel').textContent=samples.length===1?'First observation · New quotes appear on the left.':samples.length+' observations in this tab · Newest first';
+ }
+ $('historySide').onchange=renderHistory;
+ const historical=()=>value('heatMode')==='test';
+ const visible=()=>!!run&&!$('workspace').hidden&&!$('heatBody').hidden&&!document.hidden;
+ function showPeriod(){
+  frame=cached=null;
+  const daily=historical();
+  if(daily){
+   data=run.rows.map(r=>({...r,samples:[r.price]}));
+   const prices=data.map(r=>r.price);
+   const target=(Math.max(...prices)-Math.min(...prices))/95;
+   const base=10**Math.floor(Math.log10(Math.max(target,.01)));
+   stepUSD=base*([1,2,5,10].find(n=>n*base>=target)||10);
+  }else{
+   data=archive.days;stepUSD=.1;
   }
+  $('heatStyle').querySelector('[value=line]').textContent=daily?'Daily line':'Hourly line';
+  $('heatOrigin').textContent=daily?sourceName(run):'Saved snapshot';
+  $('heatSourceTag').textContent=daily?'SOL/USD · '+sourceName(run):'CoinGecko · '+fmt(archive.stamp);
+  if(+value('heatSide')>data.length)$('heatSide').value=data.length>=14?'14':'3';
+  for(const opt of $('heatSide').options)opt.disabled=+opt.value>data.length;
+  fitDays(daily?data.length:28);
+ }
+ function displayDepth(){
+  const feed=run.meta?live:null;
+  if(feed&&Date.now()-feed.stamp>300000)feed.stale=true;
+  record=feed||archive;
+  renderHistory();
+  $('sortDepth').disabled=!record;
+  $('levelSource').classList.toggle('fresh',!!feed&&!feed.stale);
+  $('levelSource').textContent=feed?(feed.stale?'Last known · ':'Depth · ')+stampLabel(feed.stamp):
+   record?'Saved depth · '+stampLabel(record.stamp):'Depth unavailable';
+  $('depthMode').textContent=feed&&!feed.stale?'CoinGecko · Checks every 2 min':feed?'Refresh failed · Last known values':record?'Saved snapshot · Not live':'No recent SOL/USD quotes';
+  if(record)renderDepth();
+  else{
+   $('levelList').innerHTML=blank('Depth unavailable','Try refreshing later.');
+   $('depthDetail').replaceChildren();$('levelHint').textContent='';
+  }
+ }
+ async function snapshot(signal){
+  const response=await fetch('coingecko.json',{credentials:'same-origin',cache:'no-cache',signal});
+  if(!response.ok)throw Error('Snapshot unavailable');
+  return parseGecko(await response.json());
+ }
+ async function refresh(force=false){
+  clearTimeout(timer);
+  if(loading||!visible())return;
+  loading=true;
+  const task=controller=new AbortController();
+  const signal=AbortSignal.any([task.signal,AbortSignal.timeout(15000)]);
+  $('reloadHeat').disabled=true;
   try{
-   const response=await fetch(endpoint,{credentials:'same-origin',cache:'no-cache',signal:AbortSignal.timeout(15000)});
-   if(!response.ok)throw Error('Snapshot unavailable (HTTP '+response.status+').');
-   const result=parseGecko(await response.json());
-   const repeat=record&&record.stamp===result.stamp;
-   if(record&&result.stamp<record.stamp)throw Error('An older snapshot was returned.');
-   record=result;data=record.days;cached=null;
-   $('levelSource').textContent='Snapshot · '+stampLabel(record.stamp);
-   $('heatPanel').inert=false;$('depthPanel').hidden=false;$('jumpDepth').disabled=false;
-   if(repeat)toast('This is the latest saved snapshot.');
-   fitDays(28);renderDepth()
-  }catch(error){
-   $('levelSource').textContent=record?'Reload failed · '+stampLabel(record.stamp):'Snapshot unavailable';
-   if(record)return toast('Could not refresh. Showing the previous snapshot.');
-   notice.textContent=location.protocol==='file:'?'Open BackSketch on localhost to load the CoinGecko snapshot.':'Could not load CoinGecko data. Use the reload button above to retry.';
-  }finally{loading=false;$('reloadHeat').disabled=false}
+   if(run.meta){
+    if(force||Date.now()>=nextCheck){
+     const res=await fetch('depth.json',{cache:'no-store',credentials:'same-origin',signal});
+     if(!res.ok)throw Error('Depth unavailable');
+     const body=await res.json(),stamp=Date.parse(body.fetched_at);
+     const markets=body.markets?.map(r=>({...r,total:r.down+r.up}));
+     if(body.pair!=='SOL/USD'||body.source!=='coingecko'||!Number.isFinite(stamp)||!markets?.length||
+       !markets.every(r=>[r.last,r.up,r.down].every(v=>Number.isFinite(v)&&v>0)&&Number.isFinite(Date.parse(r.timestamp))))throw Error('Invalid depth');
+     if(!signal.aborted){
+      live={markets,stamp,stale:body.stale||Date.now()-stamp>300000};
+      rememberDepth(live);nextCheck=Date.now()+120000;
+     }
+    }
+   }else if(force||!archive){
+    const saved=await snapshot(signal);
+    if(!signal.aborted)archive=saved;
+   }
+  }catch{
+   if(task.signal.aborted)return;
+   if(run.meta){nextCheck=Date.now()+120000;if(live)live.stale=true;}
+   if(!archive&&!live){
+    try{const saved=await snapshot(signal);if(!signal.aborted)archive=saved}catch{}
+   }
+   if(force)toast('Could not refresh. Check the timestamp before using depth.');
+  }finally{
+   if(controller===task){
+    loading=false;$('reloadHeat').disabled=false;
+    displayDepth();
+    if(run.meta&&visible())timer=setTimeout(()=>refresh(),Math.max(1500,nextCheck-Date.now()+200));
+   }
+  }
  }
  function leave(){
+  clearTimeout(timer);timer=null;controller?.abort();controller=null;loading=false;
   drag=null;panel.classList.remove('fullHeat');
   expansionIcon();cancelAnimationFrame(raf);raf=0;release()
  }
+ function fold(folded){
+  $('heatBody').hidden=folded;
+  $('foldHeat').textContent=folded?'⌄':'⌃';
+  $('foldHeat').title=folded?'Expand heatmap':'Collapse heatmap';
+  $('foldHeat').setAttribute('aria-label',$('foldHeat').title);
+  $('foldHeat').setAttribute('aria-expanded',String(!folded));
+  $('reloadHeat').hidden=$('jumpDepth').hidden=folded;
+  if(folded)leave();else if(visible()){requestDraw();refresh()}
+ }
+ function sync(next){
+  if(next!==run){
+   leave();run=next;$('heatmap').hidden=!next;
+   if(!run)return;
+   $('heatMode').value='test';$('heatSide').value=run.rows.length>=180?'90':'14';showPeriod();displayDepth();fold(false);
+  }else if(!visible())leave();
+  else if(!timer&&!loading){requestDraw();refresh()}
+ }
+ function reveal(){if(run){fold(false);$('heatmap').scrollIntoView({block:'start'})}}
+ $('foldHeat').onclick=()=>fold(!$('heatBody').hidden);
+ $('viewHeat').onclick=reveal;
+ document.addEventListener('visibilitychange',()=>sync(run));
+ $('heatMode').onchange=async()=>{
+  const origin=run;
+  if(!historical()&&!archive){
+   $('heatMode').disabled=true;
+   try{archive=await snapshot(AbortSignal.timeout(15000))}
+   catch{$('heatMode').value='test';toast('Hourly snapshot unavailable.')}
+   finally{$('heatMode').disabled=false}
+  }
+  if(origin===run){$('heatSide').value=historical()&&run.rows.length>=180?'90':'14';showPeriod()}
+ };
  function fitDays(n){
   last=data.length-1;
   first=Math.max(0,last-n+1);
@@ -91,7 +200,7 @@ function setupHeatmap(){
   requestDraw();
  }
  function requestDraw(){
-  if(raf||$('heatmap').hidden||!data)return;
+  if(raf||!visible()||!data)return;
   raf=requestAnimationFrame(()=>{raf=0;draw()})
  }
  function draw(){
@@ -103,7 +212,7 @@ function setupHeatmap(){
   const left=width<560?8:16,right=width-(width<560?62:80),top=17,bottom=height-35;
   const series=data.slice(first,last+1),count=series.length,step=(right-left)/count;
   const side=value('heatSide'),palette=colors[value('palette')];
-  if(!cached||cached.side!==side)cached={side,snapshots:priceActivity(data,+side)};
+  if(!cached||cached.side!==side)cached={side,snapshots:priceActivity(data,+side,stepUSD)};
   const cells=cached.snapshots.slice(first,last+1).flat();
   const peak=cells.reduce((n,c)=>Math.max(n,c.amount),0);
   const minimum=Math.max(1,Math.ceil(peak*Number(value('intensity'))/100));
@@ -153,7 +262,7 @@ function setupHeatmap(){
   }
   for(let k=0;k<strokes.length;k++){
    ctx.fillStyle=palette[Math.round(Math.sqrt(k/100)*100)];
-   const thickness=Math.max(.85,Math.min(6,Math.abs(y(.1)-y(0))*.83));
+   const thickness=Math.max(.85,Math.min(6,Math.abs(y(stepUSD)-y(0))*.83));
    for(const c of strokes[k])ctx.fillRect(x(c.index)-step/2,y(c.price)-thickness/2,step+.12,thickness)
   }
   if(overlay==='candles'){
@@ -165,7 +274,7 @@ function setupHeatmap(){
     ctx.fillRect(xx-body/2,y(Math.max(r.open,r.price)),body,Math.max(1.15,Math.abs(y(r.price)-y(r.open))))
    })
   }else if(overlay==='line'){
-   const points=series.flatMap((r,i)=>r.samples.map((p,j)=>[x(first+i)+step*(j/24-.5),y(p)]));
+   const points=series.flatMap((r,i)=>r.samples.map((p,j)=>[x(first+i)+step*(historical()?0:j/24-.5),y(p)]));
    ctx.beginPath();
    points.forEach(([a,b],i)=>ctx[i?'lineTo':'moveTo'](a,b));
    ctx.lineJoin='round';ctx.strokeStyle='#ffffffd9';ctx.lineWidth=3.7;ctx.stroke();
@@ -173,6 +282,15 @@ function setupHeatmap(){
    for(let i=1;i<points.length;i++){
     const [a,b]=points[i-1],[c,d]=points[i];
     if(d<b)line(a,b,c,d,'#c58208',1.3)
+   }
+  }
+  if(historical()){
+   for(const m of run.matches){
+    if(m.end<first||m.end>last)continue;
+    const py=y(data[m.end].price);
+    ctx.beginPath();ctx.arc(x(m.end),py,3.5,0,2*Math.PI);
+    ctx.fillStyle=m.correct===null?'#8793a6':m.correct?'#00886c':'#d7475e';
+    ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.3;ctx.stroke();
    }
   }
   ctx.restore();
@@ -187,11 +305,14 @@ function setupHeatmap(){
   const cutoff=peak?minimum/peak:0;
   const ramp=Array.from({length:8},(_,i)=>palette[Math.round(100*Math.sqrt(cutoff+(1-cutoff)*i/7))]);
   panel.querySelector('.scaleStrip').style.background='linear-gradient(90deg,'+ramp.join(',')+')';
-  $('heatLow').textContent=peak?minimum+'h':'—';
-  $('heatHigh').textContent=peak?peak+'h':'—';
-  $('heatUnits').textContent='Hourly samples';
+  const unit=historical()?'d':'h';
+  $('heatLow').textContent=peak?minimum+unit:'—';
+  $('heatHigh').textContent=peak?peak+unit:'—';
+  $('heatUnits').textContent=historical()?'Daily closes':'Hourly samples';
   const missing=cached.snapshots.slice(first,last+1).filter(d=>!d.length).length;
-  $('heatNote').textContent='Each band counts hourly price samples in a $0.10 range over the prior '+side+' days, including that UTC day. Darker bands indicate more observations. '+(missing?'The first '+missing+' days lack a full window. ':'')+'These bands do not measure liquidations or resting orders.';
+  $('heatNote').textContent=historical()?
+   'Darker bands show more daily closes per $'+num(stepUSD)+' across '+side+' days. Select a dot to inspect a correct (green), incorrect (red) or unresolved (gray) signal. Exchange depth is independent of this test.':
+   'Each band counts hourly price samples in a $0.10 range over the prior '+side+' days, including that UTC day. Darker bands indicate more observations. '+(missing?'The first '+missing+' days lack a full window. ':'')+'These bands do not measure liquidations or resting orders.';
   if(pin)inspect(pin);else if(hover)release();
  }
  function renderDepth(){
@@ -236,9 +357,10 @@ function setupHeatmap(){
   cursor.hidden=tip.hidden=false;
   cursor.style.setProperty('--x',xx+'px');cursor.style.setProperty('--y',yy+'px');
   tip.innerHTML=`<div>${fmt(row.date)} · UTC${pin?' · Pinned':''}</div>`+
-   pair('Price band',hit?'$'+num(hit.price-.05)+'–'+num(hit.price+.05):'$'+num(hover.price))+
-   (hit?pair('Hourly samples',String(hit.amount))+pair('Intensity',pct(hit.amount/peak*100,1)):'<div>No visible band here</div>')+
-   pair('23:00 UTC','$'+num(row.samples[23]));
+   pair('Price band',hit?'$'+num(hit.price-stepUSD/2)+'–'+num(hit.price+stepUSD/2):'$'+num(hover.price))+
+   (hit?pair(historical()?'Daily closes':'Hourly samples',String(hit.amount))+pair('Intensity',pct(hit.amount/peak*100,1)):'<div>No visible band here</div>')+
+   pair(historical()?'Close':'23:00 UTC','$'+num(row.samples.at(-1)))+
+   (historical()?run.matches.filter(m=>m.end===index).map(m=>pair(directionName(m.dir),outcome(m))).join(''):'');
   tip.style.left=clamp(xx+tip.offsetWidth+22>width?xx-tip.offsetWidth-14:xx+14,4,width-tip.offsetWidth-4)+'px';
   tip.style.top=clamp(yy-45,6,height-tip.offsetHeight-6)+'px';
   if(pin)canvas.setAttribute('aria-label',tip.innerText.replace(/\n/g,' ')+'. Press Escape to release.')
@@ -271,7 +393,17 @@ function setupHeatmap(){
  };
  canvas.onpointerup=e=>{
   if(!drag)return;
-  if(!drag.moved){if(pin)release();else{pin=position(e);inspect(pin)}}
+  if(!drag.moved){
+   const {x,y}=frame,bounds=canvas.getBoundingClientRect();
+   const hit=historical()&&run.matches.map(m=>[m,Math.hypot(x(m.end)-e.clientX+bounds.left,y(data[m.end].price)-e.clientY+bounds.top)])
+    .filter(([m,d])=>m.end>=first&&m.end<=last&&d<=7).sort((a,b)=>a[1]-b[1])[0];
+   if(hit){
+    release();
+    if(panel.classList.contains('fullHeat'))expandMap();
+    if(!filtered().includes(hit[0]))filterMatches('all');
+    selectMatch(hit[0]);
+   }else if(pin)release();else{pin=position(e);inspect(pin)}
+  }
   drag=null
  };
  canvas.onlostpointercapture=()=>{drag=null};
@@ -299,7 +431,7 @@ function setupHeatmap(){
  });
  $('heatExpand').onclick=expandMap;
  $('heatReset').onclick=()=>{
-  $('heatSide').value='14';$('palette').value='ocean';$('heatStyle').value='line';$('intensity').value='0';fitDays(28)
+  $('heatSide').value=historical()&&data.length>=180?'90':data.length>=14?'14':'3';$('palette').value='ocean';$('heatStyle').value='line';$('intensity').value='0';fitDays(historical()?data.length:28)
  };
  $('intensity').oninput=update;
  $('heatStyle').onchange=$('heatSide').onchange=$('palette').onchange=update;
@@ -307,18 +439,14 @@ function setupHeatmap(){
  $('heatPrev').onclick=()=>pan(first-Math.ceil((last-first+1)/2));
  $('heatNext').onclick=()=>pan(first+Math.ceil((last-first+1)/2));
  input.oninput=()=>pan(+input.value);
- $('reloadHeat').onclick=loadSnapshot;
+ $('reloadHeat').onclick=()=>refresh(true);
  $('sortDepth').onchange=renderDepth;
  $('jumpDepth').onclick=()=>{
   $('depthPanel').focus({preventScroll:true});
   $('depthPanel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'})
  };
- $('heatInfo').onclick=()=>modal('CoinGecko · SOL/USD',`<p>${record?'Snapshot saved '+stampLabel(record.stamp)+'. '+record.days.length+' complete UTC days from '+fmt(record.days[0].date)+' to '+fmt(record.days.at(-1).date)+'.':'No snapshot loaded.'}</p><h3>Historical price activity</h3><p>Each day shows how often CoinGecko sampled SOL/USD in each $0.10 price band during the rolling window. Every sample represents one UTC hour. The intensity filter uses a percentage of the busiest band in the visible period.</p>
- <p>Drag to pan, hover to inspect, and click to pin a day. Daily candles require six complete four-hour OHLC bars. The hourly line uses the price series.</p>
- <h3>Exchange depth</h3><p>CoinGecko reports the estimated USD cost to move the price down or up 2% at each listed exchange. This snapshot excludes stale or anomalous tickers and non-USD pairs. Select an exchange for exact values and its timestamp.</p>
- <p>Historical liquidation positions are unavailable. The heatmap runs independently of the backtest and its selected dataset.</p>
- <p>Reload reads the saved CoinGecko snapshot. This data is independent of the backtest period.</p>`);
+ $('heatInfo').onclick=()=>modal('Liquidity heatmap',`<h3>Test period</h3><p>Each column counts daily closes in rolling price bands. Dots show test outcomes at confirmation. The hourly option uses a separate saved CoinGecko price sample.</p><h3>Market depth</h3><p>CoinGecko estimates the USD cost to move SOL/USD down or up 2% on each exchange. Select an exchange for its quote time. When connected, the workspace checks every two minutes while open. Offline data is marked as saved.</p><p>Price activity does not measure liquidations. Current depth never enters historical backtests.</p>`);
  new ResizeObserver(requestDraw).observe(box);
  document.fonts.ready.then(()=>{if(record)requestDraw()});
- return {open,leave}
+ return {sync,reveal,leave}
 }
