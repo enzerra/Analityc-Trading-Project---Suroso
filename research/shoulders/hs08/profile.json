@@ -1,0 +1,40 @@
+{
+  "configuration": {
+    "recipe": "stability",
+    "threshold": 55
+  },
+  "development": "30b8fba13b4d5cca83e7453959c4a8e3c5c138eb5db2c3c359e5861d0240baee",
+  "id": "HS-08",
+  "independent": false,
+  "index": 24,
+  "n_dev": 88,
+  "sources": {
+    "apps/api/shoulders/detector.py": "e038c8f638eeb24d8cbf20a4e6158c98fff631334d7770048f78c41a33b6b3f7",
+    "apps/api/shoulders/hs03/calibrate.py": "01f99d0b3ffc4608749432181718717f12f775475af98400f3aa81c444809f2a",
+    "apps/api/shoulders/hs03/panels.py": "eeeaefe143ba9b64f9d560608eb2914c5b72f287bce304793d302e305382ada4",
+    "apps/api/shoulders/hs05/detector.py": "86759bb4bf45e74c899cd352917159c1a0ef022425be4b8eddcb6a01a628ba28",
+    "apps/api/shoulders/hs06/detector.py": "bfcc6fa6948f64cc0f1832b5dc35e6f53344bdb24d6f4fd6c98149942e9c7aec",
+    "apps/api/shoulders/hs07/calibrate.py": "71346d162557007b7a037a99ae52b59e96dd6f190262cb8c9a2fad3c12fc2adb",
+    "apps/api/shoulders/hs07/detector.py": "16d53e9abc798db31811fc6d2714a3f8fae7944a98c3eb462f4101d8478d6a00",
+    "apps/api/shoulders/hs08/calibrate.py": "ac4d22f4a65244c807abe3d02433f566dd0e9511bce5a5b6d656518df91a8e52",
+    "apps/api/shoulders/hs08/detector.py": "719954f4a5135986cee5613fea15b405476f954b4130ffb3fe6584a8db021a41",
+    "apps/api/shoulders/study.py": "a79fc80bca25731c84c9600379176cdac0109d1f655d915b39fa315e9cf4f424",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/shoulders/hs07/panel.csv": "c445ffab9b35bcdf9d6556e92cef37f2959c17564d1a41fc1805b3ab27e6d494",
+    "research/shoulders/hs07/profile.json": "e2bb5f056af1af564ab57a83af227370afe654825f86b6160601d78f8644c56e",
+    "research/shoulders/hs07/proof.json": "a63911bf5e33fcdbe71140ee4f170cd61efa54dc93c608179607fb29308152e2",
+    "research/shoulders/hs08/PROTOCOL.md": "2f36c2fcf13d3be6555f48ae3e8d927f0ffcf035c63b6e81e8849c2635c24918",
+    "research/shoulders/hs08/folds.csv": "8adc62b36ce284ce04ba8b9e3ef70cac5cb3fb90f8cd54cf84d72a5045d7b75b",
+    "research/shoulders/hs08/grid.csv": "ecee1a68017c9b0c344860b97cb677174fbd86294858409ece73e8b4507bb031",
+    "research/shoulders/hs08/oof.csv": "75aea3aec98790c6680360b5ce04852db62d30aba49d1e35e18979f10403aced"
+  },
+  "split_before": "2024-06-01",
+  "weights": [
+    20,
+    30,
+    15,
+    10,
+    5,
+    20
+  ]
+}

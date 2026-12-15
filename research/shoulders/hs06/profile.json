@@ -1,0 +1,32 @@
+{
+  "configuration": {
+    "balance": 0.3,
+    "scales": [
+      0.35,
+      0.8,
+      1.4
+    ],
+    "span": 2,
+    "tolerance": 0.1
+  },
+  "development": "30b8fba13b4d5cca83e7453959c4a8e3c5c138eb5db2c3c359e5861d0240baee",
+  "id": "HS-06",
+  "independent": false,
+  "index": 0,
+  "n": 88,
+  "sources": {
+    "apps/api/shoulders/hs06/audit.py": "ee9de3bf580e0f7977a87959468543d768eb98177d8e6b953503498efbfd98ff",
+    "apps/api/shoulders/hs06/calibrate.py": "6a545dbdbd75b4bd7b9749d085f4207894715b52e8f92e178af5cdbf2d242bc5",
+    "apps/api/shoulders/hs06/detector.py": "bfcc6fa6948f64cc0f1832b5dc35e6f53344bdb24d6f4fd6c98149942e9c7aec",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/shoulders/hs05/coverage.csv": "010f2dd48fc0438c51a85ff0918434389cb5d39a473d04d317e8a72191b3fe78",
+    "research/shoulders/hs05/profile.json": "5f03f0aa80f7e44130c05ff1d9db3437d80aa517b957aeb0ac52b762d8ac20c3",
+    "research/shoulders/hs05/proof.json": "5bd03b44ca02f4ab35c0355d3b11965383923b307e3dc6c662fb283dca240d08",
+    "research/shoulders/hs06/PROTOCOL.md": "740d8edde4046fceb72a8993ed05fa07d297e15e0570d5e3f499c8ac81743122",
+    "research/shoulders/hs06/audit.csv": "c97b4879b7de25798044202c16af9e1f389e0b75fa31f16f9916329933918325",
+    "research/shoulders/hs06/folds.csv": "19bf001f79dd3cab9cb2f699f016dd959a4b647a4ebfb64d460aeef00ae1d248",
+    "research/shoulders/hs06/grid.csv": "b4d8a442171b297ee38efbf42b7836ee865c235a54bc19ee5cbf4f9738ae62ec",
+    "research/shoulders/hs06/oof.csv": "ff8ecfe9f30a495f17fbf986eff47aa0f29e3e91e118c5b09557f249f2d01f7c"
+  },
+  "split_before": "2024-06-01"
+}

@@ -1,0 +1,11 @@
+# Preserve the exact bytes hashed by the research manifests on Windows.
+/research/pre-v3/*.csv text eol=lf
+/research/pre-v3/PROTOCOL.md text eol=lf
+/research/labels18/*.csv text eol=lf
+/research/labels18/*.json text eol=lf
+/research/labels18/v2/*.csv text eol=lf
+/research/labels18/v2/*.json text eol=lf
+/research/labels18/holdout314/*.csv text eol=lf
+/research/labels18/holdout314/*.json text eol=lf
+/research/labels18/holdout315/*.csv text eol=lf
+/research/labels18/holdout315/*.json text eol=lf

@@ -1,0 +1,37 @@
+{
+  "commit": "d28642e9d52a44452541b74b427946b3e9e2af27",
+  "dirty": true,
+  "grid": "d0b1e52d0cfcaa99853c81603da3f26a80f17c2fa0441e5e02fd3d94d4501afa",
+  "numpy": "2.5.5",
+  "official_test_opened": false,
+  "profile": {
+    "depth": 0.15,
+    "imbalance": 0.2,
+    "margin": 0.05,
+    "noise": 0.35
+  },
+  "python": "3.12.10",
+  "revision": "HS-01",
+  "seeds": [
+    151201,
+    151209
+  ],
+  "sources": {
+    "apps/api/app/engine/evaluate.py": "cbc76a3b0a6698f7e7cd87900d1a27ddaf6f37ce45bbc1fc336c67c9bb6da7f6",
+    "apps/api/app/engine/matching.py": "e51af1c0a6b2aa98944f32e424d097e71c0be8f6bafc6d758d197216b5a7512a",
+    "apps/api/app/engine/presets.py": "caa1c863db514739b5bd26c6b70afd16b0e77c0f9aeaa69e756947d8e9244094",
+    "apps/api/app/engine/rules.py": "9a88c4ecf0fca77424796576a234578174ee909f43541c6f21918f6287845dfd",
+    "apps/api/app/engine/swings.py": "0cd4109a61ec63c8128ac350607341fcb44083a92717d59241e9d8650a26189e",
+    "apps/api/recognition316/core.py": "388558d20a1c9e275f0d89e8942b78223cbe7e1af1f2c1725dc8bf208598f6f2",
+    "apps/api/recognition316/inputs.py": "7b84739379faa3cf96c0b0f99722f1073742fb2110c8c152e361fa97d48dcb4f",
+    "apps/api/recognition316/stream.py": "59b4dfbabb3c150e236b3dcaa7789dcde8fd013d98a552902ba473aa745eadd8",
+    "apps/api/shoulders/detector.py": "e038c8f638eeb24d8cbf20a4e6158c98fff631334d7770048f78c41a33b6b3f7",
+    "apps/api/shoulders/replay.py": "e0a790fe664cc50e29030c3d0d890ea718727f2db7469d28a60d4fc49a79e147",
+    "apps/api/shoulders/study.py": "a79fc80bca25731c84c9600379176cdac0109d1f655d915b39fa315e9cf4f424",
+    "apps/api/shoulders/synthetic.py": "2157550ff3795d234f9d9138f02624c70251d6f3430fc1686136e69ae672c27a",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/recognition316/profile.json": "03fbcb9c7840eb3321ddf7754864891957ba5206d70a32ba30bbbb7516dc204a",
+    "research/shoulders/PROTOCOL.md": "6e376b93a8ff813cdc5cdeed88f170ec5a65883b6ea2ce7b78202362687b2405"
+  },
+  "validation": "b0c4c2cf31623fa0f8b3118e7b472fbc151c7751509778cb748456c420d6f00c"
+}

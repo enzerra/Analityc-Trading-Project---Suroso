@@ -1,0 +1,18 @@
+{
+  "audit01": "9095e9793bdf90800e6064390937b5629ab78acbe3c0bb7e0ae300c1f0606b64",
+  "evidence": {
+    "crosscheck.csv": "715d07711a3f80bb924eb305979f7e3691e84758629bdcce1e2f9c9e4594f5e9",
+    "decisions02.csv": "27dec9cce6c1001f3dac1a9dfe1999039c6b8b5284237fbff610353e66421f8b",
+    "direction02.csv": "b53ae4b0ab057818299f3208646f699fba3ddf0a7f449fd98f2524aa3b278d71",
+    "events02.csv": "6d738c60654837033eee541ad368382c0e8cb9b8ebb2f0ae38e053e06a08dc9f",
+    "metrics02.csv": "0980af38a09edb5e5d45c5be0794e2e33a8f66a7ea5afb2e18cd4fc9e2a59083",
+    "timing02.csv": "76d9f0ef4f400819f6836468a42e1a391a3a3b9f34b60ba33ac045a39038321d"
+  },
+  "independent_market": false,
+  "p95_ms": 184.38959500417695,
+  "prefix": 62,
+  "profile": "cdc977257b411a1f96047f7935edd04b1b8c7733975f9dc6e5f3af09d65dc114",
+  "secondary": "d55bd7246fb4f0abcbb808d30035d8a241af12e95a2a31f728d7dc8cb6c984cd",
+  "stress": "4f3139057b0d09c461728bf48289df9b9397f291da3b6e0adcb48585b7234a5a",
+  "suffix": 62
+}

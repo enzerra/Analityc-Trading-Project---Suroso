@@ -1,0 +1,72 @@
+{
+  "archive315": "45352ff71c59a8c4ec8e191f348709971e01f7aafdaef42d8098802986aa5211",
+  "dirty": true,
+  "git_head": "d28642e9d52a44452541b74b427946b3e9e2af27",
+  "independent": false,
+  "matched_old_rows": 2163,
+  "median_p95_ms": {
+    "HS-02": [
+      492.06839999897056,
+      560.1143499978207
+    ],
+    "HS-03": [
+      211.87094999913825,
+      241.9981899980485
+    ],
+    "HS-04": [
+      234.05650000131573,
+      265.40016000035394
+    ],
+    "HS-05": [
+      364.7948500001803,
+      427.1929350004939
+    ]
+  },
+  "numpy": "2.5.5",
+  "outputs": {
+    "research/shoulders/hs05/crosscheck.csv": "3dc04bb76d5aca9b63cbf4638be63b5a8e470173ee8c2ea9956ed31ce2f1d88b",
+    "research/shoulders/hs05/decisions.csv": "18094291d5c14e9379ba747393680feaab387506033ac282534f94f03afb1f5f",
+    "research/shoulders/hs05/direction.csv": "a3e6f2163b371fb45dfe386d51bb08d50c64b3195a6e058f344f2c48e339130e",
+    "research/shoulders/hs05/events.csv": "f9f8120b4e1e6b0f92c69699ba85877188124922a746454488f9de1664ff12e6",
+    "research/shoulders/hs05/metrics.csv": "4895137496291e6946146b8abe42c23e06b314d9c68f77f5b319f3e7cfbb799d",
+    "research/shoulders/hs05/paired.csv": "1e3741c949a2e3108f176d0034c988209587c839334e4883eaf07ef51478b862",
+    "research/shoulders/hs05/timing.csv": "5d75721d601ae6c5bca8684a9a422a45e8e4c7daff8a719412a1c7217dbaa876"
+  },
+  "prefix_and_suffix_checks": [
+    8,
+    9
+  ],
+  "profile": "5f03f0aa80f7e44130c05ff1d9db3437d80aa517b957aeb0ac52b762d8ac20c3",
+  "python": "3.12.10",
+  "seeds": [
+    180314,
+    180315,
+    314018,
+    151209,
+    151231,
+    51503
+  ],
+  "sources": {
+    ".local/zec-to-sol/coinbase/metadata.json": "d55bd7246fb4f0abcbb808d30035d8a241af12e95a2a31f728d7dc8cb6c984cd",
+    "apps/api/app/engine/evaluate.py": "cbc76a3b0a6698f7e7cd87900d1a27ddaf6f37ce45bbc1fc336c67c9bb6da7f6",
+    "apps/api/dataset/holdout314.py": "ad8804f0b98b8342b3ec8d13e06931dc4eb8c50161733b78a77fb48749d14e8f",
+    "apps/api/recognition316/inputs.py": "7b84739379faa3cf96c0b0f99722f1073742fb2110c8c152e361fa97d48dcb4f",
+    "apps/api/shoulders/hs03/benchmark.py": "1f3cfc5bc575c70c1b43fa8852e7400060c17e3c1861364771df63f7554e8307",
+    "apps/api/shoulders/hs03/compare.py": "0b2823913af3da2c88eebb22d248e1ada5094497e1d40eb2cf9c9115900a97d5",
+    "apps/api/shoulders/hs04/compare.py": "4f2e6f25abb583434ca962081ef0480e0d9887a39104380fbc525bf694986771",
+    "apps/api/shoulders/hs05/benchmark.py": "bebde64d052ecb6e44be528bd6cc9efd502a1e3e49fb5a91c75c132f0cc4b85e",
+    "apps/api/shoulders/hs05/compare.py": "a69e98e73200f705b0e4ffd74aecc11678b03525f7f2e8e74705a1feb9ee8d8e",
+    "apps/api/shoulders/local.py": "c8cc03407a106001752a97bc3e62603c75cc9604a04dda213e786d06655dfe99",
+    "apps/api/shoulders/replay.py": "e0a790fe664cc50e29030c3d0d890ea718727f2db7469d28a60d4fc49a79e147",
+    "apps/api/shoulders/second.py": "7c9cfa541af8be5a96fe3b4338b117373a2fa7c20adf218d9fe88f227b4940ef",
+    "apps/api/shoulders/synthetic.py": "2157550ff3795d234f9d9138f02624c70251d6f3430fc1686136e69ae672c27a",
+    "apps/api/tests/labels.json": "d6a7f93859122c4f83c9a508ad885f228035a0d7b1988b386737174e0db9ae49",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/labels18/holdout314/inputs.json": "0b12872e3c80a2b18157e673f923ed1c1f87dd81ce6445126cf728c77c18fd55",
+    "research/labels18/holdout314/pilot.json": "ff3e258944aca4125a31ed5d69f237bbfa13eca8795ce889f46508b133081239",
+    "research/labels18/holdout315/manifest.json": "ec0a1ee2258f4b0b58a15a013c6efbb028bb2d43aab9a0e936f6e43d56de09fb",
+    "research/shoulders/hs04/decisions.csv": "2c6c2fb012612009d0f72ad1b3bcc686996639e278d882422b4f64668bc0f01d"
+  },
+  "t35_cutoff": "2026-01-01T00:00:00+00:00",
+  "t35_dataset": "0ea8d7b3462b09f2cc634be7c1c2b026168a4b38e0fde2ba54e4ed6c4f082567"
+}

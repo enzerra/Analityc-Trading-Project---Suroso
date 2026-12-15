@@ -1,0 +1,34 @@
+{
+  "development": "30b8fba13b4d5cca83e7453959c4a8e3c5c138eb5db2c3c359e5861d0240baee",
+  "id": "HS-03",
+  "independent": false,
+  "index": 1,
+  "n": 88,
+  "profile": {
+    "asymmetry": 0.2,
+    "duration": 1.5,
+    "noise": 0.2,
+    "tilt": 0.2
+  },
+  "sources": {
+    "apps/api/dataset/expand18.py": "60df29c3b9f3f969cc9cc7bd732e5382772858fcc79a76b6905cca3893cd830b",
+    "apps/api/dataset/labels18.py": "a30709ef9a6b355277155ec8de4ae50d9e9606be9f9dbd838994f7d93af22ec1",
+    "apps/api/dataset/sample18.py": "b4e96772be9c55203dc234da9202a99ff8ec1b89240b9a63a91643108a867e35",
+    "apps/api/dataset/sources.py": "51e57303dc8c31ec9349198acb6033050ca6ca01d1dd76dbd111db95347956f4",
+    "apps/api/shoulders/detector.py": "e038c8f638eeb24d8cbf20a4e6158c98fff631334d7770048f78c41a33b6b3f7",
+    "apps/api/shoulders/hs03/calibrate.py": "01f99d0b3ffc4608749432181718717f12f775475af98400f3aa81c444809f2a",
+    "apps/api/shoulders/hs03/detector.py": "69f9b14950c33f2f77ec25ff533be8b7b0ddb74a29af2f17c10abe159c98ef24",
+    "apps/api/shoulders/hs03/panels.py": "eeeaefe143ba9b64f9d560608eb2914c5b72f287bce304793d302e305382ada4",
+    "apps/api/shoulders/study.py": "a79fc80bca25731c84c9600379176cdac0109d1f655d915b39fa315e9cf4f424",
+    "apps/api/uv.lock": "591655fdaebb92f415609fcd95043d56582740c48edd01cbf9e192ca8cfe5db8",
+    "research/labels18/pilot.json": "fbc461743e626090401bc918c69c6e7eb51ab8d03b7121c94da90f5b73fc4444",
+    "research/labels18/v2/inputs.json": "cab2a6c8ddc6d7516314b74111e5b6b1edfe2c874df88ce4c63adce36fade404",
+    "research/labels18/v2/pilot.json": "e003c3475d9e6e862a4c88a10efeb16f87575d36c01a2b5e5fc60d5971b0095c",
+    "research/shoulders/hs03/PROTOCOL.md": "83bc1984dd0bb7c40e9a3ef1427c1bb1569e0f8ebd97d740bb02ffe61b23d2a1",
+    "research/shoulders/hs03/grid.csv": "fa42ba98dc3f152f86fe8f61d6d749ff36a8587573bc0352e1f9822eeebc3f08",
+    "research/shoulders/hs03/stability.csv": "3c4909504b26a88a7096d2e5d88c49b972413c58a3283ee1795413e23985a56f",
+    "research/shoulders/second.json": "cdc977257b411a1f96047f7935edd04b1b8c7733975f9dc6e5f3af09d65dc114",
+    "research/v4/manifest.json": "5d7f5adad8b49d5e5de4b312dab5ecc010205ffcdea8519488623c7df8d10974"
+  },
+  "split_before": "2024-06-01"
+}

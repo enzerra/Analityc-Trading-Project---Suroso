@@ -1,0 +1,12 @@
+panel,case,asset,rule,D,peaks,triples,raw_cross,earlier_cross,duration,trend_tilt,confirmed,stage,prior_proposal_days
+v2-test,7ec98d282dc11525e8,LINK,inverse_head_shoulders,2024-09-13,8,12,0,11,10,5,0,confirmation,1
+v2-test,b4e4ba22974d606c7a,GRT,head_shoulders,2026-06-01,10,28,0,9,18,5,0,confirmation,1
+v2-test,1eaf607688e574dddf,MANA,inverse_head_shoulders,2026-04-07,6,12,3,9,9,2,1,remaining_shape,
+v2-test,8cd8b6672ddbc58a1f,ROSE,head_shoulders,2025-08-19,6,5,0,5,4,1,0,confirmation,1
+v2-test,3d59491d41f3d06969,XRP,inverse_head_shoulders,2025-11-03,7,0,0,0,0,0,0,step,10
+v2-test,5ff71fa18b2836c2ca,ZEN,inverse_head_shoulders,2026-08-09,9,16,12,0,15,12,10,remaining_shape,
+v2-test,46989bd189fddc763a,ZRX,inverse_head_shoulders,2024-09-13,5,3,0,3,2,2,0,confirmation,1
+314,3c78294366ee4f9aee,APT,head_shoulders,2025-08-19,7,5,0,3,2,1,0,confirmation,1
+314,54d58fca46481f9795,ARKM,inverse_head_shoulders,2026-05-06,11,7,0,4,4,2,0,confirmation,1
+314,48593b16d34f6aab7c,ARPA,head_shoulders,2026-05-22,10,21,7,14,8,2,0,confirmation,2
+314,c16373d5541e2acb99,BIGTIME,inverse_head_shoulders,2026-08-20,8,6,0,6,6,4,0,confirmation,1

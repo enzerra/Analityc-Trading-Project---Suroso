@@ -1,0 +1,25 @@
+{
+  "development": "30b8fba13b4d5cca83e7453959c4a8e3c5c138eb5db2c3c359e5861d0240baee",
+  "id": "HS-04",
+  "independent": false,
+  "index": 10,
+  "n": 88,
+  "profile": {
+    "adaptive": true,
+    "adjusted": true,
+    "allowance": 0.15,
+    "balance": 0.22,
+    "band": 0.5,
+    "strict": false
+  },
+  "sources": {
+    "apps/api/shoulders/hs04/calibrate.py": "b56b8ff384e45f35a26a23e5e9efc4fbfe434ae92379ab1b7484eae5075fea26",
+    "apps/api/shoulders/hs04/detector.py": "633824b49d2be5260f1465c8ba125ef4267d92d8ffa088c8a2d922e2bf941590",
+    "research/shoulders/hs03/profile.json": "20c76c2409b38cb44d96bf699fb82b015cc010b40c11247815b6e5d8b4ee3ba7",
+    "research/shoulders/hs03/proof.json": "a49a30d37fcaa9b0d86de77676a1ed44b53a14e66c41bd54e64970170ddddf29",
+    "research/shoulders/hs04/PROTOCOL.md": "b90c497f381fb450166c2fb60345e05e6ee1ff4a01ba68f37720856ab75c8e3b",
+    "research/shoulders/hs04/grid.csv": "098ebae6e9d157546645674ba444ef048f4f90a1ad473101a0bddb1a0963ba12",
+    "research/shoulders/hs04/stability.csv": "8754720907feb782f508480c3b347039e96624f95edd7a1ad5485e471978b573"
+  },
+  "split_before": "2024-06-01"
+}
