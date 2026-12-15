@@ -1,5 +1,9 @@
-# Pemeriksaan tambahan terhadap sapuan sumbu
+# Wick-sweep reserve test
 
-Pertahankan hasil uji terkunci pada 80 grafik Crypto.com dan Binance.US. Setelah hasilnya dibuka, gunakan grafik itu untuk menganalisis pola terlewat. Beberapa candle memiliki sumbu yang melampaui ekstrem yang jelas, lalu menutup kembali di sisi asal. Jalur tambahan menuntut sumbu minimum, level yang sebelumnya bertahan, dan penutupan kembali di dalam zona. Titik balik beradius satu hanya boleh menjadi acuan resistance bila sangat baru. Bullish Retest tidak ikut perubahan.
+Preserve the first results on 80 exchange charts. Investigate a minimum wick beyond a previously defended level followed by a close back inside the zone. Restrict one-bar resistance pivots to clear cases.
 
-Ambil seluruh 24 tanggal CoinGecko yang belum dinilai untuk kedua pola dan tidak masuk 80 tanggal sebelumnya. Pakai jendela harian 38 candle dengan volume positif. Kunci implementasi sebelum membuka dua suara. Bandingkan dengan versi 3.1.5 dan dengan revisi pertama, lalu laporkan konsensus, alarm palsu, temuan dan pola terlewat. Tanggal untuk Bullish Retest dapat beririsan. Jendela harga dapat beririsan dan sumber agregat CoinGecko merupakan uji transfer, bukan bursa tunggal. Simpan seluruh sinyal di lokal.
+Lock the revision before reading two votes for each of the 24 CoinGecko reserve charts. Report false alarms, misses, consensus and detections for the baseline and both revisions. CoinGecko aggregates venues. Chart context and some retest dates can overlap.
+
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/SHADOW-ZONES-RESERVE.md)

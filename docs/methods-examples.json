@@ -1,5 +1,5 @@
 {
-  "note": "Data sintetis. Ganti run_id dengan ID dari sesi sendiri dan gunakan Idempotency-Key unik per POST.",
+  "note": "Synthetic data. Use your session’s run_id and a unique Idempotency-Key for each new POST.",
   "post_backtests": [
     {
       "strategy_id": "00000000-0000-0000-0000-000000000005",
@@ -172,7 +172,7 @@
       ],
       "neckline": [],
       "rule": "bullish_retest",
-      "reason": "Resistance yang ditembus bertahan sebagai support pada uji pertama.",
+      "reason": "Former resistance held as support on the first retest.",
       "zone": {
         "center": 111.0,
         "half_width": 1.0,

@@ -1,12 +1,10 @@
-# Pemeriksaan 180 grafik SOL/USD
+# Chart ledger · 180 SOL/USD windows
 
-Dua kolom pola per grafik. Urutan pada setiap sel adalah suara kedua penilai AI (M/N atau P/Q), hasil 3.1.5, 3.1.6-rc, kandidat perubahan fungsi zona dan koreksi sumbu. Y berarti valid, N tidak, ? ragu. TP berarti terdeteksi tepat, FN terlewat, FP alarm palsu, TN ditolak tepat. Tanda ? menggantikan hasil ketika tidak ada kesepakatan tegas.
+Each row contains two independent questions. Each cell starts with the pair of AI votes, M/N or P/Q, followed by outcomes for 3.1.5, 3.1.6-rc, role reversal and the wick correction in that order. Y means present, N means absent and ? means uncertain. A question without firm agreement has no scored outcome. TP and TN indicate correct decisions. FP indicates a false alarm and FN a missed pattern.
 
-[Alasan M/N](retro-charts.csv) · [Alasan P/Q](check-charts.csv) · [Metode](PROTOCOL.md) · [Ringkasan](README.md)
+## Initial 60 charts
 
-## 60 grafik awal
-
-| Nomor | Tanggal UTC | Support Bounce | Resistance Rejection |
+| ID | Date UTC | Support Bounce | Resistance Rejection |
 |---:|---|---|---|
 | 1 | 2026-06-16 | N/N · TN / TN / TN / TN | N/N · TN / TN / TN / TN |
 | 2 | 2026-06-18 | N/N · TN / TN / TN / TN | N/N · TN / TN / TN / TN |
@@ -69,9 +67,9 @@ Dua kolom pola per grafik. Urutan pada setiap sel adalah suara kedua penilai AI 
 | 59 | 2026-11-29 | N/N · TN / TN / TN / TN | ?/N · ? / ? / ? / ? |
 | 60 | 2026-11-30 | N/N · TN / TN / TN / TN | N/N · TN / TN / TN / TN |
 
-## 60 grafik tambahan
+## Additional 60 charts
 
-| Nomor | Tanggal UTC | Support Bounce | Resistance Rejection |
+| ID | Date UTC | Support Bounce | Resistance Rejection |
 |---:|---|---|---|
 | 1 | 2026-02-07 | N/N · TN / TN / TN / TN | N/N · TN / TN / TN / TN |
 | 2 | 2026-02-08 | N/N · TN / TN / TN / TN | N/N · TN / TN / TN / TN |
@@ -134,9 +132,9 @@ Dua kolom pola per grafik. Urutan pada setiap sel adalah suara kedua penilai AI 
 | 59 | 2026-04-14 | N/N · TN / TN / TN / TN | Y/Y · TP / TP / TP / TP |
 | 60 | 2026-04-15 | N/N · TN / TN / TN / TN | ?/? · ? / ? / ? / ? |
 
-## 60 grafik uji terpisah
+## Separate 60-chart test
 
-| Nomor | Tanggal UTC | Support Bounce | Resistance Rejection |
+| ID | Date UTC | Support Bounce | Resistance Rejection |
 |---:|---|---|---|
 | 1 | 2021-12-03 | N/N · TN / TN / TN / TN | Y/Y · TP / TP / TP / TP |
 | 2 | 2021-12-04 | Y/Y · TP / TP / TP / TP | N/N · TN / TN / TN / TN |
@@ -198,3 +196,9 @@ Dua kolom pola per grafik. Urutan pada setiap sel adalah suara kedua penilai AI 
 | 58 | 2025-03-24 | N/N · TN / TN / TN / TN | N/N · TN / TN / TN / TN |
 | 59 | 2025-03-26 | N/N · TN / TN / TN / TN | ?/N · ? / ? / ? / ? |
 | 60 | 2025-03-27 | N/N · TN / TN / TN / TN | N/N · TN / TN / TN / TN |
+
+## Related files
+
+[retro-charts.csv](retro-charts.csv) · [check-charts.csv](check-charts.csv) · [PROTOCOL.md](PROTOCOL.md)
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/recognition316/zones/CASES.md)

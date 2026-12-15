@@ -1,5 +1,9 @@
-# Retest setelah penolakan sehari sebelum breakout
+# Rejection on the eve of a breakout
 
-Grafik Kraken 024 yang terlewat masuk kembali ke pengembangan. Puncak kedua terjadi sehari sebelum penembusan, sehingga tidak memiliki candle konfirmasi di kanan sebelum breakout. Sumbu atas panjang dan penutupan yang menjauh dari puncak mengonfirmasi penolakan pada candle tersebut. Puncak pertama tetap wajib memakai titik balik yang sudah terbentuk. Aturan tambahan hanya berlaku pada dua puncak dekat dengan lembah di antaranya dan reaksi penutupan yang kuat pada D. Jika ada sentuhan lebih awal setelah penembusan, D tidak memenuhi pola.
+Kraken 024 became development evidence after the sealed test. Allow a second peak immediately before the break when a long upper wick and close away from the high already demonstrate rejection. Keep a confirmed first pivot, nearby peaks and an intervening low.
 
-Kunci kode ini sebelum membaca suara E1/E2 untuk paket 96 grafik. Laporkan versi lama, toleransi 0,65, dan perubahan penolakan ini pada paket pengayaan. Paket tersebut dipilih untuk pengembangan karena ada tanggal yang pernah dinilai di bursa lain. Angka dari paket pengayaan dan uji ulang 118 grafik tidak menggantikan uji terkunci asli. Uji tambahan diperlukan untuk mengukur hasil pada tanggal baru.
+Freeze the change before reading E1 and E2 on the 96-chart enrichment set. Report the original, wider tolerance and new rejection rule separately. Preserve the original 118-chart score and seek new dates for confirmation.
+
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/RETEST-EVE.md)

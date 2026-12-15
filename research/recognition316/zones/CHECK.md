@@ -1,10 +1,11 @@
-# Uji lanjutan yang dipisahkan dari eksperimen pertama
+# Wick correction · separate evaluation
 
-Eksperimen flip yang sudah dibekukan tetap dilaporkan terpisah. Pada 60 kasus pilot, dua penilai menilai grafik 6 sebagai penolakan terhadap puncak 34 bar sebelumnya. Grafik 34, 51 dan 53 memuat sumbu yang menyapu batas dan kembali dengan tegas. Grafik 54 terdeteksi oleh 3.1.5 tetapi terlewat oleh profil 3.1.6. Ini memotivasi percobaan kedua. Hasil panel tambahan eksperimen pertama telah diketahui dan tidak dipakai untuk seleksi ulang. Seluruh hasil atas 120 grafik itu bersifat retrospektif untuk percobaan kedua.
+Keep the frozen role-reversal experiment intact. In the pilot, both readers identified a rejection at an extreme 34 bars earlier on chart 6. The correction can inspect the full 38-bar window, including two bars for pivot context.
 
-## Keputusan sebelum membuka penilaian P dan Q
+Let U be the median high–low range over the 14 bars before D and w = U/4. The zone must still be intact. Require the prior close and the recovery close on the original side beyond the edge. The dominant wick must span at least one third of D and the recovery at least 60% of D. Allow at most 0.75 U beyond the level and w on the near side. Exclude levels previously broken by a close beyond w. Lock the definition before evaluating the separate panel.
 
-1. Pertahankan konfirmasi 3.1.5 untuk Support Bounce dan Resistance Rejection. Batasi percobaan pada dua pola. Saat belum ada sinyal, izinkan satu bukti tambahan sebagai berikut. Level searah harus memiliki dua candle tertutup di kedua sisi sebelum D. Semua 38 candle boleh digunakan termasuk konteks dua candle sebelum pivot. Sejak pivot, zona tetap utuh. Close D−1 harus berada di sisi asal, melampaui tepi. Close D harus kembali melewati tepi yang sama. U adalah median high dikurangi low pada 14 bar sebelum D, w=U/4.
-2. Sumbu dominan harus mencapai sedikitnya sepertiga rentang D dan pemulihan ke close sedikitnya 60% rentang D. Ekstrem D boleh menembus hingga 0,75 U ke sisi luar level. Sisi dekat tetap dibatasi w. Abaikan level yang sempat ditembus oleh close melebihi w atau oleh sumbu sebelumnya melebihi 2w. Hanya satu deteksi per arah per tanggal. Tidak ada seleksi ambang pada hasil P dan Q.
-3. Gunakan 60 jendela tambahan acak dari 177 tanggal layak dalam arsip Coinbase SOL/USD hingga 24 Oktober 2025, seed 318. Setiap jendela lengkap 38 hari. Tidak ada satu candle pun dari jendela ini yang dipakai dalam 120 grafik tadi atau jendela SOL dari ketiga arsip pembanding lintas aset. Beberapa jendela dapat saling tumpang tindih di dalam panel baru. SHA-256 manifest kanonik ab755126121d9b4aa321217c0d72b30add5c05af2043920777ee99b2e4735d83.
-4. Dua penilai AI baru P dan Q menilai grafik tanpa akses ke keluaran, label sebelumnya, konteks pembetulan atau jawaban satu sama lain. Gunakan aturan konsensus dan metrik yang sama dengan [protokol pertama](PROTOCOL.md). Bandingkan terhadap 3.1.5. Hanya panel ketiga menjadi pengujian terpisah untuk percobaan kedua. Ini penelitian retrospektif. Tidak ada promosi ke produksi.
+## Related files
+
+[PROTOCOL.md](PROTOCOL.md)
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/recognition316/zones/CHECK.md)

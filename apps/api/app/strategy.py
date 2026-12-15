@@ -93,11 +93,27 @@ class Strategy(CreateStrategy):
     patterns: Slots
 
 
+# Keep existing seeded rows readable in English without rewriting stored user text.
+BUILTIN_DESCRIPTIONS = {
+    "Support / Resistance": "A bounce from support or a rejection at resistance.",
+    "Breakout / Breakdown": "The first close beyond a zone defined by two highs or lows.",
+    "Breakout Retest": "The first test of a broken level within the next seven days.",
+    "Ascending / Descending Triangle": "A break following two rising lows or falling highs.",
+    "Triple Bottom / Top": "Three comparable extremes followed by a break of both intervening turns.",
+    "Engulfing": "A candle body engulfs the previous body in the opposite direction.",
+    "Pin Bar": "The dominant wick spans at least two thirds of the candle range.",
+}
+
+
 def as_strategy(row, slots=None):
     return Strategy(
         id=row.id,
         name=row.name,
-        description=row.description,
+        description=(
+            BUILTIN_DESCRIPTIONS.get(row.name, row.description)
+            if row.type == "builtin"
+            else row.description
+        ),
         type=row.type,
         read_only=row.type == "builtin",
         patterns=slots or Slots(),

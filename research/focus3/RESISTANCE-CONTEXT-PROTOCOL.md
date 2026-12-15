@@ -1,7 +1,13 @@
-# Uji transfer Resistance Rejection pada Gemini
+# Resistance Rejection · Gemini exchange test
 
-Pertahankan hasil panel sebelumnya. Ulangi audit 16 alarm palsu dari jalur sapuan sumbu dan pelajari pola yang terlewat pada uji Crypto.com, Binance.US dan CoinGecko. Uji jalur tambahan yang menuntut puncak berulang, perlawanan dalam struktur harga yang jelas, atau sapuan tipis yang langsung ditolak pada pivot lokal baru. Puncak tunggal lama membutuhkan sentuhan atau reaksi yang lebih tegas. Bandingkan dengan sapuan sumbu dan 3.1.5 pada grafik yang sama.
+Audit the 16 additional false alarms in the wick-sweep path and the previous misses. Test repeated highs, established resistance or a shallow sweep immediately rejected at a recent local pivot. Require stronger evidence for an isolated old peak.
 
-Paket tertutup [96 grafik](resistance-gemini.json) memakai candle Gemini spot SOL/USD 1 hari UTC. Ambil 32 tanggal acak dahulu dan 64 tanggal yang high-nya mendekati pivot dengan sumbu atas. Pemilihan memakai hanya OHLC. Keluarkan tanggal akhir dari tiga panel uji internal baru dan tanggal di sekitar positif atau alarm palsu panel tersebut. Grafik Gemini belum dinilai untuk Resistance Rejection. Panel transfer ini masih memakai periode historis yang dapat beririsan dengan penelitian di bursa lain. Laporkan sampel acak dan sampel dekat puncak terpisah dari hasil keseluruhan.
+Freeze the algorithm and manifest before two independent votes on each of 96 anonymized Gemini exchange charts. Inspect only Resistance Rejection at D = 38. Score firm agreements, disclose excluded detections, compare anchors and include uncertainty.
 
-Dua penilai AI bekerja terpisah pada grafik anonim dan hanya menilai Resistance Rejection di D=38. Kunci algoritma dan manifest sebelum membaca dua suara. Skor hanya Y/Y dan N/N. Laporkan sinyal yang belum mendapat kesepakatan, presisi, recall, F1, kesesuaian acuan dan interval. Target tetap 85%, 80%, 82%. Pengujian internal ini tidak menampilkan sinyal individual. Support Bounce dan Bullish Retest tidak ikut perubahan.
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+## Related files
+
+[resistance-gemini.json](resistance-gemini.json)
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/RESISTANCE-CONTEXT-PROTOCOL.md)

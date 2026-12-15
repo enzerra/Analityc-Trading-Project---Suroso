@@ -1,7 +1,11 @@
-# Uji konfirmasi 3.1.5
+# Confirmation protocol for 3.1.5
 
-Simpan hasil 3.1.4 dan 3.1.3 pada [panel pertama](../holdout314/PROTOCOL.md) apa adanya. Peningkatan jumlah sinyal keliru pada panel itu mendorong eksperimen lanjutan. Panel tersebut telah diketahui dan tidak menjadi bukti independen untuk revisi lanjutan.
+Retain the first comparison and treat its additional false alarms as development evidence. Prefer complete structures and reject closely clustered touches. Freeze the revised rule before comparing 3.1.3, 3.1.4 and 3.1.5.
 
-Gunakan bagian pengembangan v2 untuk mengecek revisi yang mengutamakan bukti bentuk lengkap dan menghindari sentuhan berdekatan. Gunakan profil 3.1.5 sebagai revisi konservatif dan pertahankan 3.1.3 dan 3.1.4 untuk pembanding. Bekukan aturan sebelum melihat hasil uji. Jangan menyetel ulang sesudah uji konfirmasi.
+Choose 40 new Coinbase USD assets outside the previous 134. Use the original visual criteria and first holdout period. Seed 315018 selects 32 random charts with 18 questions each and 192 targeted charts with two questions each. Keep their results separate and avoid any further tuning on this confirmation panel.
 
-Ambil lagi 40 aset Coinbase USD yang berbeda dari 134 aset sebelumnya. Ikuti [aturan awal](../PROTOCOL.md) dan periode panel pertama. Gunakan seed 315018, 32 grafik acak dengan 18 pertanyaan per grafik, 32 grafik pilihan masing-masing untuk Head & Shoulders, Triangle dan Triple, 16 per keluarga lain dengan dua arah. Total 224 grafik dan 960 pertanyaan. Pakai pengamatan visual AI tersamar tanpa hasil mesin atau harga setelah hari terakhir. Publikasikan hasil kedua kelompok secara terpisah termasuk semua kemunduran. Bandingkan jumlah FN dan FP, presisi, recall, F1. Ukur kecocokan pola tepat pada hari D.
+## Related files
+
+[PROTOCOL.md](../holdout314/PROTOCOL.md) · [PROTOCOL.md](../PROTOCOL.md)
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/labels18/holdout315/PROTOCOL.md)

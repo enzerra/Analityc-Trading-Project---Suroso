@@ -1,9 +1,13 @@
-# Bullish Retest pada SOL/USD harian
+# Peak-distance experiment
 
-Ambang bersamaan per pola adalah presisi 85%, recall 80%, dan F1 82%. Uji utama mencakup seluruh 118 tanggal akhir yang memenuhi syarat dari sumber yang dapat diakses dan belum masuk salah satu panel historis, panel pembanding, T41 atau penilaian pembalikan yang dipakai penelitian sebelumnya. Satu tanggal hanya dapat masuk sekali di semua bursa. Prioritas sumber adalah Kraken, Bitfinex, Bitstamp, Coinbase, lalu CoinGecko. Setiap grafik memiliki 38 candle UTC berurutan dengan volume positif. Kraken memberi 53 grafik dan Bitfinex 65. Jendela dapat beririsan dengan tanggal pengembangan. Pengujian ini historis dan sisa tanggalnya tidak mewakili prevalensi seluruh pasar.
+Freeze the 118 previously unused end dates as the primary panel. Compare the original 0.48 tolerance with 0.65 volatility units. Require distinct pivots and preserve the checks on the breakout and return. Report the number of true positives and missed events alongside the ratios.
 
-Kandidat diperiksa terhadap aturan sebelumnya. Toleransi jarak puncak tambahan adalah 0,65 kali volatilitas, naik dari 0,48. Masing-masing puncak memiliki setidaknya dua candle konfirmasi di kiri dan kanan. Salah satu memiliki setidaknya tiga. Syarat tembus, sentuhan pertama, batas penetrasi dan penutupan di atas zona tetap berlaku. Pilihan 0,65 dimotivasi oleh contoh Bitstamp 124 yang sebelumnya terlewat. Kandidat serta daftar tanggal dikunci sebelum penilaian dibuka. Penilaian W1 dan W2 hanya memakai grafik anonim. Keputusan Y/Y dan N/N diberi skor, dengan ambang pengukuran sebelumnya dan pencocokan acuan terpisah.
+The separate development packet contains 96 Gemini and Kraken examples selected near two peaks and a breakout. Exclude test dates and the previous 16 positives. Space selected dates at least three days apart. E1 and E2 label independently. Shared context and reviewer bias remain possible. The enriched packet cannot determine a pass.
 
-Paket pengayaan berisi 96 grafik Gemini dan Kraken yang dipilih dari harga mentah dekat zona dua puncak dan penembusan. Keluarkan tanggal paket uji dan 16 positif lama. Pisahkan tanggal pengayaan minimal tiga hari satu sama lain. Sebagian tanggal sudah muncul di panel lain dan jendela dapat beririsan. Paket ini untuk pengembangan. Nilainya tidak menentukan kelulusan pada uji utama. E1 dan E2 memberi label terpisah. Semua penilai adalah AI dan bias bersama masih mungkin.
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
 
-Sumber [API OHLC Kraken](https://docs.kraken.com/api/docs/rest-api/get-ohlc-data), [API publik Gemini](https://api.gemini.com/v2/candles/solusd/1day) dan arsip dari [uji lintas bursa](CROSS-VENUE.md). Semua tanggal D telah ditutup sampai 14 Desember 2026 UTC.
+## Related files
+
+[CROSS-VENUE.md](CROSS-VENUE.md)
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/RETEST-WIDTH.md)

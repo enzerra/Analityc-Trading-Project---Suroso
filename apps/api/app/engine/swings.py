@@ -108,7 +108,7 @@ def aligned_swings(bars, pattern, days, check, *, refined=False):
             proof = Evidence(
                 pivots=points,
                 neckline=neck,
-                reason="Durasi antar-pivot disetarakan untuk skor. Harga asli menentukan penembusan.",
+                reason="Scoring aligns pivot times. Original prices determine the breakout.",
             )
             times = np.interp(np.linspace(0, size - 1, 32), np.arange(size), ids)
             vector = np.interp(
@@ -122,5 +122,5 @@ def aligned_swings(bars, pattern, days, check, *, refined=False):
                 # fades to zero at each shoulder and the head.
                 tilt = sign * float(rise) / 2
                 vector += np.interp(times, ids, [0, tilt, 0, -tilt, 0])
-                proof.reason = "Durasi ayunan dan kemiringan garis leher dinormalisasi untuk skor. Penembusan memakai garis leher asli."
+                proof.reason = "Scoring normalizes swing timing and slope. The original neckline confirms the breakout."
             yield start - 1, end, proof, vector

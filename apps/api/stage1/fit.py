@@ -12,7 +12,7 @@ from .engine import DEFAULT, KEYS, PROFILE, Parameters, historical
 from .panels import DAY, DIR, NAMES
 
 LOCK = DIR / "profile.json"
-PROFILE_SHA256 = "7cf80ad8a49dc81dcf2fef8f6e5e5c8ada5ecb8e0178e83c983f95c5be6a4a20"
+PROFILE_SHA256 = "de88f38ed1d7be381662d7f4b205d902dc4a4fac26b62142befae13782e6b4b7"
 
 
 def choose(train, validation):

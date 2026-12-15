@@ -1,82 +1,122 @@
-# BackSketch · SOL/USD
+# Xemem
 
-**[Buka aplikasi lokal](http://127.0.0.1:8100/)** · [Workspace](http://127.0.0.1:8100/workspace/) · [Simulasi](http://127.0.0.1:8100/workspace/?demo=1) · [Dokumentasi API](http://127.0.0.1:8100/docs)
+**Draw a pattern on a Solana chart. Find when it happened before. See what followed.**
 
-Jalankan `.\backsketch.ps1 setup` sekali dari root di Windows, lalu `.\backsketch.ps1 start` untuk sesi berikutnya. Lihat [persiapan Windows](#windows-dengan-powershell) atau [panduan frontend dan tes integrasi](apps/web/README.md). FastAPI menyajikan landing page, workspace dan API pada port yang sama. Tidak perlu build frontend.
+[Open Xemem](https://xemem.vercel.app/) · [Try simulated candles](https://xemem.vercel.app/workspace/?demo=1) · [Inspect Solana pool activity](https://xemem.vercel.app/workspace/#onchain) · [Run locally](#run-locally) · [API](docs/api.md)
 
-Workspace menampilkan sembilan keluarga metode dan sketsa custom dengan mesin 3.1.5. Pilih **Compare methods** setelah backtest untuk menguji 2–9 metode. Heatmap menampilkan aktivitas harga selama periode uji dan kedalaman pasar saat ini. Pengambilan OHLC dan depth baru membutuhkan CoinGecko Pro di server. Jika cache kosong dan key belum tersedia, pilih **Use simulated data**. Simulasi dan CSV diproses di browser. Lihat [cara membaca perbandingan dan heatmap](apps/web/README.md).
+A trader sees SOL bouncing off a price level. How often did similar bounces finish higher a week later? Did the answer change when trading activity on Solana was unusually high? Xemem lets you ask both questions in one chart, inspect the individual dates and see exactly which observations contributed to the answer.
 
-**[Gambar pola sendiri dan bandingkan dengan metode bawaan](docs/draw-pattern.md)** · Demo lokal SOL/USD 1D. Setelah membuat laporan `demo-methods`, jalankan `.\backsketch.ps1 demo-draw` dan buka [127.0.0.1:8102](http://127.0.0.1:8102). Pilih arah, gambar pola lalu klik **Cari pola**. Demo membaca snapshot laporan yang sama dan tidak menyimpan sketsa.
+The workspace combines daily SOL/USD prices from CoinGecko, on-chain activity from a Solana liquidity pool, live market data from Coinbase and a reproducible backtest engine. You can use a built-in method, sketch your own idea or start with a live candidate.
 
-**Baru melanjutkan proyek ini? Mulai dari [panduan serah terima tim](docs/HANDOFF.md).** Panduan mencakup alur produk, langkah dari clone baru, peta kode, hasil uji, keterbatasan data, dan pekerjaan berikutnya. Untuk sembilan metode gunakan demo port **8101**.
+![Xemem comparing three methods over four years. The chart shows running directional accuracy and the table shows the observations behind it.](docs/images/compare.png)
 
-**[Hasil historis SOL/USD per pola](docs/hasil-historis.md)** · [CSV untuk 18 pola](docs/historis-3.1.5.csv). Pilih metode, arah dan horizon 7, 14 atau 30 hari. Klik nama pola untuk memeriksa kejadian yang sesuai, berlawanan atau belum bisa dinilai.
+*An example from the deployed workspace. In this 14-day run, Pin Bar had 53 correct calls out of 98 evaluated signals. Head & Shoulders had only two observations. Read the sample size alongside the percentage.*
 
-**[Demo 3.1.5 dan uji deteksi 18 pola](research/labels18/holdout315/README.md)** · 560 grafik tambahan dari 96 aset, termasuk 224 grafik untuk konfirmasi akhir. [Perbandingan tiga versi](research/labels18/holdout315/comparison.csv). Skor ini mengukur kecocokan bentuk dengan label visual AI.
+## Try it in three minutes
 
-**[Dataset visual 18 pola v2](research/labels18/v2/README.md)** · 912 grafik, 78 aset, 2.848 penilaian AI, 493 contoh positif. [Pertumbuhan per pola](research/labels18/v2/growth.csv) · [Hasil deteksi 3.1.3](research/labels18/v2/benchmark.csv) · [Versi awal](research/labels18/README.md). Fitur backtest pengguna tetap memakai SOL/USD.
+| Time | Action | What to look for |
+| --- | --- | --- |
+| 0:00 | Click **Open workspace**. Choose Privy email, Phantom, MetaMask or **Use judge code**. | Enter the six-character code supplied privately if you are judging the demo. A wallet signs a login message. No payment or transaction is required. |
+| 0:20 | Select **Support / resistance**, **Bullish**, **4Y** and **7 days**. Run the backtest. | The chart and test period change together. Check the data source and last closed UTC day. |
+| 0:50 | Open **Results** and select an occurrence. | Locate the confirmation candle, then compare its close with the close seven calendar days later. Try an incorrect call too. |
+| 1:15 | Open **On-chain** and select a covered event. | Compare prior-day SOL/USDC pool volume with its trailing median. Count the dates with missing volume. |
+| 1:45 | Choose **Compare**, add Pin Bar and a third method, then click **Run comparison**. | Highlight a line, change the range or use **Shared dates**. Return to Results to restore the candles. |
+| 2:20 | Switch to **AI Live**, inspect a candidate and open its backtest. | Compare the shape score, reference score, rule status and evaluated outcomes. The card and event list share one snapshot. |
 
-**[Arsip 3.1.3 · 9 metode dan 18 pola](docs/engine-v3.1.md)** — Uji support, resistance, breakout, retest, segitiga, triple, engulfing, pin bar dan dua keluarga lama pada SOL/USD. [Audit pola terlewat](docs/hasil-fn.csv) · [Validasi 494 grafik](docs/validasi-494.csv) · [Skor lengkap 27 backtest](docs/methods-results-3.1.3.csv) · [Contoh JSON](docs/methods-examples.json).
+> **Known login issue.** Some Phantom users see error `-32000` after approving a message. Use MetaMask, email or the judge code if that happens. Never send anyone a recovery phrase or a signed message.
 
-Di Windows yang sudah menjalankan setup, gunakan perintah berikut dari root.
+Prefer to draw? Open [the sketch tool](https://xemem.vercel.app/workspace/?mode=draw), mark the turning points in chronological order, save a version and run it over historical data. The [drawing guide](docs/draw-pattern.md) explains how to avoid testing a sketch against its own source interval.
 
-```powershell
-.\backsketch.ps1 demo-methods -Horizons 14,7,30
-Invoke-Item -LiteralPath .\.local\methods-315\BackSketch.html
+## How to read a result
+
+**Shape similarity** measures how closely a historical window resembles the template. **Directional accuracy** measures how often the later close moved far enough in the expected direction. **Detector precision and recall** describe agreement with independently labeled charts. These three measurements answer different questions.
+
+For a signal confirmed on day D, the engine compares the USD close on D with the close on D + 7, 14 or 30 calendar days. A bullish call needs a gain strictly above the minimum move. A bearish call needs a loss whose magnitude exceeds that threshold. An unchanged price fails a zero threshold. A missing target close or one outside the test period leaves the outcome unresolved.
+
+```text
+Evaluated signals = correct + incorrect
+Directional accuracy = 100 × correct / evaluated
 ```
 
-API demo terpisah di [127.0.0.1:8101/docs](http://127.0.0.1:8101/docs) dengan skema PostgreSQL `backsketch_methods`. API biasa tetap memakai konfigurasi sendiri di 8100. Gunakan `stop-methods` untuk menghentikan demo saja. Laporan HTML memuat data harga lokal dan dapat dibuka tanpa internet.
+For example, 18 correct calls, 6 incorrect calls and 3 unresolved events produce **75% over 24 evaluated signals**. With no evaluated signals the percentage is unavailable. The underlying SOL return keeps its original sign even on a bearish call.
 
-Backend untuk menyimpan pola grafik dan menghitung seberapa sering harga bergerak sesuai arah yang diuji pada candle harian SOL/USD. FastAPI menjalankan enam modul dalam satu proses dengan PostgreSQL. Mesin menyediakan pola custom, Double Bottom / Top dan Head & Shoulders / Inverse.
+For [all 18 historical results](docs/historical-outcomes.md), compare the hit rate with the baseline on all eligible days for the same method and horizon.
 
-[Evaluasi visual T41](docs/blind-review.md) · [Mesin v2 dan hasil perbandingan](docs/engine-v2.md) · [PRD](docs/PRD.md) · [API](docs/api.md) · [OpenAPI](docs/openapi.json) · [Contoh JSON sintetis](docs/examples.json) · [Hasil uji](docs/validation.md) · [Checklist](tasks/todo.md)
+The chart in Compare tracks cumulative accuracy by **evaluation date**. Signals enter the line only when the target close is known. Changing the display range restarts the count for that range. A method with no signals during part of the range has no new outcome to add.
 
-[Uji lokal V3 dan Top 5](docs/engine-v3.md) · [Riset V3](research/v3-evidence/README.md) · [Laporan V3](research/v3-evidence/BackSketch-Riset-V3.pdf) · [Riset pra-V3](research/pre-v3/README.md)
+> **Scope.** Xemem measures historical direction. It does not execute orders, estimate trading profit or assign a probability to the next move. Overlapping windows, small samples, parameter selection and changes in market conditions all affect interpretation. Fees, slippage and position sizing are outside this calculation.
 
-[Dataset pengembangan V4](research/v4/README.md) mencakup data pasar, sketsa, pola sintetis, validasi per tahun dan dua paket penilaian offline. Proses ini berjalan terpisah dari API.
+## What runs in the workspace
 
-[Hasil eksperimen arah V4](research/v4/results/README.md) membandingkan Random Forest, XGBoost, LightGBM dan MultiROCKET-Hydra ringkas pada 14 seri. [Panduan eksperimen](research/v4/README.md#eksperimen-model-arah) menjelaskan cara melatih dan memeriksa kembali prediksinya. Eksperimen ini terpisah dari demo 3.1.5.
+| Tool | Behavior |
+| --- | --- |
+| Backtest | Up to 1,461 daily observations per request. Choose direction, dates, similarity for shape searches, horizon and minimum move. Save strategies and inspect individual outcomes. |
+| Compare | Run 2–9 methods on compatible data and settings. See per-method counts, cumulative accuracy and dates shared by the selected methods. |
+| On-chain | Split eligible signals by activity in a specific Orca SOL/USDC pool. Inspect the baseline, volume ratio, coverage and outcomes. |
+| AI Live | Follow a provisional Coinbase daily candle. The active tab requests updates roughly every five seconds. A five-second refresh still represents a **one-day candle**. |
+| Heatmap | Overlay estimated liquidation concentrations from five-minute SOL/USDT perpetual candles and changes in open interest. Bright bands indicate model intensity. They are estimates, separate from spot prices and actual liquidation records. |
+| Market depth | View CoinGecko exchange estimates for moving a SOL/USD order book by 2% in either direction. |
+| CSV and simulation | Rehearse the workflow with local data. Imported data stays in the browser. The chart labels the source so simulated results remain distinguishable. |
 
-## Windows dengan PowerShell
+### Pattern library
 
-[Laporan pengujian Windows dan cara mengulangnya](docs/windows-validation.md)
+The nine automated families cover 18 directional configurations. **Beta** and **Experimental** are product maturity labels. Each dataset and horizon has its own results.
 
-Jalankan dari root repositori dengan Git, uv, curl dan tar di PATH. Mode ini menggunakan PostgreSQL 17 portabel di folder proyek. Gunakan satu cara menjalankan database pada port 55432.
+| Workspace status | Family | Bullish / bearish interpretation |
+| --- | --- | --- |
+| Beta | Support / resistance | Support bounce / resistance rejection |
+| Beta | Head & shoulders | Inverse / regular head and shoulders |
+| Beta | Pin bar | Lower-wick / upper-wick rejection |
+| Beta | Breakout retest | Retest above resistance / below support |
+| Experimental | Double bottom / top | Double bottom / double top |
+| Experimental | Breakout / breakdown | Resistance breakout / support breakdown |
+| Experimental | Triangle | Upside / downside confirmation |
+| Experimental | Triple bottom / top | Triple bottom / triple top |
+| Experimental | Engulfing | Bullish / bearish body engulfing |
+
+**Draw my own** adds a custom similarity search. Elliott Wave is a visual reference. The web app uses engine **3.1.5** by default. Check the recorded engine version when comparing API runs or research branches.
+
+### What Solana adds
+
+CoinGecko supplies two separate datasets. The [SOL/USD OHLC endpoint](https://docs.coingecko.com/reference/coins-id-ohlc-range) supplies prices for historical tests. The [pool OHLCV endpoint](https://docs.coingecko.com/reference/pool-ohlcv-contract-address) supplies activity from [Orca SOL/USDC on Solana](https://www.geckoterminal.com/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE).
+
+For a confirmation on D, Xemem uses the completed volume on **D−1** and divides it by the median of **D−31 through D−2**. A ratio above 1 places the event in the high-activity group. All 31 prior observations must exist and the median must be positive. The report separates missing coverage, unresolved outcomes and in-sample observations.
+
+In the [recorded nine-family check](docs/solana-onchain-check.md), 70 of 508 events had both a usable outcome and sufficient pool history. Another 436 lacked coverage and two were unresolved. This is why the interface shows group sizes. One pool represents only part of trading on Solana.
+
+### How AI Live selects candidates
+
+1. Read the latest 38 daily candles and build a historical catalog from up to four years of earlier observations. All evaluated target closes must precede the first day of the query window.
+2. Check seven methods covering both sides of support and resistance, breakout and breakdown, bullish retest, and both pin bars.
+3. **Live mode** orders developing candidates by how much their resemblance exceeds the reference score for that method. It falls back to raw similarity when the comparison is unavailable. A candidate can appear before the rule confirms. Historical accuracy requires at least ten eligible matches scoring 85/100 or higher. Samples of 10–29 carry a small-sample label.
+4. **Historical date mode** requires a detected rule and at least ten eligible matches. It orders methods by directional accuracy, evaluated count, similarity and method ID. Fewer than three cards can qualify.
+5. The server fixes the ranking, counts and event IDs. Gemini can select relevant evidence from the supplied facts. If the model is unavailable, the rules still provide evidence. Snapshot results expire after ten minutes. Reload the cards to get a new snapshot.
+
+See the [ranking implementation](apps/api/app/aggregator_engine.py) and [API examples](docs/api.md).
+
+## Run locally
+
+Use **Python 3.12**, **uv**, Git and PostgreSQL 17. The Docker option below runs only the database. The Windows helper can install a private local cluster instead. Use one option at a time because both use port 55432. The web assets are already included.
+
+```bash
+git clone https://github.com/enzerra/Analityc-Trading-Project---Suroso.git
+cd Analityc-Trading-Project---Suroso
+```
+
+### Option A · Windows PowerShell
 
 ```powershell
 .\backsketch.ps1 setup
 .\backsketch.ps1 status
 ```
 
-Perintah `setup` memasang Python 3.12 dan paket sesuai lockfile, memeriksa SHA-256 [arsip PostgreSQL dari EDB](https://www.enterprisedb.com/download-postgresql-binaries), membuat database lokal, menjalankan migrasi, lalu membuka layanan pada [127.0.0.1:8100/docs](http://127.0.0.1:8100/docs). Untuk instalasi baru, skrip membuat `.env` berisi password acak. Jika file sudah ada, pertahankan `POSTGRES_PASSWORD`, kosongkan `DATABASE_URL` dan masukkan key CoinGecko Pro ke `COINGECKO_API_KEY` untuk data pasar. Setelah mengubah konfigurasi, jalankan `stop` lalu `start`.
+On a fresh checkout, setup generates a database password if no root `.env` exists, installs dependencies, runs migrations and starts the app. Use `.\backsketch.ps1 stop` and `.\backsketch.ps1 start` after changing environment variables. The original script and database names remain compatible with existing installations.
 
-| Perintah dari root | Kegunaan |
-|---|---|
-| `.\backsketch.ps1 start` | Menyalakan kembali database dan API setelah restart Windows |
-| `.\backsketch.ps1 status` | Memeriksa proses lokal dan katalog SOL |
-| `.\backsketch.ps1 check` | Memeriksa migrasi, tes backend offline, checksum dan kedua rangkaian tes riset |
-| `.\backsketch.ps1 demo` | Memulai layanan bila perlu dan menjalankan dua strategi bawaan serta satu pola custom pada SOL/USD 2022–2025. Menampilkan Top 5 per arah dan bukti pivot DC bila tersedia |
-| `.\backsketch.ps1 start-methods` | Menyalakan API demo V3.1 tanpa membuat backtest |
-| `.\backsketch.ps1 demo-methods` | Menjalankan sembilan metode pada 2022–2025 untuk 14 hari dan menulis laporan ke `.local/methods-315` |
-| `.\backsketch.ps1 stop-methods` | Menghentikan API demo V3.1 saja |
-| `.\backsketch.ps1 stop` | Menghentikan API utama, API demo bila berjalan dan PostgreSQL lokal tanpa menghapus data |
+### Option B · Docker Compose and a local API
 
-Demo membuat sesi dan hasil baru di database. Jika cache kosong, pengambilan harga memakai sembilan permintaan CoinGecko sebelum retry. Setiap sesi terpisah dari browser. Untuk mencoba lewat Swagger, panggil **GET /api/v1/coins** terlebih dahulu, lalu **GET /api/v1/strategies** dari host yang sama. Nomor versi di Swagger adalah versi API. Cek `engine_version` pada hasil backtest untuk versi mesin.
-
-Simpan `.env` dan `.local` secara privat. Folder `.local` berisi database, password admin, binari, serta log `postgres.log` dan `api.log`. Hindari membagikan atau menghapusnya. Hentikan proses setelah backtest aktif selesai. Untuk database eksternal atau Docker gunakan langkah manual berikut.
-
-## Jalankan lokal dengan Docker Compose
-
-Gunakan Python 3.12, uv, Docker Compose dan PostgreSQL 17. Perintah berikut dimulai dari root repo. Untuk instalasi baru, buat `.env` dengan password unik. Perintah ini mempertahankan file yang sudah ada.
+Copy `.env.example` to `.env` in the repository root. Set a random `POSTGRES_PASSWORD` and leave `DATABASE_URL` empty for Compose. Keep this file private.
 
 ```bash
-python3 - <<'PY'
-import os, secrets
-from pathlib import Path
-if not Path(".env").exists():
-    with os.fdopen(os.open(".env", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
-        f.write("POSTGRES_PASSWORD=" + secrets.token_hex(32) + "\n")
-PY
 docker compose up -d --wait db
 cd apps/api
 uv sync --locked --python 3.12
@@ -84,74 +124,65 @@ uv run --locked alembic upgrade head
 uv run --locked uvicorn app.main:app --host 127.0.0.1 --port 8100 --no-access-log
 ```
 
-Swagger UI tersedia di [localhost:8100/docs](http://127.0.0.1:8100/docs). PostgreSQL lokal hanya mendengarkan pada 127.0.0.1 port 55432. Untuk server lain, isi `DATABASE_URL` PostgreSQL melalui environment. Migrasi memakai konfigurasi yang sama dengan API.
+Open [the landing page](http://127.0.0.1:8100/), [Workspace](http://127.0.0.1:8100/workspace/) or [interactive API docs](http://127.0.0.1:8100/docs). Use the same hostname throughout the session. A direct Workspace link returns to the requested view after login.
 
-Sediakan `COINGECKO_API_KEY` sebagai secret runtime server sebelum mengambil harga baru. Proses tetap bisa menjalankan OpenAPI, sesi, strategi, tes offline dan cache yang masih segar tanpa key. Simpan kredensial di luar Git dan frontend. Lihat [.env.example](.env.example) untuk nama variabel. Sesudah mengubah environment, mulai ulang proses API. Jangan mengganti password volume PostgreSQL aktif hanya dengan mengedit file.
+### Local access without an external account
 
-## Uji alur
-
-Gunakan satu sesi HTTP untuk seluruh langkah. Jalankan contoh dari `apps/api` saat API aktif. Pada cache kosong, permintaan empat tahun memakai sembilan potongan CoinGecko bila tidak perlu retry.
+From `apps/api`, run the following command in a private terminal. Choose your own six-character code containing letters and digits. Put the **printed hash** in the root `.env` as `JUDGE_CODE_HASH` and restart the API. The cleartext code belongs only to the person signing in.
 
 ```bash
-uv run --locked python - <<'PY'
-from uuid import uuid4
-import httpx
-
-with httpx.Client(base_url="http://127.0.0.1:8100/api/v1/", timeout=65) as c:
-    c.get("coins").raise_for_status()
-    strategies = c.get("strategies").raise_for_status().json()["items"]
-    method = next(s for s in strategies if s["name"].startswith("Double"))
-    start, end = "2022-01-01", "2025-12-31"
-    chart = c.get("market/solana", params={"start": start, "end": end}).raise_for_status().json()
-    body = dict(strategy_id=method["id"], coin_id="solana", start_date=start,
-                end_date=end, directions=["bullish", "bearish"],
-                expected_dataset_hash=chart["dataset_hash"])
-    r = c.post("backtests", headers={"Idempotency-Key": str(uuid4())}, json=body)
-    data = r.raise_for_status().json()
-    print(data["summary"], data["warnings"])
-    url = f"backtests/{data['id']}/matches"
-    items = c.get(url).raise_for_status().json()["items"]
-    if items:
-        print(c.get(url + "/" + items[0]["id"]).raise_for_status().json())
-PY
+uv run --locked python -c "import re,getpass; from app.access import hash_code; code=getpass.getpass('Local judge code ').strip().upper(); assert re.fullmatch('[A-Z0-9]{6}',code); print(hash_code(code))"
 ```
 
-- Mulai dengan GET `/api/v1/coins`. Cookie HttpOnly berlaku 24 jam. Setelah sesi kedaluwarsa, sesi baru tidak mengambil alih data sesi lama. Gunakan host yang sama secara konsisten, misalnya `127.0.0.1` untuk frontend dan API, atau proxy satu situs.
-- Untuk browser lintas origin, tambahkan origin eksplisit ke `ALLOWED_ORIGINS` dan gunakan `credentials: "include"`. Cookie SameSite=Lax memerlukan situs yang sama. HTTPS harus diteruskan dengan benar oleh proxy tepercaya agar cookie Secure.
-- POST memerlukan UUID baru untuk tindakan baru. Bila koneksi terputus, ulangi body dan key yang sama. Setelah gagal pasti, pakai key baru. PUT memakai `expected_version`. Lihat [contoh custom](docs/api.md#strategi).
-- Untuk [uji V3](docs/engine-v3.md), isi `MATCHING_ENGINE_VERSION=3.0.0` di `.env`. Versi bawaan repo tetap `2.0.0`. Pilih `1.0.0` untuk mereproduksi mesin awal. Restart setelah perubahan. Setiap run merekam `engine_version` untuk replay.
-- Untuk melihat lima kecocokan teratas di luar sampel, panggil GET `/api/v1/backtests/{id}/matches?direction=bullish&view=top5`. Urutan default tetap kronologis.
-- Default sementara DTW, ambang 85, horizon 14 hari dan batas gerak 0%. `ALGORITHM=mae` mengaktifkan pembanding. Batas 2 run aktif per proses dan 30 detik per run dapat diubah. Gunakan satu worker saat menguji batas ini.
+Go to [local simulated data](http://127.0.0.1:8100/workspace/?demo=1), choose **Use judge code** and run a test. No market API subscription is needed for this path.
 
-## Verifikasi
+| Root environment variable | Purpose |
+| --- | --- |
+| `POSTGRES_PASSWORD` or `DATABASE_URL` | Local cluster password or an external PostgreSQL connection URL. |
+| `COINGECKO_API_KEY` | Server access to SOL price history, exchange tickers and on-chain data. The key must have access to the requested Pro endpoints. |
+| `PRIVY_APP_ID` | Public application ID for email login. Enable email and register the site origin in the Privy dashboard. The server checks tokens against Privy’s public keys. |
+| `JUDGE_CODE_HASH` | Optional salted scrypt hash for judge access. Every judge login starts a separate session. |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Optional evidence selection. Keep the key on the server. |
+| `MATCHING_ENGINE_VERSION`, `ALGORITHM` | Optional experiment overrides. The web default is 3.1.5 with DTW. |
+| `ALLOWED_ORIGINS` | Explicit additional frontend origins. Use same-origin hosting for the normal setup. |
 
-Semua perintah berikut dijalankan dari `apps/api`. Gunakan database pengembangan atau uji. Setiap tes database membuat dan menghapus skema PostgreSQL unik sehingga role pengujian perlu hak CREATE SCHEMA. Tes standar tidak memakai jaringan eksternal.
+## Architecture and verification
+
+```mermaid
+flowchart LR
+    Browser["Workspace"] --> API["FastAPI"]
+    API --> PG[("PostgreSQL")]
+    API --> Prices["CoinGecko prices and tickers"]
+    API --> Pool["CoinGecko Onchain · Orca pool"]
+    API --> Live["Coinbase candles and trades"]
+    API --> Futures["Futures candles and open interest"]
+    API --> AI["Optional Gemini evidence selection"]
+    Browser --> Login["Privy or signed wallet message"]
+    Login --> API
+```
+
+The server verifies login and sets a revocable HttpOnly session cookie for up to 24 hours. It scopes private strategies and runs to the signed-in identity. PostgreSQL also holds shared market caches and short-lived production snapshots. Vercel serves static assets and FastAPI handles protected Workspace HTML and APIs. The [deployment guide](deploy/README.md) covers Neon migrations, smoke tests and rollback.
+
+Run the following from `apps/api` with a dedicated local database. The default suite excludes paid provider calls and performance benchmarks.
 
 ```bash
 uv run --locked python -m pytest -q
-uv run --locked ruff check app tests alembic review
-uv run --locked ruff format --check app tests alembic review
-uv run --locked alembic check
+uv run --locked ruff check app tests alembic
+cd ../web
+npm ci
+npm run build
+node test.cjs
+node tests/contract.cjs
+node tests/levels.cjs
 ```
 
-T41 membandingkan tiga versi terhadap 615 grafik SOL/USD dari 2020–2021. Jalankan `uv run --locked python -m review pilot` untuk melihat hasil offline. Lihat [prosedur penilaian, ekspor dan impor Excel](docs/blind-review.md). Label awal dibuat satu asisten AI. Validasi oleh dua penilai manusia masih terbuka.
+See [browser testing](apps/web/README.md) for Playwright, wallet fixtures and mobile checks. The [validation guide](docs/validation.md) explains which tests use live data.
 
-T40 memakai data terpisah Januari–November 2026. Gunakan `BACKSKETCH_HOLDOUT_DIR` untuk file privat 2026 dan lihat [protokol evaluasi](docs/engine-v2.md).
-
-Uji opt-in berikut dapat memakai kredit CoinGecko. T09 selalu membaca provider. Untuk T35, T36 dan T39, variabel opsional `BACKSKETCH_OHLC_DIR` dapat menunjuk ke folder privat dengan file `ohlc_*.json` berisi array OHLC respons asli 2022–2025. Tanpa folder, tiap tes mengambil data sekali sebelum memakai cache. T35 memeriksa hash sebelum memakai label lama. Menjalankan ulang T35 hanya mereproduksi laporan yang sudah pernah dilihat.
-
-```bash
-uv run --locked python -m pytest -q -s -m live -k t09
-uv run --locked python -m pytest -q -s -m live -k t35
-uv run --locked python -m pytest -q -s -m performance -k t36
-uv run --locked python -m pytest -q -s -m live -k t39
-uv run --locked python -m pytest -q -s -m live -k t40
-```
-
-Untuk memperbarui kontrak dari aplikasi, jalankan `uv run --locked python -c 'from app.main import app; import json; print(json.dumps(app.openapi(), ensure_ascii=False, indent=2))' > ../../docs/openapi.json`. Contoh JSON berasal dari fixture 12 hari dan tidak memuat kredensial.
-
-## Operasional
-
-- Hentikan server dengan Ctrl+C. Dari root, `docker compose stop db` mempertahankan volume. Migrasi terbaru adalah `004`. Tes T38 menguji turun ke base dan naik lagi hanya pada skema sementara kosong. Sebelum memigrasikan data bernilai, buat dan uji pemulihan backup. Untuk rollback gunakan versi aplikasi dan backup database yang berpasangan. Downgrade seed ditolak bila hasil memakai template tersebut.
-- Penyimpanan snapshot dan cache berada di PostgreSQL. Sesi kedaluwarsa membatasi akses, tanpa penghapusan fisik otomatis. Sebelum publikasi, tentukan retensi dan izin distribusi, pembatasan trafik di proxy, domain HTTPS, aturan lomba, atribusi dan masa berlaku akses. Jangan mengekspos layanan pengembangan langsung ke publik.
-- Data pasar berasal dari [CoinGecko](https://www.coingecko.com/en/api). [Referensi OHLC](https://docs.coingecko.com/reference/coins-id-ohlc-range) dan [pemakaian API](https://docs.coingecko.com/reference/api-usage). Hasil historis hanya mengukur ketepatan arah. Sistem tidak mengirim order.
+| Explore further | Start here |
+| --- | --- |
+| Product behavior and constraints | [Product brief](docs/PRD.md) · [Handoff](docs/HANDOFF.md) |
+| HTTP contract and data ownership | [API guide](docs/api.md) · [OpenAPI](docs/openapi.json) |
+| Pattern rules and scoring | [Engine 3.1](docs/engine-v3.1.md) · [Matching service](docs/services/03-matching.md) |
+| Independent chart labels | [18-pattern dataset](research/labels18/README.md) · [3.1.5 holdout](research/labels18/holdout315/README.md) |
+| Research and original records | [Archive index](research/README.md) · [Translation checks](research/README.md#provenance-of-this-english-edition) |
+| Research separate from production | [Recognition audit](research/recognition316/README.md) · [Five-pattern study](research/stage1/README.md) · [Three-pattern experiments](research/focus3/README.md) |

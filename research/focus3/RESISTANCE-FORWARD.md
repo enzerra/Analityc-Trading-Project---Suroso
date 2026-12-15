@@ -1,19 +1,23 @@
-# Uji prospektif internal Resistance Rejection
+# Prospective Resistance Rejection review
 
-Mulai dari tanggal D 15 Desember 2026 UTC. Untuk tiap blok tujuh tanggal kalender, pilih empat tanggal acak secara deterministik sebelum melihat data harga atau label. Algoritma pemilihan sudah dikunci. Tidak ada penggantian tanggal karena sinyal, ketidaksetujuan penilai, atau hasil sementara. Setiap tanggal memakai 38 candle harian spot Coinbase SOL/USD sampai D tertutup. Sebagian jendela awal memuat candle historis dan jendela dapat saling beririsan.
+Start on 15 December 2026 UTC. Deterministically select four of every seven dates before observing prices or labels. Never replace a date because of an outcome or disagreement. Retry missing days in chronological order. Use 38 closed daily Coinbase spot candles ending on D for both the candidate and 3.1.5.
 
-Dua sesi AI menilai setiap grafik anonim secara terpisah. Mereka hanya mendapat nomor candle dan grafik. Tetapkan label `Y:nomor_puncak` bila candle D mendekati resistance dari bawah, menguji puncak terdahulu dan ditutup kembali di bawahnya dengan penolakan yang terlihat. Untuk beberapa acuan, gunakan `Y:24,30`. Gunakan `N` bila pola tidak ada dan `?` bila meragukan. Simpan sebagai `A.tsv` dan `B.tsv` di folder tanggal dengan tab literal dan kolom `id`, `r`, `note`. Untuk paket satu grafik, id selalu 1. Hasil mesin, tanggal, dan jawaban sesi lain tidak ditampilkan kepada penilai. Kesepakatan Y/Y dan N/N masuk perhitungan. Jumlah keputusan ambigu serta deteksi yang dikeluarkan tetap dicatat.
+Two separate AI sessions receive only the numbered chart. A positive approaches a prior high from below, tests it and closes below it with visible rejection. Use `Y:24,30` for two example anchors, `N` for absence or `?` for uncertainty. Each date has `A.tsv` and `B.tsv` with tab-separated `id`, `r` and `note`. The one-chart ID is 1. Only Y/Y and N/N count. Report excluded predictions and uncertain decisions.
 
-Target adalah presisi ≥85%, recall ≥80%, dan F1 ≥82%. Untuk menghentikan pemantauan karena hasil konsisten, ketiga ambang harus terpenuhi pada hasil kumulatif dan dua blok lengkap terakhir berturut-turut. Blok ditutup ketika telah memiliki minimal 28 grafik terpilih dan lima positif yang disepakati. Blok tidak beririsan berdasarkan tanggal D. Batas tersebut disegel sebelum hasil baru tersedia. Interval statistik tetap dilaporkan sebagai konteks. Sampel yang kecil atau harga yang beririsan membatasi interpretasi. Hasil untuk kandidat terkunci tidak dipakai untuk menyetel ulang kandidat. Hasil satu pola tidak masuk ke skor Bullish Retest.
+Require all targets cumulatively and in the two most recent complete consecutive blocks. Each block needs at least 28 selected charts and five agreed positives. End dates cannot overlap between blocks. Report intervals and acknowledge overlapping context. Never tune on this sample. Keep outputs under `.local/focus3/resistance-forward`. Run score only after both votes arrive.
+
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+## Reproduction
 
 ```powershell
 Push-Location apps/api
 $py = ".\.venv\Scripts\python.exe"
 & $py -m focus3.resistance_forward status
 & $py -m focus3.resistance_forward prepare --day 2026-12-15
-# Jalankan score setelah kedua suara tersedia.
+
 & $py -m focus3.resistance_forward score --day 2026-12-15
 Pop-Location
 ```
 
-`status` menunjukkan tanggal yang sudah ditutup dan masih menunggu penilaian. Urutkan tanggapan dari tanggal tertua yang terpilih. Hari yang belum tersedia di API dicoba lagi tanpa menggantinya. Perintah dapat dilanjutkan setelah interupsi. Paket, suara, manifest dan rincian deteksi berada di `.local/focus3/resistance-forward`. Penilaian laporan hanya menampilkan statistik agregat. Pembanding 3.1.5 memakai 38 candle yang sama. Pemantauan lokal tidak mengubah API, notifikasi, atau layanan produksi.
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/RESISTANCE-FORWARD.md)

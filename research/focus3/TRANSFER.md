@@ -1,7 +1,9 @@
-# Uji lintas bursa SOL/USD 1 hari · 15 Desember 2026
+# Bitfinex transfer protocol
 
-Bandingkan versi ketiga dan revisi Support Bounce pada 240 grafik Bitfinex. Pertahankan retest sebelumnya untuk mengukur performa saat dataset diperluas. Segel berkas, kode dan sampel sebelum membuka suara. Acuan primer semua 240 tanggal. Target per pola bersamaan presisi ≥85%, recall ≥80%, F1 ≥82%. Penyebut nol berarti belum terbukti. Tambahkan interval Wilson dan hasil menurut kelompok. Tidak mengubah ambang dengan hasil uji yang sama.
+Freeze the data, code and sample for 240 Bitfinex charts. Compare the third round with the revised support rule and retain the existing retest rule. Use all 240 dates as the primary sample. Report Wilson intervals, exclusions and subgroup counts.
 
-Sumber [Bitfinex](https://api-pub.bitfinex.com/v2/candles/trade:1D:tSOLUSD/hist?limit=5000&end=1797292799999). Batas tutup 15 Desember 2026 00.00 UTC. Ambil 80 tanggal acak terlebih dulu dari jendela 38 hari berurutan dan bervolume positif, lalu 80 dekat level puncak setelah penembusan dan 80 dekat dasar. Seleksi hanya memakai harga. Tidak memilih berdasarkan prediksi atau label. Periode pasar dapat sama dengan penelitian Coinbase dan CoinGecko. Pengujian lintas bursa ini bersifat historis dan diperkaya. Performa tidak bisa dianggap sebagai estimasi frekuensi alami atau verifikasi masa depan.
+A bounce requires an established floor and recovery at the close. A retest needs two comparable peaks separated by a trough, a breakout close on bar 31–37 and a first successful return on D. Score only Y/Y or N/N. Assess agreement on the anchor independently of shape classification.
 
-P dan Q membaca 240 grafik anonim secara terpisah dalam urutan berlawanan. Dua penilai AI satu keluarga, tanpa tanggal, nama bursa dan keluaran algoritma. Pada D = 38, support memerlukan pengujian kembali dari atas terhadap dasar lama yang bertahan dan pemulihan ketika ditutup. Retest mengharuskan dua puncak serupa yang terpisah lembah, penutupan menembus resistance pada 31–37, dan sentuhan pertama yang bertahan pada D. Hitung Y/Y dan N/N saja. Pisahkan acuan titik balik dari klasifikasi bentuk. Hasil mencakup deteksi yang dikeluarkan dan ketidakpastian. Tidak ada perubahan produksi.
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/TRANSFER.md)

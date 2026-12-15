@@ -1,7 +1,9 @@
-# Uji internal Support Bounce pada Gemini dan Kraken
+# Support Bounce · recovery after a sweep
 
-Gunakan uji historis yang sudah dibuka untuk mengembangkan pemeriksaan lantai harga setelah sapuan sumbu. Revisi mempertahankan deteksi yang sudah kuat. Pantulan yang sebelumnya ditolak dapat diterima bila candle menyentuh kembali dasar yang bertahan dan menutup kuat, didukung pengujian berulang atau reaksi pada dasar yang jelas. Penutupan yang lemah sesudah sapuan tidak cukup.
+Use disclosed historical examples to refine the old wick-sweep path. Preserve strong detections and accept a previously missed bounce when price returns to a defended floor, closes strongly and has repeated tests or clear prior reaction. Weak recovery is insufficient.
 
-Bandingkan versi 3.1.5, kandidat sapuan lama, dan kandidat pemulihan pada grafik identik. Tiap grafik memuat 38 candle spot SOL/USD harian UTC. Ambil 36 tanggal acak dan 60 dekat lembah pada Gemini, serta 24 acak dan 48 dekat lembah pada Kraken. Seleksi hanya memakai OHLC. Tanggal akhir kedua panel berbeda satu sama lain dan dari 222 tanggal panel internal sebelumnya. Sebagian tanggal dan jendela sudah pernah dipakai pada bursa lain. Hasil adalah uji transfer historis, dengan kelompok acak dan dekat lembah dilaporkan terpisah.
+Compare 3.1.5, the previous sweep and the locked candidate on anonymous spot charts. Keep the Gemini and Kraken panels separate. Freeze the rule before reading votes. Track false alarms and uncertain detections as well as recall.
 
-Dua penilai AI masing-masing menilai candle terakhir pada semua gambar anonim. Mereka membaca tanpa tanggal, sinyal mesin, dan jawaban pihak lain. Laporkan skor dari label tegas yang disepakati, bersama jumlah label yang tidak disepakati dan interval. Keberhasilan memerlukan recall ≥80% dan presisi minimal setara kandidat sebelumnya pada panel yang sama. Acuan lama 85% presisi dan 82% F1 tetap ditampilkan. Kunci kandidat sebelum membuka penilaian. Tidak ada sinyal individual di aplikasi. Resistance Rejection dan Bullish Retest menggunakan jadwal mereka sendiri.
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/SUPPORT-RECLAIM-PROTOCOL.md)

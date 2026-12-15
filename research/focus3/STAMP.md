@@ -1,5 +1,11 @@
-# Uji Bitstamp harian SOL/USD · 15 Desember 2026
+# Bitstamp transfer protocol
 
-Uji lanjutan pada 144 tanggal akhir yang berbeda dari 240 tanggal Bitfinex. Sumber [Bitstamp](https://www.bitstamp.net/api/v2/ohlc/solusd/?step=86400&limit=1000&end=1797292799999). Seluruh data Bitfinex sudah menjadi pengembangan. Pertahankan perubahan support. Tambahkan pemeriksaan sentuhan tepat di puncak untuk retest yang belum diterima, tanpa menggunakan harga sesudah D. Gunakan maksimal 38 candle yang tersedia. Satu puncak boleh terletak sebelum batas lama 30 hari bila masih terlihat pada grafik. Periksa puncak lokal yang jelas walaupun ada puncak lebih tinggi sebelum pasangan terbentuk. Tuntut penutupan kuat serta sumbu pada D. Jangan menerima sentuhan ulang jika harga benar-benar mencapai puncak sebelumnya setelah penembusan.
+Use 144 daily end dates distinct from the 240 Bitfinex dates. Retain the support revision. Test the added check for contact at a prior peak without reading prices after D. Use up to 38 candles and keep the previous Bitfinex observations in development. Freeze the rules and sample before opening ballots. Report agreed positives and excluded detections for each direction.
 
-Gunakan protokol [Bitfinex](TRANSFER.md) dengan dua penilai AI U dan Z2 dan 48 grafik per kelompok, acak dahulu, lalu retest dan support. Uji primer seluruh 144 tanggal. Laporkan per pola dan per kelompok. Tanggal dapat tumpang tindih dengan Coinbase. Sebagian jendela juga beririsan dengan Bitfinex. Tidak menggabungkan uji, mengganti hasil sebelumnya, mengubah aturan setelah membuka suara atau mengaktifkan kandidat di produksi. Jika bukti kurang, pertahankan hasil dan tunggu data prospektif.
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+## Related files
+
+[TRANSFER.md](TRANSFER.md)
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/STAMP.md)

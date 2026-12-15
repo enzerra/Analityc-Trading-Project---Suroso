@@ -1,0 +1,178 @@
+{
+  "original_commit": "ab908fe0afd66e66f0749939587fc45685262b07",
+  "algorithm": "SHA-256 with LF endings",
+  "files": {
+    "apps/api/app/engine/presets.py": {
+      "original": "caa1c863db514739b5bd26c6b70afd16b0e77c0f9aeaa69e756947d8e9244094",
+      "english": "2a48494bb13f78402b80080bfb1fe6410b84211fdd37b7de89a7c7ea7b6545ab"
+    },
+    "apps/api/stage1/fit.py": {
+      "original": "de40f746bd4681f0f6ece1ab154fa2957067b28890d26534787c648ca824df17",
+      "english": "13543174bdc53b970bd2f80bd8b30d5130ab2edd113ebe2288418e58e25fb2cb"
+    },
+    "research/focus3/FINAL-PROTOCOL.md": {
+      "original": "0a70e431861e658414d800099b11d68eb901346a376acc5125d4d8113d7c58db",
+      "english": "9101828a359e2581fc0a3be9c9dd74cef0ae3bcd0832c61d91a968abc15bcbc5"
+    },
+    "research/focus3/PROTOCOL.md": {
+      "original": "712056a7b907ed083d228f0b93ac01f492ea47973df2113da75748715f42e7c5",
+      "english": "aa44d38c08a6bde526bf9fe6498746652fb251ee53f92d3d3d55ccb66c72223b"
+    },
+    "research/focus3/REPLICATION.md": {
+      "original": "69a5fe551f640e6f31a95a9908a8059030dbca2f1b67ca902c53756ea195d5d1",
+      "english": "51ff338b0e68459e4db79d7b92e8171fdce72a27b6a5944667bf3fdb49bb93db"
+    },
+    "research/focus3/RESISTANCE-CONTEXT-PROTOCOL.md": {
+      "original": "fee1b045177ae9e2b7faa09561f49e3ac028ae2158d1ebff039e39253579c754",
+      "english": "f2ae274ea2dd7a26498b362d1bfa55f70780d9228472dc2d788d685b925a9ada"
+    },
+    "research/focus3/RESISTANCE-FORWARD.md": {
+      "original": "9bd6ac5701890fb6e7c642fac1d023ea8bd95887ffc8f327786cd5bfd4d969e7",
+      "english": "1aea3cc6eddd767a8d379098b0b675460919ea389cc9eb0cf1799b4c7cbee73b"
+    },
+    "research/focus3/RESISTANCE-REBOUND-PROTOCOL.md": {
+      "original": "24844c11fa4bdac37292e97a4a0c5bca8be5ed29a77ecef16a1b8fee56003a4a",
+      "english": "54b31a7a536c6bcd034efc1617b880a1835408199abb521223b43e910a095551"
+    },
+    "research/focus3/RETEST-EVE.md": {
+      "original": "966f569ce24f2e34ce4ecf580b439c54f0b310bf30ea41a687af29a4b613f3ad",
+      "english": "9b0a762f9b0c4b4098269bd233543a12436198655b65505a75bb767c5afe94df"
+    },
+    "research/focus3/RETEST-FORWARD.md": {
+      "original": "634f49b37370e0f409dadea3640da945412249474c11eea71fd28e8059084b82",
+      "english": "946113a416298a9303aaa7a0dd33353ca7f80c0e2946a8019226c79f47ee08b3"
+    },
+    "research/focus3/RETEST-WIDTH.md": {
+      "original": "985a19e66e27a9ffcae9fe3ac2aefec955a57568e3817cd66465ce0c87e6d092",
+      "english": "0ba624653336d96efa4ebafaa07694e9bc2e94fab1756051fb8a8a5da7364a3a"
+    },
+    "research/focus3/SHADOW-ZONES-REFINE.md": {
+      "original": "3485e660d1188964096137b91a9ca70b33caf784d54a50f1e63fe1ff8965a94e",
+      "english": "5121554619ccc631c80c1dec73aa5984f476c0286c2873bf5013df9f54937a62"
+    },
+    "research/focus3/SHADOW-ZONES-RESERVE.md": {
+      "original": "1367dfa3ca41a48fde333d8c73d6361897b982ac1545d7029a611dfb40bc4c00",
+      "english": "bd09becc64f90af915641e8f0608808c85a570d6a5dd924e01fb122251c6403c"
+    },
+    "research/focus3/STAMP.md": {
+      "original": "8afecaf272851cd904c59218df7a47a7a001cc9e061b536ba9f450f6406fa37e",
+      "english": "fa9050ece4e46c7ba022f7361b44ce971cbd7d72e2b183ff6678e07cfd17d517"
+    },
+    "research/focus3/SUPPORT-RECLAIM-PROTOCOL.md": {
+      "original": "2404e4cdbe8e73a7e54789b63bf877b3e50916394ef30683d56937ed750c2e1c",
+      "english": "be3ac935b1cae3d676639cf15aeb0d593f1f081c3aa1e375d01196c4c2e0dda6"
+    },
+    "research/focus3/SUPPORT-RESPONSE-PROTOCOL.md": {
+      "original": "b69bd9e12cc571e5a7725a98ab583e064bf22815c4da9df56626096e086584da",
+      "english": "281824dbd770d5ec4839bd462316607abd39966cd127f08728385a5baaa779eb"
+    },
+    "research/focus3/SUPPORT-RESTORED-PROTOCOL.md": {
+      "original": "ccba2fa959739bc536b45f277d42909683bcc283f63970bc3597058ea4ab4d79",
+      "english": "26b15a68c2acb2b930efbb34f94416067c62b87fc2b72bfb622b6b1b6065cc0a"
+    },
+    "research/focus3/TRANSFER.md": {
+      "original": "6675bdee37bf2cbbb0136bdd573c3a1ff9fce967288fa580eb43b3d4abc7fa7a",
+      "english": "faea9d948783cf07055a018b845e4a16df892a648719258687ebf6cecd1778bc"
+    },
+    "research/focus3/last-lock.json": {
+      "original": "91f75f42ae278d6d02b688c594a104d0d317fa04e44d88d87c5b9a784dd7e78d",
+      "english": "886b5f2e5c8073a70c9462b2d9ec30b2dead1f2e07d9d0b31c8e86e41f353c08"
+    },
+    "research/focus3/profile.json": {
+      "original": "09c610a4882f6112eda745929068126d26ee32b49c267dd1579f93f0b29612ea",
+      "english": "ebc5255acf37bb7a77e442f69cbaea0520c9a5e0b2970d591461e2e95e431f2e"
+    },
+    "research/focus3/profile.sha256": {
+      "original": "ccca2920e24232716da28a51929fd7d9bbfad211a326109f390f1fee8fc1d0bb",
+      "english": "71e11f103c7bf7ca026ad17bcb25d00c3c91805c39de1842bf80029cff2683f6"
+    },
+    "research/focus3/replay.json": {
+      "original": "418ba2a4e402d336c5af0cb97c416b56cae7efc27df17764f0640f652b36851b",
+      "english": "6d2b6253221e1deefd3327eadf2ccd540ffc6868b1d69bd9e336fcfabbfe02fb"
+    },
+    "research/focus3/replication-lock.json": {
+      "original": "e6b5f0b2817b4d8ce18aa3f504c9ed25e0cb7fed997e1ed82ab56f528187ff32",
+      "english": "f9a82ef367b540efc48470fdaf262f896a906a3d79850ef04cb422ee120d5fe9"
+    },
+    "research/focus3/resistance-context-lock.json": {
+      "original": "dd074fe37112a3bfeb144ffd8cb99e466c28b1d4bcad06e828e66a1b4e217890",
+      "english": "68d4de747da8e8ac99029d1c48ea5fa5e9dc96866c9975b48e5a364b80cb7f3c"
+    },
+    "research/focus3/resistance-forward-lock.json": {
+      "original": "5bbe3ee2604724e7dd668b670193bb65b9879af8bbb3ded99ea878311f2c2e29",
+      "english": "eaa8b64940708862dedf8b63a5c9144484a269c017f8bf11b8ea1b5d0ea808c4"
+    },
+    "research/focus3/resistance-rebound-lock.json": {
+      "original": "e55aa966018f36250c5ca2afd34616fa64765a6c817836b08b9d2c68f182cbe7",
+      "english": "958008fcc17bbc48776c195f92f5322604b9af9fccfd8242667a2c13e5baf2ac"
+    },
+    "research/focus3/retest-eve-lock.json": {
+      "original": "a9b0d84de37db77cf03210b1a132eee687870b29375fc83ccd900fb7c2f376bf",
+      "english": "e202274965126c916a32754713fd4e6b55752af09a8364370a66b710b2389e18"
+    },
+    "research/focus3/retest-forward-lock.json": {
+      "original": "f6ff6bd4f580f367154020d3d5f3edc8b6c0d3319b44283b286a6bfad44f3c90",
+      "english": "298be841349f98bfabc9ffeb059d8facf6b83ff19678b8f46c00cdb53467de8c"
+    },
+    "research/focus3/retest-width-lock.json": {
+      "original": "68497a5a54015fcd6cc38e99ce1875585d40b7e49e2f1545237190f487ab1242",
+      "english": "e3f82988c66b65ba6bb6f705e61c1e2899d43ca840cf075fe005f098136b4637"
+    },
+    "research/focus3/shadow-zones-lock.json": {
+      "original": "bc346295f404ddf3595ed7fefcb64a7a8a8c869dab82bed2cceccea0c3adedb5",
+      "english": "8ab5c4136c2f359558c365aa3b3ed496efd16e89fc8e6bec50b8c5729c22ebed"
+    },
+    "research/focus3/shadow-zones-refine-lock.json": {
+      "original": "a071b4cbe56de5446da8df4c4c8f77a1f1c8108c3604e740ff107b0dca2cb865",
+      "english": "f8b16fa028c8a23b5274c42769c8971c43fca83fd9b23446e85a59f4d6851765"
+    },
+    "research/focus3/shadow-zones-reserve-lock.json": {
+      "original": "343fceb53f3be3c59b435481ce1177057831c38d2e364d9346109820b62f0007",
+      "english": "4cc6d5f414abeecc9ff264cbba4ab39ed78643f4e23ad9fb727b538ece9f1f25"
+    },
+    "research/focus3/stamp-lock.json": {
+      "original": "54abbb343b88de4d2c13e9e263e16cd05f2b852491f1d0dca8b11556a38f7952",
+      "english": "99334ef0047e5f25dbdd62874c0a2a9cccc3925011daf26b3c2470873c8197c7"
+    },
+    "research/focus3/support-reclaim-lock.json": {
+      "original": "5d60253084c28a9673b830fe98968da66b7b6b7e351483970d0ced5f28d31ad1",
+      "english": "42d73cdcde474130ba58f813b5f807cc6a68ff0be87934681b230b03d8ac4a5e"
+    },
+    "research/focus3/support-response-lock.json": {
+      "original": "53a1e7168573463bd6a9f6eae2a55d0cd7c3a1f94cf051052f2554dd32e0764f",
+      "english": "cb5b9d3c752d8bf55fe9d38d59a75ad5ef7247eda6194e23a9561a18485a634d"
+    },
+    "research/focus3/support-restored-lock.json": {
+      "original": "05cedfd7a064c2885eb32b1df31b2e41383fff99903148ecd055466ed5af059f",
+      "english": "b97922a18c2e9eaf7b6e2161ad4c1c67ef285d9131c8c2944516c805a1e13914"
+    },
+    "research/focus3/transfer-lock.json": {
+      "original": "bb9a03254e1a5f68f528044b0152e11c222a4ac100a6e4cc8f695fddce5c8f8d",
+      "english": "eab44946436d7a4a045bc70791c07e7e0db7e23e36bfc18c534bc46a90b3615c"
+    },
+    "research/pre-v3/PROTOCOL.md": {
+      "original": "b4802c8f71f72d2defc4e164ea6e917ff34ad3b013193009b9cf25e76f7f4775",
+      "english": "58f09ecb6d7357643f4c72bc768452e0cbd98971b95f97dfcf44da19bcdcbcee"
+    },
+    "research/pre-v3/protocol.sha256": {
+      "original": "f9692dc17e5678f97e17d83190d45a6366fdde730c21e2b3c2afe632a4b76fc7",
+      "english": "1b2777fda6224a91756a478a003d1024814f7b015e4a2b23bad21f645e7afc7d"
+    },
+    "research/stage1/PROTOCOL.md": {
+      "original": "4cc43691e20378178e724192b03baabba1696ba9137cabb06a9bad91d51f5295",
+      "english": "ffdcf6db7ab1cd2f1ef0ddff89ea94f665e0e3a883e91ce1796dcec08040158e"
+    },
+    "research/stage1/profile.json": {
+      "original": "7cf80ad8a49dc81dcf2fef8f6e5e5c8ada5ecb8e0178e83c983f95c5be6a4a20",
+      "english": "de88f38ed1d7be381662d7f4b205d902dc4a4fac26b62142befae13782e6b4b7"
+    },
+    "research/v3-evidence/PROTOCOL.md": {
+      "original": "cb1f244ecb6c422cf888989f2bd96a4a14f736e4ba02c8cade10f1c3b302f1ba",
+      "english": "e0f43965e2bb5330e64610bdadf1727a0d26a0216568efd7cb3fe3ada9197b2b"
+    },
+    "research/v3-evidence/checksums.sha256": {
+      "original": "05b57a80623d29a5aaae21557f349b5b9c1b9b98f31f994cf79e5984e19f76fd",
+      "english": "fb6d1fecf71bf5fca901c376f3505e898e73c80f7defd3742440a533382bc694"
+    }
+  }
+}

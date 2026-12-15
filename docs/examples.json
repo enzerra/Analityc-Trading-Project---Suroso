@@ -506,7 +506,7 @@
   "dataset_changed": {
     "error": {
       "code": "DATASET_CHANGED",
-      "message": "Harga telah berubah. Muat ulang chart."
+      "message": "Prices changed. Reload the chart."
     }
   }
 }

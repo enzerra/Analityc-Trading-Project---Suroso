@@ -1,28 +1,28 @@
-# Uji prospektif Bullish Retest
+# Prospective Bullish Retest review
 
-## Audit tanggal
+The calendar audit found 2,403 dates from 17 May 2020 through 14 December 2026. The existing retest set used 2,047 and the exclusion lists covered the remaining 356. Additional Binance.US and Crypto.com histories supplied no unused eligible end dates.
 
-Ada 2.403 tanggal kalender UTC dari 17 Mei 2020 sampai 14 Desember 2026. Sebanyak 2.047 sudah ada di dataset Bullish Retest, dan 356 sisanya sudah tercakup dalam penelitian lain atau daftar pengecualian paket sebelumnya. Gabungan keduanya menyisakan nol tanggal dalam rentang tersebut. Tiga tanggal teoritis lebih awal berdasarkan 38 hari sejak pencatatan SOL pada 7 April adalah 14–16 Mei 2020. Ketiganya mendahului perdagangan spot SOL/USD langsung yang dilaporkan pada 26 Juli 2020. [Riwayat pencatatan SOL](https://solana.com/ja/news/solana-foundation-transparency-reports)
+Begin on 15 December 2026 UTC, closed at 07:00 Jakarta time on 16 December. A 38-day window first falls entirely after the archive on 21 January 2027. Take chronological batches of 1–30 closed Coinbase days without screening for signals. Reject gaps and missing volume. Freeze the candidate and record a price manifest.
 
-Pemeriksaan Binance.US memberi 1.695 baris dari 18 September 2020 sampai candle berjalan 15 Desember 2026. Crypto.com memberi 1.933 baris dari 30 Agustus 2021 sampai 14 Desember 2026. Keduanya memberi nol tanggal akhir baru yang cocok untuk uji. Pencarian arsip bursa baru berguna hanya jika menyediakan periode yang tidak ada pada kalender yang sudah dipakai. [Binance.US](https://docs.binance.us/) · [Crypto.com](https://exchange-developer.crypto.com/exchange/v1/docs/api/rest/public-get-candlestick)
+Two independent AI sessions review anonymized charts. Each writes a tab-separated `A.tsv` or `B.tsv` with columns `id`, `t` and `note`. Use `Y:peak1,peak2,breakout` with candle numbers, `N` or `?`. Only firm agreement enters the score. Report disagreements, unique dates, positive counts and intervals. Verify chronological replay before aggregating batches. Run the scoring step only after both files exist.
 
-## Penilaian kandidat terkunci
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
 
-Tanggal akhir prospektif pertama adalah 15 Desember 2026 UTC dan baru tertutup pada 16 Desember pukul 07.00 WIB. Uji memakai data Coinbase SOL/USD UTC. Setiap grafik memuat 38 candle, sehingga jendela awal memakai sebagian harga konteks dari arsip. Jendela pertama yang seluruh candlenya sesudah batas arsip berakhir pada 21 Januari 2027 UTC. Setiap paket mencakup seluruh tanggal yang dipilih secara kronologis tanpa penyaringan berdasarkan pola. Paket dapat berisi 1 sampai 30 tanggal. Kandidat dan komponen skornya disegel sebelum periode tersebut dibuka.
-
-`prepare` menolak candle berjalan, data berlubang dan volume kosong, lalu membuat grafik anonim dan manifest harga. Untuk setiap grafik, dua sesi terpisah menilai bentuk pada hari D, tanpa hasil algoritma, tanggal, atau keputusan satu sama lain. Setiap sesi memberi label `Y:puncak1,puncak2,breakout`, `N` atau `?`, dan catatan singkat. Simpan suara sebagai `A.tsv` dan `B.tsv` di folder grafik, dengan kolom literal tab `id`, `t`, `note`.
-
-`score` memeriksa dua suara per grafik, menyimpan keputusan individual, memeriksa hasil terhadap pemrosesan kronologis, dan menghitung metrik semua paket yang sudah dinilai tanpa tanggal ganda. Target kumulatif adalah presisi 85%, recall 80%, dan F1 82%. Kasus dengan penilai tidak sepakat dikeluarkan dan dihitung terpisah. Jumlah positif serta interval kepercayaan tetap penting untuk membaca metrik. Skor dengan penyebut kosong tidak lulus.
+## Reproduction
 
 ```powershell
 Push-Location apps/api
 $py = ".\.venv\Scripts\python.exe"
 & $py -m focus3.retest_forward status
-# Saat candle 15 Desember tutup, siapkan paketnya.
+
 & $py -m focus3.retest_forward prepare --start 2026-12-15 --end 2026-12-15
-# Setelah dua penilaian selesai.
+
 & $py -m focus3.retest_forward score --start 2026-12-15 --end 2026-12-15
 Pop-Location
 ```
 
-Pola dinilai saat candle ditutup. Laporan uji historis dan daftar 18 positif yang sudah tersedia ada di [hasil sebelumnya](BULLISH-RETEST.md).
+## Related files
+
+[BULLISH-RETEST.md](BULLISH-RETEST.md)
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/RETEST-FORWARD.md)

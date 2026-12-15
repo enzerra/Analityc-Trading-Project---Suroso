@@ -1,8 +1,13 @@
-# Replikasi kedua · 15 Desember 2026
+# Second round · independent dates
 
-Uji pertama sudah dibuka, dan ketiga pola belum memenuhi ketiga target pada 150 grafik utama. Jangan menghapus atau mengganti hasil ini. Perbaikan kedua boleh menggunakan kegagalan tahap 1 dan seluruh 540 grafik putaran pertama untuk pengembangan. Tidak ada label replikasi yang boleh memengaruhi pemilihan profil.
+Retain the first result on 150 primary test charts. The original 540 charts become development inputs only after disclosure. Exclude prior end dates from all review panels. Require 38 consecutive closed positive-volume candles. Take every eligible date without ranking by resemblance.
 
-- Ambil semua tanggal yang memenuhi syarat dari Coinbase SOL/USD pada 2025–2026, lalu evaluasi terpisah pada seluruh tanggal CoinGecko SOL/USD sebelum 18 Juni 2021 yang memenuhi syarat. Tolak tanggal akhir yang sudah terpakai di tahap 1, panel pembanding SOL, T41, label tegas pembalikan lain serta 540 grafik putaran pertama. Syarat 38 candle tertutup berurutan dan volume positif. Tidak memilih menurut bentuk atau deteksi mesin. Ada 175 grafik Coinbase dan 344 CoinGecko. Identitas berkas [manifest](replication.json) SHA256 38bf6946003f1f5265f919b39c364060d9f0649bfed1120da20ac067af7d2968. Urutan acak seed 631.
-- Tanggal Coinbase yang tersisa mengalami bias seleksi karena banyak contoh ekstrem sudah dipilih saat putaran pertama. Jendela historis dapat beririsan. Panel CoinGecko adalah pemeriksaan transfer pada pasar lebih awal, tidak digabung dengan Coinbase untuk menentukan kelulusan. Keduanya tetap historis.
-- Dua penilai AI per grafik tanpa tanggal, sumber, label lain dan hasil mesin. J/K untuk 1–173, J/L untuk 174–346, K/L untuk 347–519. Instruksi dan kriteria sama seperti [putaran pertama](PROTOCOL.md). Simpan hash label, pisahkan ketidakpastian, bandingkan dengan tahap 1 dan kandidat pertama. Kunci aturan putaran kedua sebelum melihat skor baru.
-- Periksa respons di level dominan ketika sumbu sangat pendek, reaksi kuat setelah tembus tipis, ketepatan sentuhan puncak kecil, dan pemilihan level retest dengan beberapa puncak. Gunakan pengukuran pada tanggal dan jenis tepat. Presisi 85%, recall 80%, F1 82% wajib bersamaan per pola di Coinbase. Tanpa positif atau tanpa deteksi tidak dapat dinyatakan lolos. Jangan mengubah aturan lagi berdasarkan label ini tanpa menguji pada sampel lain.
+Use 175 Coinbase charts from 2025–26 and a separate transfer set of 344 CoinGecko charts before 18 June 2021. Freeze profiles before opening the new ballots. Check strong recovery after a shallow breach, minor peak contact and resistance choice when several peaks qualify. Score the exact date and type. A later revision requires new evaluation dates.
+
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+## Related files
+
+[replication.json](replication.json) · [PROTOCOL.md](PROTOCOL.md)
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/REPLICATION.md)

@@ -1,5 +1,7 @@
-# Revisi kedua Support Bounce
+# Support Bounce · second revision
 
-Gunakan hasil Gemini untuk memisahkan pemulihan kuat saat menguji dasar dan kenaikan dari ekstrem baru yang belum membentuk support. Pertahankan aturan terkunci sebelumnya untuk reproduksi. Periksa dasar berulang dengan sumbu terukur, penutupan kembali di atas dasar setelah sapuan, dan reaksi badan yang kuat pada lembah baru yang telah teruji. Saring sapuan yang ditutup lemah dan dasar minor dalam penurunan tanpa acuan lama.
+Use disclosed Gemini cases to distinguish a recovered floor from a new extreme without established support. Check repeated lows with measurable wicks, a close above the swept floor or a strong body reaction at a tested trough. Reject weak closes and minor lows within an unsupported decline. Preserve the prior rule and freeze the new code before reading Kraken votes.
 
-Bekukan kode sebelum membaca suara Kraken. Gunakan 72 grafik yang sudah dipilih sebelumnya. Untuk Kraken bandingkan 3.1.5, sapuan lama, revisi pertama dan revisi kedua pada gambar serta suara yang sama. Target recall 80% dan presisi setidaknya setara sapuan lama. Laporkan juga perbandingan dengan revisi pertama. Uji ulang Gemini memakai data pengembangan dan tidak menentukan kelulusan. Publikasikan hanya agregat. Tidak ada perubahan pada jadwal Resistance Rejection dan Bullish Retest.
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/SUPPORT-RESPONSE-PROTOCOL.md)

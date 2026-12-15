@@ -1,7 +1,9 @@
-# Perbaikan Support Bounce dan Resistance Rejection
+# Refining level contact and recovery
 
-Gunakan 118 grafik dengan label yang sudah dibuka sebagai data pengembangan. Periksa bahwa sentuhan level nyata, bahwa satu candle dengan reaksi kecil tidak mengubah titik balik baru menjadi support, dan bahwa kedalaman sumbu tidak otomatis menghapus support lama. Support yang sempat dilewati hanya diterima bila penutupan kembali di atas level, aksi D kuat, dan titik balik sudah terbentuk. Untuk resistance, pendekatan dangkal membutuhkan bukti penolakan atau tingkat pemisahan harga yang cukup. Simpan hasil uji ulang pengembangan di lokal.
+Use the 118 disclosed charts for development. A weak one-bar reaction is insufficient to establish support. A deep wick can still leave an old level valid when the pivot is established, the close recovers and D shows a strong response. Inspect shallow resistance approaches separately.
 
-Uji kandidat terkunci dengan seluruh 80 tanggal tambahan yang memenuhi syarat dari Crypto.com dan Binance.US. Gunakan harga spot SOL/USD 1 hari UTC dan 38 candle berurutan dengan volume positif. Keluarkan tanggal yang sudah dinilai untuk kedua pola ini dalam panel lama, pilih Crypto.com bila kedua bursa punya data untuk tanggal yang sama, acak urutan dan segel manifest. Binance.US memiliki satu bucket historis terpotong yang dikeluarkan dan diperlakukan sebagai celah. Sebagian tanggal pernah dipakai untuk Bullish Retest dan jendela harga dapat beririsan dengan data pengembangan. Panel ini menambah pengujian historis lintas bursa.
+Lock the revision before opening the 80 Crypto.com and Binance.US charts. Compare 3.1.5, the previous candidate and the revision on identical dates. Report uncertain detections and intervals. Keep individual outcomes private.
 
-Dua penilai AI memberi label buta untuk kedua pola pada candle D. Gunakan konsensus tegas. Bandingkan versi 3.1.5, kandidat sebelumnya, dan revisi pada tanggal dan grafik yang sama. Skor keberhasilan tiap pola adalah presisi minimal 85%, recall 80%, F1 82%. Catat sinyal di label tidak pasti, interval yang terukur, serta perubahan alarm palsu dan pola terlewat. Kunci aturan sebelum membaca label pengujian. Keluaran sinyal dan keputusan individual disimpan privat.
+The internal targets are at least 85% precision, 80% recall and 82% F1 for each pattern. A missing denominator leaves the target unproven. These metrics refer to visual recognition on closed daily SOL/USD charts.
+
+[Original record and full experimental notes](https://github.com/enzerra/Analityc-Trading-Project---Suroso/blob/ab908fe0afd66e66f0749939587fc45685262b07/research/focus3/SHADOW-ZONES-REFINE.md)
