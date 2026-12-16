@@ -511,6 +511,18 @@ async function mock(browser){
  assert.equal(posts[0].token,posts[1].token);
  assert.equal(posts[0].json.expected_dataset_hash,metadata.dataset_hash);
  assert.match(await p.innerText('#summary'),/50.0%/);
+ await p.setViewportSize({width:390,height:844});
+ await p.route('**/api/v1/backtests',route=>route.fulfill({status:429,json:{error:{message:'Busy'}}}),{times:1});
+ await p.click('#compactRun');
+ await p.waitForSelector('#setupSheet[open] #retry',{timeout:4000});
+ assert.match(await p.innerText('#error'),/Too many requests/);
+ assert.match(await p.textContent('#lastRunScore'),/50.0%/);
+ assert.equal(await p.locator('[data-match]').count(),0);
+ await p.click('#retry');
+ await p.waitForSelector('#summary .scoreValue');
+ assert.ok(await p.isHidden('#setupSheet'));
+ assert.ok(await p.isHidden('#lastRun'));
+ await p.setViewportSize({width:1366,height:768});
  await p.click('[data-match] button');
  await p.waitForSelector('#detailStatus:empty',{state:'attached'});
  assert.ok(calls.some(r=>r.key.endsWith('/matches/m0')));
@@ -654,6 +666,109 @@ async function backtestLive(browser){
  assert.equal(requests,stopped);
  await p.close();
  console.log('OK · CoinGecko preview, Coinbase failover, recovery, zoom, delay, UTC rollover and closed test data');
+}
+async function workspaceUX(browser){
+ const checks={
+  async layout(p){
+   for(const [width,height] of [[1260,635],[1280,649],[1280,650],[1366,768],[1024,550]]){
+    await p.setViewportSize({width,height});
+    for(const selector of ['#run','#showResults']){
+     const box=await p.locator(selector).boundingBox();
+     assert.ok(box.y>=0&&box.y+box.height<=height+1,selector+' clipped at '+width+'x'+height);
+    }
+   }
+   await p.click('#advanced summary');
+   await p.locator('#move').focus();
+   const field=await p.locator('#move').boundingBox(),button=await p.locator('#run').boundingBox();
+   assert.ok(field.y+field.height<=button.y&&button.y+button.height<=550);
+  },
+  async mobile(p){
+   for(const [width,height] of [[320,720],[360,740],[390,844],[768,1024]]){
+    await p.setViewportSize({width,height});
+    const run=await p.locator('#compactRun').boundingBox({timeout:1500});
+    assert.ok(run&&run.y+run.height<=height&&run.height>=44);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+   }
+   await p.setViewportSize({width:390,height:844});
+   await p.click('#more');
+   const axis=()=>p.getAttribute('#workPlot > svg','aria-label');
+   const zoom=await axis();
+   await p.click('#editSetup');await p.click('.shortcuts [data-days="7"]');
+   await p.keyboard.press('Escape');
+   assert.ok(await p.isHidden('#setupSheet'));
+   assert.equal(await axis(),zoom);
+   assert.match(await p.innerText('#compactSetup'),/7 days/);
+   await p.click('#compactRun');
+   await p.waitForSelector('#summary .scoreValue');
+   assert.match(await p.innerText('#runDescription'),/7 days/);
+   await p.click('#backToChart');
+   assert.equal(await p.evaluate(()=>scrollY),0);
+   assert.ok(await p.locator('#workPlot').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
+   await p.click('#editSetup');await p.click('#showStrategies');
+   assert.ok(await p.isVisible('#library'));
+   await p.click('#showSettings');await p.click('#closeSetup');
+   await p.click('#modeLive');await p.waitForSelector('#liveSide:visible');
+   assert.ok(await p.isHidden('#compactSetup'));
+   await p.click('#modeBacktest');
+   await p.setViewportSize({width:1260,height:635});
+   await p.waitForSelector('#run:visible',{timeout:2000});
+   assert.equal(await p.inputValue('#horizon'),'7');
+  },
+  async context(p){
+   await p.click('#showResults');
+   assert.match(await p.locator('.similarity').first().innerText(),/\/100/);
+   assert.match(await p.innerText('.scoreValue'),/%/);
+   assert.equal(await p.inputValue('#thresholdNumber',{timeout:1500}),'85');
+   await p.fill('#thresholdNumber','88');await p.keyboard.press('Tab');
+   assert.equal(await p.inputValue('#threshold'),'88');
+   await p.click('.shortcuts [data-days="7"]');
+   assert.match(await p.innerText('#lastRun'),/14 days/);
+   assert.match(await p.innerText('#lastRun'),/7 days/);
+   assert.match(await p.innerText('#lastRunTitle'),/85\/100/);
+   assert.match(await p.innerText('#pendingRun'),/88\/100/);
+   assert.equal(await p.locator('[data-match]').count(),0);
+   assert.ok(await p.isHidden('#quickReplay'));
+   await p.click('#reviewLast');assert.match(await p.innerText('#report'),/14d horizon/);
+   assert.equal(await p.inputValue('#horizon'),'7');
+   await p.fill('#thresholdNumber','110');
+   await p.click('#run');
+   assert.match(await p.innerText('#error'),/60 to 100/);
+   assert.ok(await p.isVisible('#lastRun'));
+   await p.fill('#thresholdNumber','88');
+   await p.click('#run');await p.waitForSelector('#summary .scoreValue');
+   assert.ok(await p.isHidden('#lastRun'));
+   assert.match(await p.innerText('#runDescription'),/7 days/);
+  },
+  async ticker(p){
+   await p.emulateMedia({reducedMotion:'no-preference'});
+   await p.click('#displayOptions',{timeout:1500});
+   await p.selectOption('#tickerMode','static');await p.keyboard.press('Escape');
+   const motion=()=>p.locator('.tickerGroup').first().evaluate(el=>getComputedStyle(el).animationName);
+   assert.equal(await motion(),'none');
+   await p.click('#modeLive');await p.waitForSelector('#liveQuote:visible');
+   assert.equal(await motion(),'none');
+   await p.click('#displayOptions');await p.selectOption('#tickerMode','hidden');await p.keyboard.press('Escape');
+   assert.ok(await p.isHidden('#marketTicker'));
+   const requests=[];
+   p.on('request',req=>{if(req.url().endsWith('/aggregator/ticker'))requests.push(req.url())});
+   await p.reload();await p.waitForSelector('#modeLive');
+   assert.deepEqual(requests,[]);
+   await p.click('#displayOptions');assert.equal(await p.inputValue('#tickerMode'),'hidden');
+   await p.selectOption('#tickerMode','scrolling');await p.keyboard.press('Escape');
+   await p.waitForSelector('#marketTicker:visible');assert.equal(await motion(),'marketScroll');
+  }
+ };
+ const failures=[];
+ for(const [name,check] of Object.entries(checks)){
+  const {page:p}=await setup(browser);
+  try{
+   await p.goto(work+'#workspace');await p.waitForSelector('#summary .scoreValue',{state:'attached'});
+   await p.waitForSelector('#marketTicker:visible');
+   await check(p);console.log('OK · workspace '+name);
+  }catch(e){failures.push(name+' '+e.stack.slice(0,380))}
+  finally{await p.close()}
+ }
+ assert.deepEqual(failures,[]);
 }
 async function primaryTicker(browser){
  const {page:p,feeds}=await setup(browser);
@@ -898,7 +1013,9 @@ async function liveWorkspace(browser){
 (async()=>{
  const browser=await chromium.launch(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{});
  try{
+  if(process.argv.includes('--workspace-ux')){await workspaceUX(browser);assert.deepEqual(errors,[]);return}
   if(!process.argv.includes('--drawings-only')){
+   await workspaceUX(browser);
    await primaryTicker(browser);await marketTicker(browser);await backtestLive(browser);await strategyLabels(browser);await chartHeatmap(browser);await periodChart(browser);await local(browser);await demo(browser);await charts(browser);await mock(browser);await liveWorkspace(browser);
   }
   await require('./drawings.cjs')(browser,setup,work);assert.deepEqual(errors,[]);

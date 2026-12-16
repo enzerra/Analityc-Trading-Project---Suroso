@@ -180,7 +180,7 @@ function scoreBlock(r){
  return `<div class="resultStrip">
    <div class="accuracy">
     <div class="scoreValue">${pct(t.accuracy,1)}</div>
-    <div><strong>${title} accuracy</strong><div class="scoreSub">${t.correct} correct · ${t.evaluated} evaluated</div></div>
+    <div><strong>${title} accuracy · ${r.horizon}d</strong><div class="scoreSub">${t.evaluated?t.correct+' correct · '+t.evaluated+' evaluated':'No evaluated matches'}</div></div>
    </div>
    ${outcomeList(t,true)}
    <div class="directionStats">${directionBars(r)}</div>
@@ -189,7 +189,7 @@ function scoreBlock(r){
 function summaryNotes(r){
  const t=r.total,notes=new Set();
  if(!t.found)notes.add(r.rule?'No matches. Try a longer period.':'No matches. Try lowering similarity.');
- else if(!t.evaluated)notes.add('No matches with enough future data.');
+ else if(!t.evaluated)notes.add('No matches with enough future data. Try a shorter horizon or a longer period.');
  else if(t.evaluated<30)notes.add('Small sample');
  else if(r.warnings?.includes('LOW_SAMPLE_SIZE'))notes.add('Small sample in one direction');
  if(r.kind==='custom')notes.add('May include in-sample matches.');
@@ -259,7 +259,7 @@ function enableReportMatches(run,list){
      const date=fmt(run.rows[m.end].date);
      return '<tr>'+td([
       `<button data-inspect="${i}" aria-label="Inspect ${date} in workspace">${date}</button>`,
-      esc(patternName(run,m.dir)),`<span class="${m.dir}">${directionName(m.dir)}</span>`,run.rule?'Rule':pct(m.score,1),
+      esc(patternName(run,m.dir)),`<span class="${m.dir}">${directionName(m.dir)}</span>`,run.rule?'Rule':shapeScore(m.score),
       `<span class="${cls(m.change)}">${signed(m.change)}</span>`,
       `<span class="badge ${status}">${outcome(m)}</span>`,
       `<button class="icon" data-play="${i}" aria-label="Replay ${date}" title="Replay pattern">${icon('play')}</button>`
@@ -293,7 +293,7 @@ function renderReport(){
  const first=r.rows[0].date,last=r.rows.at(-1).date;
  $('report').innerHTML=`<div class="reportHead">
   <div><div class="microLabel">${r===runs[0]?'Latest run':'Selected run'} · ${sourceCredit(r)}</div>
-   <h2>${esc(runName(r))}</h2><p>${fmt(first)} – ${fmt(last)} · ${r.rule?"OHLC rule":r.threshold+"% similarity"} · ${r.horizon}d horizon · ${r.move}% minimum move</p>
+   <h2>${esc(runName(r))}</h2><p>${fmt(first)} – ${fmt(last)} · ${r.rule?"OHLC rule":r.threshold+"/100 minimum match"} · ${r.horizon}d horizon · ${r.move}% minimum move</p>
   </div>
   ${both?`<div class="seg" id="reportSide" role="group" aria-label="Report direction">
    <button data-val="all">Both</button><button data-val="up">Bullish</button><button data-val="down">Bearish</button>
@@ -325,7 +325,7 @@ function historyRows(){
  list.map(({r,i})=>`<tr data-history="${i}" class="${activeReport===r?'selected':''}">`+td([
   `<button>${esc(runName(r))}</button><div class="sub">${runSide(r)}${r.kind==='custom'&&r.editingVersion?' · v'+r.editingVersion:''}</div>`,
   pct(r.total.accuracy),`<button class="outline" data-report="${i}">Review</button>`,
-  r.total.evaluated,esc(sourceName(r)),fmt(r.rows[0].date)+' – '+fmt(r.rows.at(-1).date),r.rule?'Rule':r.threshold+'%',r.horizon+'d',r.move+'%',r.total.found
+  r.total.evaluated,esc(sourceName(r)),fmt(r.rows[0].date)+' – '+fmt(r.rows.at(-1).date),r.rule?'Rule':r.threshold+'/100',r.horizon+'d',r.move+'%',r.total.found
  ])+'</tr>').join('')+'</tbody></table>';
 }
 function historyView(){
@@ -387,7 +387,7 @@ function setupStudio(){
   b.title+=' ('+key.toUpperCase()+')';b.setAttribute('aria-keyshortcuts',key);
  }
  document.addEventListener('keydown',e=>{
-  if(e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('modal').open||workspaceMode==='live'||!$('futuresBoard').hidden||!ready||
+  if(e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||workspaceMode==='live'||!$('futuresBoard').hidden||!ready||
    e.target.matches('input,select,textarea,[contenteditable]'))return;
   const key=e.key.toLowerCase();
   if(Object.hasOwn(bindings,key)){setTool(bindings[key]);return}

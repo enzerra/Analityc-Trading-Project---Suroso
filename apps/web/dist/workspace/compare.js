@@ -77,7 +77,7 @@ function setupComparison(){
     <select id="compareDir" aria-label="Comparison direction">${['both','up','down'].map(d=>'<option value="'+d+'" '+(direction===d?'selected':'')+'>'+directionName(d)+'</option>').join('')}</select></div>
     <div class="compareChoices">${choices.map((c,i)=>{
      const ok=supports(c,direction);
-     const info=c.entry?['up','down'].filter(d=>c.entry.draft[d].points.length).map(directionName).join(' + ')+' · Saved':builtins[c.key]?.rule?'OHLC rule':'Similarity ≥ '+anchor.threshold+'%';
+     const info=c.entry?['up','down'].filter(d=>c.entry.draft[d].points.length).map(directionName).join(' + ')+' · Saved':builtins[c.key]?.rule?'OHLC rule':'Match ≥ '+anchor.threshold+'/100';
      return '<label><input type="checkbox" value="'+i+'" '+(picks.includes(c)?'checked ':'')+(ok?'':'disabled')+'><span>'+esc(label(c))+'<small>'+info+'</small></span></label>';
     }).join('')}</div>
     <div class="between compareFoot"><span id="pickHint"></span><button id="runComparison" class="btn primary">Run comparison</button></div>

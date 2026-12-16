@@ -352,7 +352,7 @@ function setupDrawings(view){
   el.addEventListener('pointerout',()=>hint.hidden=true)
  }
  document.addEventListener('keydown',e=>{
-  if($('backtestChart').hidden||$('modal').open||!sheet)return;
+  if($('backtestChart').hidden||document.querySelector('dialog[open]')||!sheet)return;
   const key=e.key.toLowerCase();
   if(open){
    if(key==='escape'){trigger.focus({preventScroll:true});closeMenu();controls();e.preventDefault()}

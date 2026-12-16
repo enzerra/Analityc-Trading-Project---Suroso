@@ -31,6 +31,8 @@ The [Long Tail submission snapshot](https://github.com/enzerra/Xemem/tree/d43fe0
 | 1:45 | In **Compare**, select Support / resistance, Pin bar and Breakout / breakdown. Click **Run comparison**. | Highlight a line, change the range or use **Shared dates**. Return to Results to restore the candles. |
 | 2:20 | Switch to **AI Live**, inspect a candidate and open its backtest. | Compare the shape score, reference score, rule status and evaluated outcomes. The card and event list share one snapshot. |
 
+On phones, tap **Edit setup** beneath the chart to choose a strategy. After changing any setting, open **Results → Review last run** to check the previous report while keeping your edits. The [workspace guide](apps/web/README.md#working-with-the-chart) explains the match score, evaluation window and ticker controls.
+
 All four screenshots in this guide come from a running local Xemem workspace with real provider data. To reproduce the historical views, choose **Dates** and set December 15, 2022 through December 14, 2026 UTC, both directions, a seven-day horizon and a 0% minimum move. The **4Y** shortcut rolls forward. Live prices and pool metrics change over time.
 
 > **Known login issue.** Some Phantom users see error `-32000` after approving a message. Use MetaMask, email or the judge code if that happens. Never send anyone a recovery phrase or a signed message.

@@ -192,7 +192,22 @@ input, select, .outline { border-color: var(--control); }
   font-weight: 540;
 }
 .workspaceSide .setup label[for=pattern] { margin-top: 0; }
-.workspaceSide .setup output { color: var(--ink); font-weight: 560; }
+.workspaceSide .setup #matchSetting label { margin: 0; }
+#matchSetting { margin-top: 14px; }
+.matchNumber { display: flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--sub); font-size: var(--small); }
+#thresholdNumber {
+  appearance: textfield;
+  width: 42px;
+  height: 28px;
+  padding: 0 3px;
+  text-align: center;
+  color: var(--ink);
+  font-size: var(--small);
+  font-weight: 580;
+  border-radius: 6px;
+}
+#thresholdNumber::-webkit-inner-spin-button, #thresholdNumber::-webkit-outer-spin-button { appearance: none; }
+#thresholdNumber:invalid { border-color: #b62335; }
 .setup #pattern { height: 40px; font-size: var(--small); }
 .strategyStatus, #pattern option::after, #pattern button::after {
   padding: 2px 6px;
@@ -250,7 +265,13 @@ input, select, .outline { border-color: var(--control); }
 }
 .seg button:not(.on):enabled:hover, .shortcuts button:not(.on):hover { background: #e9e9ea; }
 #rangeLabel { margin-top: 8px; font-size: var(--caption); }
-#threshold { height: 3px; margin: 16px 0 24px; }
+.setup #matchSetting #threshold {
+  height: 28px;
+  margin: 0;
+  background-size: 100% 3px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 #threshold::-webkit-slider-thumb { width: 14px; height: 14px; background: var(--ink); box-shadow: none; }
 #threshold::-moz-range-thumb { background: var(--ink); width: 14px; height: 14px; border: none; }
 .units:has(#horizon[readonly]) { display: none; }
@@ -270,6 +291,25 @@ input, select, .outline { border-color: var(--control); }
 #run .ico { width: 30px; height: 30px; border-radius: 50%; background: white; color: var(--ink); padding: 7px; }
 #run:hover .ico { transform: rotate(-32deg); }
 #run .ico { transition: transform .18s ease-out; }
+#closeSetup, #compactSetup, #backToChart { display: none; }
+#displayDialog select { width: 100%; margin: 8px 0; }
+#displayDialog p { margin: 0; color: var(--sub); font-size: var(--small); line-height: 1.55; }
+#openGuide { margin-top: 20px; }
+#lastRun {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 16px var(--inset);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--body);
+  overflow-wrap: anywhere;
+}
+#lastRun strong { font-weight: 580; }
+#lastRun p { margin: 4px 0 0; font-size: var(--small); color: var(--sub); }
+#lastRun:not([hidden]) + .analysis:has(#summary:empty) { display: none; }
+#reviewLast { text-decoration: underline; text-underline-offset: 3px; }
 .setup .warn:empty { display: none; }
 .workspaceSide .collection h2 { font-size: 1rem; }
 .workspaceSide .collection .between { flex-wrap: wrap; gap: 8px; }
@@ -534,7 +574,7 @@ input, select, .outline { border-color: var(--control); }
 #liveMatchView button { height: 32px; }
 #liveResultMatches tbody button { color: var(--ink); white-space: nowrap; text-align: left; }
 
-@media (min-width: 851px) and (min-height: 650px) {
+@media (min-width: 851px) and (min-height: 420px) {
   .workGrid {
     height: calc(100dvh - var(--toolbar) - 1px);
     grid-template-rows: auto minmax(0, 1fr) auto;
@@ -556,8 +596,9 @@ input, select, .outline { border-color: var(--control); }
     padding: var(--inset) var(--inset) 0;
     margin-inline: calc(-1 * var(--inset));
   }
-  .workspaceSide .setup #run { position: static; box-shadow: none; }
-  #dockBody { max-height: min(36dvh, 380px, 100dvh - 490px); overflow: auto; }
+  .workspaceSide .setup #run { position: static; flex-shrink: 0; box-shadow: none; }
+  #dockBody { max-height: clamp(112px, 100dvh - 430px, min(36dvh, 380px)); overflow: auto; }
+  .workGrid .station { overflow: auto; }
   #backtestChart:has(#inspector:not([hidden])), #backtestChart:has(#draftSheet:not([hidden])) { overflow: auto; }
   #backtestChart:has(#inspector:not([hidden])) .canvasBox,
   #backtestChart:has(#draftSheet:not([hidden])) .canvasBox { min-height: 295px; }
@@ -567,10 +608,23 @@ input, select, .outline { border-color: var(--control); }
 @media (min-width: 851px) and (max-height: 810px) {
   .workspaceSide .setup :is(label,.periodLabel) { margin: 14px 0 6px; }
   #example { margin-block: 8px 0; }
-  #threshold { margin: 12px 0 16px; }
+  #matchSetting { margin-top: 10px; }
   #advanced { margin-top: 16px; }
   #advanced summary { padding-block: 12px; }
   .workGrid .rail { gap: 2px; padding-block: 6px; }
+}
+@media (min-width: 851px) and (max-height: 700px) {
+  .workspaceSide .setup { padding-bottom: 12px; }
+  .workspaceSide .setupFields { padding-top: 10px; }
+  .workspaceSide .setup :is(label,.periodLabel) { margin: 10px 0 5px; }
+  .workspaceSide .setup label[for=pattern] { margin-top: 0; }
+  #matchSetting { margin-top: 8px; }
+  #matchSetting + label { margin-top: 4px; }
+  #rangeLabel { margin-top: 5px; font-size: .71875rem; }
+  #example { margin-top: 5px; }
+  #advanced { margin-top: 6px; }
+  #advanced summary { padding-block: 8px; }
+  #run { margin-top: 8px; }
 }
 @media (max-width: 1210px) {
   :root { --inset: 16px; }
@@ -625,7 +679,41 @@ input, select, .outline { border-color: var(--control); }
   .sidebarClosed .workGrid { grid-template-areas: "market" "chart" "dock"; grid-template-rows: auto auto auto; }
   .workspaceSide { border: 0; border-top: 1px solid var(--line); overflow: visible; }
   .workspaceSide .panelTabs { position: static; }
-  .workGrid .canvasBox { flex-direction: column; min-height: max(390px,52dvh); }
+  .workGrid .canvasBox { flex-direction: column; min-height: max(330px,100dvh - 340px); }
+  .workGrid .centerPlot #workPlot { min-height: 172px; }
+  #compactSetup { display: block; padding: 14px var(--inset) 16px; }
+  #compactSetup .row { gap: 8px; flex-wrap: wrap; }
+  #compactPattern { font-size: 1rem; font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; }
+  #compactParams, #compactHorizon { font-size: var(--small); color: var(--sub); margin-top: 6px; }
+  .compactActions { display: grid; grid-template-columns: 1fr 1.65fr; gap: 8px; margin-top: 14px; }
+  .compactActions button { border-radius: 24px; height: 46px; font-size: var(--body); padding: 0 10px; }
+  #compactRun .ico { width: 18px; height: 18px; }
+  #backToChart { display: flex; margin-left: var(--inset); min-height: 42px; }
+  #closeSetup { display: inline-flex; width: 32px; height: 40px; }
+  body:has(#setupSheet[open]) { overflow: hidden; }
+  #setupSheet {
+    position: fixed;
+    inset: auto 0 0;
+    width: min(100%, 560px);
+    max-width: 100%;
+    margin: 0 auto;
+    max-height: 90dvh;
+    border: 0;
+    padding: 0;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #setupSheet .panelTabs { position: sticky; top: 0; gap: 12px; }
+  #setupSheet .setup { display: flex; flex-direction: column; max-height: calc(90dvh - var(--market-row)); padding-block: 0 max(12px,env(safe-area-inset-bottom)); }
+  #setupSheet .setupFields { overflow: auto; min-height: 0; padding: 14px var(--inset) 2px; margin-inline: calc(-1 * var(--inset)); }
+  #setupSheet #run { flex: none; }
+  #setupSheet .seg button, #setupSheet .shortcuts button { height: 36px; }
+  #setupSheet #thresholdNumber { height: 36px; width: 48px; font-size: 1rem; }
+  #setupSheet #threshold { height: 36px; }
+  #setupSheet .outline { margin-top: 0; }
+  #setupSheet #rangeLabel { line-height: 1.4; }
   .workGrid .rail {
     width: 100%;
     flex-direction: row;
@@ -637,6 +725,7 @@ input, select, .outline { border-color: var(--control); }
     overflow-x: auto;
   }
   .workGrid .rail hr { display: none; }
+  .workGrid .rail .icon { min-width: 36px; min-height: 38px; }
   .workGrid #drawRail { display: contents; }
   .workGrid .centerPlot { padding: 8px 12px; }
   #liveCanvas { height: max(424px, 56dvh); }
@@ -902,8 +991,14 @@ input, select, .outline { border-color: var(--control); }
   #compareOutput .comparePeriods button { padding-inline: 6px; min-width: 32px; }
   #compareOutput .compareHead .row { width: 100%; justify-content: space-between; }
 }
-@media(max-width:540px) {
-  .workspaceHeader .tools:has(#signOut:not([hidden])) [data-do="help"] { display:none; }
+@media(max-width:390px) {
+  #setupSheet .panelTabs { gap: 8px; }
+  #setupSheet .panelTabs > button:not(.icon) { font-size: var(--caption); }
+  .workspaceHeader .tools .icon { width: 28px; }
+  #compactParams, #compactHorizon { font-size: var(--caption); }
+}
+@media(max-width:355px) {
+  .workGrid .rail .icon { min-width: 32px; }
 }
 
 /* Keep source links readable alongside the data, including narrow charts. */
@@ -991,8 +1086,6 @@ a.credit:hover, .poolStrip a.credit:hover {
   .tickerGroup > div { padding-inline: 10px; font-size: var(--caption); }
   .symbol:has(#marketTicker:not([hidden])) #historicalQuote { display: grid; grid-template-columns: auto auto; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tickerWindow { overflow-x: auto; scrollbar-width: none; }
-  .tickerGroup { animation: none; }
-  .tickerGroup[aria-hidden] { display: none; }
-}
+#marketTicker.static .tickerWindow { overflow-x: auto; scrollbar-width: none; }
+#marketTicker.static .tickerGroup { animation: none; }
+#marketTicker.static .tickerGroup[aria-hidden] { display: none; }

@@ -23,6 +23,12 @@ The wallet fixtures use disposable signing keys. A reported Phantom extension er
 
 ## Working with the chart
 
+On a laptop, scroll the settings panel to reach advanced controls. **Run backtest** stays at the bottom. On a phone, review the setup below the chart and tap **Edit setup** for the same controls and strategy library. Closing the sheet keeps your edits. **Run backtest** opens Results. **Back to chart** returns to the plot.
+
+**Minimum pattern match** measures shape similarity on a 0–100 scale. Type a whole number or drag the slider. Candle rules use their own conditions. **Check price after** sets the time between confirmation and the outcome. Directional accuracy is the percentage of evaluated occurrences that moved as expected. The summary shows both counts and excludes unresolved observations.
+
+Editing the setup clears the previous markers. Open **Results → Review last run** to inspect the previous inputs and outcomes while keeping your edits. A failed request leaves that report available. Run the new setup to replace the active results.
+
 Backtest uses closed daily SOL/USD observations. The date and period controls change the range. A result row highlights the source candles. Compare draws cumulative directional accuracy at evaluation time. Shared dates restrict the comparison to common observations. Local CSV and simulated sessions have their own source labels.
 
 On preset ranges, Backtest polls `GET /api/v1/aggregator/chart` roughly every five seconds while visible. The chart appends provisional CoinGecko prices at the right edge for display only. The price tooltip shows the actual source and update time in UTC. Daily change uses the previous close from that source. **Delayed** keeps the last same-day quote on screen during outages. Custom dates, CSV imports and simulations stay historical.
@@ -32,6 +38,8 @@ At midnight UTC the preview rolls forward. The test window stays fixed until you
 AI Live uses the same feed. Coinbase is the backup when CoinGecko is unavailable. A candidate can move or disappear as prices change. Replays request the provider from the selected snapshot. The on-chain split uses prior-day volume from a single Orca SOL/USDC pool. Missing observations stay missing.
 
 ### Scrolling market prices
+
+Open the sliders icon near **Manage data** and choose **Market ticker**. **Scrolling** moves the strip automatically. **Static** lets you scroll it manually while prices refresh. **Hidden** stops requests for the strip and keeps the SOL/USD chart running. Both modes share the preference in this browser. The same menu opens the Xemem guide.
 
 Backtest and AI Live share one ticker in `dist/workspace/ticker.js`. It fetches a cached CoinGecko batch from `GET /api/v1/aggregator/ticker` every 30 seconds while visible. Each item shows the USD price and rolling 24-hour change. During outages, it uses the public [Coinbase Exchange ticker batch](https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#ticker-batch-channel) and computes `100 × (price / open_24h − 1)`. It closes that socket when CoinGecko recovers. The separate SOL quote uses the previous UTC daily close. Ticker quotes never enter tests or candidate rankings.
 

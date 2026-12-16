@@ -204,7 +204,7 @@ function setupLiquidations(){
  $('closeFutures').onclick=close;
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!board.hidden)void refresh()});
  document.addEventListener('keydown',e=>{
-  if(!board.hidden&&e.key==='Escape'&&!$('modal').open)close();
+  if(!board.hidden&&e.key==='Escape'&&!document.querySelector('dialog[open]'))close();
  });
  toggle('futuresRange',String(hours));
  segmented('futuresRange',v=>{hours=Number(v);toggle('futuresRange',v);hover=null;draw()});

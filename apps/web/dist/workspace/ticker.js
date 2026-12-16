@@ -2,6 +2,11 @@
 (() => {
  const ticker = document.getElementById('marketTicker');
  const viewport = ticker.querySelector('.tickerWindow');
+ const display = document.getElementById('displayDialog');
+ const mode = document.getElementById('tickerMode');
+ const preference = userStorageKey('marketTicker');
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const hidden = () => document.hidden || mode.value === 'hidden';
  const maxAge = 5 * 60 * 1000;
  const products = 'BTC ETH XRP DOGE ADA AVAX LINK LTC BCH DOT UNI XLM AAVE ETC'.split(' ').map(symbol => symbol + '-USD');
  const money = digits => new Intl.NumberFormat('en-US', {
@@ -25,9 +30,31 @@
  const copy = group.cloneNode(true);
  copy.setAttribute('aria-hidden','true');
  viewport.append(group,copy);
- matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',() => {
+ function displayMode() {
+  const still = mode.value === 'static' || reduced.matches;
+  ticker.classList.toggle('static',still);
   viewport.scrollLeft = 0;
- });
+  document.getElementById('tickerHint').textContent = mode.value === 'hidden'
+   ? 'Ticker updates are off. The SOL/USD chart stays active.'
+   : still ? (mode.value === 'scrolling' ? 'Reduced motion is on. ' : '') +
+    'Scroll by hand. Prices still update automatically.'
+   : 'Prices scroll automatically. Hover or focus the ticker to pause.';
+ }
+ try {
+  const saved = localStorage.getItem(preference);
+  if (['scrolling','static','hidden'].includes(saved)) mode.value = saved;
+ } catch { /* Preferences remain available in this tab. */ }
+ document.getElementById('displayOptions').onclick = () => display.showModal();
+ document.getElementById('closeDisplay').onclick = () => display.close();
+ document.getElementById('openGuide').onclick = () => { display.close(); help(); };
+ mode.onchange = () => {
+  try { localStorage.setItem(preference, mode.value); } catch { /* Session only. */ }
+  displayMode();
+  if (hidden()) disconnect();
+  else if (ticker.hidden) void load();
+ };
+ reduced.addEventListener('change',displayMode);
+ displayMode();
 
  let socket, retry, expiry, frame, refresh, pending, backoff = 2000;
  let source = 'CoinGecko';
@@ -71,12 +98,12 @@
  function reconnect() {
   stopSocket();
   ticker.hidden = true;
-  if (document.hidden) return;
+  if (hidden()) return;
   retry = setTimeout(connect,backoff);
   backoff = Math.min(backoff * 2,60000);
  }
  function connect() {
-  if (document.hidden || socket) return;
+  if (hidden() || socket) return;
   clearTimeout(retry);
   stopSocket();
   source = 'Coinbase';
@@ -110,7 +137,7 @@
   };
  }
  async function load() {
-  if (document.hidden || pending) return;
+  if (hidden() || pending) return;
   clearTimeout(refresh);
   const request = pending = new AbortController();
   try {

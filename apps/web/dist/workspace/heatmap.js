@@ -503,7 +503,7 @@ function setupHeatmap(chart){
   pin={index,price};inspect(pin)
  };
  document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||$('heatmap').hidden||$('modal').open)return;
+  if(e.key!=='Escape'||$('heatmap').hidden||document.querySelector('dialog[open]'))return;
   if(pin)release();else if(panel.classList.contains('fullHeat'))expandMap()
  });
  $('heatExpand').onclick=expandMap;

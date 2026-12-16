@@ -6,6 +6,7 @@ const num=(v,n=2)=>{
  return formatNumbers.get(n).format(v)
 };
 const pct=(v,n=2)=>v===null?'N/A':num(v,n)+'%';
+const shapeScore=v=>num(v,1)+'/100';
 const signed=v=>v===null?'N/A':(v>0?'+':'')+pct(v);
 const cls=v=>v>0?'up':v<0?'down':'';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -317,13 +318,14 @@ class Chart {
    if(interval>8)interval=12;
    months.forEach((i,k)=>{if(k%interval===0)dates.push(i)})
   }else for(let i=0;i<count;i++)dates.push(Math.round(first+(last-first)*i/(count-1)));
-  let lastLabel=-90;
+  let labelEnd=-Infinity;
   for(const i of dates){
    const xx=x(i),text=fmt(data[i].date,unit);
-   if(xx-lastLabel<65)continue;
-   lastLabel=xx;
+   const width=text.length*7.5,center=clamp(xx,width/2,right-width/2);
+   if(center-width/2<labelEnd+10)continue;
+   labelEnd=center+width/2;
    if(work)s+=poly([[xx,top],[xx,bottom]],'#efeff0',1);
-   s+=txt(xx,h-6,text,xx<38?'start':xx>right-24?'end':'middle')
+   s+=txt(center,h-6,text,'middle')
   }
   }
   s+='<g clip-path="url(#mask'+id+')">';
