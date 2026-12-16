@@ -40,14 +40,37 @@ module.exports=async function theme(browser,setup,work){
   assert.ok(await contrast(selector)>=4.5,'Low contrast text in '+selector);
  }
  assert.ok(await p.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Inter Tight')&&f.status==='loaded')));
+ // A single action accent should be legible on both the desktop and touch controls.
+ const checkAction=async id=>{
+  const paints=await p.locator(id).evaluate(button=>{
+   const arrow=button.querySelector('svg');
+   return [button,arrow].map(el=>getComputedStyle(el).backgroundColor);
+  });
+  assert.deepEqual(paints,['rgb(236, 232, 250)','rgb(253, 117, 77)'],id+' should reserve Coral for its arrow');
+  assert.ok(await contrast(id)>=4.5);
+ };
+ await p.hover('#run');
+ await checkAction('#run');
+ await p.mouse.move(0,0);
  // Authenticated workspaces include the sign-out button.
  await p.evaluate(()=>{document.querySelector('#signOut').hidden=false});
- for(const width of [1440,1260,1211,1100,1061,1024,941,851,850,768,390,320]){
+ for(const width of [1440,1366,1220,1211,1100,1061,1024,941,851,850,768,390,375,360,320]){
   await p.setViewportSize({width,height:760});
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,'Overflow at '+width);
   assert.equal(await p.getByRole('button',{name:'Switch to light theme'}).isVisible(),width>850);
+  if(width<=850){
+   const fits=await p.locator('.workGrid .rail').evaluate(el=>el.scrollWidth<=el.clientWidth);
+   assert.ok(fits,'Drawing tools clipped at '+width);
+  }else{
+   const label=await p.locator('#pattern selectedcontent').evaluate(el=>el.scrollWidth<=el.clientWidth);
+   assert.ok(label,'Default strategy clipped at '+width);
+  }
   assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.workspaceHeader button')].every(el=>el.getBoundingClientRect().right<=innerWidth+1)),'Toolbar clipped at '+width);
  }
+ await checkAction('#compactRun');
+ await p.click('#editSetup');
+ await checkAction('#setupSheet #run');
+ await p.keyboard.press('Escape');
  await p.click('#displayOptions');
  const settings=p.locator('#displayDialog');
  await settings.getByRole('radio',{name:'Light'}).check();

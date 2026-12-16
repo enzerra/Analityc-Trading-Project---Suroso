@@ -275,6 +275,7 @@ input, select, .outline { border-color: var(--control); }
 }
 #threshold::-webkit-slider-thumb { width: 14px; height: 14px; background: var(--ink); box-shadow: none; }
 #threshold::-moz-range-thumb { background: var(--ink); width: 14px; height: 14px; border: none; }
+.horizonField { display: contents; }
 .units:has(#horizon[readonly]) { display: none; }
 #advanced { margin-top: 20px; border-top: 1px solid var(--line); }
 #advanced summary { padding: 14px 0; font-size: var(--small); font-weight: 510; }
@@ -722,7 +723,7 @@ input, select, .outline { border-color: var(--control); }
   .workspaceSide .setup :is(label,.periodLabel) { margin: 10px 0 5px; }
   .workspaceSide .setup label[for=pattern] { margin-top: 0; }
   #matchSetting { margin-top: 8px; }
-  #matchSetting + label { margin-top: 4px; }
+  #matchSetting + .horizonField label { margin-top: 4px; }
   #rangeLabel { margin-top: 5px; font-size: .71875rem; }
   #example { margin-top: 5px; }
   #advanced { margin-top: 6px; }

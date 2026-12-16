@@ -364,7 +364,7 @@ class Chart {
     const d=match.dir==='up'?1:-1,a=x(match.end),r=data[match.end];
     const b=y(candles?(d===1?r.low:r.high):r.price)+d*11;
     this.markers.push({x:a,y:b,m:match});
-    s+='<path d="M '+a+' '+(b-5*d)+' l6 '+10*d+' h-12Z" stroke="var(--paper)" fill="'+(d===1?green:red)+'"/>'
+    s+='<path class="matchMarker" d="M '+a+' '+(b-5*d)+' l6 '+10*d+' h-12Z" stroke="var(--paper)" fill="'+(d===1?green:red)+'"/>'
    }
   }
   if(drawing){
