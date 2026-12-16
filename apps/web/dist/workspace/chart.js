@@ -390,7 +390,7 @@ class Chart {
   if(work&&!relative)s+='<g id="drawingLayer" clip-path="url(#maskworkPlot)"></g>';
   this.svg.innerHTML=s+'<g class="cursor" pointer-events="none"></g>';
   if(work){
-   this.svg.setAttribute('aria-label',relative?'Normalized SOL/USD from D minus '+(last-first)+' to confirmation day D':'Daily SOL/USD in USD, '+fmt(data[first].date)+' through '+fmt(data[last].date)+(preview?' · provisional Coinbase candle':''));
+   this.svg.setAttribute('aria-label',relative?'Normalized SOL/USD from D minus '+(last-first)+' to confirmation day D':'Daily SOL/USD in USD, '+fmt(data[first].date)+' through '+fmt(data[last].date)+(preview?' · provisional '+spot.source+' candle':''));
    this.box.closest('.station').classList.toggle('normalized',relative);
    $('showTemplate').hidden=!relative;
    $('showTemplate').setAttribute('aria-pressed',String(this.overlay));
@@ -410,7 +410,7 @@ class Chart {
    }else{
     if(selected)entries.splice(0,entries.length,['Pattern','#969699'],[directionName(selected.dir)+' call',selected.dir==='up'?green:red],...(selected.correct===null?[]:[['Day '+current.horizon,'#161821']]));
     if(data[0].open===undefined)entries.push(['Price only · no OHLC','#98989c']);
-    if(preview)entries.push([spot.delayed?'Coinbase · delayed':'Coinbase · provisional',spot.delayed?muted:lineColor]);
+    if(preview)entries.push([spot.source+(spot.delayed?' · delayed':' · provisional'),spot.delayed?muted:lineColor]);
     for(const [name,,,c] of studies)if(this.studies.has(name))entries.push([name,c]);
    }
    $('legend').innerHTML=entries.map(([name,c])=>'<span><i style="background:'+c+'"></i>'+name+'</span>').join('');

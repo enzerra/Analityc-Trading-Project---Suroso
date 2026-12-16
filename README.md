@@ -44,11 +44,15 @@ FastAPI requests data from `https://pro-api.coingecko.com/api/v3` using a server
 | Request | What the trader sees | Code |
 | --- | --- | --- |
 | `GET /coins/solana/ohlc/range` | Closed daily SOL/USD candles for pattern detection, confirmation prices and 7-, 14- or 30-day outcomes. | [Market history](apps/api/app/market.py) |
+| [CGSimplePrice](https://docs.coingecko.com/websocket/cgsimpleprice) and `GET /coins/solana/market_chart/range` | Current SOL/USD and intraday samples for the provisional UTC candle in Backtest and AI Live. | [Shared live prices](apps/api/app/live_prices.py) |
+| [GET /simple/price](https://docs.coingecko.com/reference/simple-price) | USD prices and rolling 24-hour changes for 14 other coins, plus a backup SOL quote in the same request. | [Market ticker](apps/web/dist/workspace/ticker.js) |
 | `GET /coins/solana/tickers?depth=true` | Estimated USD needed to move SOL/USD by 2% in either direction on each exchange. Current depth stays outside historical tests. | [Market depth](apps/api/app/depth.py) |
 | `GET /onchain/networks/solana/pools/{pool}` | Orca pool liquidity, 24-hour volume and one-hour buy and sell counts in On-chain and AI Live. | [Pool snapshot](apps/api/app/onchain.py) |
 | `GET /onchain/networks/solana/pools/{pool}/ohlcv/day` | Completed daily USD volume for grouping historical signals by prior activity. | [Historical volume](apps/api/app/onchain.py) |
 
-**Reading the right edge of the chart.** On preset ranges (1Y through 4Y and All), Backtest and AI Live share the Coinbase SOL/USD feed. The active tab checks roughly every five seconds for changes to the current daily candle. Hover over the Backtest price to see the last trade time in UTC. The change is measured from the previous Coinbase close. If updates stop, **Delayed** marks the last available quote. Choose **Dates** to inspect closed history alone.
+**Reading the right edge of the chart.** On preset ranges (1Y through 4Y and All), Backtest and AI Live share CoinGecko SOL/USD prices. Hover over the price for the source and update time in UTC. The change uses the same provider's previous daily close. Today's provisional high and low come from observed prices and can miss moves between samples. Choose **Dates** to inspect closed history alone.
+
+**What happens during an outage?** The backend tries a fresh CoinGecko REST quote if the stream fails. If CoinGecko cannot supply the chart, Coinbase provides an independent preview and AI Live history. Each ranking and replay uses one source. If both feeds fail, **Delayed** marks the last available Backtest quote. The ticker can switch providers independently.
 
 The **Closed only** date range shows which CoinGecko candles the engine can use. Live prices never change a completed test, its sample size or its results.
 
@@ -100,7 +104,7 @@ Each method can trigger on different dates. Turn on **Shared dates** to compare 
 | Backtest | Up to 1,461 daily observations per request. Choose direction, dates, similarity for shape searches, horizon and minimum move. Save strategies and inspect individual outcomes. |
 | Compare | Run 2–9 methods on compatible data and settings. See per-method counts, cumulative accuracy and dates shared by the selected methods. |
 | On-chain | Split eligible signals by activity in a specific Orca SOL/USDC pool. Inspect the baseline, volume ratio, coverage and outcomes. |
-| AI Live | Follow a provisional Coinbase daily candle. The active tab requests updates roughly every five seconds. A five-second refresh still represents a **one-day candle**. |
+| AI Live | Follow a provisional daily candle. The tab checks about every five seconds. Users share a ten-second server cache, and a price can stay the same for multiple checks. |
 | Heatmap | Overlay estimated liquidation concentrations from five-minute SOL/USDT perpetual candles and changes in open interest. Bright bands indicate model intensity. They are estimates, separate from spot prices and actual liquidation records. |
 | Market depth | View CoinGecko exchange estimates for moving a SOL/USD order book by 2% in either direction. |
 | CSV and simulation | Rehearse the workflow with local data. Imported data stays in the browser. The chart labels the source so simulated results remain distinguishable. |
@@ -197,7 +201,8 @@ flowchart LR
     API --> PG[("PostgreSQL")]
     API --> Prices["CoinGecko prices and tickers"]
     API --> Pool["CoinGecko Onchain · Orca pool"]
-    API --> Live["Coinbase candles and trades"]
+    API --> Live["CoinGecko live prices and ticker"]
+    API --> Backup["Coinbase fallback"]
     API --> Futures["Futures candles and open interest"]
     API --> AI["Optional Gemini evidence selection"]
     Browser --> Login["Privy or signed wallet message"]

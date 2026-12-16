@@ -151,7 +151,7 @@ function refreshQuote(){
  if(!stamp.hidden){
   stamp.textContent=spot?.bars?'Delayed · '+spot.time:(spot?'Live unavailable · ':'')+fmt(last.date)+' · UTC';
  }
- $('lastPrice').title=spot?.bars?'Coinbase · '+spot.time+' · Change since previous close':'';
+ $('lastPrice').title=spot?.bars?spot.source+' · '+spot.time+' · Change since previous close':'';
 }
 function setBounds(){
  for(const id of ['from','to']){

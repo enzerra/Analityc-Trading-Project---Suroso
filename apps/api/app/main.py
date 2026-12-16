@@ -47,7 +47,7 @@ class InputGuard:
             path = request.url.path.rstrip("/")
             comparing = path == "/api/v1/comparisons" and set(request.query_params) == {"run_id"}
             live_params = {
-                "/api/v1/aggregator/chart": {"date"},
+                "/api/v1/aggregator/chart": {"date", "provider"},
                 "/api/v1/aggregator/recommendations": {"date", "horizon"},
             }
             accepts_params = request.method == "GET" and (
@@ -134,6 +134,8 @@ def create_app(settings=None, db=None, *, aggregator_service=None):
     api.state.chain = chain
     api.include_router(onchain.router, prefix="/api/v1")
     api.state.fetch = market.CoinGecko(key.get_secret_value() if key else None)
+    if key:
+        live.primary = aggregator.LivePrices(engine, key.get_secret_value(), state=api.state)
     api.include_router(strategy.router, prefix="/api/v1")
     api.include_router(market.router, prefix="/api/v1")
 

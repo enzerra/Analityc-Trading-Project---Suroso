@@ -397,6 +397,7 @@ def test_t37_documented_operations(client):
             for name in ("privy", "challenge", "wallet", "judge", "logout")
         ),
         ("get", "/aggregator/chart"),
+        ("get", "/aggregator/ticker"),
         ("get", "/aggregator/recommendations"),
         ("get", "/aggregator/explanations/{snapshot_id}"),
         ("post", "/aggregator/backtests"),

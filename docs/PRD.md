@@ -14,7 +14,7 @@ A chart analyst wants to test a claim such as “SOL usually closes higher after
 | Backtest | Reuse the selected dataset and settings. Show evaluated, unresolved and correct counts. Open a specific event on the chart. |
 | Compare | Show two to nine compatible methods with sample sizes and a shared-date option. Count a signal only once its evaluation date arrives. |
 | Inspect Solana activity | Split covered observations by trailing pool activity. Show insufficient history separately. |
-| AI Live | Update a provisional Coinbase candle and present up to three candidates. Opening a card must reuse its snapshot. Model failure leaves rule evidence available. |
+| AI Live | Update a provisional CoinGecko candle with Coinbase as a fallback. Present up to three candidates. Opening a card must reuse its snapshot. Model failure leaves rule evidence available. |
 | Mobile | Keep the chart visible, expose drawing tools and let the user open or collapse secondary panels. |
 
 ## Responsibilities and limits

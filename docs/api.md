@@ -44,6 +44,10 @@ Use the browser sign-in flow for manual testing. The session cookie is HttpOnly.
 
 Request `GET /aggregator/chart` for candles or `GET /aggregator/recommendations?horizon=7` for the ranked chart snapshot. Add `date=YYYY-MM-DD` for a historical day. The allowed horizons are 7, 14 and 30 days. The current day is provisional. Empty results are valid.
 
+Read `chart.source` (`CoinGecko` or `Coinbase Exchange`), `updated_at` and `provisional_date` from the response. A live CoinGecko chart includes `transport` (`websocket` or `rest`). To replay a historical match, add `provider=coingecko` or `provider=coinbase` to the dated chart request. A pinned replay fails if its source is unavailable. It never silently switches histories.
+
+`GET /aggregator/ticker` returns `source`, `currency` and `quotes` indexed by symbol. Each quote includes `price` in USD, `change` in percentage points over 24 hours, and `time` in Unix seconds. Missing assets are omitted. A 503 signals that a fresh batch is unavailable.
+
 Read `GET /aggregator/explanations/{snapshot_id}` asynchronously. Render only evidence tied to the visible snapshot. Send the IDs from one displayed card to `POST /aggregator/backtests`.
 
 ```json

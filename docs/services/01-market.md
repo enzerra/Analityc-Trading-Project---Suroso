@@ -4,6 +4,6 @@
 
 The [market adapter](../../apps/api/app/market.py) reads cached observations and retrieves missing data from CoinGecko when configured. Preserve gaps. A missing close can invalidate a window or make its outcome unavailable. A provider failure must remain distinguishable from a valid search with no matches.
 
-Coinbase live bars, Solana pool volume, exchange depth estimates and futures open interest each have separate timestamps and units. Do not splice these into historical spot prices. Local CSV imports and simulations are browser data sources.
+CoinGecko live samples, Coinbase fallback bars, Solana pool volume, exchange depth estimates and futures open interest each have separate timestamps and units. Keep these outside historical spot prices. Local CSV imports and simulations are browser data sources.
 
 [API walkthrough](../api.md) · [Strategy service](02-strategy.md)

@@ -1,4 +1,4 @@
-// A single public feed serves both modes. These quotes never enter a SOL test.
+// Shared CoinGecko quotes serve both modes. Only open a public socket during outages.
 (() => {
  const ticker = document.getElementById('marketTicker');
  const viewport = ticker.querySelector('.tickerWindow');
@@ -39,7 +39,8 @@
  reduced.addEventListener('change',motion);
  motion();
 
- let socket, retry, expiry, frame, backoff = 2000;
+ let socket, retry, expiry, frame, refresh, pending, backoff = 2000;
+ let source = 'CoinGecko';
  function paint() {
   frame = 0;
   const now = Date.now();
@@ -53,7 +54,7 @@
     if (item.hidden !== stale) item.hidden = stale;
     if (stale) continue;
     const {price,change} = quote;
-    item.title = 'Coinbase · 24h change · ' + new Date(quote.time).toISOString().slice(11,19) + ' UTC';
+    item.title = source + ' · 24h change · ' + new Date(quote.time).toISOString().slice(11,19) + ' UTC';
     item.querySelector('span').textContent = (price >= 10 ? dollars : price >= 1 ? fractions : small).format(price);
     const delta = item.querySelector('small');
     delta.textContent = (change > 0 ? '+' : '') + change.toFixed(2) + '%';
@@ -61,10 +62,11 @@
    }
    if (quote) quote.changed = false;
   });
+  ticker.dataset.source = source;
   ticker.hidden = quotes.size < 3;
  }
 
- function disconnect() {
+ function stopSocket() {
   clearTimeout(retry);
   clearTimeout(expiry);
   cancelAnimationFrame(frame);
@@ -75,16 +77,20 @@
    socket = null;
   }
   quotes.clear();
-  ticker.hidden = true;
  }
  function reconnect() {
-  disconnect();
+  stopSocket();
+  ticker.hidden = true;
   if (document.hidden) return;
   retry = setTimeout(connect,backoff);
   backoff = Math.min(backoff * 2,60000);
  }
  function connect() {
   if (document.hidden || socket) return;
+  clearTimeout(retry);
+  stopSocket();
+  source = 'Coinbase';
+  ticker.hidden = true;
   try {
    socket = new WebSocket('wss://ws-feed.exchange.coinbase.com');
   } catch {
@@ -113,8 +119,50 @@
    if (!frame) frame = requestAnimationFrame(paint);
   };
  }
- document.addEventListener('visibilitychange',() => document.hidden ? disconnect() : connect());
+ async function load() {
+  if (document.hidden || pending) return;
+  clearTimeout(refresh);
+  const request = pending = new AbortController();
+  try {
+   const res = await fetch('/api/v1/aggregator/ticker',{
+    signal:AbortSignal.any([request.signal,AbortSignal.timeout(8000)]),cache:'no-store',
+   });
+   if (!res.ok) throw Error('Market data unavailable');
+   const data = await res.json();
+   if (request.signal.aborted) return;
+   if (data.source !== 'CoinGecko' || data.currency !== 'USD') throw Error('Unexpected source');
+   const fresh = new Map();
+   for (const id of products) {
+    const row = data.quotes?.[id.split('-')[0]];
+    if (!row || ![row.price,row.change,row.time].every(Number.isFinite)) continue;
+    const time = row.time*1000, age = Date.now()-time;
+    if (row.price <= 0 || row.change < -100 || age < -10000 || age > 180000) continue;
+    fresh.set(id,{price:row.price,change:row.change,time,changed:true});
+   }
+   if (fresh.size < 3) throw Error('Incomplete market data');
+   stopSocket();
+   source = 'CoinGecko';
+   backoff = 2000;
+   for (const [id,quote] of fresh) quotes.set(id,quote);
+   paint();
+  } catch {
+   if (!request.signal.aborted) connect();
+  } finally {
+   if (request === pending) {
+    pending = null;
+    refresh = setTimeout(load,30000);
+   }
+  }
+ }
+ function disconnect() {
+  clearTimeout(refresh);
+  pending?.abort();
+  pending = null;
+  stopSocket();
+  ticker.hidden = true;
+ }
+ document.addEventListener('visibilitychange',() => document.hidden ? disconnect() : load());
  window.addEventListener('pagehide',disconnect);
- window.addEventListener('pageshow',connect);
- connect();
+ window.addEventListener('pageshow',e=>{ if (e.persisted) load(); });
+ void load();
 })();

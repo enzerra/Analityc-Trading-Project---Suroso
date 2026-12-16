@@ -8,11 +8,15 @@ async function test(){
  const errors=[],requests=[];
  page.setDefaultTimeout(40000);
  await page.routeWebSocket('wss://ws-feed.exchange.coinbase.com/',()=>{});
+ await page.route('**/api/v1/aggregator/ticker',route=>route.fulfill({json:{
+  source:'CoinGecko',currency:'USD',quotes:Object.fromEntries(['BTC','ETH','ADA'].map(
+   id=>[id,{price:22,change:1.2,time:Date.now()/1000}]))
+ }}));
  // Keep the isolated PostgreSQL test independent of the public Coinbase feed.
  await page.route('**/api/v1/aggregator/chart',route=>{
   const now=new Date(),today=now.toISOString().slice(0,10);
   const yesterday=new Date(now-86400000).toISOString().slice(0,10);
-  return route.fulfill({json:{product:'SOL-USD',source:'Coinbase Exchange',status:'live',
+  return route.fulfill({json:{product:'SOL-USD',source:'CoinGecko',status:'live',
    as_of:today,utc_today:today,provisional_date:today,updated_at:now.toISOString(),candles:[
     {date:yesterday,open:97,high:101,low:95,close:100},
     {date:today,open:100,high:104,low:99,close:103}]}})
@@ -28,6 +32,8 @@ async function test(){
   await page.waitForSelector('#backtestChart:visible');
   assert.ok(await page.isHidden('#dockBody'));
   await page.waitForSelector('#workPlot .spotMarker');
+  await page.waitForSelector('#marketTicker[data-source="CoinGecko"]');
+  assert.match(await page.getAttribute('#lastPrice','title'),/CoinGecko/);
   assert.doesNotMatch(await page.innerText('#historicalQuote'),/Live|Coinbase|UTC|CoinGecko/);
   assert.equal(await page.innerText('#lastPrice'),'$103.00');
   await page.click('#manageData');

@@ -56,11 +56,11 @@ function setupLiveWorkspace(apiBase, revealResults) {
     if (signal.aborted) return;
     const now = Date.now(), stamp = Date.parse(feed.updated_at);
     const today = dateStr(now);
-    if (feed.product !== 'SOL-USD' || feed.source !== 'Coinbase Exchange' || feed.utc_today !== today ||
+    if (feed.product !== 'SOL-USD' || !['CoinGecko','Coinbase Exchange'].includes(feed.source) || feed.utc_today !== today ||
         feed.status !== 'live' || feed.as_of !== today || feed.provisional_date !== today ||
-        !Number.isFinite(stamp) || dateStr(stamp) !== today || stamp < latest ||
+        !Number.isFinite(stamp) || dateStr(stamp) !== today || (feed.source === cached?.provider && stamp < latest) ||
         Math.abs(now - stamp) > 60000) throw Error('Delayed feed');
-    // A tab can stay open across midnight. Bridge only consecutive Coinbase
+    // A tab can stay open across midnight. Bridge only consecutive daily
     // bars after the frozen CoinGecko cutoff and keep them display-only.
     const bars = feed.candles.filter(bar => bar.date > after);
     const previous = feed.candles.at(-2);
@@ -72,11 +72,11 @@ function setupLiveWorkspace(apiBase, revealResults) {
          high < Math.max(open,close) || low > Math.min(open,close))) throw Error('Invalid candles');
     latest = stamp;
     let preview = cached?.bars;
-    if (barsChanged(preview,bars) || previous.close !== preview.at(-1).previousClose) {
+    if (feed.source !== cached?.provider || barsChanged(preview,bars) || previous.close !== preview.at(-1).previousClose) {
      preview = bars.map(bar => ({...bar,price:bar.close}));
      preview.at(-1).previousClose = previous.close;
     }
-    cached = {bars:preview,time:utc(stamp)};
+    cached = {bars:preview,time:utc(stamp),provider:feed.source,source:feed.source==='CoinGecko'?'CoinGecko':'Coinbase'};
     quote = cached;
    } catch {
     if (cached?.bars.at(-1).date !== dateStr(Date.now())) cached = null;
@@ -203,7 +203,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
    $('liveChange').textContent = signedPoints(change) + '%';
    $('liveChange').className = change >= 0 ? 'up' : 'down';
   } else $('liveChange').textContent = '';
-  $('livePrice').title = next.updated_at ? 'Coinbase · ' + utc(next.updated_at) : '';
+  $('livePrice').title = next.updated_at ? (next.source === 'CoinGecko' ? 'CoinGecko' : 'Coinbase') + ' · ' + utc(next.updated_at) : '';
   $('liveStatus').dataset.state = next.status;
   $('liveStatus').textContent = {
    live:'Live · provisional candle', confirmed:'Closed candle',
@@ -219,7 +219,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
   const last = data?.candles.at(-1);
   const start = firstVisibleDay(data);
   const first = data?.candles.find(bar => Date.parse(bar.date) >= start);
-  canvas.setAttribute('aria-label',first && last ? 'Coinbase SOL/USD daily candles from ' + first.date + ' through ' + last.date + ' UTC, last price ' + price.format(last.close) : 'Waiting for Coinbase SOL/USD candles');
+  canvas.setAttribute('aria-label',first && last ? data.source + ' SOL/USD daily candles from ' + first.date + ' through ' + last.date + ' UTC, last price ' + price.format(last.close) : 'Waiting for SOL/USD candles');
  }
 
  function resetMatch() {
@@ -230,16 +230,17 @@ function setupLiveWorkspace(apiBase, revealResults) {
   draw();
  }
 
- async function openMatch(date) {
+ async function openMatch(date,source) {
   matchRequest?.abort();
   const load = matchRequest = new AbortController();
   const signal = AbortSignal.any([scope.signal,load.signal]);
   $('liveMatchView').hidden = false;
-  $('liveMatchStatus').textContent = 'Loading Coinbase candles for ' + date + ' UTC…';
+  $('liveMatchStatus').textContent = 'Loading daily candles for ' + date + ' UTC…';
   try {
-   const result = await request('/chart?date=' + encodeURIComponent(date),signal);
+   const provider = source === 'CoinGecko' ? 'coingecko' : 'coinbase';
+   const result = await request('/chart?date=' + encodeURIComponent(date) + '&provider=' + provider,signal);
    if (signal.aborted) return;
-   if (result.candles.at(-1)?.date !== date) throw new Error('Candle unavailable for ' + date + ' UTC.');
+   if (result.source !== source || result.candles.at(-1)?.date !== date) throw new Error('Candle unavailable for ' + date + ' UTC.');
    matchChart = result;
    $('liveMatchStatus').textContent = 'Historical match · ' + date + ' UTC';
    setChartLabel(result);
@@ -287,7 +288,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
    const score = comparison ? signedPoints(comparison.points_above_baseline) + ' pts' : '—';
    const bullish = method.direction === 'bullish';
    const direction = bullish ? 'Bullish' : 'Bearish';
-   const open = () => backtest(next.snapshot_id,method,next.chart.updated_at || next.calculated_at);
+   const open = () => backtest(next.snapshot_id,method,next.chart.updated_at || next.calculated_at,next.chart.source);
    const pick = node(node(ranks,'li'),'button');
    pick.type = 'button';
    pick.dataset.method = method.method_id;
@@ -360,7 +361,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
 
  function candlesChanged(next) {
   const previous = ranking?.chart;
-  return !previous || previous.status !== next.status || previous.as_of !== next.as_of ||
+  return !previous || previous.source !== next.source || previous.status !== next.status || previous.as_of !== next.as_of ||
    barsChanged(previous.candles,next.candles);
  }
 
@@ -375,14 +376,14 @@ function setupLiveWorkspace(apiBase, revealResults) {
    if (signal.aborted) return;
    if (next.status !== 'live' || !ranking) renderAvailableChart(next);
    if (next.status !== 'live') {
-    notice(ranking ? 'Last complete ranking is still shown. Waiting for Coinbase to reconnect.'
-     : next.status === 'gap' ? 'Analysis needs 38 consecutive daily candles.' : 'Waiting for Coinbase trades.');
+    notice(ranking ? 'Last complete ranking is still shown. Waiting for the price feed to reconnect.'
+     : next.status === 'gap' ? 'Analysis needs 38 consecutive daily candles.' : 'Waiting for a fresh SOL price.');
     return;
    }
    notice('');
    const horizon = $('liveHorizon').value;
    if (!force && ranking?.horizon === Number(horizon) && !candlesChanged(next)) {
-    renderChart(ranking.chart);
+    renderChart(next);
     if (ranking.recommendations.length) void explain(ranking,signal);
     return;
    }
@@ -390,7 +391,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
    if (signal.aborted || horizon !== $('liveHorizon').value) return;
    if (report.chart.status !== 'live') {
     renderAvailableChart(report.chart);
-    notice(ranking ? 'Last complete ranking is still shown. Waiting for Coinbase to reconnect.'
+    notice(ranking ? 'Last complete ranking is still shown. Waiting for the price feed to reconnect.'
       : 'Waiting for a complete live snapshot.');
     return;
    }
@@ -415,7 +416,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
   }
  }
 
- async function backtest(snapshot, method, stamp) {
+ async function backtest(snapshot, method, stamp, source) {
   if (!scope) return;
   activeBacktest?.abort();
   resetMatch();
@@ -423,7 +424,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
   const signal = AbortSignal.any([scope.signal,load.signal]);
   revealResults();
   $('liveResultTitle').textContent = method.name + ' · snapshot backtest';
-  $('liveResultSummary').textContent = 'Loading Coinbase matches…';
+  $('liveResultSummary').textContent = 'Loading historical matches…';
   $('liveChainResult').replaceChildren();
   $('liveResultMatches').replaceChildren();
   $('reloadLiveResult').hidden = true;
@@ -433,7 +434,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
    if (result.snapshot_id !== snapshot || result.recommendation.method_id !== method.method_id)
     throw Error('Snapshot mismatch. Reload this candidate.');
    const totals = result.recommendation.totals;
-   chain.snapshot(result,openMatch);
+   chain.snapshot(result,date => openMatch(date,source));
    $('liveResultSummary').textContent = 'SOL/USD · ' + utc(stamp) + ' · ' + result.horizon + ' days · '
     + totals.correct + ' / ' + totals.evaluated + ' matched the direction'
     + (totals.accuracy_pct === null ? ' · at least 10 outcomes needed for a percentage' : ' · ' + decimal.format(totals.accuracy_pct) + '%');
@@ -449,7 +450,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
     const date = node(row.insertCell(),'button','',match.confirmation_date);
     date.type = 'button';
     date.setAttribute('aria-label','Show match on chart for ' + match.confirmation_date);
-    date.onclick = () => openMatch(match.confirmation_date);
+    date.onclick = () => openMatch(match.confirmation_date,source);
     for (const value of [match.evaluation_date,decimal.format(match.score)+'/100',
      match.return_pct === null ? '—' : signedPoints(match.return_pct)+'%',
      {correct:'Correct',incorrect:'Incorrect',unresolved:'Unresolved'}[match.outcome] || match.outcome]) {
@@ -495,7 +496,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
   start() {
    if (scope) return;
    scope = new AbortController();
-   if (!ranking) rankingStatus('Analyzing Coinbase candles…');
+   if (!ranking) rankingStatus('Analyzing SOL/USD candles…');
    draw();
    void refresh(true);
    timer = setInterval(() => { if (!document.hidden) void refresh(); },interval);

@@ -1,4 +1,4 @@
-"""Coinbase snapshots and grounded explanations for the AI Live workspace."""
+"""Provider-bound snapshots and grounded explanations for AI Live."""
 
 import asyncio
 from dataclasses import dataclass
@@ -30,6 +30,7 @@ from app.aggregator_store import LiveStore
 from app.config import Settings
 from app.engine.evaluate import Match
 from app.errors import ApiError
+from app.live_prices import ERRORS, LivePrices
 from app.onchain import breakdown
 from app.schemas import DAY
 
@@ -42,12 +43,25 @@ class Chart(BaseModel):
     as_of: date
     utc_today: date
     first_date: date = FIRST_DAY
-    source: Literal["Coinbase Exchange"] = "Coinbase Exchange"
+    source: Literal["CoinGecko", "Coinbase Exchange"] = "Coinbase Exchange"
+    transport: Literal["websocket", "rest"] | None = None
     product: Literal["SOL-USD"] = "SOL-USD"
     status: Literal["confirmed", "live", "reconnecting", "gap"]
     candles: list[Candle]
     provisional_date: date | None = None
     updated_at: datetime | None = None
+
+
+class TickerQuote(BaseModel):
+    price: float
+    change: float
+    time: int
+
+
+class Ticker(BaseModel):
+    source: Literal["CoinGecko"]
+    currency: Literal["USD"]
+    quotes: dict[str, TickerQuote]
 
 
 class Ranking(BaseModel):
@@ -81,8 +95,18 @@ class Snapshot:
 
 class Aggregator:
     def __init__(
-        self, market, live, gemini, *, clock=utcnow, timer=monotonic, store=None, chain=None
+        self,
+        market,
+        live,
+        gemini,
+        *,
+        clock=utcnow,
+        timer=monotonic,
+        store=None,
+        chain=None,
+        primary=None,
     ):
+        self.primary = primary
         self.chain = chain
         self.store = store
         self.market = market
@@ -94,7 +118,7 @@ class Aggregator:
         self.ranking_lock = asyncio.Lock()
         self.live_catalog: LiveCatalog | None = None
 
-    async def data(self, selected: date | None, *, history=False):
+    async def data(self, selected: date | None, *, history=False, provider=None):
         today = self.clock().date()
         as_of = selected or today
         if not FIRST_DAY <= as_of <= today:
@@ -102,8 +126,36 @@ class Aggregator:
                 422, "INVALID_CHART_DATE", "Choose a date within the SOL/USD chart range."
             )
         days = HISTORY_DAYS if history else WINDOW - 1
+        if self.primary and provider != "coinbase":
+            try:
+                bars = await asyncio.to_thread(
+                    self.primary.closed, max(FIRST_DAY, as_of - days * DAY), min(as_of, today - DAY)
+                )
+                live, stamp, channel = None, None, None
+                if as_of == today:
+                    live, stamp, channel = await asyncio.to_thread(
+                        self.primary.current, bars[-1].close
+                    )
+                    bars = [*bars, live]
+                window = chart_bars(bars, as_of)
+                if len(window) != WINDOW:
+                    raise ValueError("Incomplete daily history")
+                return Chart(
+                    as_of=as_of,
+                    utc_today=today,
+                    source="CoinGecko",
+                    transport=channel,
+                    status="live" if live else "confirmed",
+                    candles=window,
+                    provisional_date=live.date if live else None,
+                    updated_at=stamp,
+                ), bars
+            except ERRORS:
+                pass
+        if provider == "coingecko":
+            raise ApiError(503, "CHART_UNAVAILABLE", "CoinGecko history is unavailable.")
         bars = await self.market.closed(as_of - days * DAY, as_of)
-        if self.store and as_of == today:
+        if (self.store or self.primary) and as_of == today:
             # A function may be suspended between requests. Refresh from Coinbase
             # instead of relying on a WebSocket task running after the response.
             try:
@@ -196,6 +248,7 @@ class Aggregator:
                 old = saved.ranking
                 if (
                     old.horizon != horizon
+                    or old.chart.source != chart.source
                     or old.chart.as_of != chart.as_of
                     or old.chart.utc_today != chart.utc_today
                     or old.chart.status != chart.status
@@ -247,6 +300,7 @@ class AggregatorRuntime:
         self.store = LiveStore(engine) if settings.vercel else None
         self.settings = settings
         self.service = service
+        self.primary: LivePrices | None = None
         self.lock = asyncio.Lock()
         self.client: httpx.AsyncClient | None = None
         self.feed: asyncio.Task | None = None
@@ -263,8 +317,10 @@ class AggregatorRuntime:
                     secret.get_secret_value() if secret else None,
                     self.settings.gemini_model,
                 )
-                self.service = Aggregator(market, live, gemini, store=self.store, chain=self.chain)
-                if not self.store:
+                self.service = Aggregator(
+                    market, live, gemini, store=self.store, chain=self.chain, primary=self.primary
+                )
+                if not self.store and not self.primary:
                     self.feed = asyncio.create_task(live.run())
             return self.service
 
@@ -284,11 +340,26 @@ router = APIRouter(prefix="/api/v1/aggregator", tags=["AI Live"])
 
 @router.get("/chart")
 async def chart(
-    request: Request, selected: Annotated[date | None, Query(alias="date")] = None
+    request: Request,
+    selected: Annotated[date | None, Query(alias="date")] = None,
+    provider: Literal["coingecko", "coinbase"] | None = None,
 ) -> Chart:
+    if provider and (not selected or selected >= utcnow().date()):
+        raise ApiError(422, "INVALID_CHART_DATE", "Choose a completed UTC date for replay.")
     service = await request.app.state.aggregator.get()
-    response, _ = await service.data(selected)
+    response, _ = await service.data(selected, provider=provider)
     return response
+
+
+@router.get("/ticker")
+def ticker(request: Request) -> Ticker:
+    primary = request.app.state.aggregator.primary
+    if primary:
+        try:
+            return primary.ticker()
+        except ERRORS:
+            pass
+    raise ApiError(503, "TICKER_UNAVAILABLE", "Live market prices are unavailable.")
 
 
 @router.get("/recommendations")

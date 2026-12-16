@@ -25,15 +25,15 @@ The wallet fixtures use disposable signing keys. A reported Phantom extension er
 
 Backtest uses closed daily SOL/USD observations. The date and period controls change the range. A result row highlights the source candles. Compare draws cumulative directional accuracy at evaluation time. Shared dates restrict the comparison to common observations. Local CSV and simulated sessions have their own source labels.
 
-On preset CoinGecko ranges, Backtest polls `GET /api/v1/aggregator/chart` roughly every five seconds while visible. The chart appends provisional Coinbase prices at the right edge for display only. The price tooltip shows the latest trade time in UTC. Daily change uses the previous Coinbase close. **Delayed** keeps the last same-day quote on screen during outages. Custom dates, CSV imports and simulations stay historical.
+On preset ranges, Backtest polls `GET /api/v1/aggregator/chart` roughly every five seconds while visible. The chart appends provisional CoinGecko prices at the right edge for display only. The price tooltip shows the actual source and update time in UTC. Daily change uses the previous close from that source. **Delayed** keeps the last same-day quote on screen during outages. Custom dates, CSV imports and simulations stay historical.
 
 At midnight UTC the preview rolls forward. The test window stays fixed until you choose **Manage data → Reload data** to load the latest available CoinGecko history. This clears the tab's test history. Selecting an occurrence or panning into the past keeps the chart focused on that interval.
 
-AI Live uses the same Coinbase feed. A candidate can move or disappear as the last trade changes. The on-chain split uses prior-day volume from a single Orca SOL/USDC pool. Missing observations stay missing.
+AI Live uses the same feed. Coinbase is the backup when CoinGecko is unavailable. A candidate can move or disappear as prices change. Replays request the provider from the selected snapshot. The on-chain split uses prior-day volume from a single Orca SOL/USDC pool. Missing observations stay missing.
 
 ### Scrolling market prices
 
-Backtest and AI Live share one public [Coinbase Exchange ticker batch](https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#ticker-batch-channel) connection in `dist/workspace/ticker.js`. Each item shows the last USD trade and the rolling 24-hour change, calculated as `100 × (price / open_24h − 1)`. The separate SOL quote uses the previous UTC daily close. Ticker quotes never enter tests or candidate rankings.
+Backtest and AI Live share one ticker in `dist/workspace/ticker.js`. It fetches a cached CoinGecko batch from `GET /api/v1/aggregator/ticker` every 30 seconds while visible. Each item shows the USD price and rolling 24-hour change. During outages, it uses the public [Coinbase Exchange ticker batch](https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#ticker-batch-channel) and computes `100 × (price / open_24h − 1)`. It closes that socket when CoinGecko recovers. The separate SOL quote uses the previous UTC daily close. Ticker quotes never enter tests or candidate rankings.
 
 Pause scrolling to read the prices while updates continue. With reduced motion enabled, scroll horizontally by hand. The ticker reconnects after interruptions and hides stale data. If the browser blocks `wss://ws-feed.exchange.coinbase.com`, the SOL chart still works. Coin logos in `dist/assets/coins` come from [Cryptocurrency Icons 0.18.1](https://github.com/spothq/cryptocurrency-icons) (CC0).
 

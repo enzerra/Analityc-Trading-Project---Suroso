@@ -33,7 +33,9 @@ To roll back the application, promote the previous stable URL. Promotion leaves 
 
 ## Verify live data
 
-The local app can maintain a Coinbase WebSocket. The serverless path reads daily bars and recent trades on demand. Check provisional timestamps during the roughly five-second refresh cycle. Confirm that historical runs use closed UTC days. The liquidation overlay uses five-minute SOL/USDT futures candles and open interest.
+The backend uses short on-demand CoinGecko WebSocket subscriptions for SOL/USD. Revision `007` provides the PostgreSQL cache used for cross-worker refresh leases. Keys under `live/v1/` are separate from Orca pool entries. One worker owns each refresh. The shared cache holds SOL quotes for 10 seconds, the REST ticker batch for 30 seconds and intraday samples for five minutes. The server closes each socket after the first SOL/USD update so no background process needs to survive function suspension.
+
+Verify `/api/v1/aggregator/chart` reports `source` and `updated_at`. A CoinGecko REST quote can take over if the WebSocket fails. The app switches to Coinbase if CoinGecko cannot supply a complete chart. Keep the key on the server. Confirm that historical runs use closed UTC days. The liquidation overlay uses five-minute SOL/USDT futures candles and open interest.
 
 Revision `006` stores short-lived public snapshots. Expired snapshots cannot be reopened. New snapshots trigger cleanup. Gemini has a shared one-call-per-minute budget. Rule evidence and backtests remain available during quota limits.
 
