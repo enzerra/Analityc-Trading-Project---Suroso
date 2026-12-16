@@ -153,6 +153,7 @@ input, select, .outline { border-color: var(--control); }
   #chartHeat span { display: none; }
 }
 #plotName .sub, .ohlc i, .below, .zoom .icon { color: var(--sub); }
+.below:has(#legend:empty):has(#quickReplay[hidden]) { display: none; }
 #legend i { width: 6px; height: 6px; }
 #quickReplay { padding-inline: 8px; margin-right: 0; font-weight: 520; }
 #navigator { background: #fafafa; border-radius: 2px; margin: 8px 0 0; }

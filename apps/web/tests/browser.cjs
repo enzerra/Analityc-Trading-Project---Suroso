@@ -137,6 +137,8 @@ async function local(browser){
  assert.match(await p.innerText('#inspector'),/Incorrect/);
  await p.click('#inspector .compare');
  assert.match(await p.innerText('#legend'),/Scaled template/);
+ assert.ok(await p.isVisible('#clockLabel'));
+ assert.equal(await p.innerText('#clockLabel'),'D = confirmation');
  await p.click('#replay');
  assert.match(await p.innerText('.replayIntro'),/Double top · Bearish/);
  await p.click('#replayJump');
@@ -605,6 +607,9 @@ async function backtestLive(browser){
  const tick=async()=>{await p.clock.fastForward(5000)};
  const quote=text=>p.waitForSelector('#lastPrice:text-is("'+text+'")',{timeout:2500});
  await quote('$205.00');
+ assert.doesNotMatch(await p.innerText('#legend'),/SOL\/USD|CoinGecko|provisional/);
+ assert.ok(await p.isHidden('#clockLabel'));
+ assert.ok(await p.isVisible('#quickReplay'));
  assert.ok(await p.isHidden('#stamp'));
  assert.doesNotMatch(await p.innerText('#historicalQuote'),/Live|Coinbase|UTC|CoinGecko/);
  assert.match(await p.getAttribute('#lastPrice','title'),/CoinGecko.*UTC/);
@@ -621,6 +626,7 @@ async function backtestLive(browser){
  price=202;provider='Coinbase Exchange';
  await tick();await quote('$202.00');
  assert.match(await p.getAttribute('#lastPrice','title'),/Coinbase.*UTC/);
+ assert.doesNotMatch(await p.innerText('#legend'),/Coinbase|provisional/);
  assert.ok(await p.isHidden('#stamp'));
  assert.equal(await title(),range.replace('CoinGecko','Coinbase'));
  assert.match(await p.innerText('#plotName'),/202\.00/);
@@ -696,6 +702,7 @@ async function workspaceUX(browser){
    await p.click('#editSetup');await p.click('.shortcuts [data-days="7"]');
    await p.keyboard.press('Escape');
    assert.ok(await p.isHidden('#setupSheet'));
+   assert.ok(await p.isHidden('#backtestChart .below'),'the empty chart footer should collapse on mobile');
    assert.equal(await axis(),zoom);
    assert.match(await p.innerText('#compactSetup'),/7 days/);
    await p.click('#compactRun');
@@ -721,6 +728,7 @@ async function workspaceUX(browser){
    assert.equal(await p.inputValue('#thresholdNumber',{timeout:1500}),'85');
    await p.fill('#thresholdNumber','88');await p.keyboard.press('Tab');
    assert.equal(await p.inputValue('#threshold'),'88');
+   assert.ok(await p.isHidden('#backtestChart .below'),'the empty chart footer should collapse on desktop');
    await p.click('.shortcuts [data-days="7"]');
    assert.match(await p.innerText('#lastRun'),/14 days/);
    assert.match(await p.innerText('#lastRun'),/7 days/);

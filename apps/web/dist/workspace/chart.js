@@ -398,13 +398,13 @@ class Chart {
    $('showTemplate').setAttribute('aria-pressed',String(this.overlay));
    $('indicators').disabled=relative;
    $('indicators').title=relative?'Return to the price chart to use indicators':'Moving averages';
-   $('clockLabel').textContent=relative?'D = confirmation':'UTC';
+   $('clockLabel').hidden=!relative;
    const recent=candles&&segment.length===data.length&&segment.length>this.windowSize()&&!selected;
    $('fit').textContent=recent?'Recent':'Fit';
    $('fit').title=recent?'Focus on the latest daily candles':'Fit the entire test period (F)';
    chartNavigator(this.data,first,this.last,!relative&&segment.length<data.length&&!selected);
    $('plotName').innerHTML=relative?'<b>Normalized</b> <span class="sub">0–1 · '+segment.length+' days</span>':candles?candleHeading(segment.at(-1),data[last-1]):'<b>$'+num(prices.at(-1))+'</b> &nbsp; <span class="sub">'+fmt(segment.at(-1).date)+'</span>';
-   const entries=current&&!selected?current.patterns.filter(p=>!['up','down'].includes(value('filter'))||p.dir===value('filter')).map(p=>p.dir==='up'?['Bullish',green]:['Bearish',red]):[['SOL/USD',chartInk]];
+   const entries=current?.matches.length&&!selected?current.patterns.filter(p=>!['up','down'].includes(value('filter'))||p.dir===value('filter')).map(p=>p.dir==='up'?['Bullish',green]:['Bearish',red]):[];
    if(relative){
     entries.length=0;
     entries.push([candles?'OHLC':'Price','#525255']);
@@ -412,7 +412,7 @@ class Chart {
    }else{
     if(selected)entries.splice(0,entries.length,['Pattern','#969699'],[directionName(selected.dir)+' call',selected.dir==='up'?green:red],...(selected.correct===null?[]:[['Day '+current.horizon,'#161821']]));
     if(data[0].open===undefined)entries.push(['Price only · no OHLC','#98989c']);
-    if(preview)entries.push([spot.source+(spot.delayed?' · delayed':' · provisional'),spot.delayed?muted:lineColor]);
+    if(preview&&spot.delayed)entries.push([spot.source+' · delayed',muted]);
     for(const [name,,,c] of studies)if(this.studies.has(name))entries.push([name,c]);
    }
    $('legend').innerHTML=entries.map(([name,c])=>'<span><i style="background:'+c+'"></i>'+name+'</span>').join('');
