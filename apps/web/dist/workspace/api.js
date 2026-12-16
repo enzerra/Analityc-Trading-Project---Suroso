@@ -89,6 +89,37 @@ const XememAPI = (() => {
   return {id:id(m.id),start,end,dir,score:m.score,change:unresolved?null:m.return_pct,
    correct:unresolved?null:m.outcome==='correct'};
  }
+ function decodeMarket(summary,matches,run){
+  const {baseline,yearly_performance:years,overlap_pairs:overlaps}=summary;
+  if(!baseline&&!years)return null;
+  const check=ok=>requireData(ok,'Market comparison does not match this backtest.');
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  const agrees=(value,exact)=>exact===null?value===null:Number.isFinite(value)&&Math.abs(value-exact)<.00501;
+  const first=Number(run.rows[0].date.slice(0,4)),last=Number(run.rows.at(-1).date.slice(0,4));
+  check(baseline&&count(overlaps)&&Array.isArray(years)&&years.length===last-first+1);
+  function verify(base,stats){
+   check(base&&count(base.hits)&&count(base.days)&&base.hits<=base.days&&base.days<=run.rows.length);
+   const rate=base.days?100*base.hits/base.days:null;
+   check(agrees(base.rate_pct,rate)&&agrees(base.difference_pp,
+    stats.evaluated&&rate!==null?100*stats.correct/stats.evaluated-rate:null));
+  }
+  for(const {dir} of run.patterns){
+   const side=sideName[dir],total=baseline[side];
+   verify(total,summary[side]);
+   let hits=0,days=0;
+   years.forEach((entry,i)=>{
+    check(entry.year===first+i&&typeof entry.partial==='boolean');
+    const group=entry.directions?.[side];
+    const actual=summarize(matches.filter(m=>m.dir===dir&&run.rows[m.end].date.startsWith(String(entry.year))));
+    check(group&&['found','evaluated','correct','incorrect','unresolved'].every(k=>group[k]===actual[k])
+     &&agrees(group.accuracy_pct,actual.accuracy));
+    verify(group.baseline,group);
+    hits+=group.baseline.hits;days+=group.baseline.days;
+   });
+   check(total.days===days&&total.hits===hits);
+  }
+  return {baseline,years,overlaps};
+ }
  function decodeReport(body,items,run){
   requireData(body.dataset_hash===run.meta.dataset_hash,'Market snapshot changed. Reload data before comparing results.');
   const index=new Map(run.rows.map((r,i)=>[r.date,i]));
@@ -105,6 +136,7 @@ const XememAPI = (() => {
    return {...actual,accuracy:expected.accuracy_pct};
   }
   return {id:id(body.id),engine:body.engine_version,hash:body.dataset_hash,matches,total:group(),up:group('up'),down:group('down'),
+   market:decodeMarket(body.summary,matches,run),
    warnings:Array.isArray(body.warnings)?body.warnings.map(String):[]};
  }
  function connect(base){

@@ -11,9 +11,9 @@ from sqlalchemy.dialects.postgresql import insert
 
 from app.common import digest
 from app.config import EngineVersion
-from app.engine.evaluate import Summary, aggregate, evaluate
+from app.engine.evaluate import Summary, aggregate, evaluate, market_context
 from app.engine.matching import Counts, check_time, scan
-from app.engine.presets import METHOD_PROFILES, RULES, RuleProfile
+from app.engine.presets import METHOD_PROFILES, RULES, RuleProfile, eligible, lookback
 from app.engine.rules import V3_DOUBLE, DoubleRules
 from app.errors import ApiError, Problem, forbidden, missing
 from app.market import Coverage, MarketSeries, load_series
@@ -205,6 +205,21 @@ def compute(series, templates, config, deadline, engine_version: EngineVersion):
             for s in signals
         )
     summary, warnings = aggregate(rows, config.directions)
+    if engine_version == "3.1.5" and templates[0].type == "builtin":
+        # Both directions of a built-in family require the same history before D.
+        calendar = eligible(series.bars, lookback(templates[0].rule_type, profile))
+        market_context(
+            summary,
+            rows,
+            prices,
+            calendar,
+            config.directions,
+            config.start_date,
+            config.end_date,
+            config.horizon_days,
+            config.min_move_pct,
+        )
+        check_time(deadline)
     if config.double_rules and any(p.rule_type.startswith("double") for p in templates):
         warnings.append("EXPERIMENTAL_ENGINE")
     return rows, summary, series.warnings + warnings, counts

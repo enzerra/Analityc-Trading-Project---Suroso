@@ -417,6 +417,108 @@ input, select, .outline { border-color: var(--control); }
 .dirStat b { font-weight: 550; }
 .meter { background: #ededee; height: 3px; }
 .meter i { display: block; height: 100%; background: #28282b; }
+.marketRates { font-variant-numeric: tabular-nums; font-size: var(--small); min-width: 0; }
+.resultStrip .marketRates { width: 38%; }
+#report .marketRates { max-width: 640px; margin: 16px 0; }
+.rateLine {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1.18fr 1.14fr;
+  align-items: center;
+  text-align: right;
+  column-gap: 8px;
+  line-height: 1.4;
+}
+.rateLine + .rateLine { margin-top: 4px; }
+.rateLine > :first-child { text-align: left; }
+.rateLine small, .rateLabels { color: var(--sub); font-size: var(--caption); }
+.rateLine small { margin-left: 4px; white-space: nowrap; }
+.rateLine b, .annualRows b { font-weight: 560; white-space: nowrap; }
+#yearPerformance { margin-top: 12px; border-top: 1px solid var(--line); }
+#yearPerformance > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  min-height: 36px;
+  padding-top: 6px;
+  font-size: var(--small);
+  font-weight: 560;
+  list-style: none;
+}
+#yearPerformance summary::-webkit-details-marker { display: none; }
+#yearPerformance > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border: solid var(--ink);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+#yearPerformance[open] > summary::after { transform: rotate(225deg); }
+.yearHelp { display: flex; align-items: baseline; gap: 0 16px; flex-wrap: wrap; }
+.yearHelp p { margin: 4px 0; color: var(--sub); font-size: var(--small); line-height: 1.5; }
+.yearHelp summary { list-style: none; font-size: var(--small); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 5px 0; }
+.annualRows { margin-top: 8px; }
+.annualRows button {
+  display: grid;
+  grid-template-columns: 60px repeat(2,minmax(0,1fr)) 16px;
+  width: 100%;
+  gap: 3cqw;
+  align-items: center;
+  padding: 13px 6px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--small);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+}
+.annualRows.single button { grid-template-columns: 60px minmax(0,1fr) 16px; }
+.annualRows button:is(:enabled:hover,[aria-pressed=true]) { background: var(--soft); }
+.annualRows button:disabled { opacity: 1; cursor: default; }
+.annualRows .ico { width: 16px; color: var(--sub); }
+.yearLabel { display: grid; align-self: start; font-size: var(--body); font-weight: 600; }
+.annualRows small { font-size: var(--caption); font-weight: 400; color: var(--sub); }
+.yearDirection { display: grid; gap: 4px; }
+.yearSide { display: flex; justify-content: space-between; font-weight: 560; }
+.annualRate {
+  display: grid;
+  grid-template-columns: 48px minmax(24px,1fr) 86px 60px;
+  text-align: right;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--caption);
+}
+.annualRate > :first-child { text-align: left; }
+.annualRate > i { height: 5px; background: var(--soft); }
+.annualRate i i { display: block; height: 100%; background: var(--ink); }
+.annualRate + .annualRate { color: var(--sub); }
+.annualRate + .annualRate i i { background: #999a9e; }
+#yearFilter { display: flex; align-items: center; justify-content: space-between; padding: 8px var(--inset); font-size: var(--small); }
+#yearFilter strong { font-weight: 560; }
+#clearYear { text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 960px) {
+  .resultStrip:has(.marketRates) { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
+  .resultStrip .marketRates { grid-column: 1/-1; width: 100%; }
+  .resultStrip:has(.marketRates) .outcomeList { border-right: 0; }
+}
+@container (max-width: 710px) {
+  .annualRows button, .annualRows.single button { grid-template-columns: 1fr 16px; gap: 12px 6px; padding-inline: 0; }
+  .yearLabel { display: flex; align-items: baseline; gap: 8px; }
+  .yearDirection { grid-column: 1/-1; }
+  .annualRows .ico { grid-area: 1/2; }
+}
+@container (max-width: 530px) {
+  .resultStrip:has(.marketRates) { display: flex; flex-direction: column; align-items: stretch; }
+  #summary .resultStrip:has(.marketRates) .outcomeList { border: 0; padding: 0; justify-content: space-between; }
+  .rateLine { grid-template-columns: 1.2fr 1fr 1.2fr 1.25fr; gap: 4px; font-size: var(--caption); }
+  .rateLine small { display: block; margin: 0; }
+  .rateLabels { line-height: 1.15; }
+  #yearPerformance > summary, #clearYear { min-height: 44px; }
+}
 .testNotes { margin-top: 12px; gap: 4px 14px; flex-wrap: wrap; font-size: var(--caption); color: var(--sub); }
 .testNotes p { display: inline; font-size: inherit; margin: 0; }
 .testNotes p + div { padding-left: 14px; border-left: 1px solid var(--line); }

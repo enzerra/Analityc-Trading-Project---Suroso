@@ -673,6 +673,43 @@ async function backtestLive(browser){
  await p.close();
  console.log('OK · CoinGecko preview, Coinbase failover, recovery, zoom, delay, UTC rollover and closed test data');
 }
+async function marketYears(browser){
+ const {page:p}=await setup(browser,true);
+ const base={hits:57,days:78,rate_pct:73.08,difference_pp:26.92};
+ const opposite={hits:21,days:78,rate_pct:26.92,difference_pp:-26.92};
+ const group=(correct,baseline)=>({found:1,evaluated:1,correct,incorrect:1-correct,unresolved:0,accuracy_pct:100*correct,baseline});
+ const directions={bullish:group(1,base),bearish:group(0,opposite)};
+ await p.route('**/api/v1/backtests/run1',route=>route.fulfill({json:{
+  id:'run1',status:'completed',strategy_id:'double-id',engine_version:'3.1.5',dataset_hash:metadata.dataset_hash,
+  summary:{...directions,overall:{found:2,evaluated:2,correct:1,incorrect:1,unresolved:0,accuracy_pct:50},
+   baseline:{bullish:base,bearish:opposite},overlap_pairs:1,yearly_performance:[{year:2024,partial:true,directions}]}
+ }}));
+ try{
+  await p.goto(work+'#workspace');await p.click('#reconnect');await p.click('#retry');
+  await p.waitForSelector('#summary .marketRates',{timeout:4000});
+  assert.match(await p.innerText('#summary'),/Very small sample/);
+  assert.match(await p.innerText('#summary'),/overlap/);
+  assert.match(await p.innerText('#summary .marketRates'),/\+26\.92 pp/);
+  assert.match(await p.innerText('#summary .marketRates'),/-26\.92 pp/);
+  await p.click('#yearPerformance > summary');
+  assert.match(await p.innerText('#yearPerformance'),/Partial/);
+  for(const width of [1440,1260,1024,768,390,320]){
+   await p.setViewportSize({width,height:820});
+   assert.ok(await p.locator('#summary').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'annual overflow at '+width);
+  }
+  await p.click('[data-market-year="2024"]');
+  await p.selectOption('#filter','down');
+  assert.equal(await p.locator('#table [data-match]').count(),1);
+  await p.click('#clearYear');
+  assert.equal(await p.locator('#table [data-match]').count(),2);
+  await p.click('#editSetup');await p.click('[data-days="7"]');await p.click('#closeSetup');
+  assert.ok(await p.isHidden('#yearPerformance'));
+  await p.click('#reviewLast');
+  assert.match(await p.innerText('#report'),/73\.08%/);
+  assert.equal(await p.inputValue('#horizon'),'7');
+  console.log('OK · market baseline, year drilldown, mobile, direction filters and frozen history');
+ }finally{await p.close()}
+}
 async function workspaceUX(browser){
  const checks={
   async layout(p){
@@ -1021,8 +1058,10 @@ async function liveWorkspace(browser){
 (async()=>{
  const browser=await chromium.launch(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{});
  try{
+  if(process.argv.includes('--market-years')){await marketYears(browser);assert.deepEqual(errors,[]);return}
   if(process.argv.includes('--workspace-ux')){await workspaceUX(browser);assert.deepEqual(errors,[]);return}
   if(!process.argv.includes('--drawings-only')){
+   await marketYears(browser);
    await workspaceUX(browser);
    await primaryTicker(browser);await marketTicker(browser);await backtestLive(browser);await strategyLabels(browser);await chartHeatmap(browser);await periodChart(browser);await local(browser);await demo(browser);await charts(browser);await mock(browser);await liveWorkspace(browser);
   }

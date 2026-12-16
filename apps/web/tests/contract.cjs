@@ -38,6 +38,17 @@ const last={id:'m2',direction:'bullish',score:92,start_date:data[12].date,confir
 const decoded=api.decodeReport(report,[first,last],run);
 assert.equal(decoded.total.accuracy,100);
 assert.equal(decoded.total.unresolved,1);
+assert.equal(decoded.market,null);
+const baseline={hits:9,days:12,rate_pct:75,difference_pp:25};
+const annual={year:2024,partial:true,directions:{bullish:{...summary.bullish,baseline}}};
+const withMarket=year=>({...report,summary:{...summary,baseline:{bullish:baseline},yearly_performance:[year],overlap_pairs:1}});
+const context=api.decodeReport(withMarket(annual),[first,last],run).market;
+assert.equal(context.years[0].directions.bullish.baseline.rate_pct,75);
+assert.equal(context.overlaps,1);
+for(const bad of [{year:2023},{directions:{bullish:{...annual.directions.bullish,evaluated:4}}},
+ {directions:{bullish:{...annual.directions.bullish,baseline:{...baseline,difference_pp:75}}}}]){
+ assert.throws(()=>api.decodeReport(withMarket({...annual,...bad}),[first,last],run));
+}
 for(const change of [{outcome:'incorrect'},{return_pct:99},{score:83},{evaluation_price:110},{evaluation_date:data[12].date}]){
  assert.throws(()=>api.decodeReport(report,[{...first,...change},last],run));
 }

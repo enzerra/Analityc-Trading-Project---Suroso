@@ -50,6 +50,27 @@ async function test(){
   assert.equal(initial.config.end_date,new Date(Date.now()-86400000).toISOString().slice(0,10));
   assert.equal(initial.directions.length,2);
   assert.equal(initial.engine_version,'3.1.5');
+  const yearly=initial.summary.yearly_performance;
+  assert.ok(yearly.length>=2);
+  assert.equal(await page.locator('#summary .marketRates [data-direction]').count(),2);
+  await page.click('#yearPerformance > summary');
+  assert.equal(await page.locator('[data-market-year]').count(),yearly.length);
+  for(const width of [320,390,768,1024,1440]){
+   await page.setViewportSize({width,height:850});
+   assert.ok(await page.locator('#summary').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Performance overflow at '+width);
+  }
+  const chosen=yearly.find(y=>Object.values(y.directions).some(g=>g.found));
+  if(chosen){
+   const year=String(chosen.year);
+   await page.click('[data-market-year="'+year+'"]');
+   const events=page.locator('#table [data-match]');
+   assert.equal(await events.count(),Object.values(chosen.directions).reduce((n,g)=>n+g.found,0));
+   assert.ok((await events.locator('td:first-child').allTextContents()).every(t=>t.includes(year)));
+   assert.match(await page.getAttribute('#workPlot > svg','aria-label'),new RegExp(year));
+   await page.click('#clearYear');
+   assert.equal(await events.count(),initial.summary.overall.found);
+  }
+  await page.click('#yearPerformance > summary');
   assert.equal(await page.locator('#pattern option[data-rule]').count(),7);
   const options=await page.locator('#pattern option').evaluateAll(list=>list.map(o=>[o.value,o.getAttribute('aria-label')]));
   assert.deepEqual(options.slice(0,4).filter(([,label])=>label.endsWith(' · Beta')).map(([value])=>value),

@@ -1,4 +1,5 @@
-from collections import defaultdict
+from calendar import isleap
+from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal, localcontext
 from heapq import heappop, heappush
@@ -9,7 +10,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, Field
 
 from app.engine.matching import Signal
-from app.schemas import DAY
+from app.schemas import DAY, Direction
 
 
 class Match(Signal):
@@ -37,6 +38,23 @@ class Stats(Totals):
     median_return_pct: float | None
 
 
+class Baseline(BaseModel):
+    hits: int
+    days: int
+    rate_pct: float | None
+    difference_pp: float | None
+
+
+class AnnualStats(Totals):
+    baseline: Baseline
+
+
+class YearPerformance(BaseModel):
+    year: int
+    partial: bool
+    directions: dict[Direction, AnnualStats]
+
+
 class Summary(BaseModel):
     bullish: Stats | None = None
     bearish: Stats | None = None
@@ -44,6 +62,19 @@ class Summary(BaseModel):
     overlap_pairs: int
     conflict_dates: int
     in_sample_count: int
+    baseline: dict[Direction, Baseline] | None = Field(None, exclude_if=lambda v: v is None)
+    yearly_performance: list[YearPerformance] | None = Field(None, exclude_if=lambda v: v is None)
+
+
+def _movement(start_price, end_price, limit):
+    """Use one strict threshold test for signals and eligible calendar days."""
+    with localcontext() as ctx:
+        ctx.prec = 50
+        base = Decimal(str(start_price))
+        diff = 100 * (Decimal(str(end_price)) - base)
+        threshold = Decimal(str(limit)) * base
+        direction = "bullish" if diff > threshold else "bearish" if diff < -threshold else None
+        return direction, float(diff / base)
 
 
 def evaluate(signal, prices, end, horizon, limit, source=None):
@@ -57,13 +88,8 @@ def evaluate(signal, prices, end, horizon, limit, source=None):
         row.reason = "MISSING_TARGET"
     else:
         row.evaluation_price = prices[target]
-        with localcontext() as ctx:
-            ctx.prec = 50
-            base = Decimal(str(signal.confirmation_price))
-            diff = 100 * (Decimal(str(prices[target])) - base)
-            move = diff if signal.direction == "bullish" else -diff
-            row.outcome = "correct" if move > Decimal(str(limit)) * base else "incorrect"
-            row.return_pct = float(diff / base)
+        moved, row.return_pct = _movement(signal.confirmation_price, prices[target], limit)
+        row.outcome = "correct" if moved == signal.direction else "incorrect"
     return row
 
 
@@ -122,3 +148,53 @@ def aggregate(rows, directions):
     if conflicts:
         warnings.append("DIRECTION_CONFLICT")
     return summary, warnings
+
+
+def _baseline(totals, hits, days):
+    n = totals.evaluated
+    return Baseline(
+        hits=hits,
+        days=days,
+        rate_pct=round(100 * hits / days, 2) if days else None,
+        # Subtract the two exact ratios before rounding either one.
+        difference_pp=round(100 * (totals.correct * days - hits * n) / (days * n), 2)
+        if days and n
+        else None,
+    )
+
+
+def market_context(summary, rows, prices, eligible_dates, directions, start, end, horizon, limit):
+    """Group by confirmation day D, even if the target closes in the next year."""
+    coverage = Counter(d.year for d in prices)
+    days = Counter()
+    hits = defaultdict(Counter)
+    for d in eligible_dates:
+        target = d + horizon * DAY
+        if target > end or target not in prices:
+            continue
+        moved, _ = _movement(prices[d], prices[target], limit)
+        days[d.year] += 1
+        if moved:
+            hits[moved][d.year] += 1
+
+    events = defaultdict(list)
+    for row in rows:
+        events[row.confirmation_date.year, row.direction].append(row)
+    years = []
+    for year in range(start.year, end.year + 1):
+        groups = {}
+        for side in directions:
+            totals = stats(events[year, side], overall=True)
+            groups[side] = AnnualStats(
+                **totals.model_dump(), baseline=_baseline(totals, hits[side][year], days[year])
+            )
+        years.append(
+            YearPerformance(
+                year=year, partial=coverage[year] < 365 + isleap(year), directions=groups
+            )
+        )
+    summary.yearly_performance = years
+    summary.baseline = {
+        side: _baseline(getattr(summary, side), sum(hits[side].values()), sum(days.values()))
+        for side in directions
+    }

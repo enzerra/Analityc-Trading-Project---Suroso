@@ -3283,6 +3283,55 @@
         ],
         "title": "Account"
       },
+      "AnnualStats": {
+        "properties": {
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          },
+          "evaluated": {
+            "type": "integer",
+            "title": "Evaluated"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "incorrect": {
+            "type": "integer",
+            "title": "Incorrect"
+          },
+          "unresolved": {
+            "type": "integer",
+            "title": "Unresolved"
+          },
+          "accuracy_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy Pct"
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/Baseline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "found",
+          "evaluated",
+          "correct",
+          "incorrect",
+          "unresolved",
+          "accuracy_pct",
+          "baseline"
+        ],
+        "title": "AnnualStats"
+      },
       "Backtest": {
         "properties": {
           "snapshot_id": {
@@ -3383,6 +3432,48 @@
           "price"
         ],
         "title": "Bar"
+      },
+      "Baseline": {
+        "properties": {
+          "hits": {
+            "type": "integer",
+            "title": "Hits"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Pct"
+          },
+          "difference_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difference Pp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hits",
+          "days",
+          "rate_pct",
+          "difference_pp"
+        ],
+        "title": "Baseline"
       },
       "Candle": {
         "properties": {
@@ -5936,6 +6027,40 @@
           "in_sample_count": {
             "type": "integer",
             "title": "In Sample Count"
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/Baseline"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "bullish",
+                    "bearish"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "yearly_performance": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/YearPerformance"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yearly Performance"
           }
         },
         "type": "object",
@@ -5945,6 +6070,38 @@
           "in_sample_count"
         ],
         "title": "Summary"
+      },
+      "YearPerformance": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "partial": {
+            "type": "boolean",
+            "title": "Partial"
+          },
+          "directions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AnnualStats"
+            },
+            "propertyNames": {
+              "enum": [
+                "bullish",
+                "bearish"
+              ]
+            },
+            "type": "object",
+            "title": "Directions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year",
+          "partial",
+          "directions"
+        ],
+        "title": "YearPerformance"
       },
       "Zone": {
         "properties": {

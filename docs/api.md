@@ -40,6 +40,15 @@ Use the browser sign-in flow for manual testing. The session cookie is HttpOnly.
 5. Request `GET /comparisons?run_id={a}&run_id={b}` for compatible runs. Repeat `run_id` for additional methods. The [results guide](services/06-results.md) explains denominators.
 6. Retrieve `GET /onchain/solana` and `GET /backtests/{id}/onchain` to check the selected pool, coverage, groups and event IDs. See the [recorded verification](solana-onchain-check.md).
 
+## SOL baseline and calendar years
+
+Completed built-in backtests on engine 3.1.5 include two optional fields in the stored summary returned by `POST /backtests` and `GET /backtests/{id}`. Older reports and custom sketches can omit both. Existing counts and combined accuracy retain their definitions.
+
+- `summary.baseline` maps each requested direction to `hits`, `days`, `rate_pct` and `difference_pp`. Days require the method's full continuous lookback and a closed price exactly one horizon later inside the selected period. Include days with and without a signal. A move equal to the threshold counts as a miss.
+- `summary.yearly_performance` is an ascending list of `year`, `partial` and `directions`. Each requested direction contains the usual outcome totals and its own `baseline`. Group by UTC confirmation date, including when the target falls in a later year. Count missing or out-of-period targets as unresolved for patterns and exclude them from baseline days.
+
+The baseline rate is `100 × hits / days`. Subtract it from `100 × correct / evaluated` before rounding the difference to two decimals. Undefined rates and differences use `null`. A partial year lacks at least one calendar day of observations, including when the selected date range covers only part of that year. Overlap counts refer to the full test. For a worked example see [historical outcomes](historical-outcomes.md).
+
 ## AI Live
 
 Request `GET /aggregator/chart` for candles or `GET /aggregator/recommendations?horizon=7` for the ranked chart snapshot. Add `date=YYYY-MM-DD` for a historical day. The allowed horizons are 7, 14 and 30 days. The current day is provisional. Empty results are valid.

@@ -311,6 +311,7 @@ function sync(){
  guide()
 }
 function invalidate(){
+ matchYear=null;
  revision++;scanController?.abort();busy=false;updateRun();
  $('retry').hidden=true;$('summary').setAttribute('aria-busy','false');
  current=selected=null;dirty=true;$('error').textContent='';sync();summary();table();chart.draw()
@@ -495,6 +496,7 @@ async function run(manual=false){
   if(remote()&&custom())saved.slots=versions.find(v=>v.id===editing).slots;
   scanController=new AbortController();
   const signal=scanController.signal;
+  matchYear=null;
   started=busy=true;current=selected=null;guide();chart.draw();updateRun();
   $('retry').hidden=true;$('error').textContent='';
   $('summary').setAttribute('aria-busy','true');
@@ -539,7 +541,11 @@ function summary(){
   $('summary').innerHTML=runs.length?'':blank('Ready to test','Run a backtest to see how often the price moved in the expected direction.');
   return
  }
- $('summary').innerHTML=scoreBlock(current)+summaryNotes(current);
+ $('summary').innerHTML=scoreBlock(current)+summaryNotes(current)+performanceByYear(current);
+ const annual=$('yearPerformance');
+ if(annual)annual.ontoggle=()=>{
+  if(annual.open&&!mobileLayout.matches)annual.scrollIntoView({block:'start'});
+ };
 }
 // Keep previous numbers tied to their original inputs. Never use them as chart markers.
 function showLastRun(){
@@ -562,13 +568,15 @@ $('reviewLast').onclick=()=>{
  $('report').scrollIntoView({block:'start'});
 };
 // Runs are immutable. Reuse a single ordered subset while panning, drawing and stepping through results.
-let displayed=null;
+let displayed=null,matchYear=null;
 function filtered(){
  if(!current)return [];
  const f=value('filter');
- if(displayed?.run===current&&displayed.filter===f&&displayed.sort===sortMatches)return displayed.matches;
- const matches=orderMatches(current.matches.filter(m=>f==='all'||f===m.dir||f==='right'&&m.correct===true||f==='wrong'&&m.correct===false||f==='unknown'&&m.correct===null));
- displayed={run:current,filter:f,sort:sortMatches,matches};
+ if(displayed?.run===current&&displayed.filter===f&&displayed.year===matchYear&&displayed.sort===sortMatches)return displayed.matches;
+ const matches=orderMatches(current.matches.filter(m=>
+  (!matchYear||current.rows[m.end].date.startsWith(matchYear))&&
+  (f==='all'||f===m.dir||f==='right'&&m.correct===true||f==='wrong'&&m.correct===false||f==='unknown'&&m.correct===null)));
+ displayed={run:current,filter:f,year:matchYear,sort:sortMatches,matches};
  return matches
 }
 const thead=fields=>'<table><thead><tr>'+fields.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>';
@@ -610,6 +618,9 @@ function table(){
  $('draftSheet').hidden=!composing;document.querySelector('.matches').hidden=composing||(!current&&runs.length>0);
  if(composing)return;
  const target=$('table'),stats=panel==='metrics';
+ $('yearFilter').hidden=!matchYear||stats;
+ if(matchYear)$('yearFilter').querySelector('strong').textContent='Confirmed in '+matchYear;
+ all('[data-market-year]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.marketYear===matchYear)));
  $('filter').hidden=stats;$('export').hidden=stats;$('export').disabled=!current||!filtered().length;
  all('[data-panel]').forEach(b=>{
   b.classList.toggle('on',b.dataset.panel===panel);
@@ -668,25 +679,44 @@ $('inspector').onclick=e=>{
 };
 function filterMatches(filter){
  panel='matches';$('filter').value=filter;
- fit();table();$('table').scrollTop=0
+ fit();
+ if(matchYear){
+  const inYear=row=>row.date.startsWith(matchYear);
+  chart.set(rows.findIndex(inYear),rows.findLastIndex(inYear));
+ }
+ table();$('table').scrollTop=0
 }
+$('clearYear').onclick=()=>{
+ matchYear=null;filterMatches('all');
+ $('filter').focus({preventScroll:true});
+};
 $('quickReplay').onclick=()=>{
  const match=filtered()[0];
  if(match)replay(current,match)
 };
 $('summary').onclick=e=>{
+ const yearButton=e.target.closest('[data-market-year]');
+ if(yearButton){
+  matchYear=yearButton.dataset.marketYear;
+  filterMatches('all');
+  $('clearYear').focus({preventScroll:true});
+  $('yearFilter').scrollIntoView({block:'start'});
+  return;
+ }
  const outcomeFilter=e.target.closest('[data-outcome]');
  if(outcomeFilter){
+  matchYear=null;
   filterMatches(outcomeFilter.getAttribute('aria-pressed')==='true'?'all':outcomeFilter.dataset.outcome);
   $('table').scrollIntoView({block:'nearest'});
   return;
  }
  if(!e.target.closest('#inspectFirst'))return;
- panel='matches';if(!filtered().length)$('filter').value='all';
+ panel='matches';matchYear=null;if(!filtered().length)$('filter').value='all';
  table();selectMatch(filtered()[0]);
 };
 async function selectMatch(m){
  if(!m||!current)return;
+ if(!filtered().includes(m)){matchYear=null;filterMatches('all')}
  detailController?.abort();
  selected=m;tool='pan';setTool('pan');
  chart.focus(Math.max(0,m.start-6),Math.min(rows.length-1,m.end+current.horizon+5));
@@ -816,7 +846,10 @@ document.addEventListener('click',e=>{
  if(d.match!==undefined)selectMatch(current.matches[+d.match]);
  if(d.tool)setTool(d.tool);
  if(d.days){$('horizon').value=d.days;invalidate()}
- if(d.panel){panel=d.panel;table()}
+ if(d.panel){
+  if(d.panel==='metrics'&&matchYear){matchYear=null;filterMatches('all')}
+  panel=d.panel;table()
+ }
 });
 document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')||e.defaultPrevented||workspaceMode==='live'||!$('futuresBoard').hidden)return;

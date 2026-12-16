@@ -110,7 +110,7 @@ function chartNavigator(data,first,last,visible){
  nav.hidden=!visible;
  if(!visible)return;
  const svg=nav.querySelector('svg'),n=data.length;
- const filter=value('filter');
+ const filter=value('filter')+matchYear;
  if(nav.series!==data||nav.run!==current||nav.filter!==filter){
   nav.series=data;nav.run=current;nav.filter=filter;
   const values=normalize(data.map(r=>r.price))||data.map(()=>.5);
@@ -268,7 +268,7 @@ class Chart {
   this.tip.hidden=true;
   const {work}=this,relative=!!(work&&selected&&compareShape);
   // Keep navigation, match indices and the heatmap on closed bars only.
-  const preview=work&&!selected&&this.last===rows.length-1&&spot?.bars;
+  const preview=work&&!selected&&!matchYear&&this.last===rows.length-1&&spot?.bars;
   const data=preview?rows.concat(preview):this.data;
   const first=relative?selected.start:this.first,last=relative?selected.end:preview?data.length-1:this.last;
   const segment=data.slice(first,last+1);

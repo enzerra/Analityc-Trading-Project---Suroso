@@ -29,6 +29,16 @@ On a laptop, scroll the settings panel to reach advanced controls. **Run backtes
 
 Editing the setup clears the previous markers. Open **Results → Review last run** to inspect the previous inputs and outcomes while keeping your edits. A failed request leaves that report available. Run the new setup to replace the active results.
 
+### Comparing a pattern with SOL
+
+New server backtests of the 18 built-in directions on engine 3.1.5 show a SOL baseline in Results. **Both** retains the combined accuracy and compares bullish and bearish events separately. The difference is measured in percentage points. **Performance by year → How to read this** explains the denominator for each direction.
+
+Select a year to see matches confirmed that year in UTC. The chart, table, Replay and CSV export follow the selected matches. Direction and outcome filters further narrow the list. Choose **Show all years** to reset the filters. The headline numbers always describe the full test period. A December confirmation with a January outcome belongs to December's year.
+
+**Very small sample** means 1–9 evaluated matches. **Small sample** means 10–29. **N/A** indicates a missing denominator. A partial year has fewer closed candles than calendar days in that year. Overlapping windows can share price moves. The comparison describes past observations and does not measure trading profit.
+
+Previous reports without these fields, local CSV and simulated runs, sketches and AI Live snapshots keep their original summaries.
+
 Backtest uses closed daily SOL/USD observations. The date and period controls change the range. A result row highlights the source candles. Compare draws cumulative directional accuracy at evaluation time. Shared dates restrict the comparison to common observations. Local CSV and simulated sessions have their own source labels.
 
 On preset ranges, Backtest polls `GET /api/v1/aggregator/chart` roughly every five seconds while visible. The chart appends provisional CoinGecko prices at the right edge for display only. The price tooltip shows the actual source and update time in UTC. Daily change uses the previous close from that source. **Delayed** keeps the last same-day quote on screen during outages. Custom dates, CSV imports and simulations stay historical.

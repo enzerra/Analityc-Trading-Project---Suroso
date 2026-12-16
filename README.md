@@ -87,7 +87,9 @@ Directional accuracy = 100 × correct / evaluated
 
 For example, 18 correct calls, 6 incorrect calls and 3 unresolved events produce **75% over 24 evaluated signals**. With no evaluated signals the percentage is unavailable. The underlying SOL return keeps its original sign even on a bearish call.
 
-For [all 18 historical results](docs/historical-outcomes.md), compare the hit rate with the baseline on all eligible days for the same method and horizon.
+**Results → Performance by year** compares each direction with SOL over the same period. Select a year to filter the matches and chart markers by confirmation date. **Show all years** restores the full view. The black bar shows the pattern's correct calls as a share of evaluated matches. The gray bar shows how often SOL moved in that direction on all eligible days, including days with a pattern. Both use the same horizon and minimum move.
+
+For example, in the [2022–2025 reference study](docs/historical-outcomes.md), SOL closed lower after 14 days in 45 of 85 Resistance Rejection matches (52.94%) and on 711 of 1,385 eligible days (51.34%). The difference before rounding was +1.61 percentage points. A positive gap alone cannot establish an advantage. Check the event counts, overlapping windows and year-to-year variation.
 
 ### Compare methods on the same period
 

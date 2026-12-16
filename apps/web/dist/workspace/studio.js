@@ -174,6 +174,57 @@ function outcomeList(t,interactive=false){
    <span><i></i>${label}</span><span>${count}</span></button>`;
  }).join('')}</div>`;
 }
+const marketSide=dir=>dir==='up'?'bullish':'bearish';
+const gapLabel=value=>value===null?'—':(value>0?'+':'')+num(value,2)+' pp';
+const sampleNote=n=>n===0?'No evaluated matches':n<10?'Very small sample':n<30?'Small sample':'';
+function marketRates(r,side='all'){
+ if(!r.market)return '';
+ const body=r.patterns.filter(p=>side==='all'||p.dir===side).map(({dir})=>{
+  const t=r[dir],base=r.market.baseline[marketSide(dir)],gap=base.difference_pp;
+  return `<div class="rateLine" data-direction="${dir}">
+   <span>${directionName(dir)} <small>${t.correct}/${t.evaluated}</small></span>
+   <b>${pct(t.accuracy)}</b><span title="${base.hits} of ${base.days} eligible days">${pct(base.rate_pct)}</span>
+   <b class="${cls(gap)}">${gapLabel(gap)}</b></div>`;
+ }).join('');
+ return `<div class="marketRates"><div class="rateLine rateLabels"><span>Direction</span><span>Pattern</span><span>SOL baseline</span><span>Difference</span></div>${body}</div>`;
+}
+function yearDirection(dir,group){
+ const {baseline:base,accuracy_pct:accuracy,correct,evaluated,unresolved}=group;
+ const gap=base.difference_pp,note=sampleNote(evaluated);
+ const rate=(label,percent,hits,total)=>`<span class="annualRate"><span>${label}</span>
+  <i aria-hidden="true"><i style="width:${percent??0}%"></i></i>
+  <span>${num(hits,0)} / ${num(total,0)}</span><b>${pct(percent)}</b></span>`;
+ return `<span class="yearDirection">
+  <span class="yearSide">${directionName(dir)}<b class="${cls(gap)}">${gapLabel(gap)}</b></span>
+  ${rate('Pattern',accuracy,correct,evaluated)}
+  ${rate('SOL',base.rate_pct,base.hits,base.days)}
+  <small>${[note,unresolved+' unresolved'].filter(Boolean).join(' · ')}</small>
+ </span>`;
+}
+function performanceByYear(r){
+ if(!r.market)return '';
+ const years=r.market.years.slice().reverse().map(({year,partial,directions})=>{
+  const hasEvents=r.patterns.some(({dir})=>directions[marketSide(dir)].found);
+  return `<button type="button" data-market-year="${year}" aria-pressed="false" ${hasEvents?'':'disabled'}>
+   <span class="yearLabel">${year}${partial?'<small>Partial</small>':''}</span>
+   ${r.patterns.map(({dir})=>yearDirection(dir,directions[marketSide(dir)])).join('')}
+   ${hasEvents?icon('arrow'):''}
+  </button>`;
+ }).join('');
+ const counts=r.patterns.map(({dir})=>{
+  const {hits,days}=r.market.baseline[marketSide(dir)];
+  return directionName(dir)+' '+num(hits,0)+' / '+num(days,0);
+ }).join(' · ');
+ return `<details id="yearPerformance"><summary>Performance by year</summary>
+  <div class="yearHelp"><p>Select a year to filter matches by confirmation date (UTC).</p>
+   <details><summary>How to read this</summary>
+    <p>The SOL baseline uses all days with enough prior history and a close ${r.horizon} days later, including days with a pattern. Both rates use the same minimum move (${num(r.move,1)}%).</p>
+    <p>Full-period baseline · ${counts}. The difference is measured in percentage points (pp) before rounding.</p>
+    <p>Partial marks years with missing dates or a shorter date range. Unresolved matches are excluded from accuracy. Overlapping windows can share the same price moves.</p>
+   </details>
+  </div>
+  <div class="annualRows ${r.patterns.length===1?'single':''}">${years}</div></details>`;
+}
 function scoreBlock(r){
  const {total:t,patterns}=r;
  const title=patterns.length===2?'Combined':directionName(patterns[0].dir);
@@ -183,18 +234,26 @@ function scoreBlock(r){
     <div><strong>${title} accuracy · ${r.horizon}d</strong><div class="scoreSub">${t.evaluated?t.correct+' correct · '+t.evaluated+' evaluated':'No evaluated matches'}</div></div>
    </div>
    ${outcomeList(t,true)}
-   <div class="directionStats">${directionBars(r)}</div>
+   ${r.market?marketRates(r):'<div class="directionStats">'+directionBars(r)+'</div>'}
   </div>`;
 }
 function summaryNotes(r){
  const t=r.total,notes=new Set();
  if(!t.found)notes.add(r.rule?'No matches. Try a longer period.':'No matches. Try lowering similarity.');
  else if(!t.evaluated)notes.add('No matches with enough future data. Try a shorter horizon or a longer period.');
- else if(t.evaluated<30)notes.add('Small sample');
+ else if(r.market){
+  if(r.patterns.length===2&&sampleNote(r.up.evaluated)===sampleNote(r.down.evaluated)){
+   if(sampleNote(r.up.evaluated))notes.add(sampleNote(r.up.evaluated)+' in both directions');
+  }else for(const {dir} of r.patterns){
+   const note=sampleNote(r[dir].evaluated);
+   if(note)notes.add((r.patterns.length>1?directionName(dir)+' · ':'')+note);
+  }
+ }else if(t.evaluated<30)notes.add('Small sample');
  else if(r.warnings?.includes('LOW_SAMPLE_SIZE'))notes.add('Small sample in one direction');
  if(r.kind==='custom')notes.add('May include in-sample matches.');
  if(r.patterns.length===1)notes.add('Combined accuracy needs both directions.');
  if(r.warnings?.includes('DIRECTION_CONFLICT'))notes.add('Some dates have opposing signals.');
+ if(r.market?.overlaps)notes.add('Some pattern windows overlap.');
  const experimental=r.warnings?.includes('EXPERIMENTAL_ENGINE');
  return `<div class="testNotes">${[...notes].map(note=>'<p>'+note+'</p>').join('')}
   <div>${r.engine?'Engine '+esc(r.engine)+(experimental?' · Experimental':''):esc(r.source)}</div>
@@ -298,7 +357,7 @@ function renderReport(){
   ${both?`<div class="seg" id="reportSide" role="group" aria-label="Report direction">
    <button data-val="all">Both</button><button data-val="up">Bullish</button><button data-val="down">Bearish</button>
   </div>`:`<strong class="${r.patterns[0].dir}">${runSide(r)}</strong>`}
- </div>${reportStats(r,list,group)}
+ </div>${marketRates(r,reportSide)}${reportStats(r,list,group)}
  <div id="reportMatches" hidden></div>
  <div class="between reportBottom"><p>${group.evaluated<30?'Small sample. ':''}${!both?'Combined accuracy needs both directions. ':''}Matches can overlap. Accuracy measures direction, not profit.${r.kind==='custom'?' Matches may be in-sample.':''}</p>
  <div class="row">
