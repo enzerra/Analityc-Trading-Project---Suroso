@@ -666,6 +666,14 @@ async function marketTicker(browser){
  const ticker=p.locator('#marketTicker'),row=ticker.locator('.tickerGroup').first();
  const btc=row.locator('[data-symbol=BTC]');
  await ticker.waitFor({timeout:3000});
+ const checkAlignment=async()=>{
+  const aligned=await row.locator('[data-symbol]:visible').evaluateAll(items=>items.every(item=>{
+   const [name,price,change]=Array.from(item.querySelectorAll('strong,span,small'),el=>el.getBoundingClientRect());
+   return Math.abs(name.top-price.top)<1&&change.top>=price.bottom&&change.height<price.height;
+  }));
+  assert.ok(aligned,'Coin symbol and price share the first row with a smaller change below');
+ };
+ await checkAlignment();
  assert.match(await btc.innerText(),/\+25\.00%/);
  assert.equal(await row.locator('[data-symbol]:visible').count(),subscription.product_ids.length);
  const position=()=>row.evaluate(el=>el.getBoundingClientRect().x);
@@ -696,6 +704,7 @@ async function marketTicker(browser){
   await p.setViewportSize({width,height:880});
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
   assert.ok(await ticker.isVisible());
+  await checkAlignment();
  }
  await ws.close();
  await ticker.waitFor({state:'hidden',timeout:2000});
