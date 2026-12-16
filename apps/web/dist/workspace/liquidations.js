@@ -94,7 +94,7 @@ function setupLiquidations(){
   function line(a,b,c,d,color){
    ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();
   }
-  ctx.font='11px Inter, sans-serif';ctx.textBaseline='middle';
+  ctx.font='11px '+canvasTheme().font;ctx.textBaseline='middle';
   const close=feed.bars.at(-1)[4];
   const ticks=Math.max(3,Math.floor((bottom-top)/62));
   const interval=Math.ceil(cells.length/ticks);
@@ -225,6 +225,7 @@ function setupLiquidations(){
   hover.j=clamp(hover.j+(e.key==='ArrowUp'?1:e.key==='ArrowDown'?-1:0),0,matrix.cells.length-1);
   draw();
  };
+ window.addEventListener('themechange',draw);
  new ResizeObserver(draw).observe(plot);
  return {open,close};
 }

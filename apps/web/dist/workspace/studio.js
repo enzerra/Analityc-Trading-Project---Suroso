@@ -17,19 +17,19 @@ function templateArt(kind,side,points=null){
   points=values.map((p,i)=>[i,side==='up'?p:1-p]);
  }
  points??=builtins[kind]?.[side];
- const up=side==='up',color=up?'#00876e':'#d34450';
+ const up=side==='up',color=up?'var(--plot-up,#00876e)':'var(--plot-down,#d34450)';
  if(points&&points.length<2)return '';
  const levels=points?normalize(points.map(p=>p[1])):shapes[kind].map(p=>up?p:1-p);
  if(!levels||levels.length<2)return '';
  const path=levels.map((v,i)=>[22+244*(points?points[i][0]/points.at(-1)[0]:i/(levels.length-1)),104-68*v+(up?4:-4)]);
  const [lastX,lastY]=path.at(-1),endY=clamp(lastY+(up?-43:43),11,129);
- const reference=(kind==='double'||kind==='head')?poly([[9,path[kind==='double'?Math.floor(path.length/2):2][1]],[311,path[kind==='double'?Math.floor(path.length/2):2][1]]],'#b3b3b5',1,'stroke-dasharray="4 4"'):'';
+ const reference=(kind==='double'||kind==='head')?poly([[9,path[kind==='double'?Math.floor(path.length/2):2][1]],[311,path[kind==='double'?Math.floor(path.length/2):2][1]]],'var(--plot-dash,#b3b3b5)',1,'stroke-dasharray="4 4"'):'';
  const arrow=poly([[lastX,lastY],[301,endY]],color,2.4,'stroke-dasharray="4 5"');
  const angle=Math.atan2(endY-lastY,301-lastX);
  const head=poly([angle-.65,0,angle+.65].map((a,i)=>i===1?[301,endY]:[301-10*Math.cos(a),endY-10*Math.sin(a)]),color,2.4);
  return `<svg viewBox="0 0 320 140" class="templateArt" aria-hidden="true">
-  ${reference}${poly(path,'#19191b',2.5)}${path.length>=3?arrow+head:''}
-  ${path.length<=40?path.map(([x,y])=>circle(x,y,4,'white','stroke="#19191b" stroke-width="2.2"')).join(''):''}
+  ${reference}${poly(path,'var(--plot-line,#19191b)',2.5)}${path.length>=3?arrow+head:''}
+  ${path.length<=40?path.map(([x,y])=>circle(x,y,4,'var(--paper)','stroke="var(--plot-line,#19191b)" stroke-width="2.2"')).join(''):''}
  </svg>`;
 }
 // Reuse the library artwork with relative day offsets. The dashed projection is illustrative.
@@ -488,14 +488,14 @@ function replay(run,match){
   const x=i=>10+step*(i+.5);
   const y=p=>h/2-(p-(lo+hi)/2)/span*(h-70);
   const line=prices.map((p,i)=>[x(i),y(p)]);
-  const ink='#161d2a',dirColor=dir==='up'?green:red;
+  const ink='var(--plot-line,#161d2a)',dirColor=dir==='up'?green:red;
   let plot='';
   for(let i=-2;i<=2;i++){
    const p=(lo+hi)/2+span*i/4;
-   plot+=poly([[10,y(p)],[w-73,y(p)]],'#e9e9ea',1)+txt(w-4,y(p)+4,num(p),'end');
+   plot+=poly([[10,y(p)],[w-73,y(p)]],'var(--plot-grid,#e9e9ea)',1)+txt(w-4,y(p)+4,num(p),'end');
   }
   if(frame>=confirm){
-   plot+=rect(x(confirm),8,x(frame)-x(confirm),h-16,'#f5f5f6','opacity=".65"')+confirmationBand(x(confirm),step,23,h-8);
+   plot+=rect(x(confirm),8,x(frame)-x(confirm),h-16,'var(--plot-highlight,#f5f5f6)','opacity=".65"')+confirmationBand(x(confirm),step,23,h-8);
    plot+=poly([[x(confirm),8],[x(confirm),h-8]],ink,1,'stroke-dasharray="4 4"');
    plot+=txt(x(confirm)+(x(confirm)>w/2?-5:5),18,'Signal',x(confirm)>w/2?'end':'start',ink);
   }
@@ -505,7 +505,7 @@ function replay(run,match){
   if(line.length>1)plot+=poly(line.slice(0,confirm+1),dirColor,2.6);
   if(frame>confirm)plot+=poly(line.slice(confirm),chartInk,2.6);
   if(frame>=confirm)plot+=circle(x(confirm),y(prices[confirm]),4,ink);
-  plot+=circle(x(frame),y(latest),8,chartInk,'opacity=".14"')+circle(x(frame),y(latest),4.6,chartInk,'stroke="white" stroke-width="2"');
+  plot+=circle(x(frame),y(latest),8,chartInk,'opacity=".14"')+circle(x(frame),y(latest),4.6,chartInk,'stroke="var(--paper)" stroke-width="2"');
   }
   svg.innerHTML=plot;
   $('replayPrice').textContent='$'+num(latest);

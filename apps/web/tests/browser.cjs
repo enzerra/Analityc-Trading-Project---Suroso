@@ -366,6 +366,12 @@ async function chartHeatmap(browser){
  await p.click('#viewHeat');
  await layer.waitFor();
  assert.ok(await painted(),'The main chart must contain visible activity bands');
+ const background=()=>p.locator('#heatCanvas').evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,1,1).data));
+ await p.click('#themeToggle');
+ await p.waitForFunction(()=>document.querySelector('#heatCanvas').getContext('2d').getImageData(0,0,1,1).data[0]===27);
+ assert.deepEqual(await background(),[27,27,31,255]);
+ assert.ok(await painted(),'Activity layer disappeared after a theme change');
+ await p.click('#themeToggle');
  assert.equal(await chart.getAttribute('aria-label'),dates);
  assert.ok(await p.isVisible('#workPlot .candlesticks'));
  assert.equal(await layer.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
@@ -982,6 +988,17 @@ async function liveWorkspace(browser){
  assert.doesNotMatch(await p.innerText('#liveSide'),/Coinbase snapshot/);
  await p.click('#liveRange [data-val="7"]');
  assert.match(await p.getAttribute('#liveCanvas','aria-label'),/2024-04-03 through 2024-04-09/);
+ const containsCandle=()=>p.locator('#liveCanvas').evaluate(c=>{
+  const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+  return pixels.some((v,i)=>i%4===0&&v===57&&pixels[i+1]===198&&pixels[i+2]===161&&pixels[i+3]===255);
+ });
+ const period=await p.getAttribute('#liveCanvas','aria-label');
+ assert.equal(await containsCandle(),false);
+ await p.click('#themeToggle');
+ assert.equal(await containsCandle(),true,'Live canvas should repaint on the same snapshot');
+ assert.equal(await p.getAttribute('#liveCanvas','aria-label'),period);
+ await p.click('#themeToggle');
+ assert.equal(await containsCandle(),false);
  assert.equal(await p.inputValue('#liveHorizon'),'7');
  await p.click('#liveRange [data-val="38"]');
  assert.match(await p.getAttribute('#liveCanvas','aria-label'),/2024-03-03 through 2024-04-09/);
@@ -1058,9 +1075,11 @@ async function liveWorkspace(browser){
 (async()=>{
  const browser=await chromium.launch(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{});
  try{
+  if(process.argv.includes('--theme')){await require('./theme.cjs')(browser,setup,work);assert.deepEqual(errors,[]);return}
   if(process.argv.includes('--market-years')){await marketYears(browser);assert.deepEqual(errors,[]);return}
   if(process.argv.includes('--workspace-ux')){await workspaceUX(browser);assert.deepEqual(errors,[]);return}
   if(!process.argv.includes('--drawings-only')){
+   await require('./theme.cjs')(browser,setup,work);
    await marketYears(browser);
    await workspaceUX(browser);
    await primaryTicker(browser);await marketTicker(browser);await backtestLive(browser);await strategyLabels(browser);await chartHeatmap(browser);await periodChart(browser);await local(browser);await demo(browser);await charts(browser);await mock(browser);await liveWorkspace(browser);

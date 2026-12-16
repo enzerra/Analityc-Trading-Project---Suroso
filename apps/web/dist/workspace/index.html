@@ -9,12 +9,14 @@
 <link rel="icon" href="../assets/mark.svg">
 <link rel="preload" href="../assets/inter.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="heatmap.css">
 <link rel="stylesheet" href="drawings.css">
 <link rel="stylesheet" href="insights.css">
 <link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="theme.css">
 <script defer src="/assets/access.js"></script>
 <script defer src="scan.js"></script>
 <script defer src="chart.js"></script>
@@ -45,6 +47,10 @@
      <button class="icon" data-do="expand" data-i="expand" title="Expand chart" aria-label="Expand chart"></button>
 </div>
 <div class="tools">
+ <button type="button" class="icon" id="themeToggle" aria-label="Switch to dark theme">
+  <svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.1A9 9 0 0 1 10.9 3.2a9 9 0 1 0 9.9 9.9Z"/></svg>
+  <svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+ </button>
  <button class="icon" id="displayOptions" title="Display settings and help" aria-label="Display settings and help" aria-controls="displayDialog" aria-haspopup="dialog" data-i="sliders"></button>
  <button id="manageData" data-do="import" class="outline" data-i="database" aria-label="Manage data" title="Manage data"><span>Manage data</span></button>
  <button id="signOut" type="button" class="icon" aria-label="Log out" title="Log out" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg></button>
@@ -344,6 +350,13 @@
 <dialog id="setupSheet" class="workspaceSide" aria-label="Backtest settings and strategies"></dialog>
 <dialog id="displayDialog" aria-labelledby="displayTitle">
  <div class="between"><h2 id="displayTitle">Display settings</h2><button class="icon" data-i="close" id="closeDisplay" aria-label="Close display settings"></button></div>
+ <fieldset id="themeChoices">
+  <legend>Theme</legend>
+  <div>
+   <label><input type="radio" name="theme" value="light"><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Light</label>
+   <label><input type="radio" name="theme" value="dark"><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.1A9 9 0 0 1 10.9 3.2a9 9 0 1 0 9.9 9.9Z"/></svg>Dark</label>
+  </div>
+ </fieldset>
  <label for="tickerMode">Market ticker</label>
  <select id="tickerMode" aria-describedby="tickerHint">
   <option value="scrolling">Scrolling</option><option value="static">Static</option><option value="hidden">Hidden</option>

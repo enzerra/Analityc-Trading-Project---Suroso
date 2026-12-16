@@ -11,7 +11,7 @@
   --inset: 20px;
   --control: #dcdcdf;
 }
-::selection { background: #222225; color: white; }
+::selection { background: #222225; color: var(--inverse); }
 :where(.workspaceSide, .setupFields, #dockBody, .table, .rail) {
   scrollbar-width: thin;
   scrollbar-color: #cacacc transparent;
@@ -132,20 +132,20 @@ input, select, .outline { border-color: var(--control); }
 .workspaceQuote #stamp { margin-left: auto; }
 .workspaceQuote .dataLink { padding-left: 10px; border-left: 1px solid var(--line); border-radius: 0; }
 .workspaceQuote .dataLink:hover { text-decoration: underline; }
-.workGrid .station, .workspaceSide, #workspaceDock { background: white; min-width: 0; }
+.workGrid .station, .workspaceSide, #workspaceDock { background: var(--surface); min-width: 0; }
 .workGrid .station { min-height: 0; }
 .workGrid .canvasBox { min-height: 380px; }
 .workGrid .centerPlot { padding: 10px 16px 12px; overflow: hidden; }
 .workGrid .rail { flex-shrink: 0; padding: 10px 0; gap: 4px; }
 .rail .icon { color: #313135; border-radius: 7px; }
-.rail .icon.on { color: white; background: var(--ink); }
+.rail .icon.on { color: var(--inverse); background: var(--ink); }
 .rail .icon.on:hover { background: #333335; }
 .rail hr { margin-block: 6px; }
 .plotHead { margin-bottom: 0; }
 #chartHeatmap, #legend .activityKey i { opacity: .5; }
 #chartHeatmap { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #chartHeat { gap: 5px; padding: 0 8px; margin-right: 6px; color: var(--sub); }
-#chartHeat[aria-pressed=true] { background: var(--ink); color: white; }
+#chartHeat[aria-pressed=true] { background: var(--ink); color: var(--inverse); }
 #legend .activityKey { gap: 6px; font-variant-numeric: tabular-nums; }
 #legend .activityKey i { width: 42px; height: 7px; border-radius: 2px; }
 @container (max-width: 760px) {
@@ -174,7 +174,7 @@ input, select, .outline { border-color: var(--control); }
   z-index: 3;
   height: var(--market-row);
   padding: 0 var(--inset);
-  background: white;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 #reset { margin-left: auto; width: 28px; height: 30px; color: var(--sub); }
@@ -220,18 +220,18 @@ input, select, .outline { border-color: var(--control); }
   line-height: 1.45;
 }
 .strategyStatus[data-status=Beta], #pattern option[data-status=Beta]::after,
-#pattern:has(option[data-status=Beta]:checked) button::after { background: var(--ink); color: white; }
+#pattern:has(option[data-status=Beta]:checked) button::after { background: var(--ink); color: var(--inverse); }
 #library .strategyStatus { display: inline-block; margin-top: 4px; }
 @supports (appearance: base-select) {
   #pattern, #pattern::picker(select) { appearance: base-select; }
-  .setup #pattern { display: flex; align-items: center; gap: 8px; padding: 0 10px; background: white; }
+  .setup #pattern { display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--surface); }
   #pattern button { display: flex; width: 100%; justify-content: space-between; min-width: 0; font-size: inherit; }
   #pattern selectedcontent { overflow: hidden; text-overflow: ellipsis; }
   #pattern button::after { content: 'Experimental'; }
   #pattern:has(option[data-status=Beta]:checked) button::after { content: 'Beta'; }
   #pattern::picker(select) {
     padding: 4px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
-    background: white; box-shadow: 0 4px 16px #11111312; margin-block: 4px;
+    background: var(--surface); box-shadow: 0 4px 16px #11111312; margin-block: 4px;
     max-height: min(450px,65dvh); min-width: min(280px,95vw);
   }
   #pattern option { display: flex; gap: 8px; align-items: center; min-height: 36px; padding: 6px 8px; border-radius: 6px; }
@@ -259,7 +259,7 @@ input, select, .outline { border-color: var(--control); }
   padding: 0 4px;
 }
 .seg button.on, .shortcuts button.on {
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   font-weight: 570;
   box-shadow: 0 1px 3px #00000012, 0 0 0 1px #00000006;
@@ -289,7 +289,7 @@ input, select, .outline { border-color: var(--control); }
   box-shadow: none;
 }
 #run[aria-busy=true] { justify-content: center; }
-#run .ico { width: 30px; height: 30px; border-radius: 50%; background: white; color: var(--ink); padding: 7px; }
+#run .ico { width: 30px; height: 30px; border-radius: 50%; background: var(--inverse); color: var(--ink); padding: 7px; }
 #run:hover .ico { transform: rotate(-32deg); }
 #run .ico { transition: transform .18s ease-out; }
 #closeSetup, #compactSetup, #backToChart { display: none; }
@@ -602,7 +602,7 @@ input, select, .outline { border-color: var(--control); }
 #livePicks {
   position: absolute;
   width: min(272px,100%);
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   font-variant-numeric: tabular-nums;
@@ -803,7 +803,7 @@ input, select, .outline { border-color: var(--control); }
     max-height: 90dvh;
     border: 0;
     padding: 0;
-    background: white;
+    background: var(--surface);
     border-radius: 20px 20px 0 0;
     overflow: auto;
     overscroll-behavior: contain;

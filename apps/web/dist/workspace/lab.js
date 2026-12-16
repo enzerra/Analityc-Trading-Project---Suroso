@@ -1124,8 +1124,3 @@ setupStudio();
 if(api&&!new URLSearchParams(location.search).has('demo')){
  loadServer();if(location.hash==='#live')route();
 }else boot();
-
-function userStorageKey(key){
- const user=document.querySelector('meta[name="xemem-user"]')?.content;
- return user&&key?'xemem.'+user+'.'+key:key;
-}

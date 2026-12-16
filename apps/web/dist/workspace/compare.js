@@ -23,7 +23,7 @@ function accuracySeries(report,first,eligible){
 
 function setupComparison(){
  const box=$('comparison'),button=$('compareMethods');
- const colors=['#00896c','#2463df','#923dcc','#ca5322','#bb3362','#27788f','#766230','#415074','#874655'];
+ const colors=['var(--plot-up,#00896c)','var(--trace-2,#2463df)','var(--trace-3,#923dcc)','var(--trace-4,#ca5322)','var(--trace-5,#bb3362)','var(--trace-6,#27788f)','var(--trace-7,#766230)','var(--trace-8,#415074)','var(--trace-9,#874655)'];
  let emphasis=-1;
  let anchor,choices=[],picks=[],reports=[],direction,controller,common=null,shared=false,periodDays=0;
  const sides=d=>['up','down'].filter(s=>d==='both'||d===s);
@@ -168,7 +168,7 @@ function setupComparison(){
   const w=Math.max(250,graph.clientWidth),h=Math.max(140,graph.clientHeight),left=10,right=w-52,
    x=i=>left+(i-first)/Math.max(1,last-first)*(right-left),y=v=>h-32-(h-49)*v/100;
   let svg='';
-  for(const v of [0,25,50,75,100])svg+=poly([[left,y(v)],[right,y(v)]],'#ebebec',1)+txt(w-2,y(v)+4,v+'%','end');
+  for(const v of [0,25,50,75,100])svg+=poly([[left,y(v)],[right,y(v)]],'var(--plot-grid)',1)+txt(w-2,y(v)+4,v+'%','end');
   const ticks=Math.min(last-first+1,Math.max(2,Math.min(7,Math.floor(w/106))));
   for(let j=0;j<ticks;j++){
    const i=Math.round(first+(last-first)*j/Math.max(1,ticks-1));
@@ -181,7 +181,7 @@ function setupComparison(){
    const path=points.map(([d,v],k)=>(k?'H'+x(d)+'V':'M'+x(d)+' ')+y(v)).join('')+'H'+right;
    svg+='<g opacity="'+(emphasis<0||emphasis===i?1:.16)+'"><path d="'+path+'" stroke="'+colors[i]+'" stroke-width="2.4" fill="none" stroke-linejoin="round"/>'+circle(right,y(points.at(-1)[1]),3.8,colors[i])+'</g>';
   });
-  graph.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+svg+'<path id="compareCursor" stroke="#758299" stroke-dasharray="3 3"/></svg><div id="compareTip" hidden></div>'+
+  graph.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+svg+'<path id="compareCursor" stroke="var(--plot-dash,#758299)" stroke-dasharray="3 3"/></svg><div id="compareTip" hidden></div>'+
    (series.every(s=>!s.points.length)?'<b class="noEvaluations">No evaluated signals in this range</b>':'');
   let dayIndex=last;
   const tip=$('compareTip'),cursor=$('compareCursor');

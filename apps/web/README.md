@@ -55,6 +55,12 @@ Backtest and AI Live share one ticker in `dist/workspace/ticker.js`. It fetches 
 
 Hover over the ticker or focus it with Tab to pause scrolling while prices keep updating. With reduced motion enabled, scroll horizontally by hand. The ticker reconnects after interruptions and hides stale data. If the browser blocks `wss://ws-feed.exchange.coinbase.com`, the SOL chart still works. Coin logos in `dist/assets/coins` come from [Cryptocurrency Icons 0.18.1](https://github.com/spothq/cryptocurrency-icons) (CC0).
 
+## Workspace appearance
+
+Light is the default. Use the moon or sun next to Display settings on desktop. At widths up to 850 px, open Display settings and select Light or Dark. The preference is local to each account and browser. If storage is blocked, the active tab can still change themes.
+
+The dark palette uses Graphite for charts, Lavender for selections and Coral for Run backtest. Both themes keep bullish candles green and bearish candles red. Switching themes only repaints the current view. It preserves saved drawing colors, test results and the live snapshot. Inter Tight is served locally under its [SIL Open Font License](dist/assets/InterTight-OFL.txt).
+
 ## Testing
 
 From the repository root, use a locally installed Chrome or set `BROWSER_CHANNEL` to `msedge` for Edge.

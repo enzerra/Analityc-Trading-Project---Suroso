@@ -6,7 +6,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-offset:2px}
 .btn,.outline,input,select,.seg,.icon{border-radius:8px}
 .btn,.outline{font-size:var(--body)}
 .btn .ico{width:17px;height:17px}
-.outline{font-weight:500;height:39px;background:#fff;border-color:var(--line)}
+.outline{font-weight:500;height:39px;background:var(--surface);border-color:var(--line)}
 .btn.primary{box-shadow:inset 0 1px #ffffff24,0 1px 2px #13131520}
 .btn.primary:hover{background:var(--ink)}
 .btn.primary span{display:flex}
@@ -60,13 +60,13 @@ h2,.facts h2{font-size:1.13rem;letter-spacing:-.032em}
 #performance button span:last-child{font-weight:500}
 #coverage p,.learn p,.startHere p{font-size:var(--body)}
 #stats .barline{height:4px;background:var(--soft)}
-#stats .barline i{background:var(--ink);box-shadow:0 0 0 1px #ceced0}
+#stats .barline i{background:var(--ink);box-shadow:0 0 0 1px var(--outline)}
 #stats .barline:before{content:'';display:block;width:var(--progress);background:var(--ink);height:100%;border-radius:5px}
 .gauge{font-size:var(--body);margin-top:9px}
 .learn summary{font-size:var(--lead);font-weight:500}
 .tiles{gap:14px;margin-top:17px}
 .tile{border-radius:12px;border-color:var(--line);transition:border-color .2s,box-shadow .2s}
-.tile:hover{border-color:#ceced0;box-shadow:0 4px 12px #1313150b}
+.tile:hover{border-color:var(--outline);box-shadow:0 4px 12px #1313150b}
 .art{display:block;background-color:var(--muted);background-image:radial-gradient(var(--line) .85px,transparent 1px);background-size:13px 13px;overflow:hidden}
 .art svg{width:100%}
 .tile .art{border-bottom:1px solid var(--soft)}
@@ -161,7 +161,7 @@ h2,.facts h2{font-size:1.13rem;letter-spacing:-.032em}
 .histogram button{align-self:stretch;justify-content:flex-end;min-width:0;border-radius:5px}
 .histogram button:hover,.histogram button[aria-pressed=true]{background:var(--muted)}
 .histogram button:is(:hover,[aria-pressed=true]) i{background:var(--ink)}
-.histogram:has([aria-pressed=true]) button[aria-pressed=false] i{background:#ceced0}
+.histogram:has([aria-pressed=true]) button[aria-pressed=false] i{background:var(--outline)}
 .reportBottom{flex-wrap:wrap}
 .reportBottom>.row{gap:10px 18px;flex-wrap:wrap}
 .reportBottom p{flex:1 1 360px}
@@ -196,7 +196,7 @@ h2,.facts h2{font-size:1.13rem;letter-spacing:-.032em}
 }
 .collection #history{margin-top:12px}
 #history .outline{padding:5px 9px;height:auto;font-size:var(--caption);border-radius:6px}
-#history tr.selected .outline{color:var(--ink);border-color:#ceced0}
+#history tr.selected .outline{color:var(--ink);border-color:var(--outline)}
 #history th,#history td{padding:12px;font-size:var(--small)}
 .emptyHistory{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:36px 22px 52px}
 .emptyHistory .art{max-width:280px;width:100%;border-radius:10px}
@@ -213,7 +213,7 @@ h2,.facts h2{font-size:1.13rem;letter-spacing:-.032em}
 .workGrid h2 .ico{width:17px;height:17px;color:var(--sub)}
 .setup,.analysis{padding-inline:clamp(14px,1.4vw,22px)}
 #example .preview{border-radius:7px}
-.setup label,.periodLabel{color:#262629;font-size:var(--small);font-weight:580;letter-spacing:-.004em}
+.setup label,.periodLabel{color:var(--label);font-size:var(--small);font-weight:580;letter-spacing:-.004em}
 #threshold{height:4px}
 #threshold::-webkit-slider-thumb{width:15px;height:15px}
 #run{height:41px;font-weight:625;letter-spacing:-.005em}
@@ -221,7 +221,7 @@ h2,.facts h2{font-size:1.13rem;letter-spacing:-.032em}
 #type{border-radius:7px}
 .options>.icon,.zoom>.icon{color:var(--sub)}
 .rail{width:45px;gap:6px}
-.rail button{color:#262629}
+.rail button{color:var(--label)}
 .rail button.on{color:var(--ink)}
 .rail .icon:disabled{opacity:.35}
 #guide{display:flex;align-items:center;gap:10px;background:var(--muted);color:var(--sub);font-size:var(--small);line-height:1.45;min-height:42px}
@@ -264,7 +264,7 @@ h2,.facts h2{font-size:1.13rem;letter-spacing:-.032em}
  #table th[aria-sort]:last-child button{padding-left:13px}
 }
 #table tr.selected td{background:var(--muted)}
-#table td:first-child,#table th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+#table td:first-child,#table th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
 #table th:first-child{z-index:3;background:var(--muted)}
 #table tr.selected td:first-child{background:var(--muted)}
 #table tr:hover td:first-child{background:var(--muted)}
@@ -539,9 +539,9 @@ dialog:has(#replayChart) h2{font-size:1.27rem}
 .ohlc{font-size:var(--small);font-weight:575;gap:12px;font-variant-numeric:tabular-nums}
 .ohlc i{color:var(--sub);font-weight:475;font-style:normal;margin-right:4px}
 #plotName .sub{font-size:var(--small);font-weight:515;color:var(--sub)}
-#showTemplate{margin-left:auto;color:var(--sub);background:white;border:1px solid var(--line);padding:5px 9px;font-size:var(--small);border-radius:6px;gap:6px}
+#showTemplate{margin-left:auto;color:var(--sub);background:var(--surface);border:1px solid var(--line);padding:5px 9px;font-size:var(--small);border-radius:6px;gap:6px}
 #showTemplate:before,.pager .compare:before{content:"";width:15px;border-top:2px dashed var(--ink)}
-.pager .compare:hover,.pager .compare[aria-pressed=true],#showTemplate[aria-pressed=true]{border-color:#ceced0;color:var(--ink);background:var(--muted)}
+.pager .compare:hover,.pager .compare[aria-pressed=true],#showTemplate[aria-pressed=true]{border-color:var(--outline);color:var(--ink);background:var(--muted)}
 .normalized .zoom button:not(#leave),.normalized:not(.expanded) .zoom{display:none}
 .normalized .below{gap:5px}
 .normalized #clockLabel{font-size:var(--caption)}

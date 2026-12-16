@@ -11,19 +11,19 @@
 .heatSymbol a:hover{text-decoration:underline}
 .heatActions{gap:6px}
 #jumpDepth{margin-left:12px;height:35px;padding:0 11px;font-size:var(--small)}
-#heatPanel{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+#heatPanel{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
 .heatTools{padding:12px 16px;gap:12px;border-bottom:1px solid var(--line)}
 .heatTools h2{font-size:var(--section);margin-right:5px}
 .heatFilters,.heatViews{gap:8px}
 .heatTools select,#sortDepth{width:auto;padding:7px 27px 7px 10px;background-position:right 7px center;border-color:transparent;background-color:var(--soft);font-size:var(--small);font-weight:500;line-height:1.42;border-radius:7px}
-.heatTools select:hover,#sortDepth:hover{border-color:#ceced0}
+.heatTools select:hover,#sortDepth:hover{border-color:var(--outline)}
 #heatStyle{width:120px}
 .palette{position:relative;display:flex;align-items:center}
 #palette{padding-left:47px}
 .palette i,.scaleStrip{background:var(--ramp);height:11px;border-radius:3px}
 .palette i{width:31px;position:absolute;left:9px;pointer-events:none}
 .intensity{display:flex;gap:9px;align-items:center;margin-left:9px;font-size:var(--small);color:var(--sub)}
-#heatPercent{color:#262629;width:50px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#heatPercent{color:var(--label);width:50px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #intensity,#heatWindow{cursor:pointer;appearance:none;height:29px;padding:0;border:none;background:transparent;width:clamp(80px,9vw,180px)}
 #intensity::-webkit-slider-runnable-track{background:var(--ramp);height:9px;border-radius:4px}
 #intensity::-moz-range-track{background:var(--ramp);height:9px;border-radius:4px}
@@ -45,7 +45,7 @@
 #heatCursor{inset:0}
 #heatCursor i{left:var(--x);height:calc(100% - 30px);border-left:1px dashed #131315b3}
 #heatCursor b{top:var(--y);width:calc(100% - 60px);border-top:1px dashed #131315b3}
-#levelTip,#heatNotice{position:absolute;pointer-events:none;background:#fff;box-shadow:0 4px 22px #1313151c;border:1px solid var(--line);border-radius:9px;font-size:var(--small);padding:12px 14px;font-variant-numeric:tabular-nums;z-index:2}
+#levelTip,#heatNotice{position:absolute;pointer-events:none;background:var(--surface);box-shadow:0 4px 22px #1313151c;border:1px solid var(--line);border-radius:9px;font-size:var(--small);padding:12px 14px;font-variant-numeric:tabular-nums;z-index:2}
 #levelTip{width:min(236px,94%);color:var(--sub)}
 #levelTip .between{margin-top:7px;font-size:var(--caption)}
 #levelTip .between span+span{font-weight:600;color:var(--ink)}
@@ -65,14 +65,14 @@
 .levelHead p{margin:4px 0 0}
 #levelList{display:flex;gap:5px;margin:15px 0;overflow:auto;padding:3px}
 #levelList .depthLabels,#levelList button{display:grid;gap:4px;grid-template-rows:26px 42px 42px;font-size:var(--small);text-align:center;align-items:stretch}
-#levelList .depthLabels{min-width:102px;position:sticky;left:0;background:white;z-index:1;text-align:left;color:var(--sub);font-weight:500}
+#levelList .depthLabels{min-width:102px;position:sticky;left:0;background:var(--surface);z-index:1;text-align:left;color:var(--sub);font-weight:500}
 #levelList .depthLabels span{align-self:center}
 #levelList button{min-width:98px;flex:1;justify-content:stretch;grid-template-columns:minmax(0,1fr);border-radius:6px;font-variant-numeric:tabular-nums}
 #levelList button b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
 #levelList button[aria-pressed=true] b{color:var(--ink);font-weight:600}
 #levelList button:hover b{text-decoration:underline}
 .depthAmount{display:flex;align-items:center;justify-content:center;border-radius:5px;font-weight:600}
-#depthDetail{display:flex;gap:6px 26px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:8px;background:var(--muted);font-variant-numeric:tabular-nums;font-size:var(--small);color:#262629}
+#depthDetail{display:flex;gap:6px 26px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:8px;background:var(--muted);font-variant-numeric:tabular-nums;font-size:var(--small);color:var(--label)}
 #depthDetail span:last-child{color:var(--sub);margin-left:auto}
 #heatPanel.fullHeat{position:fixed;inset:0;z-index:22;display:flex;flex-direction:column;border:none;border-radius:0;overflow:auto}
 .fullHeat #heatGraph{flex:1;min-height:250px}

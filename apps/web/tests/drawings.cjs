@@ -26,6 +26,14 @@ module.exports=async function drawingTests(browser,setup,work){
  assert.equal(await count(),1);
  const first=(await stored())[0];
  assert.equal(first.kind,'trend');
+ const stroke=()=>p.locator('[data-drawing="0"] polyline').last().evaluate(el=>getComputedStyle(el).stroke);
+ const lightInk=await stroke();
+ await click('#themeToggle');
+ assert.notEqual(await stroke(),lightInk,'A black drawing should stay visible on graphite');
+ assert.deepEqual((await stored())[0],first);
+ await click('#themeToggle');
+ assert.equal(await stroke(),lightInk);
+ assert.equal(await p.textContent('#summary'),score);
  const handle=p.locator('[data-handle="0"]');
  const hit=await handle.boundingBox(),area=await plot.boundingBox();
  const a=hit.x+hit.width/2-area.x,b=hit.y+hit.height/2-area.y;

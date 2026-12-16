@@ -1,5 +1,5 @@
 /* Chart annotations use the same visual scale as the strategy editor. */
-#drawingTools{height:34px;gap:7px;padding-inline:10px;color:#262629}
+#drawingTools{height:34px;gap:7px;padding-inline:10px;color:var(--label)}
 #drawingTools::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-inline:2px 1px}
 #drawingTools.on{background:var(--soft);color:var(--ink)}
 #drawingTools .ico{width:18px}
@@ -9,7 +9,7 @@
 .rail hr{margin:3px 0;width:24px}
 #drawRail{display:contents}
 .rail [data-menu]:not([data-menu=layers])::after{position:absolute;right:1px;bottom:4px;content:'';border:2.5px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor;opacity:.67}
-.rail [data-menu=layers]:not([data-count=""])::after{content:attr(data-count);background:var(--ink);color:#fff;position:absolute;right:-3px;top:-1px;line-height:15px;font-size:.625rem;min-width:15px;padding:0 2px;border-radius:6px;font-weight:600}
+.rail [data-menu=layers]:not([data-count=""])::after{content:attr(data-count);background:var(--ink);color:var(--inverse);position:absolute;right:-3px;top:-1px;line-height:15px;font-size:.625rem;min-width:15px;padding:0 2px;border-radius:6px;font-weight:600}
 .editHistory{gap:1px;border-right:1px solid var(--line);padding-right:6px;margin-right:5px}
 .normalized .editHistory{display:none}
 @container(max-width:660px){.priceDelta{display:none}}
@@ -30,12 +30,12 @@
 .station.isErasing #drawingLayer .inkObject{cursor:cell}
 .station.isErasing #drawingLayer .fixedInk{cursor:not-allowed}
 #drawingLayer .inkHandle{cursor:crosshair}
-#drawingLayer .fibLabel{font-size:11.5px;font-weight:585;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
+#drawingLayer .fibLabel{font-size:11.5px;font-weight:585;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
 #drawingLayer text{user-select:none}
 .station.annotating #guide{display:none}
 #drawStrip{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-height:43px;font-size:var(--small);padding:6px 12px;border-top:1px solid var(--line);background:var(--muted);color:var(--sub)}
 #drawStrip b,.inkHeading,.inkOption,.inkFoot,.inkColors,.inkItem,.inkItem button:first-child,.emptyInk{display:flex;align-items:center}
-#drawStrip b{gap:7px;margin-right:6px;font-weight:590;color:#262629}
+#drawStrip b{gap:7px;margin-right:6px;font-weight:590;color:var(--label)}
 #drawStrip b .ico{color:var(--ink);width:17px;height:17px}
 #drawStrip .inkPrompt{font-size:var(--caption);color:var(--sub)}
 #drawStrip select{width:65px;background-position:right 7px center;padding:4px 19px 4px 7px;font-size:var(--caption);height:29px;border-radius:6px}
@@ -53,8 +53,8 @@
 #inkTextForm input{margin:7px 0 18px}
 #inkTextForm .btn{width:100%}
 #drawingMenu,#toolHint{position:fixed;z-index:26;max-width:calc(100vw - 16px)}
-#toolHint{font-size:var(--caption);pointer-events:none;color:white;background:#262629;border-radius:6px;padding:5px 9px;font-weight:510}
-#drawingMenu{border:1px solid var(--line);box-shadow:0 12px 36px #1313151c,0 2px 6px #1313150b;border-radius:12px;background:white;width:248px;padding:8px;max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
+#toolHint{font-size:var(--caption);pointer-events:none;color:var(--inverse);background:var(--contrast);border-radius:6px;padding:5px 9px;font-weight:510}
+#drawingMenu{border:1px solid var(--line);box-shadow:0 12px 36px #1313151c,0 2px 6px #1313150b;border-radius:12px;background:var(--surface);width:248px;padding:8px;max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
 #drawingMenu.toolCatalog{width:459px}
 #drawingMenu.layerCatalog{width:330px}
 .inkHeading{justify-content:space-between;margin:0 6px 5px 9px;padding:3px 0 8px;border-bottom:1px solid var(--line)}
@@ -62,15 +62,15 @@
 .inkOptions{display:grid;gap:8px 10px}
 .toolCatalog .inkOptions{grid-template-columns:1fr 1fr;padding-bottom:7px}
 .inkOptions h4{font-size:var(--caption);letter-spacing:.01em;font-weight:600;color:var(--sub);margin:8px 10px 4px}
-.inkOption{justify-content:flex-start;gap:12px;height:36px;width:100%;padding:0 10px;font-size:var(--small);font-weight:505;color:#262629;border-radius:6px}
+.inkOption{justify-content:flex-start;gap:12px;height:36px;width:100%;padding:0 10px;font-size:var(--small);font-weight:505;color:var(--label);border-radius:6px}
 .inkOption .ico{color:var(--sub)}
 .inkOption:hover,.inkOption[aria-pressed=true],.inkFoot button:enabled:hover,.inkItem>button:first-child:hover{background:var(--muted);color:var(--ink)}
 .inkOption:is(:hover,[aria-pressed=true]) .ico{color:inherit}
 .inkOption kbd{margin-left:auto;font:500 var(--caption) Inter,Arial,sans-serif;color:var(--sub)}
 .inkFoot{flex-wrap:wrap;gap:5px;justify-content:space-between;border-top:1px solid var(--line);padding-top:7px;margin-inline:4px}
-.inkFoot button{gap:7px;font-weight:545;font-size:var(--small);color:#262629;padding:7px;border-radius:6px}
+.inkFoot button{gap:7px;font-weight:545;font-size:var(--small);color:var(--label);padding:7px;border-radius:6px}
 .inkFoot .ico{width:16px;height:16px}
-#repeatDraw i{display:grid;place-items:center;width:15px;height:15px;border-radius:4px;border:1px solid #858589;background:white;color:white}
+#repeatDraw i{display:grid;place-items:center;width:15px;height:15px;border-radius:4px;border:1px solid #858589;background:var(--surface);color:var(--inverse)}
 #repeatDraw i .ico{width:13px;height:13px;stroke-width:2.4}
 #repeatDraw[aria-pressed=true] i{background:var(--ink);border-color:var(--ink)}
 @media(max-width:440px){

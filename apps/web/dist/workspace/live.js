@@ -145,9 +145,10 @@ function setupLiveWorkspace(apiBase, revealResults) {
   function line(x1,y1,x2,y2) {
    plot.beginPath(); plot.moveTo(x1,y1); plot.lineTo(x2,y2); plot.stroke();
   }
-  plot.font = '11px Inter, sans-serif';
+  const theme = canvasTheme();
+  plot.font = '11px ' + theme.font;
   plot.textBaseline = 'middle';
-  plot.fillStyle = '#646466'; plot.strokeStyle = '#ebebec';
+  plot.fillStyle = theme.axis; plot.strokeStyle = theme.grid;
   for (let index = 0; index <= 5; index++) {
    const level = max - (max - min) * index / 5;
    line(left,y(level),right,y(level));
@@ -162,7 +163,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
   const body = Math.min(36,Math.max(2, spacing * 0.58));
   for (const bar of candles) {
    const center = x((Date.parse(bar.date)-start)/day);
-   plot.strokeStyle = plot.fillStyle = bar.close >= bar.open ? '#008774' : '#d14a52';
+   plot.strokeStyle = plot.fillStyle = bar.close >= bar.open ? theme.up : theme.down;
    line(center,y(bar.high),center,y(bar.low));
    const upper = y(Math.max(bar.open,bar.close));
    const size = Math.max(2,Math.abs(y(bar.open)-y(bar.close)));
@@ -172,19 +173,19 @@ function setupLiveWorkspace(apiBase, revealResults) {
 
   if (matchChart) {
    const selected = x((Date.parse(matchChart.as_of) - start) / day);
-   plot.strokeStyle = '#1b1b1d';
+   plot.strokeStyle = theme.ink;
    plot.strokeRect(selected-body/2-3,y(last.high)-5,body+6,y(last.low)-y(last.high)+10);
   }
-  plot.strokeStyle = '#555557'; plot.setLineDash([4,4]);
+  plot.strokeStyle = theme.last; plot.setLineDash([4,4]);
   line(left,y(last.close),right,y(last.close));
   plot.setLineDash([]);
-  plot.fillStyle = '#1b1b1d'; plot.fillRect(right+2,y(last.close)-9,58,18);
-  plot.fillStyle = '#fff'; plot.fillText(decimal.format(last.close),right+7,y(last.close));
+  plot.fillStyle = theme.ink; plot.fillRect(right+2,y(last.close)-9,58,18);
+  plot.fillStyle = theme.paper; plot.fillText(decimal.format(last.close),right+7,y(last.close));
 
   const index = hover == null ? -1 : Math.floor((hover-left)/spacing);
   const hovered = candles.find(bar => Date.parse(bar.date) === start + index * day);
   if (hovered) {
-   plot.strokeStyle = '#8c8c90'; plot.setLineDash([3,4]);
+   plot.strokeStyle = theme.cross; plot.setLineDash([3,4]);
    line(x(index),top,x(index),bottom);
    const tip = $('liveTooltip');
    tip.textContent = hovered.date + ' · O ' + decimal.format(hovered.open) + ' · H ' + decimal.format(hovered.high)
@@ -489,6 +490,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
  };
  canvas.addEventListener('pointermove', event => { hover = event.offsetX; draw(); });
  canvas.addEventListener('pointerleave', () => { hover = null; draw(); });
+ window.addEventListener('themechange', draw);
  new ResizeObserver(draw).observe($('livePlot'));
 
  return {

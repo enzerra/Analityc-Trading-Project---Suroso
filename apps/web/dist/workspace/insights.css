@@ -1,6 +1,6 @@
 /* Result tools share the chart grid and its existing Inter type scale. */
 .rulePreview{display:grid;gap:4px;color:var(--sub);font-size:var(--small);line-height:1.5;padding:10px 12px;background:var(--soft);border-radius:7px}
-.rulePreview b{color:#262629}
+.rulePreview b{color:var(--label)}
 #workspace .matches{container:insights / inline-size}
 #heatmap,#comparison{padding:19px clamp(14px,1.65vw,26px);max-width:none;border-bottom:1px solid var(--line);scroll-margin-top:68px;font-variant-numeric:tabular-nums}
 #heatmap .heatHeading{gap:8px 16px;margin-bottom:14px}
@@ -21,7 +21,7 @@
 #heatmap .heatFilters .intensity{flex:1}
 #heatmap #intensity{flex:1;min-width:45px;max-width:180px}
 #heatmap #heatPeriods{margin-right:auto}
-#heatmap #heatMode{font-weight:600;color:#262629}
+#heatmap #heatMode{font-weight:600;color:var(--label)}
 #heatmap .heatScale{gap:8px;padding:10px 12px}
 #heatNote{margin:7px 0 0;color:var(--sub);line-height:1.55;font-size:var(--caption)}
 #heatmap #depthPanel{margin:0}
@@ -42,7 +42,7 @@
 #depthDetail :nth-child(even){text-align:right}
 #depthPanel #depthDetail span:last-child{grid-column:1/-1;margin:3px 0 0}
 #jumpDepth{display:none}
-#comparison{background:#fff}
+#comparison{background:var(--surface)}
 #comparison .between{gap:12px;flex-wrap:wrap}
 #comparison p,.comparePeriods,#pickHint,#compareStatus{font-size:var(--small);color:var(--sub);line-height:1.5}
 .compareTitle p{margin:3px 0 0}
@@ -51,8 +51,8 @@
 #compareEditor:not(:empty),#compareOutput:not(:empty){margin-top:15px;border-top:1px solid var(--line);padding-top:15px}
 #compareDir{width:auto;min-width:145px}
 .compareChoices{margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr));gap:8px}
-.compareChoices label{display:flex;gap:9px;align-items:center;cursor:pointer;padding:12px;border:1px solid var(--line);border-radius:8px;color:#262629;font-size:var(--body);font-weight:570;line-height:1.4;overflow-wrap:anywhere;margin:0}
-.compareChoices label:hover{border-color:#ceced0}
+.compareChoices label{display:flex;gap:9px;align-items:center;cursor:pointer;padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--label);font-size:var(--body);font-weight:570;line-height:1.4;overflow-wrap:anywhere;margin:0}
+.compareChoices label:hover{border-color:var(--outline)}
 .compareChoices label:has(:checked){border-color:#858589;background:var(--muted)}
 .compareChoices label:has(:disabled){opacity:.55;cursor:default}
 #comparison input[type=checkbox]{width:16px;height:16px;appearance:auto;flex:none;accent-color:var(--ink);margin:0;vertical-align:middle}
@@ -67,7 +67,7 @@
 .methodCards i,.compareTable i{display:inline-block;flex:none;width:4px;height:16px;border-radius:2px;background:var(--trace)}
 .methodCards strong{display:block;font-size:1.6rem;color:var(--trace);line-height:1.4;letter-spacing:-.04em;margin-top:5px}
 .methodCards span{font-size:var(--small);color:var(--sub)}
-.methodCards .methodTitle{color:#262629;line-height:1.4}
+.methodCards .methodTitle{color:var(--label);line-height:1.4}
 .methodCards button:hover,.methodCards button[aria-pressed=true]{border-color:var(--trace)}
 .methodCards button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--trace)}
 .methodCards button[aria-pressed=true] .methodTitle{color:var(--trace)}
@@ -78,15 +78,15 @@
 }
 #compareGraph{position:relative;touch-action:pan-y}
 #compareGraph svg{width:100%;display:block}
-#compareTip{position:absolute;top:5%;background:white;border-radius:8px;padding:12px;box-shadow:0 3px 18px #13131521;border:1px solid var(--line);pointer-events:none;max-width:90%;font-size:var(--small);overflow-wrap:anywhere}
+#compareTip{position:absolute;top:5%;background:var(--surface);border-radius:8px;padding:12px;box-shadow:0 3px 18px #13131521;border:1px solid var(--line);pointer-events:none;max-width:90%;font-size:var(--small);overflow-wrap:anywhere}
 #compareTip .between{margin-top:4px}
-.noEvaluations{position:absolute;top:44%;left:5%;background:#fff;font-size:var(--small)}
+.noEvaluations{position:absolute;top:44%;left:5%;background:var(--surface);font-size:var(--small)}
 .comparePeriods .row{gap:3px}
 .comparePeriods button{padding:6px 11px;border-radius:6px;color:var(--sub);font-weight:550}
-.comparePeriods button[aria-pressed=true]{background:#262629;color:white}
+.comparePeriods button[aria-pressed=true]{background:var(--contrast);color:var(--inverse)}
 #comparison .compareExplain{margin:10px 0 17px;font-size:var(--caption)}
 #comparison .compareTable td,#comparison .compareTable th{white-space:nowrap;text-align:right;padding:10px}
-#comparison .compareTable :is(td,th):first-child{position:sticky;left:0;background:white;text-align:left;max-width:175px;white-space:normal;overflow-wrap:anywhere}
+#comparison .compareTable :is(td,th):first-child{position:sticky;left:0;background:var(--surface);text-align:left;max-width:175px;white-space:normal;overflow-wrap:anywhere}
 @container insights (max-width:875px){
  #heatBody{grid-template-columns:minmax(0,1fr)}
  #jumpDepth{display:inline-flex}
@@ -114,7 +114,7 @@
 #historySide{width:auto}
 #depthTimeline table{width:auto;border-spacing:3px;border-collapse:separate}
 #depthTimeline :is(th,td){border:0;border-radius:4px;padding:9px 12px;white-space:nowrap;font-size:var(--small)}
-#depthTimeline th:first-child{position:sticky;left:0;background:white;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#depthTimeline th:first-child{position:sticky;left:0;background:var(--surface);max-width:150px;overflow:hidden;text-overflow:ellipsis}
 @container insights (min-width:340px) and (max-width:560px){
  .methodCards:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .methodCards:has(>button:nth-child(3):last-child) .methodTitle{font-size:12px;align-items:start;min-height:34px;gap:5px;line-height:1.25}

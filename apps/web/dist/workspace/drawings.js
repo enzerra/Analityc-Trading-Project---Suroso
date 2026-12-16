@@ -57,6 +57,11 @@ function setupDrawings(view){
  const origin=()=>anchorDay(view.data[0]);
  const sessions=new WeakMap(),limit=100;
  let sheet,mode='',pick=null,pending=[],ghost=null,drag=null,preview=null;
+ // Persist the original ink. Only the rendering changes on a dark canvas.
+ const darkInks=['var(--label)','#8abaff','var(--green)','var(--red)','#cfafff','#ffc572','#a0b3eb'];
+ const isDark=()=>document.documentElement.dataset.theme==='dark';
+ const visibleInk=color=>isDark()?darkInks[palette.indexOf(color)]:color;
+ window.addEventListener('themechange', refresh);
  let repeat=false,snap=false,open='',trigger=null,muted=false,relative=false;
  let style={color:palette[0],width:2,dash:false};
  const nameOf=d=>d.kind==='text'?d.text:title(d.kind);
@@ -180,7 +185,7 @@ function setupDrawings(view){
   const message=mode==='erase'?'Select a drawing to remove it':paintTool(k)?'Drag on the chart':
    k==='text'?'Choose a position':k==='path'?'Add points, then finish':tools[k][1]===1?'Place on the chart':
    pending.length?'Set point '+(pending.length+1)+' of '+tools[k][1]:'Drag or set the first point';
-  const dots=palette.map((c,i)=>'<button class="inkDot" data-color="'+c+'" style="--inkColor:'+c+'" aria-pressed="'+(selected.color===c)+'" aria-label="'+['Black','Blue','Teal','Red','Purple','Amber','Navy'][i]+'">'+(selected.color===c?glyph('check'):'')+'</button>').join('');
+  const dots=palette.map((c,i)=>'<button class="inkDot" data-color="'+c+'" style="--inkColor:'+visibleInk(c)+'" aria-pressed="'+(selected.color===c)+'" aria-label="'+[isDark()?'Foam':'Black','Blue','Teal','Red','Purple','Amber',isDark()?'Periwinkle':'Navy'][i]+'">'+(selected.color===c?glyph('check'):'')+'</button>').join('');
   const width='<select id="strokeSize" aria-label="Stroke width">'+[1,2,3,4].map(n=>'<option value="'+n+'" '+(n===selected.width?'selected':'')+'>'+n+' px</option>').join('')+'</select>';
   const dash='<button class="icon" data-action="dash" aria-label="Dashed line" aria-pressed="'+selected.dash+'"><i></i></button>';
   strip.innerHTML='<b>'+glyph(k)+title(k)+'</b>'+
@@ -233,7 +238,7 @@ function setupDrawings(view){
   const scrolled=body.querySelector('.inkList')?.scrollTop||0;
   const list=items.map((d,index)=>{
    const label=esc(nameOf(d)),date=fmt(d.points[0][0]*86400000);
-   return '<div class="inkItem" data-item="'+index+'"><button data-action="select" title="'+label+'"><span style="color:'+d.color+'">'+glyph(d.kind)+'</span><span>'+label+'<small>'+date+'</small></span></button>'+
+   return '<div class="inkItem" data-item="'+index+'"><button data-action="select" title="'+label+'"><span style="color:'+visibleInk(d.color)+'">'+glyph(d.kind)+'</span><span>'+label+'<small>'+date+'</small></span></button>'+
     action(d.hidden?'hidden':'eye',d.hidden?'Show drawing':'Hide drawing')+
     action(d.locked?'unlock':'lock',d.locked?'Unlock drawing':'Lock drawing')+
     single('trash','Delete drawing','data-action="trash" '+(d.locked?'disabled':''))+'</div>'
@@ -504,7 +509,7 @@ function setupDrawings(view){
     }
     html+=figure(make(mode,coords),-1,true);
     if(!paintTool(mode)){
-     const marker=snap?'#04745b':'#222224';
+     const marker=snap?'var(--plot-up,#04745b)':'var(--plot-line,#222224)';
      html+=label(a+12,b-18,'$'+num(p[1]),marker);
      if(mode!=='vertical')html+=label(a-51,view.m.bottom-12,fmt(p[0]*86400000),marker)
     }
@@ -516,14 +521,15 @@ function setupDrawings(view){
   const {right,bottom}=view.m;
   const width=Math.min(right-2,Math.ceil(text.length*7.25)+15);
   x=clamp(x,1,right-width);y=clamp(y,11,bottom-11);
-  return rect(x,y-10,width,20,color,'rx="4"')+txt(x+width/2,y+4,text,'middle','#fff')
+  return rect(x,y-10,width,20,color,'rx="4"')+txt(x+width/2,y+4,text,'middle','var(--paper)')
  }
  function figure(d,i,active){
   const {x,y,right,bottom}=view.m,start=origin(),kind=d.kind,pts=d.points;
   const screen=pts.map(([day,p])=>[x(day-start),y(p)]);
   const [[a,b],[u,v]=[a,b],[r,s]=[u,v]]=screen;
   const dx=u-a,dy=v-b,free=paintTool(kind);
-  const color=d.color,width=kind==='marker'?d.width*6:d.width;
+  const color=visibleInk(d.color);
+  const width=kind==='marker'?d.width*6:d.width;
   const dash=d.dash&&!free?'stroke-dasharray="6 4"':'';
   const hit=i>=0?'<g data-drawing="'+i+'" data-kind-ink="'+kind+'" class="inkObject'+(d.locked?' fixedInk':'')+'">':'<g pointer-events="none">';
   let body='',handles='';
@@ -546,7 +552,7 @@ function setupDrawings(view){
    const w=Math.min(right,Math.max(...lines.map(t=>Array.from(t).length))*8+14);
    const tx=clamp(a,0,right-w),ty=clamp(b-13,1,Math.max(1,bottom-lines.length*18-8));
    if(a>=0&&a<=right&&b>=0&&b<=bottom){
-    body+=rect(tx,ty,w,lines.length*18+8,'white','rx="5" opacity=".94" stroke="'+color+'" stroke-opacity=".42"');
+    body+=rect(tx,ty,w,lines.length*18+8,'var(--paper)','rx="5" opacity=".94" stroke="'+color+'" stroke-opacity=".42"');
     lines.forEach((t,j)=>{body+='<text x="'+(tx+7)+'" y="'+(ty+j*18+18)+'" style="font-size:'+size+'px;font-weight:590" fill="'+color+'">'+esc(t)+'</text>'})
    }
   }else if(screen.length>1){
@@ -602,9 +608,9 @@ function setupDrawings(view){
    screen.forEach(([xx,yy],j)=>{
     if(free||i<0&&j===screen.length-1&&ghost)return;
     handles+=circle(xx,yy,8,'transparent','data-handle="'+j+'" class="inkHandle"')+
-     circle(xx,yy,4.2,'white','stroke="'+color+'" stroke-width="1.8" pointer-events="none"')
+     circle(xx,yy,4.2,'var(--paper)','stroke="'+color+'" stroke-width="1.8" pointer-events="none"')
    });
-   if(i<0&&ghost&&!free)handles+=circle(...screen.at(-1),4.5,color,'stroke="white" stroke-width="1.6"')
+   if(i<0&&ghost&&!free)handles+=circle(...screen.at(-1),4.5,color,'stroke="var(--paper)" stroke-width="1.6"')
   }
   return hit+body+handles+'</g>'
  }

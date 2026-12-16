@@ -23,6 +23,14 @@ function setupHeatmap(chart){
   });
   return [name,ramp];
  }));
+ // Choose the higher contrast text for the actual interpolated color.
+ const depthStyles=colors.ocean.map(bg=>{
+  const [r,g,b]=bg.match(/\d+/g).map(n=>Number(n)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+  const luminance=.2126*r+.7152*g+.0722*b;
+  const ink=luminance>.179?'black':'white';
+  return 'background:'+bg+';color:'+ink;
+ });
+ const depthStyle=(amount,peak)=>depthStyles[peak>0?Math.round(100*Math.sqrt(amount/peak)):0];
  let data,record,first=0,last=0,frame,raf=0,drag=null,pin=null,hover=null;
  let cached,loading=false,activeVenue;
  const stampLabel=stamp=>fmt(stamp)+' · '+new Date(stamp).toISOString().slice(11,16)+' UTC';
@@ -114,8 +122,7 @@ function setupHeatmap(chart){
   const cells=venues.map(([id,name])=>'<tr><th scope="row">'+esc(name)+'</th>'+recent.map(({markets})=>{
    const m=markets.find(m=>m.id===id);
    if(!m)return '<td>—</td>';
-   const ratio=Math.sqrt(m[key]/peak);
-   return '<td style="background:'+colors.ocean[Math.round(100*ratio)]+';color:'+(ratio>.59?'white':'#132538')+'" title="'+esc(name)+' · '+stampLabel(Date.parse(m.timestamp))+' · $'+num(m[key])+'">'+money(m[key])+'</td>';
+   return '<td style="'+depthStyle(m[key],peak)+'" title="'+esc(name)+' · '+stampLabel(Date.parse(m.timestamp))+' · $'+num(m[key])+'">'+money(m[key])+'</td>';
   }).join('')+'</tr>').join('');
   $('depthTimeline').innerHTML='<table><thead><tr><th>Exchange</th>'+recent.map(s=>'<th title="'+stampLabel(s.t)+'">'+time(s.t)+' UTC</th>').join('')+'</tr></thead><tbody>'+cells+'</tbody></table>';
   $('historyLabel').textContent=samples.length===1?'First observation · New quotes appear on the left.':samples.length+' observations in this tab · Newest first';
@@ -308,8 +315,9 @@ function setupHeatmap(chart){
   const byDay=Array.from({length:count},()=>[]);
   const at=(a,b)=>({index:clamp(first+Math.floor((a-left)/step),first,last),price:pAt(b)});
   frame={left,right,top,bottom,x,y,at,byDay,step,peak,width,height};
-  ctx.fillStyle='#fbfcfe';ctx.fillRect(0,0,width,height);
-  ctx.font='480 12px Inter, Arial, sans-serif';ctx.textBaseline='middle';
+  const theme=canvasTheme();
+  ctx.fillStyle=theme.heat.paper;ctx.fillRect(0,0,width,height);
+  ctx.font='480 12px '+theme.font;ctx.textBaseline='middle';
   const line=(a,b,c,d,ink,size=1)=>{
    ctx.strokeStyle=ink;ctx.lineWidth=size;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()
   };
@@ -321,15 +329,15 @@ function setupHeatmap(chart){
   for(let j=0;j<30;j++){
    const p=(Math.ceil(min/tick)+j)*tick;if(p>max)break;
    const yy=Math.round(y(p))+.5;
-   line(left,yy,right,yy,'#e8eef4');
+   line(left,yy,right,yy,theme.heat.grid);
    if(overlay==='none'||Math.abs(yy-y(lastPrice))>19){
-    ctx.fillStyle='#536580';ctx.fillText(num(p,tick%1!==0?Math.max(1,precision):0),right+10,yy)
+    ctx.fillStyle=theme.heat.price;ctx.fillText(num(p,tick%1!==0?Math.max(1,precision):0),right+10,yy)
    }
   }
   const labels=Math.max(2,Math.min(count,Math.floor((right-left)/83)));
   for(let j=0;j<labels;j++){
    const i=Math.round(first+j*(last-first)/(labels-1));
-   ctx.textAlign=j===0?'left':j===labels-1?'right':'center';ctx.fillStyle='#5c6d85';
+   ctx.textAlign=j===0?'left':j===labels-1?'right':'center';ctx.fillStyle=theme.heat.date;
    ctx.fillText(fmt(data[i].date,count>365?'year':'short'),x(i),height-14);
   }
   ctx.save();ctx.beginPath();ctx.rect(left,top-4,right-left,bottom-top+8);ctx.clip();
@@ -347,7 +355,7 @@ function setupHeatmap(chart){
   if(overlay==='candles'){
    const body=clamp(step*.62,.8,14);
    series.forEach((r,i)=>{
-    const xx=x(first+i),ink=r.price>=r.open?'#cf8b05':'#182234';
+    const xx=x(first+i),ink=r.price>=r.open?theme.heat.up:theme.heat.down;
     line(xx,y(r.high),xx,y(r.low),ink,clamp(step*.135,.75,1.55));
     ctx.fillStyle=ink;
     ctx.fillRect(xx-body/2,y(Math.max(r.open,r.price)),body,Math.max(1.15,Math.abs(y(r.price)-y(r.open))))
@@ -356,11 +364,11 @@ function setupHeatmap(chart){
    const points=series.flatMap((r,i)=>r.samples.map((p,j)=>[x(first+i)+step*(historical()?0:j/24-.5),y(p)]));
    ctx.beginPath();
    points.forEach(([a,b],i)=>ctx[i?'lineTo':'moveTo'](a,b));
-   ctx.lineJoin='round';ctx.strokeStyle='#ffffffd9';ctx.lineWidth=3.7;ctx.stroke();
-   ctx.strokeStyle='#1b2736';ctx.lineWidth=1.65;ctx.stroke();
+   ctx.lineJoin='round';ctx.strokeStyle=theme.heat.halo;ctx.lineWidth=3.7;ctx.stroke();
+   ctx.strokeStyle=theme.heat.ink;ctx.lineWidth=1.65;ctx.stroke();
    for(let i=1;i<points.length;i++){
     const [a,b]=points[i-1],[c,d]=points[i];
-    if(d<b)line(a,b,c,d,'#c58208',1.3)
+    if(d<b)line(a,b,c,d,theme.heat.rising,1.3)
    }
   }
   if(historical()){
@@ -368,16 +376,16 @@ function setupHeatmap(chart){
     if(m.end<first||m.end>last)continue;
     const py=y(data[m.end].price);
     ctx.beginPath();ctx.arc(x(m.end),py,3.5,0,2*Math.PI);
-    ctx.fillStyle=m.correct===null?'#8793a6':m.correct?'#00886c':'#d7475e';
-    ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.3;ctx.stroke();
+    ctx.fillStyle=m.correct===null?'#8793a6':m.correct?theme.heat.correct:theme.heat.incorrect;
+    ctx.fill();ctx.strokeStyle=theme.paper;ctx.lineWidth=1.3;ctx.stroke();
    }
   }
   ctx.restore();
   if(overlay!=='none'){
    const yy=y(lastPrice);
-   ctx.setLineDash([4,4]);line(left,yy,right,yy,'#13203988');ctx.setLineDash([]);
-   ctx.fillStyle='#162036';ctx.beginPath();ctx.roundRect(right+3,yy-11,width-right-6,22,4);ctx.fill();
-   ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(num(lastPrice),(right+width)/2,yy,width-right-10)
+   ctx.setLineDash([4,4]);line(left,yy,right,yy,theme.heat.cross);ctx.setLineDash([]);
+   ctx.fillStyle=theme.heat.label;ctx.beginPath();ctx.roundRect(right+3,yy-11,width-right-6,22,4);ctx.fill();
+   ctx.fillStyle=theme.paper;ctx.textAlign='center';ctx.fillText(num(lastPrice),(right+width)/2,yy,width-right-10)
   }
   notice.hidden=!!visible.length;
   if(!visible.length)notice.textContent='This section has no complete rolling windows. Move to later dates or shorten the lookback.';
@@ -403,9 +411,7 @@ function setupHeatmap(chart){
   markets.sort((a,b)=>sort==='name'?a.exchange.localeCompare(b.exchange):b[sort]-a[sort]);
   const max=Math.max(...markets.flatMap(r=>[r.down,r.up]));
   const cell=(r,side)=>{
-   const ratio=Math.sqrt(r[side]/max);
-   const color=colors.ocean[Math.round(ratio*100)];
-   return `<span class="depthAmount" style="background:${color};color:${ratio>=.6?'white':'#0b243c'}" title="$${num(r[side])}">${money(r[side])}</span>`;
+   return `<span class="depthAmount" style="${depthStyle(r[side],max)}" title="$${num(r[side])}">${money(r[side])}</span>`;
   };
   root.innerHTML=`<div class="depthLabels"><b>Exchange</b><span>−2% depth</span><span>+2% depth</span></div>`+
    markets.map((r,i)=>`<button data-market="${i}" aria-pressed="false"><b title="${esc(r.exchange)}">${esc(r.exchange.replace(' by Robinhood','').replace(' Exchange',''))}</b>${cell(r,'down')}${cell(r,'up')}</button>`).join('');
@@ -523,6 +529,7 @@ function setupHeatmap(chart){
   $('depthPanel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'})
  };
  $('heatInfo').onclick=()=>modal('Price activity',`<h3>Test period</h3><p>Each column counts daily closes in rolling price bands. Dots show test outcomes at confirmation. The hourly option uses a separate saved CoinGecko price sample.</p><h3>Market depth</h3><p>CoinGecko estimates the USD cost to move SOL/USD down or up 2% on each exchange. Select an exchange for its quote time. When connected, the workspace checks every two minutes while open. Offline data is marked as saved.</p><p>Price activity does not measure liquidations. Current depth never enters historical backtests.</p>`);
+ window.addEventListener('themechange',requestDraw);
  new ResizeObserver(requestDraw).observe(box);
  document.fonts.ready.then(()=>{if(record)requestDraw()});
  return {sync,reveal,leave,paint,toggleOverlay}
