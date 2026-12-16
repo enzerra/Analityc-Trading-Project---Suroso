@@ -10,7 +10,7 @@ module.exports=async function theme(browser,setup,work){
  const surface=()=>p.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor);
  const axis=()=>p.getAttribute('#workPlot > svg','aria-label');
  const ink=()=>p.locator('#workPlot > svg text').first().evaluate(e=>getComputedStyle(e).fill);
- const contrast=async(selector)=>p.locator(selector).evaluate(el=>{
+ const contrast=async(selector)=>p.locator(selector).first().evaluate(el=>{
   const luminance=color=>{
    const [r,g,b]=color.match(/\d+/g).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
    return .2126*r+.7152*g+.0722*b;
@@ -21,20 +21,25 @@ module.exports=async function theme(browser,setup,work){
  await p.emulateMedia({colorScheme:'dark'});
  await p.goto(work);
  await p.waitForSelector('#workPlot > svg');
- const white='rgb(255, 255, 255)',graphite='rgb(27, 27, 31)';
+ const white='rgb(255, 255, 255)',black='rgb(0, 0, 0)';
  assert.equal(await surface(),white);
  await p.click('#more');
  const dates=await axis(),lightInk=await ink();
+ const grid=()=>p.locator('#workPlot .plotGrid').first().evaluate(el=>getComputedStyle(el).strokeDasharray);
+ assert.equal(await grid(),'none');
  const moon=p.getByRole('button',{name:'Switch to dark theme'});
  assert.ok(await moon.isVisible(),'Desktop theme toggle missing');
  await moon.press('Enter');
- assert.equal(await surface(),graphite);
+ assert.equal(await surface(),black);
+ assert.equal(await grid(),'1px, 3px');
+ const wick=await p.locator('#workPlot .candlesticks path').first().evaluate(el=>getComputedStyle(el).strokeWidth);
+ assert.ok(parseFloat(wick)>=.95,'Dark candle wicks should stay legible at full range');
  assert.notEqual(await ink(),lightInk,'Chart labels must respond to theme changes');
  assert.equal(await axis(),dates);
  assert.ok(await p.getByRole('button',{name:'Switch to light theme'}).isVisible());
  assert.equal(await p.evaluate(()=>localStorage.getItem('xemem.alice.theme')),'dark');
  await p.reload();
- assert.equal(await surface(),graphite);
+ assert.equal(await surface(),black);
  await p.evaluate(()=>document.fonts.ready);
  for(const selector of ['#run','#period button.on','#pattern']){
   assert.ok(await contrast(selector)>=4.5,'Low contrast text in '+selector);
@@ -49,6 +54,12 @@ module.exports=async function theme(browser,setup,work){
   assert.deepEqual(paints,['rgb(236, 232, 250)','rgb(253, 117, 77)'],id+' should reserve Coral for its arrow');
   assert.ok(await contrast(id)>=4.5);
  };
+ await p.click('#run');
+ await p.waitForSelector('#dockBody:visible');
+ for(const selector of ['.badge.up','.badge.down']){
+  assert.ok(await contrast('#table '+selector)>=4.5,'Low contrast text in '+selector);
+ }
+ await p.click('#toggleDock');
  await p.hover('#run');
  await checkAction('#run');
  await p.mouse.move(0,0);
@@ -87,7 +98,7 @@ module.exports=async function theme(browser,setup,work){
  await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}}));
  await p.reload();
  await moon.click();
- assert.equal(await surface(),graphite);
+ assert.equal(await surface(),black);
  await p.close();
  console.log('Workspace desktop and mobile theme, chart, persistence and isolation passed');
 };

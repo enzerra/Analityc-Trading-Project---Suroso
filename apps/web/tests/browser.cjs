@@ -368,8 +368,8 @@ async function chartHeatmap(browser){
  assert.ok(await painted(),'The main chart must contain visible activity bands');
  const background=()=>p.locator('#heatCanvas').evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,1,1).data));
  await p.click('#themeToggle');
- await p.waitForFunction(()=>document.querySelector('#heatCanvas').getContext('2d').getImageData(0,0,1,1).data[0]===27);
- assert.deepEqual(await background(),[27,27,31,255]);
+ await p.waitForFunction(()=>document.querySelector('#heatCanvas').getContext('2d').getImageData(0,0,1,1).data[0]===0);
+ assert.deepEqual(await background(),[0,0,0,255]);
  assert.ok(await painted(),'Activity layer disappeared after a theme change');
  await p.click('#themeToggle');
  assert.equal(await chart.getAttribute('aria-label'),dates);
@@ -990,7 +990,7 @@ async function liveWorkspace(browser){
  assert.match(await p.getAttribute('#liveCanvas','aria-label'),/2024-04-03 through 2024-04-09/);
  const containsCandle=()=>p.locator('#liveCanvas').evaluate(c=>{
   const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
-  return pixels.some((v,i)=>i%4===0&&v===57&&pixels[i+1]===198&&pixels[i+2]===161&&pixels[i+3]===255);
+  return pixels.some((v,i)=>i%4===0&&v===0&&pixels[i+1]===214&&pixels[i+2]===173&&pixels[i+3]===255);
  });
  const period=await p.getAttribute('#liveCanvas','aria-label');
  assert.equal(await containsCandle(),false);

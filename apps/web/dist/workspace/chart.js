@@ -19,6 +19,9 @@ const fmt=(date,type='full')=>formatDates[type].format(new Date(date));
 function poly(pts,c,width=2,extra=''){
  return '<polyline fill="none" stroke="'+c+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round" points="'+pts.join(' ')+'" '+extra+'/>';
 }
+function gridLine(a,b){
+ return poly([a,b],'var(--plot-grid)',1,'class="plotGrid"');
+}
 function txt(x,y,text,anchor='start',color=muted){
  return '<text x="'+x+'" y="'+y+'" font-size="12" fill="'+color+'" text-anchor="'+anchor+'">'+esc(text)+'</text>'
 }
@@ -65,8 +68,8 @@ const studies=[['SMA 20',20,false,'var(--plot-sma,#d88a16)'],['SMA 50',50,false,
 const candleUp='var(--plot-up,#008774)',candleDown='var(--plot-down,#d14a52)';
 const candleColor=row=>row.price>=row.open?candleUp:candleDown;
 function candleSeries(series,x,y,step){
- const width=clamp(step*.66,.6,25),stroke=clamp(step*.096,.65,1.9);
- let plot='<g class="candlesticks">';
+ const width=clamp(step*.66,.6,25),stroke=step<2?Math.max(.65,step*.7):clamp(step*.096,.65,1.9);
+ let plot=`<g class="candlesticks" stroke-width="max(var(--wick-floor, 0px), ${stroke}px)">`;
  if(step<2){
   // Batch dense daily bars by color without changing the underlying day indices.
   const paths={};
@@ -74,11 +77,11 @@ function candleSeries(series,x,y,step){
    const color=candleColor(r),a=x(i).toFixed(2);
    paths[color]=(paths[color]||'')+'M'+a+' '+y(r.high).toFixed(2)+'V'+y(r.low).toFixed(2);
   });
-  for(const [c,d] of Object.entries(paths))plot+=`<path d="${d}" stroke="${c}" stroke-width="${Math.max(.65,step*.7)}" fill="none"/>`;
+  for(const [c,d] of Object.entries(paths))plot+=`<path d="${d}" stroke="${c}" fill="none"/>`;
  }else{
   series.forEach((r,i)=>{
    const c=candleColor(r),xx=x(i),top=y(Math.max(r.price,r.open)),height=Math.abs(y(r.price)-y(r.open));
-   plot+=`<path d="M${xx} ${y(r.high)}V${y(r.low)}" stroke="${c}" stroke-width="${stroke}"/>`+
+   plot+=`<path d="M${xx} ${y(r.high)}V${y(r.low)}" stroke="${c}"/>`+
     rect(xx-width/2,top-Math.max(0,1.5-height)/2,width,Math.max(1.5,height),c,'class="candle"');
   });
  }
@@ -298,14 +301,14 @@ class Chart {
   if(relative){
    for(let k=0;k<=4;k++){
     const yy=y(map.min+map.span*k/4);
-    s+=poly([[left,yy],[right,yy]],'var(--plot-grid,#e8e8e9)',1)+txt(right+9,yy+4,num(k/4,3),'start','var(--plot-axis,#525254)');
+    s+=gridLine([left,yy],[right,yy])+txt(right+9,yy+4,num(k/4,3),'start','var(--plot-axis,#525254)');
    }
    s+=txt(left,h-7,'D−'+(last-first),'start','var(--plot-axis,#525254)')+txt(Math.min(right-3,x(last)),h-7,'D','middle','var(--plot-axis,#525254)');
   }else{
   for(let j=0;j<10;j++){
    const n=(Math.ceil(map.min/tick)+j)*tick,yy=y(n);
    if(yy<3)break;
-   s+=poly([[left,yy],[right,yy]],'var(--plot-grid)',1);
+   s+=gridLine([left,yy],[right,yy]);
    if(Math.abs(lastY-yy)>22)s+=txt(right+12,yy+4,num(n,tick<.1?3:2))
   }
   const count=Math.max(2,Math.min(last-first+1,Math.floor(right/85)));
@@ -324,7 +327,7 @@ class Chart {
    const width=text.length*7.5,center=clamp(xx,width/2,right-width/2);
    if(center-width/2<labelEnd+10)continue;
    labelEnd=center+width/2;
-   if(work)s+=poly([[xx,top],[xx,bottom]],'var(--plot-grid,#efeff0)',1);
+   if(work)s+=gridLine([xx,top],[xx,bottom]);
    s+=txt(center,h-6,text,'middle')
   }
   }

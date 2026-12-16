@@ -29,7 +29,7 @@ module.exports=async function drawingTests(browser,setup,work){
  const stroke=()=>p.locator('[data-drawing="0"] polyline').last().evaluate(el=>getComputedStyle(el).stroke);
  const lightInk=await stroke();
  await click('#themeToggle');
- assert.notEqual(await stroke(),lightInk,'A black drawing should stay visible on graphite');
+ assert.notEqual(await stroke(),lightInk,'A black drawing should stay visible on the black chart');
  assert.deepEqual((await stored())[0],first);
  await click('#themeToggle');
  assert.equal(await stroke(),lightInk);

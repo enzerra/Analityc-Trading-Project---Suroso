@@ -149,6 +149,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
   plot.font = '11px ' + theme.font;
   plot.textBaseline = 'middle';
   plot.fillStyle = theme.axis; plot.strokeStyle = theme.grid;
+  if (theme.mode === 'dark') plot.setLineDash([1,3]);
   for (let index = 0; index <= 5; index++) {
    const level = max - (max - min) * index / 5;
    line(left,y(level),right,y(level));
@@ -160,6 +161,7 @@ function setupLiveWorkspace(apiBase, revealResults) {
    plot.fillText(date.format(new Date(start + index * day)),x(index),height-11);
   }
 
+  plot.setLineDash([]);
   const body = Math.min(36,Math.max(2, spacing * 0.58));
   for (const bar of candles) {
    const center = x((Date.parse(bar.date)-start)/day);
@@ -176,10 +178,12 @@ function setupLiveWorkspace(apiBase, revealResults) {
    plot.strokeStyle = theme.ink;
    plot.strokeRect(selected-body/2-3,y(last.high)-5,body+6,y(last.low)-y(last.high)+10);
   }
-  plot.strokeStyle = theme.last; plot.setLineDash([4,4]);
+  const lastColor = last.close >= last.open ? theme.up : theme.down;
+  const dark = theme.mode === 'dark';
+  plot.strokeStyle = dark ? lastColor : theme.last; plot.setLineDash([4,4]);
   line(left,y(last.close),right,y(last.close));
   plot.setLineDash([]);
-  plot.fillStyle = theme.ink; plot.fillRect(right+2,y(last.close)-9,58,18);
+  plot.fillStyle = dark ? lastColor : theme.ink; plot.fillRect(right+2,y(last.close)-9,58,18);
   plot.fillStyle = theme.paper; plot.fillText(decimal.format(last.close),right+7,y(last.close));
 
   const index = hover == null ? -1 : Math.floor((hover-left)/spacing);

@@ -18,30 +18,31 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #1b1b1f;
-  --surface: #212125;
-  --raised: #2c2c31;
-  --line: #353539;
-  --soft: #343439;
-  --muted: #27272e;
-  --selected: #404046;
+  --paper: #000;
+  --surface: #080809;
+  --raised: #151517;
+  --line: #29292d;
+  --soft: #222225;
+  --muted: #101012;
+  --selected: #2c2c30;
   --track: #777780;
-  --control: #505056;
-  --lavender-wash: #3a3648;
+  --control: #494950;
+  --lavender-wash: #292439;
   --group-gap: 16px;
   --choice-size: 32px;
   --outline: var(--control);
   --ink: #fff;
   --label: #ece8fa;
-  --sub: #b4b4be;
+  --sub: #b8bac2;
   --inverse: var(--paper);
   --contrast: var(--label);
   --accent: #c0b8e8;
   --action: #fd754d;
-  --green: #39c6a1;
-  --red: #ff737e;
+  --green: #00d6ad;
+  --red: #ff5062;
   --warn: #ffc58d;
-  --plot-grid: #2b2b30;
+  --plot-grid: #343438;
+  --wick-floor: .95px;
   --plot-line: var(--label);
   --plot-axis: var(--sub);
   --plot-up: var(--green);
@@ -168,6 +169,7 @@
   & #quickReplay:hover { color: var(--ink); }
   & #legend { gap: 16px; }
   & #legend i { width: 6px; height: 6px; }
+  & .plotGrid { stroke-dasharray: 1 3; stroke-linecap: butt; }
   & .matchMarker {
     transform-box: fill-box;
     transform-origin: center;
@@ -246,7 +248,7 @@
   & #example .preview > circle { fill: var(--raised); }
   & #example .rulePreview { background: none; padding: 0 0 4px; font-size: var(--small); }
   & #example .rulePreview b { font-weight: 500; }
-  & :is(.seg,.shortcuts) { padding: 4px; gap: 4px; border-radius: 24px; background: var(--paper); }
+  & :is(.seg,.shortcuts) { padding: 4px; gap: 4px; border-radius: 24px; background: var(--raised); }
   & :is(.seg,.shortcuts) button {
     height: var(--choice-size);
     border-radius: 20px;
@@ -336,9 +338,9 @@
   & dialog::backdrop { background: #08080b99; backdrop-filter: none; }
   & #themeChoices label:has(:checked) { background: var(--selected); color: var(--ink); }
   & #themeChoices { margin-block: 20px 24px; }
-  & #themeChoices div { background: var(--paper); }
-  & :is(.badge.up, .dataLink.csv) { background: #163932; color: var(--green); }
-  & :is(.badge.down, #drawStrip [data-action=trash]:hover, .inkItem [data-action=trash]:hover) { background: #46282e; color: var(--red); }
+  & #themeChoices div { background: var(--raised); }
+  & :is(.badge.up, .dataLink.csv) { background: #062921; color: var(--green); }
+  & :is(.badge.down, #drawStrip [data-action=trash]:hover, .inkItem [data-action=trash]:hover) { background: #331419; color: var(--red); }
   & :is(.warn, #rangeLabel.invalid, #compareStatus:not(:empty)) { color: var(--warn); }
   & #thresholdNumber:invalid { border-color: var(--red); }
   & #heatSourceTag { background: var(--surface); }
@@ -442,7 +444,8 @@
     & #editSetup { background: var(--soft); border-color: transparent; }
     & #liveSide .liveCard .outline, & .liveEvidence summary { min-height: 44px; }
     & #liveRange button { padding-inline: 8px; }
-    & .matchMarker { transform: scale(.55); }
+    & .plotGrid { stroke-dasharray: 1 3; stroke-linecap: butt; }
+  & .matchMarker { transform: scale(.55); }
   }
 }
 @media (max-width: 540px) {

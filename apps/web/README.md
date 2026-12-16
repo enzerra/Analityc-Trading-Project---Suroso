@@ -59,7 +59,7 @@ Hover over the ticker or focus it with Tab to pause scrolling while prices keep 
 
 Light is the default. Use the moon or sun next to Display settings on desktop. At widths up to 850 px, open Display settings and select Light or Dark. The preference is local to each account and browser. If storage is blocked, the active tab can still change themes.
 
-The dark palette uses Graphite for charts, Lavender for focus, Foam for Run backtest and a small Coral arrow on that action. Both themes keep bullish candles green and bearish candles red. Switching themes only repaints the current view. It preserves saved drawing colors, test results and the live snapshot. Inter Tight is served locally under its [SIL Open Font License](dist/assets/InterTight-OFL.txt).
+Dark uses a pure black chart with a fine dotted grid in Backtest and AI Live. Graphite separates the controls from the chart. Lavender marks keyboard focus, and the Foam backtest button has a Coral arrow. Both themes keep bullish candles green and bearish candles red. Switching themes only repaints the current view. It preserves saved drawing colors, test results and the live snapshot. Inter Tight is served locally under its [SIL Open Font License](dist/assets/InterTight-OFL.txt).
 
 ## Testing
 
