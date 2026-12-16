@@ -35,7 +35,7 @@ AI Live uses the same feed. Coinbase is the backup when CoinGecko is unavailable
 
 Backtest and AI Live share one ticker in `dist/workspace/ticker.js`. It fetches a cached CoinGecko batch from `GET /api/v1/aggregator/ticker` every 30 seconds while visible. Each item shows the USD price and rolling 24-hour change. During outages, it uses the public [Coinbase Exchange ticker batch](https://docs.cdp.coinbase.com/exchange/websocket-feed/channels#ticker-batch-channel) and computes `100 × (price / open_24h − 1)`. It closes that socket when CoinGecko recovers. The separate SOL quote uses the previous UTC daily close. Ticker quotes never enter tests or candidate rankings.
 
-Pause scrolling to read the prices while updates continue. With reduced motion enabled, scroll horizontally by hand. The ticker reconnects after interruptions and hides stale data. If the browser blocks `wss://ws-feed.exchange.coinbase.com`, the SOL chart still works. Coin logos in `dist/assets/coins` come from [Cryptocurrency Icons 0.18.1](https://github.com/spothq/cryptocurrency-icons) (CC0).
+Hover over the ticker or focus it with Tab to pause scrolling while prices keep updating. With reduced motion enabled, scroll horizontally by hand. The ticker reconnects after interruptions and hides stale data. If the browser blocks `wss://ws-feed.exchange.coinbase.com`, the SOL chart still works. Coin logos in `dist/assets/coins` come from [Cryptocurrency Icons 0.18.1](https://github.com/spothq/cryptocurrency-icons) (CC0).
 
 ## Testing
 

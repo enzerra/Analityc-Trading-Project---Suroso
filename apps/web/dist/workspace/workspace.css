@@ -919,6 +919,7 @@ a.credit:hover, .poolStrip a.credit:hover {
 #depthCredit { font-size: var(--caption); }
 
 /* The market strip occupies the free space after the stationary SOL quote. */
+.workGrid .symbol:has(#marketTicker:not([hidden])) { padding-block: 4px; }
 .symbol:has(#marketTicker:not([hidden])) .workspaceQuote { flex: none; }
 #marketTicker {
   display: flex;
@@ -947,28 +948,24 @@ a.credit:hover, .poolStrip a.credit:hover {
 .tickerGroup > div {
   display: grid;
   grid-template-columns: 22px auto 4.6rem;
-  gap: 1px 7px;
+  /* Keep the quote centered on the logo, with room below for the change. */
+  grid-template-rows: .8125rem 1.18em .8125rem;
+  column-gap: 7px;
   align-items: center;
   padding-inline: 15px;
   font-size: var(--small);
   line-height: 1.18;
   white-space: nowrap;
 }
-.tickerGroup img { grid-row: 1 / 3; }
-.tickerGroup :is(strong,span) { grid-row: 1; align-self: baseline; }
+.tickerGroup img { grid-row: 1 / -1; }
+.tickerGroup :is(strong,span) { grid-row: 2; }
 .tickerGroup strong { font-weight: 600; }
 .tickerGroup :is(span,small) { grid-column: 3; text-align: right; }
 .tickerGroup span { font-weight: 540; }
-.tickerGroup small { font-size: .6875rem; font-weight: 500; }
-#pauseTicker { width: 24px; height: 32px; flex: none; color: var(--sub); }
-#pauseTicker:hover { color: var(--ink); }
-#pauseTicker::before { content: ''; width: 4px; height: 10px; border-inline: 2px solid; }
-#marketTicker.paused .tickerGroup { animation-play-state: paused; }
-.paused #pauseTicker::before {
-  width: 0; height: 0;
-  border: 6px solid transparent;
-  border-right: 0;
-  border-left: 9px solid;
+.tickerGroup small { grid-row: 3; font-size: .6875rem; line-height: 1.1; font-weight: 500; }
+.tickerWindow:focus .tickerGroup { animation-play-state: paused; }
+@media (hover: hover) {
+  .tickerWindow:hover .tickerGroup { animation-play-state: paused; }
 }
 @media (min-width: 601px) and (max-width: 1150px) {
   .symbol:has(#marketTicker:not([hidden])) #historicalQuote {
@@ -982,6 +979,7 @@ a.credit:hover, .poolStrip a.credit:hover {
 }
 @media (max-width: 600px) {
   .workGrid .symbol { flex-wrap: wrap; }
+  .workGrid .symbol:has(#marketTicker:not([hidden])) { padding-top: 10px; row-gap: 0; }
   #historicalQuote, #liveQuote { margin-left: auto; }
   #marketTicker {
     flex-basis: 100%;
@@ -996,5 +994,5 @@ a.credit:hover, .poolStrip a.credit:hover {
 @media (prefers-reduced-motion: reduce) {
   .tickerWindow { overflow-x: auto; scrollbar-width: none; }
   .tickerGroup { animation: none; }
-  .tickerGroup[aria-hidden], #pauseTicker { display: none; }
+  .tickerGroup[aria-hidden] { display: none; }
 }

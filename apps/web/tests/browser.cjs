@@ -708,12 +708,16 @@ async function marketTicker(browser){
  await ticker.waitFor({timeout:3000});
  const checkAlignment=async()=>{
   const aligned=await row.locator('[data-symbol]:visible').evaluateAll(items=>items.every(item=>{
-   const [name,price,change]=Array.from(item.querySelectorAll('strong,span,small'),el=>el.getBoundingClientRect());
-   return Math.abs(name.top-price.top)<1&&change.top>=price.bottom&&change.height<price.height;
+   const [logo,name,price,change]=Array.from(item.querySelectorAll('img,strong,span,small'),el=>el.getBoundingClientRect());
+   const mid=box=>box.top+box.height/2;
+   return Math.abs(mid(logo)-mid(name))<1&&Math.abs(name.top-price.top)<1&&
+    change.top>=price.bottom&&change.height<price.height&&change.bottom<=item.getBoundingClientRect().bottom+1;
   }));
-  assert.ok(aligned,'Coin symbol and price share the first row with a smaller change below');
+  assert.ok(aligned,'Price and symbol align with the center of the logo, with the change below the price');
  };
  await checkAlignment();
+ assert.equal(await ticker.locator('button').count(),0);
+ assert.equal(await ticker.evaluate(el=>el.parentElement.offsetHeight),52);
  assert.match(await btc.innerText(),/\+25\.00%/);
  assert.equal(await row.locator('[data-symbol]:visible').count(),subscription.product_ids.length);
  const position=()=>row.evaluate(el=>el.getBoundingClientRect().x);
@@ -722,7 +726,8 @@ async function marketTicker(browser){
  assert.ok(Math.abs(seam)<1);
  const x=await position();
  await p.waitForFunction(x=>document.querySelector('.tickerGroup').getBoundingClientRect().x<x-3,x);
- await p.click('#pauseTicker');
+ await ticker.hover();
+ assert.equal(await row.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
  const stopped=await position();
  send('BTC-USD','9','10');
  await btc.locator('.down').waitFor();
@@ -736,10 +741,11 @@ async function marketTicker(browser){
  assert.doesNotMatch(await p.innerText('#liveQuote'),/Coinbase|UTC/);
  assert.match(await btc.innerText(),/-10\.00%/);
  assert.equal(await row.locator('[data-symbol=OTHER]').count(),0);
- await p.click('#pauseTicker');
+ assert.equal(await row.evaluate(el=>getComputedStyle(el).animationPlayState),'running');
+ await ticker.locator('.tickerWindow').focus();
+ assert.equal(await row.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
  await p.emulateMedia({reducedMotion:'reduce'});
  assert.equal(await row.evaluate(el=>getComputedStyle(el).animationName),'none');
- assert.ok(await p.isHidden('#pauseTicker'));
  for(const width of [320,390,768,1024,1440]){
   await p.setViewportSize({width,height:880});
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -749,7 +755,7 @@ async function marketTicker(browser){
  await ws.close();
  await ticker.waitFor({state:'hidden',timeout:2000});
  await p.close();
- console.log('OK · rolling USD prices, 24h change, pause, reduced motion, switching modes and disconnect');
+ console.log('OK · centered ticker, hover and focus pause, reduced motion, switching modes and disconnect');
 }
 async function liveWorkspace(browser){
  const {page:p}=await setup(browser);

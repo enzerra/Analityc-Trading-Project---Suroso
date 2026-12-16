@@ -2,7 +2,6 @@
 (() => {
  const ticker = document.getElementById('marketTicker');
  const viewport = ticker.querySelector('.tickerWindow');
- const pause = document.getElementById('pauseTicker');
  const maxAge = 5 * 60 * 1000;
  const products = 'BTC ETH XRP DOGE ADA AVAX LINK LTC BCH DOT UNI XLM AAVE ETC'.split(' ').map(symbol => symbol + '-USD');
  const money = digits => new Intl.NumberFormat('en-US', {
@@ -26,18 +25,9 @@
  const copy = group.cloneNode(true);
  copy.setAttribute('aria-hidden','true');
  viewport.append(group,copy);
- pause.onclick = () => {
-  const paused = ticker.classList.toggle('paused');
-  pause.title = paused ? 'Resume scrolling' : 'Pause scrolling';
-  pause.setAttribute('aria-label',pause.title);
- };
- const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- function motion() {
-  viewport.tabIndex = reduced.matches ? 0 : -1;
+ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',() => {
   viewport.scrollLeft = 0;
- }
- reduced.addEventListener('change',motion);
- motion();
+ });
 
  let socket, retry, expiry, frame, refresh, pending, backoff = 2000;
  let source = 'CoinGecko';
